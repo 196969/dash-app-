@@ -1,48 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    "DashRite-Live-Links-Directory.docx": {
-      "sha256": "e2b15711ed45fd5ff6a7a1e5a68fe07bcdf41bfb995d70fd67ab2bc96c35f4cf",
-      "size": 457152
-    },
     "build-rules.md": {
-      "sha256": "46471d02ab0b89b69bca37f4eb02334e80c2b0ed0bbf087810f5f3c836cbb3d9",
-      "size": 4049
-    },
-    "dash-cloud.js": {
-      "sha256": "c1064d1e77106ac5e866e5d4577a977ff33b63873c494ea92a58801a83d11d66",
-      "size": 10755
+      "sha256": "17752f1a52f34d20b8c6220b1f70b94a4f0597995b54728aaa9b6f4f21cbcc80",
+      "size": 4340
     },
     "index.html": {
-      "sha256": "8da39b644774c76d6bff537050a27520a1df77f6e2a8750f4f97d47fff8878eb",
-      "size": 11258880
-    },
-    "links.html": {
-      "sha256": "6dab90066310800b47d51267ed1b847bd4b0e8318432601c716b87fe7020cea3",
-      "size": 13838
-    },
-    "sweep/a11y-baseline.json": {
-      "sha256": "9b4b67feeb448ab6cbc486800d9a841418c9691f295f1b9f9b1268a1aa439a4a",
-      "size": 145
-    },
-    "sweep/a11y-screens.json": {
-      "sha256": "c1f8d5ff197af3dc147316019371b6614ffff490357f8d5eb7a540f53487b224",
-      "size": 713
-    },
-    "sweep/a11y.js": {
-      "sha256": "452a8f636ad9853b3bcabdfd73941287d651b786b047b17d8f9dde1ec26c3d4e",
-      "size": 1786
-    },
-    "sweep/deadbtn.js": {
-      "sha256": "825b7914d18c2b2e6a94b9ad9d5a7ce595138bdb35e215e1a9bea43663db240a",
-      "size": 7604
-    },
-    "sweep/sweep.py": {
-      "sha256": "d65903da353bdd4436acae12372385e13554742f0925854c59e7d2bb350f7ef0",
-      "size": 12679
+      "sha256": "b2a6d583ede257f64264d0e600c33724451bd0ac586de649960d2990ce905510",
+      "size": 11261385
     }
   },
-  "pass": "Item 494 remainders",
+  "pass": "Item 494 charts",
   "repo": "196969/dash-app-",
-  "written": "2026-11-28 23:07:09 UTC"
+  "written": "2026-11-28 23:31:03 UTC"
 }

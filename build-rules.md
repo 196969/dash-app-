@@ -29,3 +29,4 @@
 - Generic row buttons show the row they act on: Open, View, Read and Review become, for example, "Open Gross margin".
 - sweep/a11y.js runs axe-core on the screens in sweep/a11y-screens.json; critical and serious findings above sweep/a11y-baseline.json fail the sweep. The control plants a low-contrast Continue label and must catch it.
 - dash-cloud.js is the firm account layer. It shows nothing while dash-api reports accounts off. Keys live only in Vercel.
+- Charts (Item 494 remainder): every existing chart mark that carries its own value label grows in, brightens under the pointer and shows its label in one styled tip. Bar columns built from styled blocks grow in. The data each chart draws is unchanged; new charts use the engine (dr-chart).
