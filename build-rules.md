@@ -16,3 +16,10 @@
 - A button that only flashes a line is a fault. Row buttons open the record behind them; a refusal carries its route (the missing field is focused, or a panel offers the screen where the set-up lives).
 - Every screen ends with a Continue bar: the next screen in its dropdown, back to the dropdown's first screen, Ask Brain, Second Seat.
 - sweep/deadbtn.js re-clicks every control in sweep/dead-controls.json and fails on nothing, flash-only or error. The control run plants a row button that flashes again and must catch it.
+
+## Item 494 Passes C to I (28 Nov 2026)
+- Theme: DashRite dark, colours read from dashriteadvisory.com (navy #0d1526, red #e0304a / #c8102e, link blue #6fb4ff) and navy 243B66 from the Word standard. New colour goes in as a token, never a hand-typed hex.
+- Charts: one engine. An element with class dr-chart and data-chart JSON is drawn as SVG with axes, hover values, entry animation and a source line. Empty and Blind render as words, never as a zero bar.
+- Print: printNode adds the letterhead, title, print date, source line and page numbers; cards never split across pages.
+- Live charts (Dash Brain › Brain) derive every figure from the book, example rows excluded. The 48 static dashboard pages are labelled snapshots of 19 October 2026 and link to the live charts.
+- ERP registers on the shared engine: Vendor register, Purchase orders, Budget vs actual (actual read from the expense ledger, never typed), Inventory.
