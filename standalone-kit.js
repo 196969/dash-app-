@@ -493,3 +493,17 @@
   }
   window.DashKit = { mount: mount, money: money, xlsx: xlsx, retail: RETAIL };
 })();
+
+/* Item 494 · product strip on every standalone */
+(function drProductStrip() {
+  var m = location.pathname.match(/app-([a-z]+)\.html$/); if (!m) return; var app = m[1];
+  var NAMES = { books: 'Dash Books', command: 'Dash Command', growth: 'Dash Growth', projects: 'Dash Operations', people: 'Dash People', learn: 'Dash Learn', portal: 'Dash Client Portal', legal: 'Dash Legal', acquisitions: 'Dash Deals', connectors: 'Dash Systems' };
+  if (!NAMES[app]) return; var plans = app === 'acquisitions' ? 'offerings-all.html' : 'offering-' + app + '.html';
+  function add() { if (document.getElementById('drStrip')) return; var d = document.createElement('div'); d.id = 'drStrip'; d.setAttribute('role', 'contentinfo');
+    d.style.cssText = 'margin:32px auto 16px;max-width:1100px;padding:12px 16px;border-top:1px solid rgba(195,198,212,.25);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:13px/1.5 Inter,system-ui,sans-serif;opacity:.92;';
+    var L = function (t, h) { var a = document.createElement('a'); a.textContent = t; a.href = h; if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; } a.style.cssText = 'color:#6fb4ff;text-decoration:none;white-space:nowrap;'; return a; };
+    var lead = document.createElement('span'); lead.textContent = NAMES[app] + ' is part of Dash, by DashRite Advisory LLC.'; lead.style.cssText = 'flex:1 1 260px;min-width:0;';
+    d.appendChild(lead); d.appendChild(L('See the plans', plans)); d.appendChild(L('Book a call', 'https://bookings.cloud.microsoft/book/DashRiteAdvisory@dashriteadvisory.com/')); d.appendChild(L('Dash Subscription', 'https://dashriteadvisory.com/dash-subscription.html'));
+    var st = document.createElement('style'); st.textContent = '@media print{#drStrip{display:none!important}}'; document.head.appendChild(st); document.body.appendChild(d); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
