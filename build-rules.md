@@ -10,3 +10,9 @@
 - `python3 sweep/sweep.py` before every delivery that touches the CEO area or a standalone: every standalone clicked, every link target checked, every download opened, all 54 CEO screens exported to Excel and opened, and the CEO pack opened. Exit 1 means do not ship.
 - `.github/workflows/sweep.yml` runs both on every push to `branch`. A red run is a fault to fix, not a warning.
 - The live read-back after a push still applies: the sweep proves the build, the read-back proves what is served.
+
+## Item 494 Pass A (28 Nov 2026): no dead button
+- Every screen has its own address, #screen-id, derived from the sidebar. An address the sidebar does not hold is ignored.
+- A button that only flashes a line is a fault. Row buttons open the record behind them; a refusal carries its route (the missing field is focused, or a panel offers the screen where the set-up lives).
+- Every screen ends with a Continue bar: the next screen in its dropdown, back to the dropdown's first screen, Ask Brain, Second Seat.
+- sweep/deadbtn.js re-clicks every control in sweep/dead-controls.json and fails on nothing, flash-only or error. The control run plants a row button that flashes again and must catch it.
