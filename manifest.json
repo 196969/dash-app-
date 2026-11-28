@@ -1,12 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    "standalone-kit.js": {
-      "sha256": "5b04459ae61f8fe100e8cf7eb24c26b1a2306cd31f1e2194d5646d44ff4d1792",
-      "size": 61293
+    "index.html": {
+      "sha256": "27b2833a8dea77b9ad63ae521b5ec250dc0b20243f665415d778688f17a3fa2d",
+      "size": 11244365
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "8c1bfeb894e2b80b901ecedc7eb6b68a6d89cad625c50abb1fe962b97dd206fd",
+      "size": 7291
     }
   },
-  "pass": "Item 494 Pass G",
+  "pass": "Item 494 follow-up",
   "repo": "196969/dash-app-",
-  "written": "2026-11-28 19:36:07 UTC"
+  "written": "2026-11-28 20:00:05 UTC"
 }
