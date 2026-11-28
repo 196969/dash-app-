@@ -23,3 +23,9 @@
 - Print: printNode adds the letterhead, title, print date, source line and page numbers; cards never split across pages.
 - Live charts (Dash Brain › Brain) derive every figure from the book, example rows excluded. The 48 static dashboard pages are labelled snapshots of 19 October 2026 and link to the live charts.
 - ERP registers on the shared engine: Vendor register, Purchase orders, Budget vs actual (actual read from the expense ledger, never typed), Inventory.
+
+## Item 494 remainders (28 Nov 2026)
+- Labels live in the templates: every input, select and textarea carries aria-label, and every icon-only button carries one from its title or icon. The render watcher is throttled (never starved by constant updates) and re-applies names the renderer strips.
+- Generic row buttons show the row they act on: Open, View, Read and Review become, for example, "Open Gross margin".
+- sweep/a11y.js runs axe-core on the screens in sweep/a11y-screens.json; critical and serious findings above sweep/a11y-baseline.json fail the sweep. The control plants a low-contrast Continue label and must catch it.
+- dash-cloud.js is the firm account layer. It shows nothing while dash-api reports accounts off. Keys live only in Vercel.

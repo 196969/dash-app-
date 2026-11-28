@@ -21,7 +21,7 @@ for(const id of IDS){const ctx=await b.newContext({viewport:{width:1500,height:9
     rec.count=list.length;
     const TB=new Set(['Talk to Dash','?','Lesson','Reports','Second Seat','Expense','New email','New invoice','Today','Week','Month','Quarter','YTD','Present','What to do','Dash Refresh']);
     const want=new Set(WANT[id].map(x=>x.slice(0,70)));p.on('filechooser',()=>{p.__fc=1});
-    for(const [t,k] of list){if(!want.has(t.slice(0,70)))continue;p.__fc=0;const o={t};
+    for(const [t,k] of list){if(!want.has(t.slice(0,70))&&!(/^(Open|View|Read|Review) /.test(t)&&want.has(t.split(' ')[0])))continue;p.__fc=0;const o={t};
       try{const r=await p.evaluate(async({t,k,id})=>{const S=()=>{const m=document.querySelector('main');const s=m?m.innerHTML.replace(/data-dc-tpl="\d+"/g,''):'';let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return s.length+':'+h};
           const dlg=()=>{const d=document.querySelector('.dialog-backdrop,[role=dialog],.modal');return !!(d&&d.getBoundingClientRect().width)};
           let n=0,el=null;for(const e of document.querySelectorAll('main button, main a[href], main [role=button]')){const r=e.getBoundingClientRect();if(!r.width||!r.height||e.disabled)continue;const x=(e.innerText||e.getAttribute('aria-label')||e.title||'').replace(/\s+/g,' ').trim().slice(0,90);if(x===t){if(n===k){el=e;break}n++}}
