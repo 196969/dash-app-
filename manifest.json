@@ -1,12 +1,232 @@
 {
   "branch": "branch",
   "files": {
+    "build-rules.md": {
+      "sha256": "99ea3bc46bbc6966e4354a888afd09dde2f1f1dee1345cfbeba0c1f45fd642c4",
+      "size": 3294
+    },
+    "db-13-week-cash-flow.html": {
+      "sha256": "2d99c5b768efd380516120e5e0b28c5bfceaa245427abb7b4efd42eb1306267a",
+      "size": 132835
+    },
+    "db-board-read.html": {
+      "sha256": "5f6bf017d2fb056cedffe50531601361092598fed80d4d4509556e4831477a64",
+      "size": 138768
+    },
+    "db-brand-protection.html": {
+      "sha256": "0051c2d82bb1cb88c320fcec06ed51033275bbadbbe133fb2b1c0a206ba28c54",
+      "size": 138188
+    },
+    "db-capacity-and-utilisation.html": {
+      "sha256": "13c59a55129a1b707b96d364ca2bc96fc49362b4eccd98620f2e82ceedf89136",
+      "size": 138408
+    },
+    "db-cbd-market-entry.html": {
+      "sha256": "c791e5657ff5d93095baa000e14c22a8d2a3a327b4dd9b55699e4d4e1503a59c",
+      "size": 138405
+    },
+    "db-cbd-partnership-and-channel.html": {
+      "sha256": "9f7b1fb43f760838023113867cfbaaa06dfbd74fad253e0a6ad00c5771731dab",
+      "size": 138170
+    },
+    "db-cbd-referral-engine.html": {
+      "sha256": "c391173502cd63973a353dd1249ed3ccb50c7f074bc99c063c5adb2174149b10",
+      "size": 137969
+    },
+    "db-ceo-operating-cadence.html": {
+      "sha256": "137e83ec9c177ba8e9f2e0fba6e5286a08535d5878f154136dc993ad87716ec0",
+      "size": 138164
+    },
+    "db-ceo-psychological-safety.html": {
+      "sha256": "775df243ff36ae56588c73b0708d17e5a3b65d0f633ae5ba2bfe3974e49962c4",
+      "size": 138429
+    },
+    "db-ceo-scalability-readiness.html": {
+      "sha256": "44bdd94ec6781d1aa5855245db7ce7232e98d92f9096737c026c8bab8ae80092",
+      "size": 138738
+    },
+    "db-cfo-forecast-accuracy.html": {
+      "sha256": "678c8d96c6df9c80ffe3d657b204b4dd564140d753ff8d02e6ea8d1becb9eba5",
+      "size": 138133
+    },
+    "db-cfo-margin-and-unit-economics.html": {
+      "sha256": "944036dc2d27e4cfb8879a4eac9e00d9ea8eb769d84a648f7c43b896f1ed657d",
+      "size": 138410
+    },
+    "db-cfo-working-capital.html": {
+      "sha256": "4b14195fce33811872bf8aea954175de1747f4b12ab0e7d493c8b7c50abad07a",
+      "size": 137985
+    },
+    "db-client-health-and-retention.html": {
+      "sha256": "d7dce96a09409df3b2bf08a29043cfbc4e2918004d91d2efe0543a9f93a84822",
+      "size": 137917
+    },
+    "db-client-sales-and-margin.html": {
+      "sha256": "503b0bac28713664458e21d17add83fb840be0d6e0f15230286a5163bcb27d73",
+      "size": 136139
+    },
+    "db-clo-contract-register.html": {
+      "sha256": "8768187b2d8873e2e7a0aad77eb3c6c61ab9533c2e73521d003474cda465e087",
+      "size": 138616
+    },
+    "db-clo-exposure-and-dispute.html": {
+      "sha256": "6c22e24e0d8c8c864ea22f09e4faa3480bc40abbd21aea8fbb25f6fdc0b8c23d",
+      "size": 138219
+    },
+    "db-clo-intellectual-property.html": {
+      "sha256": "16380bc09e12057c91d03715ff2e6189311378bfa8ded065e97de91c23d93974",
+      "size": 138414
+    },
+    "db-compliance-calendar.html": {
+      "sha256": "ec44ebc99977cfac5c3c82303d5d9fc0bfa1fc1290a1e0847dfe6697250b4dac",
+      "size": 138745
+    },
+    "db-coo-order-to-cash.html": {
+      "sha256": "2d82ae8dd860eef3e34141d42c94944e44b1017547bfc3826df37321695ed79c",
+      "size": 137765
+    },
+    "db-coo-process-control.html": {
+      "sha256": "f996704b0cba8000fc518291f2c2614312c0473b08bc5adc89136c41834c580a",
+      "size": 138599
+    },
+    "db-coo-resource-allocation.html": {
+      "sha256": "5b117328da757e3a9eaa3b90a4e03834d61f61a9d3d5a294667e4c3eba169797",
+      "size": 138203
+    },
+    "db-cso-pipeline-coverage.html": {
+      "sha256": "c1f8e224a95f83b57c96077bf25d79236e174c0bfdb2bedd0d7f26e42be0ca7f",
+      "size": 138510
+    },
+    "db-cso-sales-enablement.html": {
+      "sha256": "5c255654907d85678fe361745e4719c333e5648af8dd9b7b23b9e7d135115bb0",
+      "size": 138397
+    },
+    "db-cso-territory-performance.html": {
+      "sha256": "1842bb655b9b0a459ce34baa64d9cd01c838efc048aeb42e1e30b679803029d9",
+      "size": 138348
+    },
+    "db-cto-data-integrity-control.html": {
+      "sha256": "703e0d5a62a2c4187f820a42f878aa8e264480147a34c23e5ff2458a63118bdd",
+      "size": 138393
+    },
+    "db-cto-platform-health.html": {
+      "sha256": "64104219b57efb8a8ead6e27e2d7a871fe4a883cf823e82140bb50b2fef3d0a4",
+      "size": 138365
+    },
+    "db-cto-release-and-gate.html": {
+      "sha256": "ea84eb85e57f29b7370293bb7895fa54d038bec868314a75219b632beefea4e5",
+      "size": 138444
+    },
+    "db-cy2026-launch.html": {
+      "sha256": "cc5696e953f4b642680513c238fa958faa6bf0c7d42b7a639916891af9056304",
+      "size": 131597
+    },
+    "db-cy2027-plan.html": {
+      "sha256": "8c57aa018989563b7ff5780f67c0df0a04553732e852c6003b65c29c1e232aab",
+      "size": 131934
+    },
+    "db-dashboard-adoption.html": {
+      "sha256": "84caff334a59ff66e8723da4569f665fd19dbf8493c098954b4a986950aca04e",
+      "size": 138490
+    },
+    "db-delivery-quality-and-rework.html": {
+      "sha256": "ea439ba02d6759266010204af50d5b1b634e12aee963ed79391a736548281f46",
+      "size": 137925
+    },
+    "db-everlast-engagement.html": {
+      "sha256": "19e8ed860f4bf6a0ca003b28389b67e0f3b3ff5922c4fed854b8b0cd96d36a9d",
+      "size": 138082
+    },
+    "db-executive-command.html": {
+      "sha256": "19b6a6c4c60901368ece0e49883e1236d2cea6ab6d879236e1a8665b0616aac0",
+      "size": 138530
+    },
+    "db-expense-and-burn.html": {
+      "sha256": "1214226727cd03cb85908e6711653998c709a6e79cd4d40549ea1d9d644af665",
+      "size": 138605
+    },
+    "db-founders-72-council.html": {
+      "sha256": "c1abeb343add08a467b21c7cd97a170c716d7eaae404451c4497d05d438e26da",
+      "size": 138502
+    },
+    "db-fractionals-and-private-equity.html": {
+      "sha256": "f79650aa552b3266e861ab313add7a7919cea3461de8d37cea860ce8bf3dffab",
+      "size": 135267
+    },
+    "db-hot-leads-market.html": {
+      "sha256": "49a9b05939383f9c380c00f0adbec7362d639670444ce000bcc3f03f8a3d48d4",
+      "size": 135580
+    },
+    "db-inventory-order-round.html": {
+      "sha256": "18506af26ff71ebcbc5c99951d7be8ffc12d918310027127892019774fffbfea",
+      "size": 135643
+    },
+    "db-market-expansion-readiness.html": {
+      "sha256": "cbe49467d30da254cd5be5649ed342738de7e96e34c485f94f0d0b3fd7af341b",
+      "size": 138459
+    },
+    "db-partner-economics.html": {
+      "sha256": "a22abfaca52bcffd4a2534ad86f6647d63adc64b1b6aceb3f803aff5c4d45d1d",
+      "size": 134874
+    },
+    "db-practice.html": {
+      "sha256": "779f5de135db3b43b527ffb0accc0ca8074a0d0ca5aba16c25579dc88aecbfe9",
+      "size": 140224
+    },
+    "db-proposal-and-win-loss.html": {
+      "sha256": "290a2cc436d0a4dcbb24ff8fce7a281af6ff99fb57201d1f4bca7b431fa91481",
+      "size": 138086
+    },
+    "db-receivables-and-collections.html": {
+      "sha256": "166a1b0f3f14fcdabc25bd1a828ea4c15a17afabece5c21df45b492ab39fcaf4",
+      "size": 137697
+    },
+    "db-risk-register.html": {
+      "sha256": "48ba91f6f9d81f83f095522985fd395dac28e9cdde26f5fb107c211005a11e49",
+      "size": 138687
+    },
+    "db-service-suite-performance.html": {
+      "sha256": "8ae4695ff1016f9f4c4fd686e0656daadf4cde74ee08f74719b82050d91b3e79",
+      "size": 138576
+    },
+    "db-social-and-brand-reach.html": {
+      "sha256": "3c804815381e436b5408124986f378c8bbf8b68f49237f0cd43106883fc45606",
+      "size": 138396
+    },
+    "db-standalone-product.html": {
+      "sha256": "ba8d104906b54dc51f0f08d59b78223bd49d1ef8b44f2f07220cfd55de646717",
+      "size": 138311
+    },
+    "db-startup-cost-and-capitalisation.html": {
+      "sha256": "62adad67d0bb0494a8aece5bf0a982d5a93bb73d6de1c88bddfbe50649c9d1e2",
+      "size": 138587
+    },
+    "db-tax-provision-and-set-aside.html": {
+      "sha256": "4705d447e1ce01863c92f314272fd19d6031680db127e4d295bbc6f32b802b6d",
+      "size": 138514
+    },
+    "db-training-and-enablement.html": {
+      "sha256": "f423bc60964dac30fa91599d263d6af5e952b996d28d39140dd4070121290099",
+      "size": 138635
+    },
+    "db-vendor-and-subscription.html": {
+      "sha256": "663eb1917ec2258441323352b1fed6c369f8d474a8f48ac45a76dfb7726b6936",
+      "size": 138873
+    },
+    "db-website-and-lead-capture.html": {
+      "sha256": "49d1162e306d534c7e3ad57e14f7af3c5737323c799994b2e15d36f16ea36159",
+      "size": 138655
+    },
     "index.html": {
-      "sha256": "bff8333345e8c8977f929b68ac14c7acd24639cbd1d85a5239a8a87172bb5875",
-      "size": 11230980
+      "sha256": "39aca7a5d05fadf790bdb832759077fade6c7dc291e1391809c6ed964e4147dd",
+      "size": 11244330
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "a9ec63f2fa496996cf2196ccc1c2f5bdb43b69d19613ea909c71683ec1165e14",
+      "size": 7291
     }
   },
-  "pass": "Item 494 Passes C-E",
+  "pass": "Item 494 Passes F and H",
   "repo": "196969/dash-app-",
-  "written": "2026-11-28 19:35:48 UTC"
+  "written": "2026-11-28 19:36:04 UTC"
 }
