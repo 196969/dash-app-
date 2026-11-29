@@ -11,7 +11,8 @@ errors and its Excel export downloads and opens; the CEO pack opens; (4, Item 48
 every screen in sweep/nav-screens.json opens from its dropdown without page errors, open state survives a reload, the palette
 finds a screen, the Brain and Second Seat buttons go, and 400px does not scroll sideways; (5, Item 489) every new Brain signal reads clear on one planted book and tripped on another. (6, Item 496) every screen has a home: a sidebar place, a twin, or a parent whose path ends in the sidebar, and every screen opened by its
 address shows its path, and every parent lists the screens inside it. Outside web addresses are listed, not fetched,
-(7, Item 497) the Founders 72 ballot runs by the app's own rule and meets its known answers. (9, Item 499) the Q1 tile, Follow-ups, the book bridge and the client reply meet
+(7, Item 497) the Founders 72 ballot runs by the app's own rule and meets its known answers. (10, Item 500) Bella finds screens and answers money questions by known answer;
+(9, Item 499) the Q1 tile, Follow-ups, the book bridge and the client reply meet
 known answers; (8, Item 498) the palette opens
 quickly and keeps typed text; accessibility adds a daily seventh of all screens. Outside addresses are listed, not fetched, so the sweep is the same on any network; the live-site read-back after a push covers them.
 """
@@ -199,13 +200,19 @@ def nerve(root, base, out):
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'nerve: no output'])[-1][:600])
     return [(r.stdout.strip().splitlines() or ['nerve: no output'])[-1][:600]] if r.returncode else []
 
+def bella(root, base, out):
+    """Item 500: Bella finds screens by title and by two words, and answers money questions with known results."""
+    r = subprocess.run(['node', os.path.join(HERE, 'bella.js'), base + 'index.html', out + '/bella.json'], capture_output=True, text=True)
+    print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'bella: no output'])[-1][:600])
+    return [(r.stdout.strip().splitlines() or ['bella: no output'])[-1][:600]] if r.returncode else []
+
 def sweep(root, quick=False, ceo=True, navonly=False):
     out = tempfile.mkdtemp(prefix='sweep-'); faults = []
     n, missing = links(root); print('links: %d local targets, %d missing %s' % (n, len(missing), missing))
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)')
         bad = opens(glob.glob(out + '/st/*')); faults += ['download will not open: %s %s' % b for b in bad]
@@ -216,7 +223,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -238,6 +245,7 @@ def control():
     src = src.replace(e9, '', 1)
     e11 = 'autofocus="" sc-camel-on-change="{{ setQuery }}"'; assert src.count(e11) == 1; src = src.replace(e11, 'autofocus="" value="{{ query }}" sc-camel-on-change="{{ setQuery }}"')   # plant 11: typed text is lost; the speed step must name it
     e12 = "(Array.isArray(s.invoices) ? s.invoices : []).filter(i => i && !i.example).forEach(i => this._receiptRows(i)"; assert src.count(e12) == 1; src = src.replace(e12, "(Array.isArray(s.invoices) ? s.invoices : []).filter(i => i).forEach(i => this._receiptRows(i)")   # plant 12: example rows count toward Q1; the nerve step must name it
+    e13 = "v = o === '*' ? v * r : v / r;"; assert src.count(e13) == 1; src = src.replace(e13, "v = o === '*' ? v + r : v / r;")   # plant 13: Bella's calculator adds instead of multiplying; the bella step must name it
     e10 = "const legal = unowned ? "; assert src.count(e10) == 1; src = src.replace(e10, "const legal = false ? ")   # plant 10: the legal seats can no longer object; the ballot step must name it
     c = "this._detail(d.name + ' — signed '"; assert src.count(c) == 1   # plant 4: a row button goes back to flashing a line; the dead-button step must name it
     open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(a, a + ", ['plantorphan', 'Orphan plant', 'ph-stack', '']").replace(b, "false ? 'tripped'").replace(c, "this.flash(d.name + ' \u2014 signed '").replace(e6, "bkcap: ['Dash Booking \\u00b7 Forecast'").replace(e5, "lab.textContent = 'Continue'; setTimeout(() => { lab.style.cssText = 'background:#16223c;color:#1f2d4d;font-size:12px;padding:2px 4px;opacity:1;'; bar.style.position = 'fixed'; bar.style.bottom = '0'; bar.style.left = '260px'; bar.style.zIndex = '9999'; bar.style.background = '#16223c'; }, 0);"), post))
@@ -251,8 +259,9 @@ def control():
     caught_ballot = any('plant B: Legal seat L1 reads agree' in x for x in g)
     caught_speed = any('palette lost typed text' in x for x in g)
     caught_nerve = any('Q1 tile reads' in x for x in g)
-    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve)
+    caught_bella = any('money "what is 15 percent' in x for x in g)
+    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella)
     return ok
 
 if __name__ == '__main__':
