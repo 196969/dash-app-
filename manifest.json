@@ -1,24 +1,60 @@
 {
   "branch": "branch",
   "files": {
+    "app-acquisitions.html": {
+      "sha256": "8e2b819e51bcbb674b31a02f30233974ac239bcb6806058e30e93962938a1d90",
+      "size": 10147
+    },
+    "app-books.html": {
+      "sha256": "74f79cd68c5b192439497e47f73b582ed54f7e5a9d59bbbe532e627e377db168",
+      "size": 14203
+    },
+    "app-command.html": {
+      "sha256": "d11fb4c417c3bcd49aceb13a389637c58d408805e32248ce348674d427884db8",
+      "size": 27747
+    },
+    "app-connectors.html": {
+      "sha256": "ac84af3fd181226ae5f0a29cf9499dd41db86abd9df94e001cf6ac876520c704",
+      "size": 10413
+    },
+    "app-growth.html": {
+      "sha256": "1ccf24f8d9936539128eaa3fc4c5bd5388762770bc5d30d2ad02253dc8d5aa66",
+      "size": 24836
+    },
+    "app-learn.html": {
+      "sha256": "82e15f5ba89803c740210d3652ef30b0cc932706d7645c4b469d9d4c31365d93",
+      "size": 14373
+    },
+    "app-legal.html": {
+      "sha256": "2c2232df619f34df310441efce3d3ef603512ef428886594797871f3cbb9e7f9",
+      "size": 11457
+    },
+    "app-people.html": {
+      "sha256": "49c0d741ad942cf0fd0a2c13dfdb609c411f63150dd509dfa24bce004afcc93a",
+      "size": 14993
+    },
+    "app-portal.html": {
+      "sha256": "f637e5edd9462acfd9426987eba3aa4325147e48dee0fb3d7f362788e453306f",
+      "size": 11991
+    },
+    "app-projects.html": {
+      "sha256": "de8a9722f3c9e0f5e0556e98d74e71a8e6da33354ea232bd521f620650ca270c",
+      "size": 12565
+    },
     "index.html": {
-      "sha256": "ff9680d763ac823ea185f9d744a40af7e44cad40df93f8eb45665f0d23e7ce3a",
-      "size": 9354550
+      "sha256": "08a990f721239adbc34abe65767edfa0335546d0ec9fd2a54372919562830de9",
+      "size": 9369014
     },
-    "standalone-kit.js": {
-      "sha256": "7a4b3a68a5201a387933fe58d6d2752cd9bee90903a73131b2ba44cdc5d157f3",
-      "size": 68529
-    },
-    "sweep/bella.js": {
-      "sha256": "7eeed5c07bd6ce458de4f95d1394b8cee474248b20dda9cf8b8d21b6bb4cc3a8",
-      "size": 4309
+    "sweep/grounds.js": {
+      "sha256": "05b3ee5e9425f30648879ae98468289fce9250b631b5193197ba60a9cac7e666",
+      "size": 4896
     },
     "sweep/sweep.py": {
-      "sha256": "55e4398264e3de18708accb40ba435b2c93f9682f98fb0b915b67a8ca0dcd305",
-      "size": 24112
+      "sha256": "5458c2e38e2c2c0850991f43ad8ecfbc9dba0cb7c1a2587fa5e14a1073a130e3",
+      "size": 27289
     }
   },
-  "pass": "Item 500",
+  "pass": "Items 501-506",
   "repo": "196969/dash-app-",
-  "written": "2026-11-29 18:21:03 UTC"
+  "written": "2026-11-29 20:03:06 UTC"
 }
