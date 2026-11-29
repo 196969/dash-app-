@@ -1,15 +1,18 @@
 # The standing sweep (Item 485): on every push to the Dash branch, the CEO area and the ten standalones are swept.
 # The control runs first and must catch its planted faults; then the full sweep must pass. A red run means do not ship.
+# Item 499: it also runs every Monday on its own.
 # Item 498: each push also gets a Founders 72 ballot on its commit subject, kept as a run artifact.
 name: Sweep
 on:
   push:
     branches: [branch]
   workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * 1'   # Item 499: a weekly sweep every Monday, 11:17 UTC, even with no push
 jobs:
   sweep:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 150   # Item 499: room for the added steps
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
