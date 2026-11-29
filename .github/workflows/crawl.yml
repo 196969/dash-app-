@@ -1,0 +1,55 @@
+# Screen audit (Item 498): on demand only. Builds a test copy (never delivered), crawls every screen in eight shards, merges the result
+# against the app's own parent map, and uploads crawl-report.json as a run artifact. Nothing is written to the repository.
+name: Screen audit
+on:
+  workflow_dispatch:
+jobs:
+  ids:
+    runs-on: ubuntu-latest
+    outputs:
+      n: ${{ steps.n.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        run: |
+          python3 -c "
+          import re,json,sys; sys.path.insert(0,'.'); from codec import decode
+          h=decode(open('index.html',encoding='utf-8').read())[1]
+          g=lambda n: json.loads(re.search(r'static get '+n+r'\(\) \{ (?:/\*.*?\*/ )?return (\{.*?\}); \}',h).group(1))
+          ids=sorted(set(g('DR_HOME'))|set(g('DR_PARENT'))); json.dump(ids,open('ids.json','w')); print(len(ids))" > n.txt
+          echo "n=$(cat n.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: ids, path: ids.json }
+  crawl:
+    needs: ids
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/download-artifact@v4
+        with: { name: ids }
+      - run: |
+          npm install --no-save playwright@1.47.2 && npx playwright install --with-deps chromium
+          python3 tools/testcopy.py index.html tc/index.html --dry
+          (cd tc && python3 -m http.server 8814 >/dev/null 2>&1 &) ; sleep 2
+          N=${{ needs.ids.outputs.n }}; S=$(( (N + 7) / 8 )); F=$(( S * ${{ matrix.shard }} )); T=$(( F + S ))
+          node tools/crawl.js http://localhost:8814/index.html ids.json $F $T shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard-${{ matrix.shard }}.json
+  merge:
+    needs: crawl
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: shard-*, merge-multiple: true }
+      - run: python3 tools/crawl-merge.py index.html shard-*.json > crawl-report.json && python3 -c "import json;r=json.load(open('crawl-report.json'));print('crawled',r['screensCrawled'],'unlinked',len(r['unlinked']),'parent not confirmed',len(r['parentNotConfirmed']))"
+      - uses: actions/upload-artifact@v4
+        with: { name: crawl-report, path: crawl-report.json }

@@ -1,20 +1,48 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "2fedaa7f6ec3b52911ec8fb8b234024a68231963ca28474322cc52f5b1359866",
-      "size": 11308518
+    ".github/workflows/crawl.yml": {
+      "sha256": "a027c556bba98941ad2bb11da6fb3ddadf4c93ca5ccf2cba7ada175d737aacc4",
+      "size": 2556
     },
-    "sweep/ballot.js": {
-      "sha256": "727e9a06f1e83fc89cfc13b2c9eebda4c95a3bf975e9d7347362422976b4c6c9",
-      "size": 6302
+    ".github/workflows/sweep.yml": {
+      "sha256": "5feb43608d28202979b53f5c549e69c2916f7ef881ffd7e87a38a614c4f06530",
+      "size": 1645
+    },
+    "index.html": {
+      "sha256": "454be3a5932bfbe08a7ff06170ad52f4a72fc5f4cd0801cdafaf37be7da5a843",
+      "size": 9312575
+    },
+    "sweep/homes.js": {
+      "sha256": "c2ccde95f5c5ea379196b1c5f0e95dfb44f319e47c73d85fc36338ccf8a5f7b7",
+      "size": 3238
+    },
+    "sweep/speed.js": {
+      "sha256": "d65e2a9c900ff1b08fdab002605f537b024864c5e9c9d35c283e7a764a745374",
+      "size": 2853
     },
     "sweep/sweep.py": {
-      "sha256": "b389259f4e58bbc47c3782bd989b2270911e579f0b6cd7db7d240c331e36ffd6",
-      "size": 19751
+      "sha256": "08ccc3baa650bb578b2eb83a794cbd12f9f978ca20f045268d2a7e27d0e07abf",
+      "size": 21964
+    },
+    "tools/TESTCOPY.md": {
+      "sha256": "e492b2f3ba9998ba6989f6851369263d0e2854c833e243e8200376790f84a303",
+      "size": 1681
+    },
+    "tools/crawl-merge.py": {
+      "sha256": "3b697128253f00fa60115561d3045731f7f7676fae4ef3d61d6ecad347b8c451",
+      "size": 1747
+    },
+    "tools/crawl.js": {
+      "sha256": "247fa7c105cf4b82507849ebe6898d9273be2fee0be7e598c4333a305e963bfb",
+      "size": 3238
+    },
+    "tools/testcopy.py": {
+      "sha256": "1865189654cfb39cd1ac583a846d751bb2294660f0ae22cf44d12e3c14252fec",
+      "size": 1536
     }
   },
-  "pass": "Item 497",
+  "pass": "Item 498",
   "repo": "196969/dash-app-",
-  "written": "2026-11-29 04:11:56 UTC"
+  "written": "2026-11-29 12:31:15 UTC"
 }
