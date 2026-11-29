@@ -46,6 +46,8 @@
     '.kd-ins{margin:8px 0 0;padding-left:18px;font-size:13px;color:#d8dceb}.kd-ins li{margin:3px 0}.kd-filter{font-size:12px;color:#bfe3ff;margin:6px 0}' +
     '.kd-tip{position:fixed;pointer-events:none;background:#0b0f1c;border:1px solid #3b4a75;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;z-index:50;display:none}' +
     '.kd-buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.kd-buy .p{font-size:30px;font-weight:800;color:#fff}.kd-buy a.kit-b{text-decoration:none;display:inline-block}' +
+    '@page{margin:16mm 14mm 18mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font:9px Inter,system-ui,sans-serif;color:#595d6c}@bottom-left{content:"DashRite Advisory LLC \u00b7 Built RITE!";font:9px Inter,system-ui,sans-serif;color:#595d6c}}'+
+    '@media print{html,body{background:#fff!important}body *{background-color:transparent!important;background-image:none!important;color:#15192a!important;box-shadow:none!important;text-shadow:none!important;border-color:#c9cdd8!important}a{text-decoration:none!important}.bar i,.kd-bar i{background-color:#3051A2!important}.ok{color:#0a6b3d!important}.bad{color:#a4161a!important}:root{color-scheme:light!important}h1,h2,h3,h4{break-after:avoid}.kd-card,.kd-tile,.c .c{break-inside:avoid}#kitPrintHead{display:block!important;border-bottom:2px solid #243B66!important;margin:0 0 12px;padding:0 0 8px}#kitFirst,#kitRate,#drStrip{display:none!important}input{border:1px solid #c9cdd8!important}}'+
     '@media print{.kit-f,.kit-b,.kit-x,.kd-goal input,.kd-noprint{display:none!important}body{background:#fff!important;color:#000!important}.kit-tool,.kd-card,.kd-tile{background:#fff!important;color:#000!important;border-color:#999!important;break-inside:avoid}.kd-tile .v,.kd-big,.kd-card h4,.kit-tool h3{color:#000!important}}';
   function el(tag, attrs, text) { var e = document.createElement(tag); if (attrs) for (var k in attrs) { if (k === 'cls') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; }
   function svgEl(tag, attrs) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
@@ -161,7 +163,33 @@
     where: 'this browser only'
   };
 
+  function kitFinish(cfg) { /* Item 499 Pass A2, A4, A5 */
+    try {
+      var host = document.querySelector('.w') || document.body; var title = (document.querySelector('h1') || {}).textContent || ('Dash ' + cfg.key);
+      if (!document.getElementById('kitPrintHead')) { var ph = el('div', { id: 'kitPrintHead' }); ph.style.display = 'none'; ph.innerHTML = '<div style="font:700 15px Inter,system-ui,sans-serif">DashRite Advisory LLC</div><div style="font:600 13px Inter,system-ui,sans-serif"></div><div style="font:11px Inter,system-ui,sans-serif"></div>'; ph.children[1].textContent = title; ph.children[2].textContent = 'Printed ' + new Date().toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' }); document.body.insertBefore(ph, document.body.firstChild); }
+      var FK = 'dash.kit.first.' + cfg.key, RK = 'dash.kit.rate.' + cfg.key; var seen = false; try { seen = localStorage.getItem(FK) === 'done'; } catch (e) {}
+      var steps = [['Enter your figures', 'Type or confirm the figures at the top. Any marked "from your Dash book" fill themselves.'], ['Read the brief', 'The intelligence brief names the one thing that needs you and why.'], ['Keep a copy', 'Export everything as one file, or print the report on letterhead.']];
+      var box = el('div', { id: 'kitFirst' }); box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'First run');
+      box.style.cssText = 'margin:12px 0;padding:12px 14px;border:1px solid rgba(36,197,235,.45);border-radius:12px;background:rgba(48,81,162,.18)';
+      var draw = function () { box.innerHTML = ''; var h = el('div'); h.style.cssText = 'font-weight:700;margin-bottom:6px'; h.textContent = 'First run · five minutes, three steps'; box.appendChild(h);
+        steps.forEach(function (s, i) { var d = el('div'); d.style.margin = '4px 0'; var b = el('b'); b.textContent = (i + 1) + '. ' + s[0] + ' '; d.appendChild(b); d.appendChild(document.createTextNode(s[1])); box.appendChild(d); });
+        var done = el('button', { cls: 'kit-b' }, 'Done, hide this'); done.onclick = function () { try { localStorage.setItem(FK, 'done'); } catch (e) {} box.style.display = 'none'; reopen.style.display = ''; }; box.appendChild(done); };
+      var reopen = el('button', { cls: 'kit-b' }, 'First run'); reopen.style.cssText = 'margin:8px 0'; reopen.onclick = function () { box.style.display = ''; reopen.style.display = 'none'; };
+      draw(); var anchor = document.getElementById('in') || document.getElementById('kit'); if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(box, anchor.parentNode.firstChild === anchor ? anchor : anchor.parentNode.firstChild); anchor.parentNode.insertBefore(reopen, box); }
+      box.style.display = seen ? 'none' : ''; reopen.style.display = seen ? '' : 'none';
+      var rate = el('div', { id: 'kitRate' }); rate.setAttribute('role', 'region'); rate.setAttribute('aria-label', 'Rate this tool'); rate.style.cssText = 'margin:16px 0;padding:12px 14px;border:1px solid rgba(255,255,255,.15);border-radius:12px';
+      var R = {}; try { R = JSON.parse(localStorage.getItem(RK)) || {}; } catch (e) { R = {}; }
+      var q = function (key, label, opts) { var d = el('div'); d.style.margin = '6px 0'; var l = el('div'); l.textContent = label; l.style.marginBottom = '4px'; d.appendChild(l);
+        opts.forEach(function (o) { var b = el('button', { cls: 'kit-b' }, o); b.setAttribute('aria-pressed', R[key] === o ? 'true' : 'false'); if (R[key] === o) b.style.outline = '2px solid #24C5EB'; b.onclick = function () { R[key] = o; R.at = new Date().toISOString(); try { localStorage.setItem(RK, JSON.stringify(R)); } catch (e) {} paint(); }; d.appendChild(b); }); return d; };
+      var paint = function () { rate.innerHTML = ''; var h = el('div'); h.style.cssText = 'font-weight:700;margin-bottom:4px'; h.textContent = 'Two questions on this tool'; rate.appendChild(h);
+        rate.appendChild(q('useful', 'Did it tell you something you will act on?', ['Yes', 'Somewhat', 'No']));
+        rate.appendChild(q('easy', 'Was it easy to use?', ['Yes', 'Somewhat', 'No']));
+        var n = el('div'); n.style.cssText = 'font-size:12px;opacity:.8;margin-top:4px'; n.textContent = R.at ? 'Saved on this device ' + new Date(R.at).toLocaleString() + '. It goes nowhere else.' : 'Your answers stay on this device. They go nowhere else.'; rate.appendChild(n); };
+      paint(); var foot = document.querySelector('.f'); if (foot && foot.parentNode) foot.parentNode.insertBefore(rate, foot); else host.appendChild(rate);
+    } catch (e) {}
+  }
   function mount(cfg) {
+    setTimeout(function () { kitFinish(cfg); }, 0);
     var root = document.getElementById(cfg.mount || 'kit'); if (!root) return;
     var X = (window.DashKitExtra || {})[cfg.key] || {};
     if (X.tools) cfg.tools = (cfg.tools || []).concat(X.tools);
