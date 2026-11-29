@@ -11,7 +11,7 @@ errors and its Excel export downloads and opens; the CEO pack opens; (4, Item 48
 every screen in sweep/nav-screens.json opens from its dropdown without page errors, open state survives a reload, the palette
 finds a screen, the Brain and Second Seat buttons go, and 400px does not scroll sideways; (5, Item 489) every new Brain signal reads clear on one planted book and tripped on another. (6, Item 496) every screen has a home: a sidebar place, a twin, or a parent whose path ends in the sidebar, and every screen opened by its
 address shows its path, and every parent lists the screens inside it. Outside web addresses are listed, not fetched,
-(7, Item 497) the Founders 72 ballot runs by the app's own rule and meets its known answers. (10, Item 500) Bella finds screens and answers money questions by known answer; (11, Item 501) the ground view reads a fixture of market pages to its known answer;
+(7, Item 497) the Founders 72 ballot runs by the app's own rule and meets its known answers. (10, Item 500) Bella finds screens and answers money questions by known answer; (11, Items 501 and 508) the ground view reads a fixture of market pages to its known answer, and Bella's picks and held drafts meet theirs;
 (9, Item 499) the Q1 tile, Follow-ups, the book bridge and the client reply meet
 known answers; (8, Item 498) the palette opens
 quickly and keeps typed text; accessibility adds a daily seventh of all screens. Outside addresses are listed, not fetched, so the sweep is the same on any network; the live-site read-back after a push covers them.
@@ -270,6 +270,7 @@ def control():
     e13 = "v = o === '*' ? v * r : v / r;"; assert src.count(e13) == 1; src = src.replace(e13, "v = o === '*' ? v + r : v / r;")   # plant 13: Bella's calculator adds instead of multiplying; the bella step must name it
     gw = os.path.join(copy, 'app-growth.html'); gt = open(gw, encoding='utf-8').read(); assert gt.count('data-carry="content" href="index.html#content"') == 1; open(gw, 'w', encoding='utf-8').write(gt.replace('data-carry="content" href="index.html#content"', 'data-carry="nocarry" href="index.html#nocarry"'))   # plant 15: a carries link points at no screen; the carries step must name it
     e16 = "k.length >= 2 && k.every(hit)"; assert src.count(e16) == 1; src = src.replace(e16, "k.length >= 2 && k.some(hit)")   # plant 16: the walk-through picks on any word; the memo check must name it
+    e17 = "return { comms: [{ id, date: today()"; assert src.count(e17) == 1; src = src.replace(e17, "return { commsPlant: [{ id, date: today()")   # plant 17: Save on a held call note files nothing; the draft check must name it
     e14 = "short: { food: 'Food & Beverage Processing',"; assert src.count(e14) == 1; src = src.replace(e14, "short: { food: 'Manufacturing & Industrial',")   # plant 14: food rows land on the wrong ground; the grounds step must name it
     e10 = "const legal = unowned ? "; assert src.count(e10) == 1; src = src.replace(e10, "const legal = false ? ")   # plant 10: the legal seats can no longer object; the ballot step must name it
     c = "this._detail(d.name + ' — signed '"; assert src.count(c) == 1   # plant 4: a row button goes back to flashing a line; the dead-button step must name it
@@ -286,10 +287,11 @@ def control():
     caught_nerve = any('Q1 tile reads' in x for x in g)
     caught_bella = any('money "what is 15 percent' in x for x in g)
     caught_carries = any('links nocarry, which is not a Dash screen' in x for x in g)
+    caught_draft = any('draft: Save did not put the call note in the comms log' in x for x in g)
     caught_memo = any('memo: walk-through picked' in x for x in g)
     caught_grounds = any('grounds: Food & Beverage Processing does not read' in x for x in g)
-    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo)
+    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft)
     return ok
 
 if __name__ == '__main__':

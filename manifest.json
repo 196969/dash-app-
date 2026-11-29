@@ -1,60 +1,36 @@
 {
   "branch": "branch",
   "files": {
-    "app-acquisitions.html": {
-      "sha256": "8e2b819e51bcbb674b31a02f30233974ac239bcb6806058e30e93962938a1d90",
-      "size": 10147
-    },
-    "app-books.html": {
-      "sha256": "74f79cd68c5b192439497e47f73b582ed54f7e5a9d59bbbe532e627e377db168",
-      "size": 14203
-    },
-    "app-command.html": {
-      "sha256": "d11fb4c417c3bcd49aceb13a389637c58d408805e32248ce348674d427884db8",
-      "size": 27747
-    },
-    "app-connectors.html": {
-      "sha256": "ac84af3fd181226ae5f0a29cf9499dd41db86abd9df94e001cf6ac876520c704",
-      "size": 10413
-    },
-    "app-growth.html": {
-      "sha256": "1ccf24f8d9936539128eaa3fc4c5bd5388762770bc5d30d2ad02253dc8d5aa66",
-      "size": 24836
-    },
-    "app-learn.html": {
-      "sha256": "82e15f5ba89803c740210d3652ef30b0cc932706d7645c4b469d9d4c31365d93",
-      "size": 14373
-    },
-    "app-legal.html": {
-      "sha256": "2c2232df619f34df310441efce3d3ef603512ef428886594797871f3cbb9e7f9",
-      "size": 11457
-    },
-    "app-people.html": {
-      "sha256": "49c0d741ad942cf0fd0a2c13dfdb609c411f63150dd509dfa24bce004afcc93a",
-      "size": 14993
-    },
-    "app-portal.html": {
-      "sha256": "f637e5edd9462acfd9426987eba3aa4325147e48dee0fb3d7f362788e453306f",
-      "size": 11991
-    },
-    "app-projects.html": {
-      "sha256": "de8a9722f3c9e0f5e0556e98d74e71a8e6da33354ea232bd521f620650ca270c",
-      "size": 12565
+    ".github/workflows/bella-eval.yml": {
+      "sha256": "75b2b4f00509702452f5ce1dc1a55d1e4c86a964c8ec771e445cc790d229b806",
+      "size": 992
     },
     "index.html": {
-      "sha256": "08a990f721239adbc34abe65767edfa0335546d0ec9fd2a54372919562830de9",
-      "size": 9369014
+      "sha256": "095e7354c125e02bbad0e020a3e0d4fb51d3e4e6961009b7eeedc0cab11bbbae",
+      "size": 9378555
+    },
+    "standalone-kit.js": {
+      "sha256": "1c093ee0b94827d04bc1cda9da72343918e4bec3f0dcde3201ebfda59396b8b8",
+      "size": 68580
+    },
+    "sweep/bella-eval.json": {
+      "sha256": "5387cc7c117587742887c44dda66b0f8283b3394d4c56000ea1cf7d1c9dd6486",
+      "size": 5807
+    },
+    "sweep/bella_eval.py": {
+      "sha256": "e1bf93a7c48ad8f4c1867fd5d6cf0795b6b65451d503d1db404e3e0eb561edd2",
+      "size": 4580
     },
     "sweep/grounds.js": {
-      "sha256": "05b3ee5e9425f30648879ae98468289fce9250b631b5193197ba60a9cac7e666",
-      "size": 4896
+      "sha256": "8e548b25da0934aebbd15978c687e990ff9be1295457c7a38f0f8fd4dd32e43d",
+      "size": 7792
     },
     "sweep/sweep.py": {
-      "sha256": "5458c2e38e2c2c0850991f43ad8ecfbc9dba0cb7c1a2587fa5e14a1073a130e3",
-      "size": 27289
+      "sha256": "794acddec6baf7d53a913c64f5b124bb60ce1f826a166f65f93b450569a67ec9",
+      "size": 27745
     }
   },
-  "pass": "Items 501-506",
+  "pass": "Items 507-508",
   "repo": "196969/dash-app-",
-  "written": "2026-11-29 20:03:06 UTC"
+  "written": "2026-11-29 21:47:15 UTC"
 }

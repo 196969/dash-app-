@@ -1,0 +1,25 @@
+# Item 508 · Bella's standing evaluation: every Monday, the cases in sweep/bella-eval.json go to the live understanding
+# endpoint with the action list Dash builds, and the run reports accuracy and speed. Pass mark 85%. It spends Claude
+# credit (about one request per case), so it runs weekly and on demand, never on every push.
+name: Bella evaluation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 11 * * 1'   # Mondays 11:43 UTC, after the weekly sweep
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ask Bella every case and score her
+        run: python3 sweep/bella_eval.py index.html "bella-eval-${GITHUB_SHA}.json"
+      - name: Keep the result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bella-eval-${{ github.sha }}
+          path: bella-eval-${{ github.sha }}.json
