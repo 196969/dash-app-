@@ -12,7 +12,7 @@ every screen in sweep/nav-screens.json opens from its dropdown without page erro
 finds a screen, the Brain and Second Seat buttons go, and 400px does not scroll sideways; (5, Item 489) every new Brain signal reads clear on one planted book and tripped on another. Outside web addresses are listed, not fetched,
 so the sweep is the same on any network; the live-site read-back after a push covers them.
 """
-import json, os, re, shutil, socket, subprocess, sys, tempfile, threading, http.server, functools, glob
+import re, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, http.server, functools, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 PAGES = ['app-%s.html' % k for k in 'command books growth projects people learn portal legal acquisitions connectors'.split()]
@@ -101,13 +101,29 @@ def a11y(root, base, out):
     print('a11y: ' + (r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'no output'])[-1][:400])
     return ['accessibility above baseline: ' + (r.stdout.strip().splitlines() or ['no output'])[-1][:400]] if r.returncode else []
 
+def names(root):
+    """Item 495: one name per screen. Two screens may share a title only when one is a declared twin (DR_TWINS) of the other."""
+    sys.path.insert(0, ROOT); from codec import decode
+    src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]
+    ti = src.find('_titleMap = {'); tm = re.findall(r"\n\s*([A-Za-z0-9]+): \['([^']+)'", src[ti:ti + 400000])
+    m = re.search(r'static get DR_TWINS\(\) \{ return (\{.*?\}); \}', src); tw = json.loads(m.group(1)) if m else {}
+    from collections import Counter as _C
+    kc = _C(k for k, _ in tm); tm = [(k, v) for k, v in tm if kc[k] == 1]
+    by = {}
+    for k, v in tm:
+        if k in tw or k == 'tourTitle': continue
+        by.setdefault(v, []).append(k)
+    dup = {v: ks for v, ks in by.items() if len(ks) > 1}
+    print('names: %d titled screens, %d twins, %d shared titles %s' % (len(tm), len(tw), len(dup), list(dup.items())[:4]))
+    return ['screen name shared: %s by %s' % (v, ', '.join(ks)) for v, ks in dup.items()]
+
 def sweep(root, quick=False, ceo=True, navonly=False):
     out = tempfile.mkdtemp(prefix='sweep-'); faults = []
     n, missing = links(root); print('links: %d local targets, %d missing %s' % (n, len(missing), missing))
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)')
         bad = opens(glob.glob(out + '/st/*')); faults += ['download will not open: %s %s' % b for b in bad]
@@ -118,7 +134,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -134,16 +150,18 @@ def control():
     ix = os.path.join(copy, 'index.html'); pre, src, post = decode(open(ix, encoding='utf-8').read())
     a = "['ctostack', 'Technology stack', 'ph-stack', '']"; assert src.count(a) == 1
     b = "quiet.length ? 'tripped'"; assert src.count(b) == 1   # plant 3: the BD signal can no longer trip; the signal plants must name it
+    e6 = "bkcap: ['Dash Booking \\u00b7 Capacity'"; assert src.count(e6) == 1   # plant 6: two screens share a name again; the names step must catch it
     e5 = "lab.textContent = 'Continue';"; assert src.count(e5) == 1   # plant 5: the Continue label loses its contrast on every screen; the accessibility step must catch it
     c = "this._detail(d.name + ' — signed '"; assert src.count(c) == 1   # plant 4: a row button goes back to flashing a line; the dead-button step must name it
-    open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(a, a + ", ['plantorphan', 'Orphan plant', 'ph-stack', '']").replace(b, "false ? 'tripped'").replace(c, "this.flash(d.name + ' \u2014 signed '").replace(e5, "lab.textContent = 'Continue'; setTimeout(() => { lab.style.cssText = 'background:#16223c;color:#1f2d4d;font-size:12px;padding:2px 4px;opacity:1;'; bar.style.position = 'fixed'; bar.style.bottom = '0'; bar.style.left = '260px'; bar.style.zIndex = '9999'; bar.style.background = '#16223c'; }, 0);"), post))
+    open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(a, a + ", ['plantorphan', 'Orphan plant', 'ph-stack', '']").replace(b, "false ? 'tripped'").replace(c, "this.flash(d.name + ' \u2014 signed '").replace(e6, "bkcap: ['Dash Booking \\u00b7 Forecast'").replace(e5, "lab.textContent = 'Continue'; setTimeout(() => { lab.style.cssText = 'background:#16223c;color:#1f2d4d;font-size:12px;padding:2px 4px;opacity:1;'; bar.style.position = 'fixed'; bar.style.bottom = '0'; bar.style.left = '260px'; bar.style.zIndex = '9999'; bar.style.background = '#16223c'; }, 0);"), post))
     g = sweep(copy, navonly=True); shutil.rmtree(tmp, ignore_errors=True)
     caught_link = any('plant-missing-page.html' in x for x in f); caught_err = any('standalone sweep' in x for x in f); caught_nav = any('Sweep control plant: not in dropdown' in x for x in g) and any('plantorphan sits in 0 dropdowns' in x for x in g)
     caught_sig = any('B:bdquiet=Clear' in x for x in g)
     caught_dead = any('docs/View' in x and '=flash' in x for x in g)
     caught_a11y = any('accessibility above baseline' in x for x in g)
-    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y)
+    caught_names = any('screen name shared: Dash Booking' in x for x in g)
+    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names)
     return ok
 
 if __name__ == '__main__':

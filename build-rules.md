@@ -30,3 +30,11 @@
 - sweep/a11y.js runs axe-core on the screens in sweep/a11y-screens.json; critical and serious findings above sweep/a11y-baseline.json fail the sweep. The control plants a low-contrast Continue label and must catch it.
 - dash-cloud.js is the firm account layer. It shows nothing while dash-api reports accounts off. Keys live only in Vercel.
 - Charts (Item 494 remainder): every existing chart mark that carries its own value label grows in, brightens under the pointer and shows its label in one styled tip. Bar columns built from styled blocks grow in. The data each chart draws is unchanged; new charts use the engine (dr-chart).
+
+## Item 495 (28 Nov 2026)
+- Brand blue from the canonical files: Monogram 1 royal #3051A2, Logo 4 cyan #24C5EB. The ground, header band, sidebar and cards use them; status colours (red, amber, green) are never replaced by blue; print stays white with the letterhead.
+- One name per screen. A standalone copy that has no screen of its own is a twin (DR_TWINS): it takes the sidebar screen's name, its address opens the sidebar screen. sweep.py names() fails on two non-twin screens sharing a title; the control plants one.
+- Email links open a new Outlook message; a modified click keeps the plain mail link.
+- A dated record offers Add to calendar (.ics, RFC 5545).
+- The service worker serves each page from the device's copy first and refreshes it in the background; a newer build is announced with Reload now.
+- The firm book saves section by section; each person's screen state (view, tabs, filters, drafts) never goes to the firm.
