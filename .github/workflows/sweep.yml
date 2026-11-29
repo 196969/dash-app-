@@ -1,5 +1,6 @@
 # The standing sweep (Item 485): on every push to the Dash branch, the CEO area and the ten standalones are swept.
 # The control runs first and must catch its planted faults; then the full sweep must pass. A red run means do not ship.
+# Item 498: each push also gets a Founders 72 ballot on its commit subject, kept as a run artifact.
 name: Sweep
 on:
   push:
@@ -26,3 +27,14 @@ jobs:
         run: python3 sweep/sweep.py --control
       - name: Full sweep — CEO area, the ten standalones and every sidebar dropdown
         run: python3 sweep/sweep.py
+      - name: Founders 72 ballot on this push (kept as a run artifact, never in the repository)
+        if: always()
+        run: |
+          (python3 -m http.server 8099 >/dev/null 2>&1 &) ; sleep 2
+          node sweep/ballot.js http://localhost:8099/index.html --action "$(git log -1 --pretty=%s)" --out "ballot-${GITHUB_SHA}.json"
+      - name: Keep the ballot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: founders72-ballot
+          path: ballot-*.json
