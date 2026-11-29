@@ -11,7 +11,8 @@ errors and its Excel export downloads and opens; the CEO pack opens; (4, Item 48
 every screen in sweep/nav-screens.json opens from its dropdown without page errors, open state survives a reload, the palette
 finds a screen, the Brain and Second Seat buttons go, and 400px does not scroll sideways; (5, Item 489) every new Brain signal reads clear on one planted book and tripped on another. (6, Item 496) every screen has a home: a sidebar place, a twin, or a parent whose path ends in the sidebar, and every screen opened by its
 address shows its path, and every parent lists the screens inside it. Outside web addresses are listed, not fetched,
-so the sweep is the same on any network; the live-site read-back after a push covers them.
+(7, Item 497) the Founders 72 ballot runs by the app's own rule and meets its known answers. Outside addresses
+are listed, not fetched, so the sweep is the same on any network; the live-site read-back after a push covers them.
 """
 import re, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, http.server, functools, glob
 
@@ -166,13 +167,21 @@ def homes(root, base=None, out=None):
         if r.returncode: faults.append((r.stdout.strip().splitlines() or ['no output'])[-1][:600])
     return faults
 
+def ballot(root, base, out):
+    """Item 497: the Founders 72 ballot runs outside the app by the app's own rule. Known answers: the ballot on the council's own action
+    matches the council screen to the seat, the roster is 72 seats at 725.0, a book with every date owned and a reconciliation on file turns
+    all four governing seats to agree, and a book with an unowned compliance date and no reconciliation turns all four to dissent."""
+    r = subprocess.run(['node', os.path.join(HERE, 'ballot.js'), base + 'index.html', '--probe', '--out', out + '/ballot-probe.json'], capture_output=True, text=True)
+    print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'ballot: no output'])[-1][:600])
+    return [(r.stdout.strip().splitlines() or ['ballot probe: no output'])[-1][:600]] if r.returncode else []
+
 def sweep(root, quick=False, ceo=True, navonly=False):
     out = tempfile.mkdtemp(prefix='sweep-'); faults = []
     n, missing = links(root); print('links: %d local targets, %d missing %s' % (n, len(missing), missing))
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)')
         bad = opens(glob.glob(out + '/st/*')); faults += ['download will not open: %s %s' % b for b in bad]
@@ -183,7 +192,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -203,6 +212,7 @@ def control():
     e5 = "lab.textContent = 'Continue';"; assert src.count(e5) == 1   # plant 5: the Continue label loses its contrast on every screen; the accessibility step must catch it
     pk = re.search(r'static get DR_PARENT\(\) \{ /\*.*?\*/ return \{[^}]*?("bkxcore":"[a-z0-9]+",)', src); e9 = pk.group(1)   # plant 9: a screen loses its parent; the homes step must name it
     src = src.replace(e9, '', 1)
+    e10 = "const legal = unowned ? "; assert src.count(e10) == 1; src = src.replace(e10, "const legal = false ? ")   # plant 10: the legal seats can no longer object; the ballot step must name it
     c = "this._detail(d.name + ' — signed '"; assert src.count(c) == 1   # plant 4: a row button goes back to flashing a line; the dead-button step must name it
     open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(a, a + ", ['plantorphan', 'Orphan plant', 'ph-stack', '']").replace(b, "false ? 'tripped'").replace(c, "this.flash(d.name + ' \u2014 signed '").replace(e6, "bkcap: ['Dash Booking \\u00b7 Forecast'").replace(e5, "lab.textContent = 'Continue'; setTimeout(() => { lab.style.cssText = 'background:#16223c;color:#1f2d4d;font-size:12px;padding:2px 4px;opacity:1;'; bar.style.position = 'fixed'; bar.style.bottom = '0'; bar.style.left = '260px'; bar.style.zIndex = '9999'; bar.style.background = '#16223c'; }, 0);"), post))
     g = sweep(copy, navonly=True); shutil.rmtree(tmp, ignore_errors=True)
@@ -212,8 +222,9 @@ def control():
     caught_a11y = any('accessibility above baseline' in x for x in g)
     caught_names = any('screen name shared: Dash Booking' in x for x in g)
     caught_home = any('screen has no home: bkxcore' in x for x in g)
-    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home)
+    caught_ballot = any('plant B: David Boies reads agree' in x for x in g)
+    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot)
     return ok
 
 if __name__ == '__main__':
