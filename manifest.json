@@ -1,12 +1,12 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "26a872920c424dc7628a5ca0253aeb19ab3993d9f4ad726744bbe5f1ba59db80",
-      "size": 9381126
+    "app-mentorship.html": {
+      "sha256": "699592825f749314f2e58a4470831b034e53090efa94fb8c0bb7288a68566943",
+      "size": 33836
     }
   },
-  "pass": "Item 510b: Mentorship enters the actions map",
+  "pass": "Item 511: Mentorship keeps faith - seat 6 topics, programme commitments, mentor terms",
   "repo": "196969/dash-app-",
-  "written": "2026-11-29 23:40:17 UTC"
+  "written": "2026-11-29 23:47:45 UTC"
 }
