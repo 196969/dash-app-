@@ -491,7 +491,7 @@
       var ul = el('ul', { cls: 'kd-ins' });
       ul.appendChild(el('li', null, 'Essentials, $249 a month: Dash Books, Dash Command and Dash Client Portal' + (ESSENTIALS.indexOf(cfg.key) >= 0 ? ' (this standalone is in it)' : '') + '.'));
       ul.appendChild(el('li', null, 'Professional, $449 a month: Essentials plus Growth, People, Operations, Learn, Legal and Systems.'));
-      ul.appendChild(el('li', null, 'RITE Edition, $649 a month: all ten standalones, Dash Deals included.'));
+      ul.appendChild(el('li', null, 'RITE Edition, $649 a month: the ten software standalones, Dash Deals included.'));
       b.appendChild(ul); b.appendChild(el('div', { cls: 'kit-p' }, 'Prices as listed in the Dash catalog of 26 November 2026. Setup for a bundle is $1,500, $2,500 or $3,500.'));
       g.appendChild(b); box.appendChild(g); return box;
     }
