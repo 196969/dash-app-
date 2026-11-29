@@ -7,7 +7,7 @@
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
   var ORG = 'dash.cloud.org', PREV = 'dash.cloud.prevBook';
-  var host = null, client = null, org = null, row = null, timer = null, lastSent = '', paused = false;
+  var host = null, client = null, org = null, timer = null, paused = false;
 
   function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in (attrs || {})) { if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -68,32 +68,42 @@
     });
   }
 
+  /* Item 495 · the firm book is kept section by section (one row per top-level part of the book: invoices, deals, people ...),
+     so two people editing different parts never stop each other; a stale write is refused only when the same part changed. */
+  var rows = {}, sent = {};
+  /* screen state is each person's own: which screen, tab, filter or search is open never goes to the firm */
+  var LOCAL = /^(view|toast|modal|tbMore|qlClosed|payId|payAmount|contactId)$|^ask[A-Z]|^hdr[A-Z]|(Tab|Open|Sel|Search|Filter|Draft)$/;
+  function shared(b) { var o = {}; Object.keys(b || {}).forEach(function (k) { if (!LOCAL.test(k)) o[k] = b[k]; }); return o; }
   function openFirm(f, email) {
-    org = f; return client.from('entities').select('id,version,data,updated_at').eq('org_id', f.id).eq('kind', 'book').limit(1).then(function (r) {
+    org = f; return client.from('entities').select('id,version,data,updated_at').eq('org_id', f.id).eq('kind', 'booksec').then(function (r) {
       if (r.error) { paint(f.name, [el('div', {}, 'Could not read the firm book: ' + r.error.message), button('Sign out', signOut)]); return; }
-      row = (r.data && r.data[0]) || null; var parts = [];
-      if (!row) { parts.push(el('div', {}, 'The firm has no book yet. Move the book in this browser into the firm; this browser keeps its own copy.'));
-        parts.push(button('Move this browser’s book into the firm', moveIn, true)); }
-      else { parts.push(el('div', {}, 'The firm book was last saved ' + new Date(row.updated_at).toLocaleString('en-US') + ' (version ' + row.version + ').'));
-        parts.push(button('Work in the firm book', loadFirm, true)); }
+      rows = {}; (r.data || []).forEach(function (x) { if (x.data && x.data.key) rows[x.data.key] = x; }); var n = Object.keys(rows).length; var parts = [];
+      if (!n) { parts.push(el('div', {}, 'The firm has no book yet. Move the book in this browser into the firm; this browser keeps its own copy.')); parts.push(button('Move this browser’s book into the firm', moveIn, true)); }
+      else { var last = Object.keys(rows).map(function (k) { return rows[k].updated_at; }).sort().pop(); parts.push(el('div', {}, 'The firm book holds ' + n + ' parts, last saved ' + new Date(last).toLocaleString('en-US') + '.')); parts.push(button('Work in the firm book', loadFirm, true)); }
       parts.push(button('Switch firm', function () { ls(ORG, null); stop(); signedIn({ user: { email: email } }); })); parts.push(button('Sign out', signOut));
       paint(f.name, parts); ui.btn.textContent = 'Firm: ' + f.name;
     });
   }
-
-  function book() { try { var s = host.getBook(); return JSON.parse(JSON.stringify(s)); } catch (e) { return null; } }
+  function book() { try { var s = host.getBook(); return shared(JSON.parse(JSON.stringify(s))); } catch (e) { return null; } }
   function moveIn() { var b = book(); if (!b) { note('The book could not be read.', true); return; }
-    client.from('entities').insert({ org_id: org.id, kind: 'book', data: b }).select('id,version,data,updated_at').single().then(function (x) {
-      if (x.error) { note('Could not move the book: ' + x.error.message, true); return; } row = x.data; lastSent = JSON.stringify(b); autosave(); note('The book is in the firm. Changes now save to it.'); host.flash('Book moved into ' + org.name); });
+    var ins = Object.keys(b).map(function (k) { return { org_id: org.id, kind: 'booksec', data: { key: k, value: b[k] } }; });
+    client.from('entities').insert(ins).select('id,version,data,updated_at').then(function (x) {
+      if (x.error) { note('Could not move the book: ' + x.error.message, true); return; } rows = {}; sent = {}; (x.data || []).forEach(function (r) { rows[r.data.key] = r; sent[r.data.key] = JSON.stringify(r.data.value); });
+      autosave(); note('The book is in the firm, ' + Object.keys(rows).length + ' parts. Changes now save to it.'); host.flash('Book moved into ' + org.name); });
   }
   function loadFirm() { var cur = book(); if (cur) ls(PREV, JSON.stringify({ savedAt: new Date().toISOString(), state: cur }));
-    host.setBook(row.data); lastSent = JSON.stringify(row.data); autosave(); note('Working in the firm book. This browser’s previous book is kept as a backup.'); host.flash('Firm book loaded — ' + org.name);
+    var b = {}; try { var mine = JSON.parse(JSON.stringify(host.getBook())); Object.keys(mine).forEach(function (k) { if (LOCAL.test(k)) b[k] = mine[k]; }); } catch (e) {} sent = {}; Object.keys(rows).forEach(function (k) { if (LOCAL.test(k)) return; b[k] = rows[k].data.value; sent[k] = JSON.stringify(rows[k].data.value); });
+    host.setBook(b); autosave(); note('Working in the firm book. This browser’s previous book is kept as a backup.'); host.flash('Firm book loaded — ' + org.name);
   }
   function autosave() { stop(); paused = false; timer = setInterval(function () {
-      if (paused || !row) return; var b = book(); if (!b) return; var j = JSON.stringify(b); if (j === lastSent) return;
-      client.from('entities').update({ data: b, version: row.version }).eq('org_id', org.id).eq('id', row.id).select('id,version,data,updated_at').single().then(function (x) {
-        if (x.error) { if (/stale write/i.test(x.error.message || '')) { paused = true; note('Someone else saved the firm book. Saving is paused; work in the firm book again to pick up their change.', true); host.flash('Firm book changed elsewhere — saving paused'); } else note('Save failed — the book is still in this browser. ' + x.error.message, true); return; }
-        row = x.data; lastSent = j; note('Saved to the firm, version ' + row.version + '.');
+      if (paused) return; var b = book(); if (!b) return;
+      Object.keys(b).forEach(function (k) { var j = JSON.stringify(b[k]); if (j === sent[k]) return; sent[k] = j; var row = rows[k];
+        var q = row ? client.from('entities').update({ data: { key: k, value: b[k] }, version: row.version }).eq('org_id', org.id).eq('id', row.id).select('id,version,data,updated_at').single()
+                    : client.from('entities').insert({ org_id: org.id, kind: 'booksec', data: { key: k, value: b[k] } }).select('id,version,data,updated_at').single();
+        q.then(function (x) {
+          if (x.error) { delete sent[k]; if (/stale write/i.test(x.error.message || '')) { paused = true; note('Someone else saved "' + k + '" in the firm book. Saving is paused; work in the firm book again to pick up their change.', true); host.flash('Firm book changed elsewhere — saving paused'); } else note('Save failed — the book is still in this browser. ' + x.error.message, true); return; }
+          rows[k] = x.data; note('Saved "' + k + '" to the firm, version ' + x.data.version + '.');
+        });
       });
     }, 5000); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
