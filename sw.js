@@ -2,7 +2,7 @@
    replaces the cached copy when online; cached shell served only when offline.
    Same-origin GET requests only. Registered from index.html; unsupported
    browsers and file:// skip registration silently. */
-const CACHE = 'dash-shell-v227';
+const CACHE = 'dash-shell-v228';
 const SHELL = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', (e) => {
@@ -29,14 +29,20 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   const isShell = req.mode === 'navigate' || url.href.split('#')[0].split('?')[0] === SHELL || url.pathname === new URL(self.registration.scope).pathname;
   if (isShell) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(SHELL, copy)); }
-          return res;
-        })
-        .catch(() => caches.match(SHELL).then((hit) => hit || caches.match(req)))
-    );
+    /* Item 495 · the phone's own copy first, refreshed in the background; a newer build is announced to the page */
+    const key = url.href.split('#')[0].split('?')[0];
+    const work = caches.open(CACHE).then((c) => c.match(key).then((hit) => {
+      const net = fetch(key, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone(); c.put(key, copy);
+          if (hit) { const a = hit.headers.get('etag') || hit.headers.get('last-modified') || String(hit.headers.get('content-length') || ''); const b = res.headers.get('etag') || res.headers.get('last-modified') || String(res.headers.get('content-length') || ''); if (a && b && a !== b) { c.put('__dash_updated__', new Response(key)); self.clients.matchAll({ type: 'window' }).then((cs) => cs.forEach((cl) => cl.postMessage({ type: 'dash-updated', page: key }))); } }
+        }
+        return res;
+      }).catch(() => hit || caches.match(req));
+      return { hit, net };
+    }));
+    e.respondWith(work.then(({ hit, net }) => hit || net));
+    e.waitUntil(work.then(({ net }) => net).catch(() => {}));
     return;
   }
   e.respondWith(
@@ -45,4 +51,9 @@ self.addEventListener('fetch', (e) => {
       return res;
     }))
   );
+});
+
+self.addEventListener('message', (e) => {   /* Item 495 · a page that loaded before the background refresh finished asks whether a newer build arrived */
+  if (!e.data || e.data.type !== 'dash-ask' || !e.source) return;
+  e.waitUntil(caches.open(CACHE).then((c) => c.match('__dash_updated__').then((m) => { if (m) { c.delete('__dash_updated__'); e.source.postMessage({ type: 'dash-updated' }); } })));
 });
