@@ -1,4 +1,4 @@
-"""sweep.py — the standing sweep for the CEO area and the ten standalones (Item 485).
+"""sweep.py — the standing sweep for the CEO area and the eleven standalones (Item 485; eleven since Item 509).
 
   python3 sweep/sweep.py            run every check on this checkout; exit 1 on any fault
   python3 sweep/sweep.py --quick    one CEO screen per sub-dropdown instead of all 54
@@ -208,12 +208,12 @@ def carries(root):
     for f in sorted(os.listdir(root)):
         if not (f.startswith('app-') and f.endswith('.html')): continue
         t = open(os.path.join(root, f), encoding='utf-8').read()
-        if 'aria-label="What this carries"' not in t and f in ('app-command.html', 'app-books.html', 'app-growth.html', 'app-projects.html', 'app-people.html', 'app-learn.html', 'app-portal.html', 'app-legal.html', 'app-acquisitions.html', 'app-connectors.html'):
+        if 'aria-label="What this carries"' not in t and f in ('app-command.html', 'app-books.html', 'app-growth.html', 'app-projects.html', 'app-people.html', 'app-learn.html', 'app-portal.html', 'app-legal.html', 'app-acquisitions.html', 'app-connectors.html', 'app-mentorship.html'):
             bad.append('carries: ' + f + ' has no What this carries line')
         for h in re.findall(r'data-carry="([a-z0-9]+)" href="index\.html#([a-z0-9]+)"', t):
             n += 1
             if h[0] != h[1] or (('"' + h[0] + '":[') not in src and (' ' + h[0] + ": ['") not in src): bad.append('carries: ' + f + ' links ' + h[1] + ', which is not a Dash screen')
-    print(str(n) + ' carries links on the ten standalones, all open a Dash screen' if not bad else '; '.join(bad))
+    print(str(n) + ' carries links on the eleven standalones, all open a Dash screen' if not bad else '; '.join(bad))
     return bad
 
 def grounds(root, base, out):

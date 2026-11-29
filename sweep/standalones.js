@@ -2,7 +2,7 @@
 // node sweep/standalones.js <base-url-ending-in-slash> <out-dir>
 const {chromium}=require('playwright');const fs=require('fs');
 const BASE=process.argv[2];const OUT=process.argv[3];fs.mkdirSync(OUT,{recursive:true});
-const pages=['command','books','growth','projects','people','learn','portal','legal','acquisitions','connectors'];
+const pages=['command','books','growth','projects','people','learn','portal','legal','acquisitions','connectors','mentorship'];
 (async()=>{const b=await chromium.launch();const rep=[];
 for(const k of pages){const ctx=await b.newContext({acceptDownloads:true,viewport:{width:1200,height:900}});
  await ctx.addInitScript("window.print=function(){window.__printed=(window.__printed||0)+1}");

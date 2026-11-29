@@ -1,36 +1,40 @@
 {
   "branch": "branch",
   "files": {
-    ".github/workflows/bella-eval.yml": {
-      "sha256": "75b2b4f00509702452f5ce1dc1a55d1e4c86a964c8ec771e445cc790d229b806",
-      "size": 992
+    "app-mentorship.html": {
+      "sha256": "82697e52c3c11c5a8e5a12d251e38fb5b2067c581d4c142b5b650220b58b8487",
+      "size": 31645
+    },
+    "apps.html": {
+      "sha256": "33b3a925c7be58e11807fe7a2bdf8abec3bcff3357d54329b893119782e41a76",
+      "size": 4091
+    },
+    "db-standalone-product.html": {
+      "sha256": "cf9e59db0d235e85653e2bad440485fd661c815d345c9eddac7b585c8bb63cb0",
+      "size": 138364
     },
     "index.html": {
-      "sha256": "095e7354c125e02bbad0e020a3e0d4fb51d3e4e6961009b7eeedc0cab11bbbae",
-      "size": 9378555
+      "sha256": "d244add776e58676d8957a6e8e7736961312d5d56b10d290e04f90db63f28537",
+      "size": 9380935
+    },
+    "links.html": {
+      "sha256": "6b4146b4932da1fa3aa5b63981a3af09e930dadfcc2f1bb4e2ba412f50a1ac77",
+      "size": 14147
     },
     "standalone-kit.js": {
-      "sha256": "1c093ee0b94827d04bc1cda9da72343918e4bec3f0dcde3201ebfda59396b8b8",
-      "size": 68580
+      "sha256": "6337e60dec8363b2342bcaa0018886646875177c05b3e6246ea4d2c64253dad6",
+      "size": 68589
     },
-    "sweep/bella-eval.json": {
-      "sha256": "5387cc7c117587742887c44dda66b0f8283b3394d4c56000ea1cf7d1c9dd6486",
-      "size": 5807
-    },
-    "sweep/bella_eval.py": {
-      "sha256": "e1bf93a7c48ad8f4c1867fd5d6cf0795b6b65451d503d1db404e3e0eb561edd2",
-      "size": 4580
-    },
-    "sweep/grounds.js": {
-      "sha256": "8e548b25da0934aebbd15978c687e990ff9be1295457c7a38f0f8fd4dd32e43d",
-      "size": 7792
+    "sweep/standalones.js": {
+      "sha256": "4873db0fc3bb431228317c34e5161f7b39479247fdaf2f2563420b0cec98a88e",
+      "size": 2651
     },
     "sweep/sweep.py": {
-      "sha256": "794acddec6baf7d53a913c64f5b124bb60ce1f826a166f65f93b450569a67ec9",
-      "size": 27745
+      "sha256": "f88847d5d425402840714b797ac72a6f3bc41833008e62b52f5d57e9c880fb3c",
+      "size": 27797
     }
   },
-  "pass": "Items 507-508",
+  "pass": "Items 509-510: Dash Mentorship, the eleventh standalone, with the programme documents",
   "repo": "196969/dash-app-",
-  "written": "2026-11-29 21:47:15 UTC"
+  "written": "2026-11-29 23:38:37 UTC"
 }
