@@ -9,7 +9,8 @@ Checks: (1) every local link target on the standalones, apps.html and links.html
 loads without errors, every button is clicked and every download opens; (3) every CEO screen opens without page
 errors and its Excel export downloads and opens; the CEO pack opens; (4, Item 488) every header after CEO is a dropdown,
 every screen in sweep/nav-screens.json opens from its dropdown without page errors, open state survives a reload, the palette
-finds a screen, the Brain and Second Seat buttons go, and 400px does not scroll sideways; (5, Item 489) every new Brain signal reads clear on one planted book and tripped on another. Outside web addresses are listed, not fetched,
+finds a screen, the Brain and Second Seat buttons go, and 400px does not scroll sideways; (5, Item 489) every new Brain signal reads clear on one planted book and tripped on another. (6, Item 496) every screen has a home: a sidebar place, a twin, or a parent whose path ends in the sidebar, and every screen opened by its
+address shows its path, and every parent lists the screens inside it. Outside web addresses are listed, not fetched,
 so the sweep is the same on any network; the live-site read-back after a push covers them.
 """
 import re, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, http.server, functools, glob
@@ -117,13 +118,61 @@ def names(root):
     print('names: %d titled screens, %d twins, %d shared titles %s' % (len(tm), len(tw), len(dup), list(dup.items())[:4]))
     return ['screen name shared: %s by %s' % (v, ', '.join(ks)) for v, ks in dup.items()]
 
+NOT_SCREENS = ['annual', 'custom', 'cy2027', 'rows', 'tourBody', 'tourTitle', 'ytd']   # Item 496 audit: title-map keys that are not screens (text blocks, prompts and labels); none renders a screen of its own
+
+def homes(root, base=None, out=None):
+    """Item 496: every screen has a home. Each titled screen sits in the sidebar (DR_HOME, which must match the app's sidebar exactly),
+    is a declared twin, or has a parent (DR_PARENT) whose chain ends in the sidebar. Then every screen is opened by its address: its path
+    must be on top and name its parent, and every parent must list exactly the screens inside it."""
+    sys.path.insert(0, ROOT); from codec import decode
+    src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]
+    def grab(name):
+        m = re.search(r'static get ' + name + r'\(\) \{ (?:/\*.*?\*/ )?return (\{.*?\}); \}', src)
+        return json.loads(m.group(1)) if m else None
+    tw, home, par = grab('DR_TWINS') or {}, grab('DR_HOME'), grab('DR_PARENT')
+    if home is None or par is None: return ['homes: DR_HOME or DR_PARENT is missing from the app']
+    js = 'const o={' + ','.join(_method(src, m) for m in ('_navTree', '_x472Subs', '_x488Subs')) + '};const t=o._navTree({});const d=Object.assign({CEO:o._x472Subs()},o._x488Subs());process.stdout.write(JSON.stringify({t:t.map(g=>[g[0],g[1].map(x=>[x[0],x[1]])]),d:Object.fromEntries(Object.entries(d).map(([h,v])=>[h,v.map(x=>[x[0],x[2]])]))}))'
+    r = subprocess.run(['node', '-e', js], capture_output=True, text=True)
+    if r.returncode: return ['homes: sidebar could not be read']
+    m = json.loads(r.stdout); want = {}
+    for hd, ids in m['t']:
+        sub = {i: sl for sl, ys in m['d'].get(hd, []) for i in ys}
+        for i, lb in ids: want[i] = [hd, sub.get(i, ''), lb]
+    faults = []
+    for k in sorted(set(want) | set(home)):
+        if want.get(k) != home.get(k): faults.append('homes: sidebar place of %s is %s in the app but %s in DR_HOME' % (k, want.get(k), home.get(k)))
+    ti = src.find('_titleMap = {'); tm = re.findall(r"\n\s*([A-Za-z0-9]+): \['([^']+)'", src[ti:ti + 400000])
+    from collections import Counter as _C
+    def _u(v):
+        try: return json.loads('"' + v.replace('"', '\"') + '"')
+        except Exception: return v
+    kc = _C(k for k, _ in tm); title = {k: _u(v) for k, v in tm if kc[k] == 1}
+    for k in sorted(title):
+        if k in NOT_SCREENS or k in home or k in tw: continue
+        if k not in par: faults.append('homes: screen has no home: ' + k)
+    for k, v in par.items():
+        if k in home: faults.append('homes: %s is in the sidebar and also has a parent' % k)
+        x, n = k, 0
+        while x not in home and n < 11: x = par.get(x); n += 1
+        if x not in home: faults.append('homes: path from %s never reaches the sidebar' % k)
+    kids = _C(par.values())
+    nm = lambda x: home[x][2] if x in home and len(home[x]) > 2 and home[x][2] else title.get(x, x)
+    plan = [[i, kids.get(i, 0), nm(par[i]) if i in par else None] for i in sorted(set(home) | set(par)) if i not in tw]
+    print('homes: %d sidebar screens, %d inside screens with a parent, %d twins, %d parents, static faults %d' % (len(home), len(par), len(tw), len(kids), len(faults)))
+    if base and out:
+        pf = os.path.join(out, 'homes-plan.json'); json.dump(plan, open(pf, 'w'))
+        r = subprocess.run(['node', os.path.join(HERE, 'homes.js'), base + 'index.html', pf, out + '/homes.json'], capture_output=True, text=True)
+        print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'homes: no output'])[-1][:600])
+        if r.returncode: faults.append((r.stdout.strip().splitlines() or ['no output'])[-1][:600])
+    return faults
+
 def sweep(root, quick=False, ceo=True, navonly=False):
     out = tempfile.mkdtemp(prefix='sweep-'); faults = []
     n, missing = links(root); print('links: %d local targets, %d missing %s' % (n, len(missing), missing))
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)')
         bad = opens(glob.glob(out + '/st/*')); faults += ['download will not open: %s %s' % b for b in bad]
@@ -134,7 +183,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -152,6 +201,8 @@ def control():
     b = "quiet.length ? 'tripped'"; assert src.count(b) == 1   # plant 3: the BD signal can no longer trip; the signal plants must name it
     e6 = "bkcap: ['Dash Booking \\u00b7 Capacity'"; assert src.count(e6) == 1   # plant 6: two screens share a name again; the names step must catch it
     e5 = "lab.textContent = 'Continue';"; assert src.count(e5) == 1   # plant 5: the Continue label loses its contrast on every screen; the accessibility step must catch it
+    pk = re.search(r'static get DR_PARENT\(\) \{ /\*.*?\*/ return \{[^}]*?("bkxcore":"[a-z0-9]+",)', src); e9 = pk.group(1)   # plant 9: a screen loses its parent; the homes step must name it
+    src = src.replace(e9, '', 1)
     c = "this._detail(d.name + ' — signed '"; assert src.count(c) == 1   # plant 4: a row button goes back to flashing a line; the dead-button step must name it
     open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(a, a + ", ['plantorphan', 'Orphan plant', 'ph-stack', '']").replace(b, "false ? 'tripped'").replace(c, "this.flash(d.name + ' \u2014 signed '").replace(e6, "bkcap: ['Dash Booking \\u00b7 Forecast'").replace(e5, "lab.textContent = 'Continue'; setTimeout(() => { lab.style.cssText = 'background:#16223c;color:#1f2d4d;font-size:12px;padding:2px 4px;opacity:1;'; bar.style.position = 'fixed'; bar.style.bottom = '0'; bar.style.left = '260px'; bar.style.zIndex = '9999'; bar.style.background = '#16223c'; }, 0);"), post))
     g = sweep(copy, navonly=True); shutil.rmtree(tmp, ignore_errors=True)
@@ -160,8 +211,9 @@ def control():
     caught_dead = any('docs/View' in x and '=flash' in x for x in g)
     caught_a11y = any('accessibility above baseline' in x for x in g)
     caught_names = any('screen name shared: Dash Booking' in x for x in g)
-    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names)
+    caught_home = any('screen has no home: bkxcore' in x for x in g)
+    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home)
     return ok
 
 if __name__ == '__main__':

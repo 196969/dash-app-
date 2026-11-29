@@ -1,20 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "dash-cloud.js": {
-      "sha256": "8f1226d45931b8dd3eadf860986bf131bf2d2cf838f4bedf74f7ebbff0d3bd56",
-      "size": 12377
-    },
     "index.html": {
-      "sha256": "e302ea1a44ad796359996ce7c3e34cd743e4b7c9532589630e01c64ecfeffd59",
-      "size": 11272844
+      "sha256": "940549fc7bdc0a8c922f5fe68f2081c971e214898ae88e803943ce84cf2c1590",
+      "size": 11306097
     },
-    "sw.js": {
-      "sha256": "688ebcef699248127a75e7a8e33086b5e4c477258036138b33b02e1a1b975f4d",
-      "size": 3025
+    "sweep/homes.js": {
+      "sha256": "ccfa446d6e04f916b40874d296e7a7def21466fd46a2b50b2507b7d0e13f4041",
+      "size": 2596
+    },
+    "sweep/sweep.py": {
+      "sha256": "5113596810dab487b05a1becad0d1fac2d91bcc731270c5d403ada6c2b64bda6",
+      "size": 18399
     }
   },
-  "pass": "Item 495 Pass G",
+  "pass": "Item 496",
   "repo": "196969/dash-app-",
-  "written": "2026-11-29 00:35:04 UTC"
+  "written": "2026-11-29 02:52:31 UTC"
 }
