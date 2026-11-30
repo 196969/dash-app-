@@ -200,6 +200,25 @@ def nerve(root, base, out):
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'nerve: no output'])[-1][:600])
     return [(r.stdout.strip().splitlines() or ['nerve: no output'])[-1][:600]] if r.returncode else []
 
+def roster(root):
+    """Item 521: the Founders 72 roster as ruled 29 Nov 2026. Known answers: 67 advisory seats at weight 670 (with the Chair at 15 and four governing
+    seats at 10, 72 seats at 725); Plan, then verify the work opens the advisory list with the technology seats behind him; no trace of the retired Edick seat in the
+    shipped files; the public council page carries the same seat and the same order."""
+    sys.path.insert(0, root); from codec import decode
+    src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]; faults = []
+    i = src.find('_lensWeights() { return '); Wt = json.loads(src[i + 24:src.find('; }', i)])
+    i = src.find('_lensKeys() { return ['); j = src.find(']; }', i); ks = re.findall(r"""\[\s*['"](\w+)['"]""", src[i + 22:j]); board = [k for k in ks if k in Wt]
+    if len(board) != 67 or sum(Wt[k] for k in board) != 670: faults.append('roster: advisory list holds %d seats at weight %d, wanted 67 at 670 (72 at 725 with the Chair and governing seats)' % (len(board), sum(Wt[k] for k in board)))
+    want = ['cherny', 'swlev', 'userplat', 'learn', 'companion', 'frontier', 'platform', 'trust', 'tabassi', 'schneier']
+    if board[:10] != want: faults.append('roster: the list opens ' + ', '.join(board[:10]) + ', wanted ' + ', '.join(want))
+    for fn in ['index.html', 'founders-council.html', 'links.html']:
+        txt = src if fn == 'index.html' else open(os.path.join(root, fn), encoding='utf-8').read()
+        for m in re.finditer(r"(?<![A-Za-z])edick(?![A-Za-z@])|Edward Edick|Ed\u201d Edick|Ed” Edick", txt): faults.append('roster: retired Edick seat still named in ' + fn + ' near: ' + txt[max(0, m.start() - 40):m.start() + 20].replace('\n', ' ')); break
+    fc = open(os.path.join(root, 'founders-council.html'), encoding='utf-8').read(); nm = re.findall(r'font-weight: 600;\\">([^<\\]+?)(?: <span|<\\u002F)', fc)
+    if len(nm) != 72 or nm[5:7] != ['Plan, then verify the work · Plan, then verify the work', 'Gates · software leverage']: faults.append('roster: the council page holds %d seats and opens the advisory list with %s' % (len(nm), nm[5:7]))
+    print('roster: ' + ('; '.join(faults) if faults else '72 seats at 725; Plan, then verify the work opens the advisory list with the technology seats; no trace of the Edick seat; the council page agrees'))
+    return faults
+
 def carries(root):
     """Item 504: every "What this carries" link on a standalone opens a screen Dash has."""
     sys.path.insert(0, root); from codec import decode
@@ -240,7 +259,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + roster(root) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)')
         bad = opens(glob.glob(out + '/st/*')); faults += ['download will not open: %s %s' % b for b in bad]
@@ -251,7 +270,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + roster(root) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -279,6 +298,8 @@ def control():
     e17 = "return { comms: [{ id, date: today()"; assert src.count(e17) == 1; src = src.replace(e17, "return { commsPlant: [{ id, date: today()")   # plant 17: Save on a held call note files nothing; the draft check must name it
     e14 = "short: { food: 'Food & Beverage Processing',"; assert src.count(e14) == 1; src = src.replace(e14, "short: { food: 'Manufacturing & Industrial',")   # plant 14: food rows land on the wrong ground; the grounds step must name it
     e18 = "if (!ids.length) { status = 'grey';"; assert src.count(e18) == 1; src = src.replace(e18, "if (!ids.length) { status = 'green';")   # plant 18: a node with no declared signal reads green; the brainmap step must name it
+    e19 = '"cherny": 10, "capital": 10,'; assert src.count(e19) == 1; src = src.replace(e19, '"cherny": 11, "capital": 10,')   # plant 19: the new seat carries weight 11; the roster step must name 726
+    e20 = 'Together: with Plan, then verify the work he tests'; assert src.count(e20) == 1; src = src.replace(e20, 'Together: with Edward Edick he tests')   # plant 20: a leftover Edick reference; the roster step must name it
     e10 = "const legal = unowned ? "; assert src.count(e10) == 1; src = src.replace(e10, "const legal = false ? ")   # plant 10: the legal seats can no longer object; the ballot step must name it
     c = "this._detail(d.name + ' — signed '"; assert src.count(c) == 1   # plant 4: a row button goes back to flashing a line; the dead-button step must name it
     open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(a, a + ", ['plantorphan', 'Orphan plant', 'ph-stack', '']").replace(b, "false ? 'tripped'").replace(c, "this.flash(d.name + ' \u2014 signed '").replace(e6, "bkcap: ['Dash Booking \\u00b7 Forecast'").replace(e5, "lab.textContent = 'Continue'; setTimeout(() => { lab.style.cssText = 'background:#16223c;color:#1f2d4d;font-size:12px;padding:2px 4px;opacity:1;'; bar.style.position = 'fixed'; bar.style.bottom = '0'; bar.style.left = '260px'; bar.style.zIndex = '9999'; bar.style.background = '#16223c'; }, 0);"), post))
@@ -297,9 +318,10 @@ def control():
     caught_draft = any('draft: Save did not put the call note in the comms log' in x for x in g)
     caught_memo = any('memo: walk-through picked' in x for x in g)
     caught_map = any('brainmap: undeclared node legal reads green' in x for x in g)
+    caught_w = any('at weight 671' in x for x in g); caught_left = any('retired Edick seat still named in index.html' in x for x in g)
     caught_grounds = any('grounds: Food & Beverage Processing does not read' in x for x in g)
-    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft and caught_map
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft, '- grey node turned green caught:', caught_map)
+    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft and caught_map and caught_w and caught_left
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft, '- grey node turned green caught:', caught_map, '- seat weight off the 725 caught:', caught_w, '- leftover Edick seat caught:', caught_left)
     return ok
 
 if __name__ == '__main__':
