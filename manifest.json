@@ -2,23 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "34959273472e6debd20e4946d79b484451d30975d8008fa8fa303b2d58c6a471",
-      "size": 9411626
+      "sha256": "7877118db5aa285ed8e2016be19ee0db9bfd5ff40f153093a868ad944735dd3b",
+      "size": 9436533
     },
-    "sweep/finset.js": {
-      "sha256": "274b9cc67041111602d87934e32cb0b55bcd51eb7c07017be7129a85366c2a06",
-      "size": 5904
-    },
-    "sweep/grounds.js": {
-      "sha256": "d56b8c27fbb5e48d8ecf0338cb86a57c0d9678842a31ae3484b55baaf383a472",
-      "size": 7990
+    "sweep/living.js": {
+      "sha256": "0d6ad7c158eb744ea9fde132daed891e4f1b12f9b89e6dfb78e9efe26a209da1",
+      "size": 7426
     },
     "sweep/sweep.py": {
-      "sha256": "a43da5bbe0557698dda24c844bf5f3b48743ddbd93e9d2c48bfac9376275ea6c",
-      "size": 32811
+      "sha256": "0bb865e3ee6d939b1cb03afd083f25ad1cf464190c0bc25bb701f5bad042ae8a",
+      "size": 33788
     }
   },
-  "pass": "Item 518 Pass 1b: CI sweep fixes for grounds and Finance Settings",
+  "pass": "Item 522: The Living Brain",
   "repo": "196969/dash-app-",
-  "written": "2026-11-30 14:11:37 UTC"
+  "written": "2026-11-30 19:18:52 UTC"
 }
