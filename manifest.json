@@ -1,20 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "34cc37d6629ab02928ef5e0b2a7fe6c8e0e0c2b388269e7d74b5c63fbc3436f4",
-      "size": 9400397
+    "founders-council.html": {
+      "sha256": "c883f6a77d9f5e4e1fd285b403b68fb0093843bf226f8e375708245c070fe4b8",
+      "size": 480646
     },
-    "sweep/brainmap.js": {
-      "sha256": "51f9e5c7fd6a71baea51ceaf6809ce052715ceb7c195f28cec1150ac1d5f828c",
-      "size": 7999
+    "index.html": {
+      "sha256": "340ce5454b05fe8335e366a816d43dc490170ad85a28dfa1ed62f75f623f8e3d",
+      "size": 9401027
     },
     "sweep/sweep.py": {
-      "sha256": "7522847ffebb2b9c971ab37b2357efb17a3b216e10ca330bf3571c50feaaef05",
-      "size": 28862
+      "sha256": "66166a62ed76fc593d076ccffffbdd8fca7477bdfa0b1f4b43144a52684ff9bd",
+      "size": 31887
     }
   },
-  "pass": "Item 515: the Live Brain Map",
+  "pass": "Item 521: Boris Cherny takes the Edick seat; technology seats lead the advisory roster",
   "repo": "196969/dash-app-",
-  "written": "2026-11-30 06:08:41 UTC"
+  "written": "2026-11-30 07:39:43 UTC"
 }
