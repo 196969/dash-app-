@@ -1,20 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "founders-council.html": {
-      "sha256": "c883f6a77d9f5e4e1fd285b403b68fb0093843bf226f8e375708245c070fe4b8",
-      "size": 480646
-    },
     "index.html": {
-      "sha256": "340ce5454b05fe8335e366a816d43dc490170ad85a28dfa1ed62f75f623f8e3d",
-      "size": 9401027
+      "sha256": "34959273472e6debd20e4946d79b484451d30975d8008fa8fa303b2d58c6a471",
+      "size": 9411626
+    },
+    "sweep/finset.js": {
+      "sha256": "7839881aaf263eb3d4f997de1420ebc5a33c4a96b7cb3ab59d9bc5a7e9ae2015",
+      "size": 5617
     },
     "sweep/sweep.py": {
-      "sha256": "66166a62ed76fc593d076ccffffbdd8fca7477bdfa0b1f4b43144a52684ff9bd",
-      "size": 31887
+      "sha256": "a43da5bbe0557698dda24c844bf5f3b48743ddbd93e9d2c48bfac9376275ea6c",
+      "size": 32811
     }
   },
-  "pass": "Item 521: Boris Cherny takes the Edick seat; technology seats lead the advisory roster",
+  "pass": "Item 518 Pass 1: Finance Settings",
   "repo": "196969/dash-app-",
-  "written": "2026-11-30 07:39:43 UTC"
+  "written": "2026-11-30 13:35:29 UTC"
 }
