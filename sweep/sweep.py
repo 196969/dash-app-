@@ -222,6 +222,12 @@ def grounds(root, base, out):
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'grounds: no output'])[-1][:600])
     return [(r.stdout.strip().splitlines() or ['grounds: no output'])[-1]] if r.returncode else []   # Item 512: whole line kept; a 600-character cut hid the last fault from the control check on slow runners
 
+def brainmap(root, base, out):
+    """Item 515: the Live Brain Map reads its known answers: colour rules, pulses, motion, accessibility, phone width and every node's screen."""
+    r = subprocess.run(['node', os.path.join(HERE, 'brainmap.js'), base + 'index.html', out + '/brainmap.json'], capture_output=True, text=True)
+    print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'brainmap: no output'])[-1][:600])
+    return [(r.stdout.strip().splitlines() or ['brainmap: no output'])[-1]] if r.returncode else []
+
 def bella(root, base, out):
     """Item 500: Bella finds screens by title and by two words, and answers money questions with known results."""
     r = subprocess.run(['node', os.path.join(HERE, 'bella.js'), base + 'index.html', out + '/bella.json'], capture_output=True, text=True)
@@ -234,7 +240,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + grounds(root, base, out) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)')
         bad = opens(glob.glob(out + '/st/*')); faults += ['download will not open: %s %s' % b for b in bad]
@@ -245,7 +251,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + grounds(root, base, out) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -272,6 +278,7 @@ def control():
     e16 = "k.length >= 2 && k.every(hit)"; assert src.count(e16) == 1; src = src.replace(e16, "k.length >= 2 && k.some(hit)")   # plant 16: the walk-through picks on any word; the memo check must name it
     e17 = "return { comms: [{ id, date: today()"; assert src.count(e17) == 1; src = src.replace(e17, "return { commsPlant: [{ id, date: today()")   # plant 17: Save on a held call note files nothing; the draft check must name it
     e14 = "short: { food: 'Food & Beverage Processing',"; assert src.count(e14) == 1; src = src.replace(e14, "short: { food: 'Manufacturing & Industrial',")   # plant 14: food rows land on the wrong ground; the grounds step must name it
+    e18 = "if (!ids.length) { status = 'grey';"; assert src.count(e18) == 1; src = src.replace(e18, "if (!ids.length) { status = 'green';")   # plant 18: a node with no declared signal reads green; the brainmap step must name it
     e10 = "const legal = unowned ? "; assert src.count(e10) == 1; src = src.replace(e10, "const legal = false ? ")   # plant 10: the legal seats can no longer object; the ballot step must name it
     c = "this._detail(d.name + ' — signed '"; assert src.count(c) == 1   # plant 4: a row button goes back to flashing a line; the dead-button step must name it
     open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(a, a + ", ['plantorphan', 'Orphan plant', 'ph-stack', '']").replace(b, "false ? 'tripped'").replace(c, "this.flash(d.name + ' \u2014 signed '").replace(e6, "bkcap: ['Dash Booking \\u00b7 Forecast'").replace(e5, "lab.textContent = 'Continue'; setTimeout(() => { lab.style.cssText = 'background:#16223c;color:#1f2d4d;font-size:12px;padding:2px 4px;opacity:1;'; bar.style.position = 'fixed'; bar.style.bottom = '0'; bar.style.left = '260px'; bar.style.zIndex = '9999'; bar.style.background = '#16223c'; }, 0);"), post))
@@ -289,9 +296,10 @@ def control():
     caught_carries = any('links nocarry, which is not a Dash screen' in x for x in g)
     caught_draft = any('draft: Save did not put the call note in the comms log' in x for x in g)
     caught_memo = any('memo: walk-through picked' in x for x in g)
+    caught_map = any('brainmap: undeclared node legal reads green' in x for x in g)
     caught_grounds = any('grounds: Food & Beverage Processing does not read' in x for x in g)
-    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft)
+    ok = caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft and caught_map
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft, '- grey node turned green caught:', caught_map)
     return ok
 
 if __name__ == '__main__':

@@ -2,23 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "c42d08deae29c2f81def1648d22b15e6927280f0f7ffe65d5098387e1bad1509",
-      "size": 9381305
+      "sha256": "34cc37d6629ab02928ef5e0b2a7fe6c8e0e0c2b388269e7d74b5c63fbc3436f4",
+      "size": 9400397
     },
-    "links.html": {
-      "sha256": "ed2c5cc7a534f00bcce306d6984f6a9d818c4f78d5e0fb7659fb441c6ea97ed8",
-      "size": 14999
-    },
-    "sweep/a11y.js": {
-      "sha256": "76936971f7eb1f252986dd7da20baafa2a018bf00c46e217b1a56e44023f721e",
-      "size": 1995
+    "sweep/brainmap.js": {
+      "sha256": "51f9e5c7fd6a71baea51ceaf6809ce052715ceb7c195f28cec1150ac1d5f828c",
+      "size": 7999
     },
     "sweep/sweep.py": {
-      "sha256": "97875642c6a634a80a6343d000ffa7b938fad6ec2e18154003a4294aebf7aad7",
-      "size": 27900
+      "sha256": "7522847ffebb2b9c971ab37b2357efb17a3b216e10ca330bf3571c50feaaef05",
+      "size": 28862
     }
   },
-  "pass": "Items 512-513: sweep control keeps the whole grounds line, accessibility recounts after cards settle; Granola, Dropbox and Copilot links",
+  "pass": "Item 515: the Live Brain Map",
   "repo": "196969/dash-app-",
-  "written": "2026-11-30 03:49:52 UTC"
+  "written": "2026-11-30 06:08:41 UTC"
 }
