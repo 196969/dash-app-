@@ -27,7 +27,8 @@ if(L.year!==66000||L.retainers!==0||L.draw!==null||!L.legacy)bad.push('finset: a
 const q2=p.locator('main input.fin-in[data-fin="q2"]');if(await q2.count()!==1)bad.push('finset: the Q2 input is missing');else{await q2.fill('20000');await q2.dispatchEvent('change');await sleep(900);
   const f1=await p.evaluate(()=>window.DashFin.read());R.afterQ2=f1.year;if(f1.year!==68000)bad.push('finset: Q2 at $20,000 moved the year to '+f1.year+', wanted 68000');
   const t1=await p.evaluate(()=>document.querySelector('main').innerText);if(t1.indexOf('$68,000')<0)bad.push('finset: the screen does not show $68,000 after Q2 changed');
-  await p.evaluate(()=>{location.hash='yearend'});await sleep(1500);const ye=await p.evaluate(()=>document.querySelector('main').innerText);R.yearend=(ye.match(/Revenue target\s*\n?\s*(\$[\d,]+)/)||[])[1]||null;
+  await p.evaluate(()=>{location.hash='yearend'});await sleep(1500);const yeRead=()=>p.evaluate(()=>{const c=[...document.querySelectorAll('main .card')].find(x=>x.children[0]&&x.children[0].textContent.trim()==='Revenue target');return c&&c.children[1]?c.children[1].textContent.trim():null;});   /* figures count up on arrival: read until two reads a second apart agree */
+  let prev=null;for(let i=0;i<20;i++){const v=await yeRead();if(v&&v===prev)break;prev=v;await sleep(1000);}R.yearend=prev;
   if(R.yearend!=='$68,000')bad.push('finset: the year-end planner reads '+R.yearend+' after Q2 changed, wanted $68,000');}
 // 4 accessibility and phone width
 await p.evaluate(()=>{location.hash='finset'});await sleep(1500);await p.addScriptTag({content:AXE});

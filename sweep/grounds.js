@@ -4,6 +4,7 @@
 //   Total 7 leads, 4 A-tier · food call order starts "1. Alpha · 1 A-tier of 2 food leads"
 // Item 505: a known walk-through on Service offerings picks exactly three catalog services (keyword path, Bella unreachable).
 // Item 508: with Bella answering from a fixture, only listed services are taken; a spoken call note is held for approval, and Save files it.
+// Item 518: service workers are blocked so the fixture route sees every fetch; with playwright 1.47.2 (the CI pin) a service worker answered first and the run read HTTP 404.
 const {chromium}=require('playwright');const fs=require('fs');
 const URL_=process.argv[2];const OUT=process.argv[3]||'grounds.json';const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const row=(label,cls,txt)=>'<tr><td class="num">1</td><td><strong>Plant</strong><div class="sub">'+label+'</div></td><td>City</td><td><span class="tier t'+cls+'">'+(txt||cls)+'</span></td></tr>';
@@ -13,7 +14,7 @@ const FX={'index.html':'<a href="alpha.html">a</a><a href="alpha-archive.html">a
  'beta.html':page([row('Food &amp; Beverage Processing','A'),row('Medical · Tampa Bay','B'),row('Distribution &amp; Wholesale','A','B')]),
  'gamma.html':page([row('Brewery · food','A')])};
 const WANT=[['Food & Beverage Processing','3','2','67%'],['Manufacturing & Industrial','1','1','100%'],['Distribution & Wholesale','1','0','0%'],['Unclassified','2','1','50%']];
-(async()=>{const bad=[];const R={};let b;try{b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1400,height:900}});
+(async()=>{const bad=[];const R={};let b;try{b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1400,height:900},serviceWorkers:'block'});
 await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1');localStorage.removeItem('dash.grounds.v1')}catch(e){}");
 await ctx.route('**/hotleads-repo/**',r=>{const f=r.request().url().split('/hotleads-repo/')[1].split('?')[0];return FX[f]?r.fulfill({status:200,contentType:'text/html',body:FX[f]}):r.fulfill({status:404,body:'no'});});
 let pickN=0;await ctx.route('**/api/intent',async r=>{const q=r.request();if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'POST, OPTIONS'}});let b={};try{b=JSON.parse(q.postData()||'{}')}catch(e){}const H={'content-type':'application/json','access-control-allow-origin':'*'};
