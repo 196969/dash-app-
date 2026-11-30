@@ -6,15 +6,19 @@
       "size": 9411626
     },
     "sweep/finset.js": {
-      "sha256": "7839881aaf263eb3d4f997de1420ebc5a33c4a96b7cb3ab59d9bc5a7e9ae2015",
-      "size": 5617
+      "sha256": "274b9cc67041111602d87934e32cb0b55bcd51eb7c07017be7129a85366c2a06",
+      "size": 5904
+    },
+    "sweep/grounds.js": {
+      "sha256": "d56b8c27fbb5e48d8ecf0338cb86a57c0d9678842a31ae3484b55baaf383a472",
+      "size": 7990
     },
     "sweep/sweep.py": {
       "sha256": "a43da5bbe0557698dda24c844bf5f3b48743ddbd93e9d2c48bfac9376275ea6c",
       "size": 32811
     }
   },
-  "pass": "Item 518 Pass 1: Finance Settings",
+  "pass": "Item 518 Pass 1b: CI sweep fixes for grounds and Finance Settings",
   "repo": "196969/dash-app-",
-  "written": "2026-11-30 13:35:29 UTC"
+  "written": "2026-11-30 14:11:37 UTC"
 }
