@@ -220,7 +220,7 @@ def grounds(root, base, out):
     """Item 501: the ground view on BD command reads a fixture of HOT Leads pages to its known answer."""
     r = subprocess.run(['node', os.path.join(HERE, 'grounds.js'), base + 'index.html', out + '/grounds.json'], capture_output=True, text=True)
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'grounds: no output'])[-1][:600])
-    return [(r.stdout.strip().splitlines() or ['grounds: no output'])[-1][:600]] if r.returncode else []
+    return [(r.stdout.strip().splitlines() or ['grounds: no output'])[-1]] if r.returncode else []   # Item 512: whole line kept; a 600-character cut hid the last fault from the control check on slow runners
 
 def bella(root, base, out):
     """Item 500: Bella finds screens by title and by two words, and answers money questions with known results."""

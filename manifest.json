@@ -1,12 +1,24 @@
 {
   "branch": "branch",
   "files": {
-    "app-mentorship.html": {
-      "sha256": "699592825f749314f2e58a4470831b034e53090efa94fb8c0bb7288a68566943",
-      "size": 33836
+    "index.html": {
+      "sha256": "c42d08deae29c2f81def1648d22b15e6927280f0f7ffe65d5098387e1bad1509",
+      "size": 9381305
+    },
+    "links.html": {
+      "sha256": "ed2c5cc7a534f00bcce306d6984f6a9d818c4f78d5e0fb7659fb441c6ea97ed8",
+      "size": 14999
+    },
+    "sweep/a11y.js": {
+      "sha256": "76936971f7eb1f252986dd7da20baafa2a018bf00c46e217b1a56e44023f721e",
+      "size": 1995
+    },
+    "sweep/sweep.py": {
+      "sha256": "97875642c6a634a80a6343d000ffa7b938fad6ec2e18154003a4294aebf7aad7",
+      "size": 27900
     }
   },
-  "pass": "Item 511: Mentorship keeps faith - seat 6 topics, programme commitments, mentor terms",
+  "pass": "Items 512-513: sweep control keeps the whole grounds line, accessibility recounts after cards settle; Granola, Dropbox and Copilot links",
   "repo": "196969/dash-app-",
-  "written": "2026-11-29 23:47:45 UTC"
+  "written": "2026-11-30 03:49:52 UTC"
 }
