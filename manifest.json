@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "d2083e9ed60d3bd1ce16a0f5b8087a6d4acaececc2113a9a512118162ae33a53",
-      "size": 9607445
+      "sha256": "f5245f63e54358b86751761d831bdd83a0f2efa9ac59b494287b974b9fc0e36f",
+      "size": 9607448
     },
     "sweep/ledger.js": {
-      "sha256": "2c63f02f037b72e17708ee9f3638ec358dd2f3b0e36d0a55542884156b7f573c",
-      "size": 11349
+      "sha256": "92a28c9bd97e08c5ae00d4b30966d95a8d0c68df30c66034da1515d3563675cd",
+      "size": 12969
     },
     "sweep/sweep.py": {
-      "sha256": "872256074cc3cd1998c6b79d552eb728a1cc3156999d0b946bdcce41c44c713f",
-      "size": 52779
+      "sha256": "ce616706217585e71506479dbb68f5df7d28733f4af5188e635852336f744bf5",
+      "size": 54122
     }
   },
-  "pass": "Item 531 Pass 2: report names a customer reads \u2014 no CEO numbering, BD reads sales, Founder reads Owner; the firm keeps its own names",
+  "pass": "Item 527 repair: a saved firm book loads again on reopen \u2014 a mid-line comment in 8fbdd31 had cut the catalog merge short; a static check and a reload known answer now guard it",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 22:46:53 UTC"
+  "written": "2026-12-01 23:30:31 UTC"
 }
