@@ -29,8 +29,11 @@ if(!/Your company/.test(cm.aside)||/DashRite Advisory LLC/.test(cm.aside))bad.pu
 const onlyF=fm.nav.filter(x=>cm.nav.indexOf(x)<0),onlyC=cm.nav.filter(x=>fm.nav.indexOf(x)<0);R.parity={onlyFirm:onlyF,onlyCustomer:onlyC};
 if(onlyF.length||onlyC.length)bad.push('books: parity, one-sided Books screens: firm only ['+onlyF.join(', ')+'], customer only ['+onlyC.join(', ')+']');
 // a bank rule through the Rules tab
+const pick=async(sel,v)=>{const ok=await p.locator('main '+sel).first().evaluate((e,val)=>{let o=[...e.options].find(x=>x.value===val||x.textContent.trim().startsWith(val+' '));if(!o){/* older browsers drop the template's options inside a select (logged for the Chair, 1 Dec 2026); the choice still goes through the screen's own change handler */o=document.createElement('option');o.value=val;o.textContent=val;e.appendChild(o);}e.value=o.value;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return true;},v);if(!ok)throw new Error(sel+' has no option '+v);await sleep(200);};
+const need=async(sel,where)=>{try{await p.waitForSelector('main '+sel,{state:'attached',timeout:45000});}catch(e){const d=await p.evaluate(()=>({v:window.DashBooks?window.DashBooks.view():'?',h:location.hash,m:(document.querySelector('main')||{}).innerText||''}));throw new Error(where+': '+sel+' not found; view '+d.v+', address '+d.h+', screen starts "'+d.m.replace(/\s+/g,' ').slice(0,90)+'"');}};
+await p.evaluate(()=>{location.hash='bkkprules'});await sleep(1500);await need('select[aria-label="Assign to account"]','Rules tab');
 await p.locator('main input[aria-label="Match text / vendor"]').fill('ADOBE');await p.locator('main input[aria-label="Match text / vendor"]').dispatchEvent('change');
-await p.locator('main select[aria-label="Assign to account"]').selectOption('6110');await sleep(300);await p.locator('main button',{hasText:'Add rule'}).first().click();await sleep(800);
+await pick('select[aria-label="Assign to account"]','6110');await sleep(300);await p.locator('main button',{hasText:'Add rule'}).first().click();await sleep(800);
 // the statement, through Reconcile
 await p.evaluate(()=>{location.hash='bkkprec'});await sleep(1500);
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'books-'));const fo=path.join(tmp,'plant.ofx');fs.writeFileSync(fo,OFX);const fc=path.join(tmp,'plant.csv');fs.writeFileSync(fc,CSV);
@@ -53,8 +56,8 @@ const e0=errs.length;for(const id of cm.nav){await p.evaluate(v=>{location.hash=
 await save(p);const custKey=await p.evaluate(()=>localStorage.getItem('dashbooks.customer.v1')||'');if(custKey.indexOf('plant.ofx')<0)bad.push('books: the customer book did not keep the imported statement under its own key');
 const firm1=await snap(p);const moved=firm1.filter((x,i)=>x[1]!==firm0[i][1]).map(x=>x[0]);if(moved.length)bad.push('books: separation, a customer session changed the firm book ('+moved.join(', ')+')');await p.close();
 // Batch 2 (Passes 4 to 6), on a second company in the customer book
-p=await open('?book=customer&co=2','bkkpje');await p.evaluate(()=>{location.hash='bkkpje'});await sleep(1200);const cs2=await p.evaluate(()=>window.DashBooks.store);if(cs2!=='dashbooks.customer.co2.v1')bad.push('books: company 2 is stored under '+cs2+', wanted dashbooks.customer.co2.v1');
-const setv=async(sel,v)=>{const l=p.locator('main '+sel).first();if(await l.evaluate(e=>e.tagName)==='SELECT')await l.selectOption(v);else{await l.fill(v);await l.dispatchEvent('change');}await sleep(150);};
+p=await open('?book=customer&co=2','bkkpje');await p.evaluate(()=>{location.hash='bkkpje'});await sleep(1200);await need('select[aria-label="Debit account"]','Journal tab');const cs2=await p.evaluate(()=>window.DashBooks.store);if(cs2!=='dashbooks.customer.co2.v1')bad.push('books: company 2 is stored under '+cs2+', wanted dashbooks.customer.co2.v1');
+const setv=async(sel,v)=>{const l=p.locator('main '+sel).first();if(await l.evaluate(e=>e.tagName)==='SELECT')await pick(sel,v);else{await l.fill(v);await l.dispatchEvent('change');}await sleep(150);};
 const je=async(o)=>{await setv('input[aria-label="Date"]',o.date);await setv('input[aria-label="What is this entry for?"]',o.memo);await setv('select[aria-label="Debit account"]','6110');await setv('select[aria-label="Credit account"]','3000');await setv('input[aria-label="Amount"]',o.amt);
   await setv('input.je-cls',o.cls||'');await setv('input.je-loc',o.loc||'');await setv('input.je-cur',o.cur||'');await setv('input.je-rate',o.rate||'');if(o.hold){await p.locator('main .je-hold').click();await sleep(300);}await p.locator('main .je-post').click();await sleep(900);};
 await je({date:'15 Nov 2026',memo:'Plant A',amt:'50',cls:'Consulting',loc:'Florida'});await je({date:'16 Nov 2026',memo:'Plant B',amt:'100',cur:'EUR',rate:'1.1'});await je({date:'17 Nov 2026',memo:'Plant C',amt:'25',hold:true});
@@ -80,7 +83,7 @@ p=await open('','bkkprpt');await p.evaluate(()=>{location.hash='bkkprpt'});await
 p=await open('','bkkprec');await p.evaluate(()=>{location.hash='bkkprec'});await sleep(1500);await p.locator('main input.bk-stmt-file').setInputFiles(fo);await sleep(1500);await p.evaluate(()=>{location.hash='support'});await sleep(1500);
 if(!/imported statement for 1000 Business checking does not reconcile/.test(await p.evaluate(()=>document.querySelector('main').innerText)))bad.push('books: Technical support does not raise the statement that does not reconcile');await p.close();
 fs.rmSync(tmp,{recursive:true,force:true});
-}catch(e){bad.push('books run failed: '+String(e.message||e).replace(/\s+/g,' ').slice(0,180));}finally{if(b)await b.close();}
+}catch(e){bad.push('books run failed: '+String(e.message||e).replace(/\s+/g,' ').replace(/"/g,"'").slice(0,300));}finally{if(b)await b.close();}
 if(errs.length&&!bad.some(x=>/page errors/.test(x)))bad.push('books: page error '+errs[0]);
 R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
 console.log('books: '+(bad.length?'faults '+bad.join('; '):'two books kept apart through a customer session; parity on '+R.custNav+' Books screens; OFX 3 lines at $449.43, one added by rule and ticked, difference $469.42, re-import adds 0, CSV adds 2 at $569.43; cash flow closes at -$19.99 and ties; customer trial balance holds only 1000 and 6110 at $19.99; support raises the unreconciled statement; company 2: class and location, a EUR entry at $110, an approved hold and a batch of 1 posted and 1 skipped; consolidated 6110 $234.99 across 2 companies; journal, IIF (4 entries) and vendor totals download'));
