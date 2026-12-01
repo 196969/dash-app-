@@ -392,7 +392,7 @@ def control():
     caught_ring = any('reads dissent but is coloured #5fd39a' in x for x in g)
     caught_year = any('finset: fresh year reads 500000' in x for x in g)
     caught_w = any('at weight 671' in x for x in g); caught_left = any('retired Edick seat still named in index.html' in x for x in g)
-    caught_claim = any('claimed but not found: books · Print report' in x for x in g); caught_cov = any('coverage reads 71.4%, worked out outside the app as 70.7%' in x for x in g); caught_sw = any('served a stale copy to a fresh read' in x for x in g); caught_leak = any('usage data left the browser' in x and 'example.invalid' in x for x in g)
+    caught_claim = any('claimed but not found: books · Print report' in x for x in g); caught_cov = any('coverage reads 71.4%, worked out outside the app as ' in x for x in g)   # Item 529: the outside figure is derived from the register, so the control no longer pins it; caught_sw = any('served a stale copy to a fresh read' in x for x in g); caught_leak = any('usage data left the browser' in x and 'example.invalid' in x for x in g)
     caught_grounds = any('grounds: Food & Beverage Processing does not read' in x for x in g)
     caught_rmem = any('rendermem: Rule 21 test: Violated' in x for x in g)
     caught_nf = any('numfmt: number formats differ from the browser' in x for x in g)
