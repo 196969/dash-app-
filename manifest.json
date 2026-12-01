@@ -6,15 +6,11 @@
       "size": 9543012
     },
     "sweep/books.js": {
-      "sha256": "e5d6a843a321dd85af7debfd0e5e827fee9457bf673cde47a685a86ef7f59e58",
-      "size": 16331
-    },
-    "sweep/sweep.py": {
-      "sha256": "8e77540101e8cae5ceb7e4129aba92a542647b9bf9919387aa5034c8ae26e434",
-      "size": 44668
+      "sha256": "df4e8a5c4ad3e245d0c0161dae0799363c2c8fe6d1652d15aa3375e98432ddd1",
+      "size": 17550
     }
   },
-  "pass": "Item 527 Batch 2: classes, locations, batch entries and approval; foreign currency, several companies and consolidation; the accountant pack",
+  "pass": "Item 527 Batch 2 fix: the Books step picks options the way the sweep's browser can, and says what it saw when a control is missing",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 18:12:55 UTC"
+  "written": "2026-12-01 19:12:27 UTC"
 }
