@@ -2,15 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "ea6377bfc42f487f978385147d7796830eaf180df0158f58b7cf222ce173d5c4",
-      "size": 9486147
+      "sha256": "9a522f272bf1766e5947b9ce618931ee9490a5e4259439874a8f90e532c25fce",
+      "size": 9487813
+    },
+    "sweep/numfmt.js": {
+      "sha256": "795d547784680ba486dfb33bb30cb0fecb4b6cdbdc11c03853118ee80b9584df",
+      "size": 2208
     },
     "sweep/sweep.py": {
-      "sha256": "8d8423e4371a377f97424fc1ca3b7937cbac85a2c6ba575f448799df7d456756",
-      "size": 40279
+      "sha256": "4c5a214ace41a6c5ebc11422b0c7121923dcbf7bb5f49e9fc4ac06ad4865b772",
+      "size": 41277
     }
   },
-  "pass": "Item 525 Pass 2: the raw markup of every screen is hidden from the first frame; asset ids swapped in one pass; first-load step and plant 28",
+  "pass": "Item 525 Pass 3: number formats remembered; screens compiled on first use; list rows read their screen's values through the parent; sentinel and build stamp after the first screen; numfmt step and plant 29",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 12:53:15 UTC"
+  "written": "2026-12-01 12:53:21 UTC"
 }
