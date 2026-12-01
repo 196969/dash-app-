@@ -1,5 +1,6 @@
 // Item 527 Batch 3 · Pass 7 known answers: node ledger.js <index-url> <out.json>
 // 1 the firm book's revenue recognition reads from the book and ties to the ledger's income accounts ·
+// 3 a customer book carries no DashRite identity, sets up under its own name, and its book file downloads and reopens ·
 // 2 on a fresh customer company: an asset of $6,000 over 5 years, in service twelve months, gives a $1,200.00 schedule against $0.00 in 1590;
 //   one press posts it, and the reading then ties; the trial balance still balances.
 const {chromium}=require('playwright');const fs=require('fs');const [URL_,OUT]=process.argv.slice(2);const sleep=ms=>new Promise(r=>setTimeout(r,ms));const base=URL_.replace(/#.*$/,'');
@@ -23,6 +24,21 @@ const open=async(q,h)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.pus
    if(!tb||Math.abs((tb.a6400||0)-1200)>0.005||Math.abs((tb.a1590||0)+1200)>0.005||!tb.fp)bad.push('ledger: the posted entry reads 6400 '+(tb&&tb.a6400)+' and 1590 '+(tb&&tb.a1590)+', wanted 1200 and -1200 with a journal line');
    const fb=await p.evaluate(()=>{try{const j=JSON.parse(localStorage.getItem('dashrite.book.v8')||'null');return !!(j&&j.data&&(j.data.assets||[]).some(a=>a.item==='Plant press'))}catch(e){return false}});if(fb)bad.push('ledger: the customer asset reached the firm book');}}
  await p.close();}
+// 3 Pass 8: a customer book shows no DashRite identity; it sets up under its own name; its book file downloads and reopens in a fresh company
+{const p=await open('?book=customer&co=8','qbxhome');
+ const idn=await p.evaluate(()=>{const t=document.body.innerText;const m=t.match(/DashRite|Dash Rite|Edick|Fort Lauderdale/);return {hit:m?m[0]:'',img:[...document.querySelectorAll('img')].some(i=>i.offsetParent&&/DashRite/.test(i.alt||'')),ql:!!document.querySelector('.dr-ql')}});R.identity=idn;
+ if(idn.hit||idn.img||idn.ql)bad.push('ledger: the customer book shows DashRite identity ('+(idn.hit||(idn.img?'DashRite logo':'Quick Links'))+')');
+ const f=async(sel,v)=>{const x=p.locator('main '+sel).first();await x.fill(v);await x.dispatchEvent('change');await sleep(200);};
+ if(await p.locator('main .cust-name').count()!==1)bad.push('ledger: a fresh customer book offers no set-up');else{await f('.cust-name','Harbor Tile Co');await f('.cust-start','2026-12-01');await p.locator('main .cust-go').click();await sleep(800);
+  const co=await p.evaluate(()=>(document.querySelector('main .cust-company')||{}).textContent||'');R.setup=co;if(!/Harbor Tile Co · from 2026-12-01/.test(co))bad.push('ledger: after set-up the book reads "'+co+'"');
+  const [dl]=await Promise.all([p.waitForEvent('download',{timeout:15000}),p.locator('main .cust-dl').click()]);const fp=await dl.path();let J=null;try{J=JSON.parse(fs.readFileSync(fp,'utf8'));}catch(e){}
+  if(!J||J.kind!=='dash-books-file'||!J.data||J.data.bookCompany!=='Harbor Tile Co')bad.push('ledger: the book file does not carry the book');else{
+   const q=await open('?book=customer&co=10','qbxhome');await q.locator('main .cust-file').setInputFiles(fp);await sleep(1200);const nt=await q.evaluate(()=>(document.querySelector('main .cust-note')||{}).textContent||'');
+   if(!/^Ready/.test(nt))bad.push('ledger: the book file did not reopen ('+nt.slice(0,80)+')');else{await q.locator('main .cust-replace').click();await sleep(1000);const c2=await q.evaluate(()=>(document.querySelector('main .cust-company')||{}).textContent||'');R.reopen=c2;if(!/Harbor Tile Co/.test(c2))bad.push('ledger: the book file did not reopen ('+c2+')');}
+   await q.close();}}
+ const fb=await p.evaluate(()=>{try{const j=JSON.parse(localStorage.getItem('dashrite.book.v8')||'null');return !!(j&&j.data&&j.data.bookCompany)}catch(e){return false}});if(fb)bad.push('ledger: the customer set-up reached the firm book');
+ await p.close();
+ const g=await open('','qbxhome');const fi=await g.evaluate(()=>({ql:!!document.querySelector('.dr-ql'),logo:!!document.querySelector('img[alt="DashRite Advisory LLC"]')}));if(!fi.ql||!fi.logo)bad.push('ledger: the firm book lost its own Quick Links or logo');await g.close();}
 }catch(e){bad.push('ledger run failed: '+String(e.message||e).replace(/\s+/g,' ').replace(/"/g,"'").slice(0,200));}finally{if(b)await b.close();}
 if(errs.length)bad.push('ledger: page error '+errs[0]);R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
-console.log('ledger: '+(bad.length?'faults '+bad.join('; '):'revenue recognition ties to the ledger ('+(R.revrec&&R.revrec.t)+'); a $6,000 five-year asset reads a $1,200.00 difference, posts in one press and then ties; the firm book is untouched'));process.exit(bad.length?1:0);})();
+console.log('ledger: '+(bad.length?'faults '+bad.join('; '):'revenue recognition ties to the ledger ('+(R.revrec&&R.revrec.t)+'); a $6,000 five-year asset reads a $1,200.00 difference, posts in one press and then ties; the firm book is untouched; a customer book shows no DashRite identity, sets up as '+(R.setup||'')+' and its book file reopens in a fresh company'));process.exit(bad.length?1:0);})();
