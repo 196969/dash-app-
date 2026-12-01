@@ -1,20 +1,24 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "7877118db5aa285ed8e2016be19ee0db9bfd5ff40f153093a868ad944735dd3b",
-      "size": 9436533
+    "capability-register.json": {
+      "sha256": "91b6b040275a95e9fe4e459c0049299324ec4ce9929cfb1b73b117aff5fb2fe8",
+      "size": 32304
     },
-    "sweep/living.js": {
-      "sha256": "0d6ad7c158eb744ea9fde132daed891e4f1b12f9b89e6dfb78e9efe26a209da1",
-      "size": 7426
+    "index.html": {
+      "sha256": "af1f0cd9e4a3c3ce2f21fb90fae9048c1c941de705637423960494ce408f6e32",
+      "size": 9484264
+    },
+    "sweep/perf.js": {
+      "sha256": "fed3aaa207decf44b8fb1581eafbc79154551f93c100f0c51a8be21e2a172bff",
+      "size": 14489
     },
     "sweep/sweep.py": {
-      "sha256": "0bb865e3ee6d939b1cb03afd083f25ad1cf464190c0bc25bb701f5bad042ae8a",
-      "size": 33788
+      "sha256": "36019623aa5dc0e1ccb3881bebfcd702a3209b56bb9f9370b9d3655b0456cf85",
+      "size": 37357
     }
   },
-  "pass": "Item 522: The Living Brain",
+  "pass": "Item 523",
   "repo": "196969/dash-app-",
-  "written": "2026-11-30 19:18:52 UTC"
+  "written": "2026-12-01 00:13:24 UTC"
 }
