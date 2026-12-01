@@ -1,24 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "capability-register.json": {
-      "sha256": "91b6b040275a95e9fe4e459c0049299324ec4ce9929cfb1b73b117aff5fb2fe8",
-      "size": 32304
-    },
-    "index.html": {
-      "sha256": "af1f0cd9e4a3c3ce2f21fb90fae9048c1c941de705637423960494ce408f6e32",
-      "size": 9484264
+    "sw.js": {
+      "sha256": "a9b12feebc713e3513dfe68cb05b2182a15e0c207505709cf2e089f75e268a1c",
+      "size": 3269
     },
     "sweep/perf.js": {
-      "sha256": "fed3aaa207decf44b8fb1581eafbc79154551f93c100f0c51a8be21e2a172bff",
-      "size": 14489
+      "sha256": "83290eb41a58ec06378953609103ed1624e80f1c1ea7b7e5eaf4f477abff4e06",
+      "size": 15632
     },
     "sweep/sweep.py": {
-      "sha256": "36019623aa5dc0e1ccb3881bebfcd702a3209b56bb9f9370b9d3655b0456cf85",
-      "size": 37357
+      "sha256": "fb4e379b61ac319e6f93f2c4012d5e4166b6ac8d7921192dfc4784fd205e1e62",
+      "size": 37885
     }
   },
-  "pass": "Item 523",
+  "pass": "Item 523 Pass 2",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 00:13:24 UTC"
+  "written": "2026-12-01 00:24:27 UTC"
 }
