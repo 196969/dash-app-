@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "f5245f63e54358b86751761d831bdd83a0f2efa9ac59b494287b974b9fc0e36f",
-      "size": 9607448
+      "sha256": "be8f7f9889809f1e9b30c3f0beba306412d7e3ca405b8fdf60c3dda958d7282b",
+      "size": 9611542
     },
     "sweep/ledger.js": {
-      "sha256": "92a28c9bd97e08c5ae00d4b30966d95a8d0c68df30c66034da1515d3563675cd",
-      "size": 12969
+      "sha256": "50538ad7f8ef9a7d8847f4d53c2c3458b6cc90bcba06bdbb84a4d35b1ea80612",
+      "size": 14735
     },
     "sweep/sweep.py": {
-      "sha256": "ce616706217585e71506479dbb68f5df7d28733f4af5188e635852336f744bf5",
-      "size": 54122
+      "sha256": "956d1a297e29f18f01f462fd3551137e7675df91e4dea17f126e4f27c672a27a",
+      "size": 54942
     }
   },
-  "pass": "Item 527 repair: a saved firm book loads again on reopen \u2014 a mid-line comment in 8fbdd31 had cut the catalog merge short; a static check and a reload known answer now guard it",
+  "pass": "Item 531 Pass 3: a customer book starts from nothing and shows none of the firm's plan, wording or personal examples on its 35 Books screens; the reload plant reads the right message",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 23:30:31 UTC"
+  "written": "2026-12-01 23:48:02 UTC"
 }
