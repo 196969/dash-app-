@@ -14,11 +14,11 @@
       "size": 15702
     },
     "sweep/sweep.py": {
-      "sha256": "4d1de6e6c66b65974028524f7e276624062a77ba5d928bf8df10cc0b4e69c7ae",
-      "size": 41305
+      "sha256": "b10b38fd4ae08ceb46a91e5e5477b8d6e542d203e58725e210f82a67327b2ce3",
+      "size": 41396
     }
   },
-  "pass": "Item 529: Dash Performance becomes a one-line strip that opens to the wheel; Mentorship is the eleventh slice",
+  "pass": "Item 529 fix: the sweep control reads the coverage plant without pinning the old figure",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 16:33:28 UTC"
+  "written": "2026-12-01 16:45:52 UTC"
 }
