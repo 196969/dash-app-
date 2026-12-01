@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "15f0134bdd5d0e7d5f558480107538ccbc9af8f2d581ff35632ff68c91905a17",
-      "size": 9573829
+      "sha256": "86f07bc5d58fd6e83869a286761e5bda329b87be0f163d804bb2be59ff88a0a1",
+      "size": 9582979
     },
     "sweep/decide.js": {
-      "sha256": "a2b3194d4d481b9c59fdb47cdc3403b600a97046b43510f724e1b6ea727ff7fc",
-      "size": 9978
+      "sha256": "0326ff33249faea04a4836e1c230005155e7fb5237f5b280bcbd4af539ae3db1",
+      "size": 12905
     },
     "sweep/sweep.py": {
-      "sha256": "53d4832bb2c8dc5486f18ca138a8acf951af138a84743e85bba002449d62e3ba",
-      "size": 47569
+      "sha256": "a2ffe702a259a0224b0331d7d1c0768552aaa7192b7469bc835ba619d985c684",
+      "size": 47788
     }
   },
-  "pass": "Item 530 Pass 5: the Success Model library \u2014 the CRM and the eleven standalones, each graded from the book",
+  "pass": "Item 530 Pass 7: the seven forces, each with its home in Dash, and the loyalty reading the Client interest first seat reads",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 20:38:35 UTC"
+  "written": "2026-12-01 20:43:42 UTC"
 }
