@@ -1,24 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "founders-council-example.html": {
-      "sha256": "941b18d0a7940a44f94519818cee00f4a91a2641a5b14f1b702031353d6f73ce",
-      "size": 464462
-    },
-    "founders-council.html": {
-      "sha256": "268ee46da2a7f1ca3d27d5e3a6e38cae383cb477dd3b5a95ef7a3f3624c74f06",
-      "size": 480864
-    },
     "index.html": {
-      "sha256": "b7ef2e36fd0b9578e603d3832b3ff8a5bb4264e77484381ab108a1254a39b5ea",
-      "size": 9543437
+      "sha256": "69b000893ec6820233d09455a7a1ea0164ead562d20cb54e4e3aa9a16c275eb9",
+      "size": 9545291
+    },
+    "sweep/decide.js": {
+      "sha256": "b8d1f5342cbf0d6e55fcc0d6aa456dad4107a023ad5b3f5bb10590c2afa4cd4b",
+      "size": 2927
     },
     "sweep/sweep.py": {
-      "sha256": "82f226a3d548bc06a84d24792b0e495842945e9fb29b79f4e234be23acfc2f7b",
-      "size": 45601
+      "sha256": "0330984df6c63e2fee64137ab4dda115fe66ba0f9bafd7c92182270d42ab0a93",
+      "size": 46461
     }
   },
-  "pass": "Item 530 Pass 1: Chief Advisor to the Chair: model what works, keep it simple, act the same day takes the Mindset seat as Chief Advisor to the Chair, directly after the Chair; 72 seats at 725",
+  "pass": "Item 530 Pass 4: no decision without a first action \u2014 the decision log asks for the first action and its date, and records neither half alone",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 19:31:33 UTC"
+  "written": "2026-12-01 19:55:56 UTC"
 }
