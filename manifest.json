@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "69b000893ec6820233d09455a7a1ea0164ead562d20cb54e4e3aa9a16c275eb9",
-      "size": 9545291
+      "sha256": "752d4e11ca5f53b1949c810d7fbead963128bac8dee4e63981172af62792012d",
+      "size": 9550178
     },
     "sweep/decide.js": {
-      "sha256": "b8d1f5342cbf0d6e55fcc0d6aa456dad4107a023ad5b3f5bb10590c2afa4cd4b",
-      "size": 2927
+      "sha256": "fd532b98a037fca74cad5036dddd0ef11c3d9380512c7fa11e5241124f6a9187",
+      "size": 4442
     },
     "sweep/sweep.py": {
-      "sha256": "0330984df6c63e2fee64137ab4dda115fe66ba0f9bafd7c92182270d42ab0a93",
-      "size": 46461
+      "sha256": "7ab910ac593a5e37ecb5bbd4b5f72acd9e6ed47cf4ae11959d891701d1f8311e",
+      "size": 46808
     }
   },
-  "pass": "Item 530 Pass 4: no decision without a first action \u2014 the decision log asks for the first action and its date, and records neither half alone",
+  "pass": "Item 530 Pass 2: Today opens with one result, one number and three actions",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 19:55:56 UTC"
+  "written": "2026-12-01 19:59:30 UTC"
 }
