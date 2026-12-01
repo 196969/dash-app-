@@ -1,0 +1,28 @@
+// Item 527 Batch 3 · Pass 7 known answers: node ledger.js <index-url> <out.json>
+// 1 the firm book's revenue recognition reads from the book and ties to the ledger's income accounts ·
+// 2 on a fresh customer company: an asset of $6,000 over 5 years, in service twelve months, gives a $1,200.00 schedule against $0.00 in 1590;
+//   one press posts it, and the reading then ties; the trial balance still balances.
+const {chromium}=require('playwright');const fs=require('fs');const [URL_,OUT]=process.argv.slice(2);const sleep=ms=>new Promise(r=>setTimeout(r,ms));const base=URL_.replace(/#.*$/,'');
+(async()=>{const bad=[];const R={};const errs=[];let b;try{b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1400,height:950}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){};window.print=()=>{};window.open=()=>null;");
+const open=async(q,h)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,120)));await p.goto(base+q+'#'+h,{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);await p.evaluate(h=>{location.hash=h},h);await sleep(2000);return p;};
+// 1 firm book: revenue recognition ties to the ledger
+{const p=await open('','revrec');const r=await p.evaluate(()=>{const c=document.querySelector('main .revrec-tie');let led=null;try{const j=JSON.parse(localStorage.getItem('dashrite.book.v8')||'null');if(j&&j.data)led=-(j.data.coa||[]).filter(a=>a&&a.type==='Income').reduce((x,a)=>x+(Number(a.balance)||0),0);}catch(e){}return c?{s:c.dataset.state,t:c.querySelector('.revrec-tie-line').textContent,led}:{led}});R.revrec=r;
+ if(!r.s)bad.push('ledger: revenue recognition shows no ledger tie');else{const want='$'+Number(r.led||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(r.s!=='tied')bad.push('ledger: revenue recognition reads "'+r.t+'", wanted a tie at the ledger revenue '+want);else if(r.t.indexOf(want)<0)bad.push('ledger: the revenue tie reads "'+r.t+'" without the ledger revenue '+want);}
+ await p.close();}
+// 2 customer company 7: add an asset, read the gap, post it, read the tie
+{const p=await open('?book=customer&co=7','assetreg');const d=new Date();d.setMonth(d.getMonth()-12);d.setDate(15);const iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-15';
+ const line=()=>p.evaluate(()=>{const c=document.querySelector('main .dep-ledger');return c?{s:c.dataset.state,t:c.querySelector('.dep-line').textContent}:null});
+ const l0=await line();R.dep0=l0;if(!l0)bad.push('ledger: the customer asset register has no depreciation reading');else{
+  await p.locator('main details.dep-add summary').click();await sleep(300);
+  const f=async(sel,v)=>{const x=p.locator('main '+sel).first();await x.fill(v);await x.dispatchEvent('change');await sleep(200);};
+  await f('.asset-item','Plant press');await f('.asset-cost','6000');await f('.asset-life','5');await f('.asset-acq',iso);await p.locator('main .asset-add').click();await sleep(800);
+  const l1=await line();R.dep1=l1;if(!l1||l1.s!=='differs'||l1.t.indexOf('$1,200.00')<0)bad.push('ledger: after adding a $6,000 five-year asset in service twelve months, depreciation reads "'+(l1&&l1.t)+'", wanted a $1,200.00 difference');
+  const pb=p.locator('main .dep-post');if(await pb.count()!==1)bad.push('ledger: no post button for the depreciation difference');else{await pb.click();await sleep(800);
+   const l2=await line();R.dep2=l2;if(!l2||l2.s!=='tied')bad.push('ledger: after posting, depreciation reads "'+(l2&&l2.t)+'", wanted a tie');
+   const tb=await p.evaluate(()=>{try{const j=JSON.parse(localStorage.getItem('dashbooks.customer.co7.v1')||'null');const c=(j&&j.data&&j.data.coa)||[];const g=k=>(c.find(a=>a.code===k)||{}).balance;return {a1590:g('1590'),a6400:g('6400'),fp:(j.data.bkkp&&j.data.bkkp.journal||[]).some(x=>/Depreciation to/.test(x.memo||''))}}catch(e){return null}});R.tb=tb;
+   if(!tb||Math.abs((tb.a6400||0)-1200)>0.005||Math.abs((tb.a1590||0)+1200)>0.005||!tb.fp)bad.push('ledger: the posted entry reads 6400 '+(tb&&tb.a6400)+' and 1590 '+(tb&&tb.a1590)+', wanted 1200 and -1200 with a journal line');
+   const fb=await p.evaluate(()=>{try{const j=JSON.parse(localStorage.getItem('dashrite.book.v8')||'null');return !!(j&&j.data&&(j.data.assets||[]).some(a=>a.item==='Plant press'))}catch(e){return false}});if(fb)bad.push('ledger: the customer asset reached the firm book');}}
+ await p.close();}
+}catch(e){bad.push('ledger run failed: '+String(e.message||e).replace(/\s+/g,' ').replace(/"/g,"'").slice(0,200));}finally{if(b)await b.close();}
+if(errs.length)bad.push('ledger: page error '+errs[0]);R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
+console.log('ledger: '+(bad.length?'faults '+bad.join('; '):'revenue recognition ties to the ledger ('+(R.revrec&&R.revrec.t)+'); a $6,000 five-year asset reads a $1,200.00 difference, posts in one press and then ties; the firm book is untouched'));process.exit(bad.length?1:0);})();

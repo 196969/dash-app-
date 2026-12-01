@@ -2,15 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "86f07bc5d58fd6e83869a286761e5bda329b87be0f163d804bb2be59ff88a0a1",
-      "size": 9582979
+      "sha256": "d1519825d728f1f6910895f4e8f47bd432d74471f17b2c9f084b475136dc8e46",
+      "size": 9594956
     },
-    "sweep/living.js": {
-      "sha256": "d8c5721dcd1d4cdf34e7dd7687156bfaeb7c11025524324dac4de3fe38c382bd",
-      "size": 7613
+    "sweep/ledger.js": {
+      "sha256": "f1c4f2737a0a308372fc7367281d7ba6a115446b42356803c03ed19c14d86494",
+      "size": 5021
+    },
+    "sweep/sweep.py": {
+      "sha256": "f8a63db1e95ab352fa02aba58c02bf978fb46a5319fb1ad9d8acd737352b6e6c",
+      "size": 49017
     }
   },
-  "pass": "Item 530 sweep fix: the living ring check expects the Chief Advisor to the Chair after the governing seats, then Plan, then verify the work",
+  "pass": "Item 527 Pass 7: revenue recognition read from the book and tied to the ledger; depreciation tied to account 1590, posted on the owner's press; assets can be added in either book",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 20:54:19 UTC"
+  "written": "2026-12-01 21:08:26 UTC"
 }
