@@ -1,20 +1,24 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "19948d120e6330be13901bcd828f6e9faeb8f0ef692eb4938c19a43fcac805d3",
-      "size": 9491493
+    "app-books.html": {
+      "sha256": "51c8469657dff2cfd9c5c8389963ed39123baaafef12a91c0067972f095a8e4c",
+      "size": 14373
     },
-    "sweep/homes.js": {
-      "sha256": "97d3970dcf606a7f24aeb3383c6b8f8232beea12b33f3393c577a74402e749a7",
-      "size": 4002
+    "index.html": {
+      "sha256": "29a9b1a7f774a658c927787a694a7232e969142e2a769d721090120172d877f5",
+      "size": 9518388
+    },
+    "sweep/books.js": {
+      "sha256": "402584179d3e8cf96de24eed8722ecd007d2533903de2ce31d780db35159f80a",
+      "size": 10511
     },
     "sweep/sweep.py": {
-      "sha256": "61117f92a4952db37da7f8ae5bf1598377941200cc6ef229b19aca743707e85a",
-      "size": 41300
+      "sha256": "146a34a876db70a7e3b6b0ab2231a9e22326987b3c9529e567f7622d317b8987",
+      "size": 43352
     }
   },
-  "pass": "Item 529 fix 2: the control keeps every check it names, and the homes step tries a slow screen once more",
+  "pass": "Item 527 Batch 1: two books on one engine, bank statement import and reconciliation, the cash flow statement and statement downloads",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 17:26:16 UTC"
+  "written": "2026-12-01 17:28:25 UTC"
 }
