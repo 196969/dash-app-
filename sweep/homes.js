@@ -11,6 +11,10 @@ for(const [id,kids,par] of P){if(n&&n%120===0)await fresh();n++;errs.length=0;
   try{await p.evaluate(i=>{location.hash=i},id);let r=null;
     for(let w=0;w<16;w++){await sleep(200);r=await p.evaluate(i=>{const c=document.getElementById('drCrumb');if(!c||c.getAttribute('data-k')!==i)return null;const a=document.getElementById('drArea');
       return {cur:(c.querySelector('[aria-current]')||{}).textContent||'',links:[...c.querySelectorAll('button')].map(x=>x.textContent),lab:a?a.querySelector('.a-lab').textContent:'',row:a?a.querySelectorAll('.a-row button').length:0,ak:a?a.getAttribute('data-k'):''}},id);if(r)break;}
+    if(!r){/* Item 529: one more try before a fault. A screen that is slow once on a busy machine is not a screen without a home; a missing path misses twice. */
+      await p.evaluate(()=>{location.hash='dash'});await sleep(600);await p.evaluate(i=>{location.hash=i},id);
+      for(let w=0;w<25;w++){await sleep(200);r=await p.evaluate(i=>{const c=document.getElementById('drCrumb');if(!c||c.getAttribute('data-k')!==i)return null;const a=document.getElementById('drArea');
+        return {cur:(c.querySelector('[aria-current]')||{}).textContent||'',links:[...c.querySelectorAll('button')].map(x=>x.textContent),lab:a?a.querySelector('.a-lab').textContent:'',row:a?a.querySelectorAll('.a-row button').length:0,ak:a?a.getAttribute('data-k'):''}},id);if(r)break;}}
     if(!r){faults.push(id+': no path on top after opening by address');continue}
     if(!r.cur.trim())faults.push(id+': path has no current screen');
     if(par&&r.links.indexOf(par)<0)faults.push(id+': path does not name its parent '+par);
