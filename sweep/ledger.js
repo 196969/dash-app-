@@ -1,6 +1,6 @@
 // Item 527 Batch 3 · Pass 7 known answers: node ledger.js <index-url> <out.json>
 // 1 the firm book's revenue recognition reads from the book and ties to the ledger's income accounts ·
-// 3 a customer book carries no DashRite identity and no internal Dash feature (Brain, Second Seat, RITE Edition, audit panels), sets up under its own name, and its book file downloads and reopens ·
+// 3 a customer book, and its downloaded file, carry none of DashRite's records; it carries no DashRite identity and no internal Dash feature (Brain, Second Seat, RITE Edition, audit panels), sets up under its own name, and its book file downloads and reopens ·
 // 4 the Books homes (Banking & reconciliation, Ledger & close, Reports & analysis, Tax; Money in, Money out) read the same in both books ·
 // 5 the account drop-downs hold the whole chart in the browser running the sweep (Item 531) ·
 // 2 on a fresh customer company: an asset of $6,000 over 5 years, in service twelve months, gives a $1,200.00 schedule against $0.00 in 1590;
@@ -35,6 +35,7 @@ const open=async(q,h)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.pus
  if(await p.locator('main .cust-name').count()!==1)bad.push('ledger: a fresh customer book offers no set-up');else{await f('.cust-name','Harbor Tile Co');await f('.cust-start','2026-12-01');await p.locator('main .cust-go').click();await sleep(800);
   const co=await p.evaluate(()=>(document.querySelector('main .cust-company')||{}).textContent||'');R.setup=co;if(!/Harbor Tile Co · from 2026-12-01/.test(co))bad.push('ledger: after set-up the book reads "'+co+'"');
   const [dl]=await Promise.all([p.waitForEvent('download',{timeout:15000}),p.locator('main .cust-dl').click()]);const fp=await dl.path();let J=null;try{J=JSON.parse(fs.readFileSync(fp,'utf8'));}catch(e){}
+  {const fm=J?JSON.stringify(J.data).match(/Everlast|DashRite|Dash Rite|Edick|Timothy|Oleg|Gladshteyn|Fort Lauderdale|Broward|Florida/):null;R.fileFirm=fm?fm[0]:'';if(fm)bad.push('ledger: the customer book file carries firm records ('+fm[0]+')');}
   if(!J||J.kind!=='dash-books-file'||!J.data||J.data.bookCompany!=='Harbor Tile Co')bad.push('ledger: the book file does not carry the book');else{
    const q=await open('?book=customer&co=10','qbxhome');await q.locator('main .cust-file').setInputFiles(fp);await sleep(1200);const nt=await q.evaluate(()=>(document.querySelector('main .cust-note')||{}).textContent||'');
    if(!/^Ready/.test(nt))bad.push('ledger: the book file did not reopen ('+nt.slice(0,80)+')');else{await q.locator('main .cust-replace').click();await sleep(1000);const c2=await q.evaluate(()=>(document.querySelector('main .cust-company')||{}).textContent||'');R.reopen=c2;if(!/Harbor Tile Co/.test(c2))bad.push('ledger: the book file did not reopen ('+c2+')');}
