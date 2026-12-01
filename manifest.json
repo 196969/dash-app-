@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "d1519825d728f1f6910895f4e8f47bd432d74471f17b2c9f084b475136dc8e46",
-      "size": 9594956
+      "sha256": "8c52a862fabbbcc09a1fd9ca0814a456536c98a5a5f0a63a66b11d9a45e81f51",
+      "size": 9602536
     },
     "sweep/ledger.js": {
-      "sha256": "f1c4f2737a0a308372fc7367281d7ba6a115446b42356803c03ed19c14d86494",
-      "size": 5021
+      "sha256": "b112c37c265b884882219658d7890555199b6c52ecedb4cdbaee3fdee499debf",
+      "size": 8002
     },
     "sweep/sweep.py": {
-      "sha256": "f8a63db1e95ab352fa02aba58c02bf978fb46a5319fb1ad9d8acd737352b6e6c",
-      "size": 49017
+      "sha256": "59ee865f9f1a5e51bae1f27608ec03a0cf1e2d340d841d55e3b5ca6fc8208294",
+      "size": 49553
     }
   },
-  "pass": "Item 527 Pass 7: revenue recognition read from the book and tied to the ledger; depreciation tied to account 1590, posted on the owner's press; assets can be added in either book",
+  "pass": "Item 527 Pass 8: a customer book carries its own identity, never DashRite's; it sets up under its own name and its book file downloads and reopens",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 21:08:26 UTC"
+  "written": "2026-12-01 21:18:04 UTC"
 }
