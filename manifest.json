@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "6cfe2523362367ab8738559e8eba029271d61468340406ee8dd68fb7d952aa78",
-      "size": 9603714
+      "sha256": "8c88cdab19510a2d18f20e1543707c6aee325b05afadd21cf109755e327f93d1",
+      "size": 9606883
     },
     "sweep/ledger.js": {
-      "sha256": "e07caa53b9bea00ba23ab4d676eeaa289dc05a436a08cb8bc1d00b35e9fe693e",
-      "size": 10477
+      "sha256": "274d68698919d8cfba38098da77b97a694e50903fb94abdcf9b69e19a155acec",
+      "size": 10788
     },
     "sweep/sweep.py": {
-      "sha256": "593a92dd2181c9fe0cb8941d598140c750d0edc0f7deade539c36b6aa1162e47",
-      "size": 52140
+      "sha256": "bd7daaa8f45d49cb5031d8c53fc1482bfcf7177900e291d7121e2e2143f35302",
+      "size": 52443
     }
   },
-  "pass": "Item 531 Pass 1: every drop-down holds its options in Firefox, Safari and older Chrome \u2014 45 template-filled lists made parse-safe; a static check and a known answer guard it",
+  "pass": "Item 527 separation fix: a customer book and its book file carry none of DashRite's records \u2014 clients, messages, documents, people, dates, entity, catalog, rulings; report views renamed for the customer",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 22:24:09 UTC"
+  "written": "2026-12-01 22:40:56 UTC"
 }
