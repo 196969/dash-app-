@@ -1,6 +1,6 @@
 // Item 527 Batch 3 · Pass 7 known answers: node ledger.js <index-url> <out.json>
 // 1 the firm book's revenue recognition reads from the book and ties to the ledger's income accounts ·
-// 3 a customer book carries no DashRite identity, sets up under its own name, and its book file downloads and reopens ·
+// 3 a customer book carries no DashRite identity and no internal Dash feature (Brain, Second Seat, RITE Edition, audit panels), sets up under its own name, and its book file downloads and reopens ·
 // 2 on a fresh customer company: an asset of $6,000 over 5 years, in service twelve months, gives a $1,200.00 schedule against $0.00 in 1590;
 //   one press posts it, and the reading then ties; the trial balance still balances.
 const {chromium}=require('playwright');const fs=require('fs');const [URL_,OUT]=process.argv.slice(2);const sleep=ms=>new Promise(r=>setTimeout(r,ms));const base=URL_.replace(/#.*$/,'');
@@ -28,6 +28,7 @@ const open=async(q,h)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.pus
 {const p=await open('?book=customer&co=8','qbxhome');
  const idn=await p.evaluate(()=>{const t=document.body.innerText;const m=t.match(/DashRite|Dash Rite|Edick|Fort Lauderdale/);return {hit:m?m[0]:'',img:[...document.querySelectorAll('img')].some(i=>i.offsetParent&&/DashRite/.test(i.alt||'')),ql:!!document.querySelector('.dr-ql')}});R.identity=idn;
  if(idn.hit||idn.img||idn.ql)bad.push('ledger: the customer book shows DashRite identity ('+(idn.hit||(idn.img?'DashRite logo':'Quick Links'))+')');
+ const inner=await p.evaluate(()=>{const m=document.body.innerText.match(/Dash Brain|Second Seat|RITE Edition|Declared reads|Drill-through|Ask Brain/);return m?m[0]:''});R.internal=inner;if(inner)bad.push('ledger: the customer book shows an internal Dash feature ('+inner+')');
  const f=async(sel,v)=>{const x=p.locator('main '+sel).first();await x.fill(v);await x.dispatchEvent('change');await sleep(200);};
  if(await p.locator('main .cust-name').count()!==1)bad.push('ledger: a fresh customer book offers no set-up');else{await f('.cust-name','Harbor Tile Co');await f('.cust-start','2026-12-01');await p.locator('main .cust-go').click();await sleep(800);
   const co=await p.evaluate(()=>(document.querySelector('main .cust-company')||{}).textContent||'');R.setup=co;if(!/Harbor Tile Co · from 2026-12-01/.test(co))bad.push('ledger: after set-up the book reads "'+co+'"');

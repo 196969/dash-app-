@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "8c52a862fabbbcc09a1fd9ca0814a456536c98a5a5f0a63a66b11d9a45e81f51",
-      "size": 9602536
+      "sha256": "f30814237fd3f25110c253bdd8bdbf82b4c864784e389e2baab4b9bf0d37f4ff",
+      "size": 9602932
     },
     "sweep/ledger.js": {
-      "sha256": "b112c37c265b884882219658d7890555199b6c52ecedb4cdbaee3fdee499debf",
-      "size": 8002
+      "sha256": "b78f9140756d2cc066899cd702fadda481832e93274e44a45c8f6e1653d17baf",
+      "size": 8358
     },
     "sweep/sweep.py": {
-      "sha256": "59ee865f9f1a5e51bae1f27608ec03a0cf1e2d340d841d55e3b5ca6fc8208294",
-      "size": 49553
+      "sha256": "d67c50cd7e928618e409d8cb29a0704c1d524e50968655ab03d93b7d4e192fdb",
+      "size": 49881
     }
   },
-  "pass": "Item 527 Pass 8: a customer book carries its own identity, never DashRite's; it sets up under its own name and its book file downloads and reopens",
+  "pass": "Item 527 Pass 8b: customer books show none of DashRite's internal Dash features \u2014 no Brain, Second Seat, RITE Edition label or audit panels (Chair, 1 Dec 2026)",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 21:18:04 UTC"
+  "written": "2026-12-01 21:35:23 UTC"
 }
