@@ -1,6 +1,7 @@
 // Item 527 Batch 3 · Pass 7 known answers: node ledger.js <index-url> <out.json>
 // 1 the firm book's revenue recognition reads from the book and ties to the ledger's income accounts ·
 // 3 a customer book carries no DashRite identity and no internal Dash feature (Brain, Second Seat, RITE Edition, audit panels), sets up under its own name, and its book file downloads and reopens ·
+// 4 the Books homes (Banking & reconciliation, Ledger & close, Reports & analysis, Tax; Money in, Money out) read the same in both books ·
 // 2 on a fresh customer company: an asset of $6,000 over 5 years, in service twelve months, gives a $1,200.00 schedule against $0.00 in 1590;
 //   one press posts it, and the reading then ties; the trial balance still balances.
 const {chromium}=require('playwright');const fs=require('fs');const [URL_,OUT]=process.argv.slice(2);const sleep=ms=>new Promise(r=>setTimeout(r,ms));const base=URL_.replace(/#.*$/,'');
@@ -40,6 +41,11 @@ const open=async(q,h)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.pus
  const fb=await p.evaluate(()=>{try{const j=JSON.parse(localStorage.getItem('dashrite.book.v8')||'null');return !!(j&&j.data&&j.data.bookCompany)}catch(e){return false}});if(fb)bad.push('ledger: the customer set-up reached the firm book');
  await p.close();
  const g=await open('','qbxhome');const fi=await g.evaluate(()=>({ql:!!document.querySelector('.dr-ql'),logo:!!document.querySelector('img[alt="DashRite Advisory LLC"]')}));if(!fi.ql||!fi.logo)bad.push('ledger: the firm book lost its own Quick Links or logo');await g.close();}
+// 4 Pass 9: the Books homes, the same in both books
+{const WANT={revrec:['Banking & reconciliation','Ledger & close','Reports & analysis','Tax'],invoices:['Money in','Money out']};const got={};
+ for(const [q,tag] of [['','firm'],['?book=customer&co=11','customer']]){for(const h of ['revrec','invoices']){const p=await open(q,h);const rd=()=>p.evaluate(()=>[...document.querySelectorAll('aside button.nav-dd[data-dd]')].map(b=>b.getAttribute('data-dd')));let L=await rd();if(L.indexOf(WANT[h][0])<0){const hd=h==='revrec'?'Books':'Money in & out';await p.evaluate(hd=>{const x=[...document.querySelectorAll('aside button.nav-dd:not([data-dd])')].find(b=>b.textContent.trim().indexOf(hd)===0&&b.getAttribute('aria-expanded')!=='true');if(x)x.click();},hd);await sleep(1200);L=await rd();}await p.close();
+  const w=WANT[h];const i=L.indexOf(w[0]);const seq=i<0?[]:L.slice(i,i+w.length);got[tag+' '+h]=seq.join(' | ');if(seq.join('|')!==w.join('|'))bad.push('ledger: the '+tag+' book shows the '+(h==='revrec'?'Books':'Money in & out')+' homes as "'+seq.join(', ')+'", wanted '+w.join(', '));}}
+ R.homes=got;}
 }catch(e){bad.push('ledger run failed: '+String(e.message||e).replace(/\s+/g,' ').replace(/"/g,"'").slice(0,200));}finally{if(b)await b.close();}
 if(errs.length)bad.push('ledger: page error '+errs[0]);R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
-console.log('ledger: '+(bad.length?'faults '+bad.join('; '):'revenue recognition ties to the ledger ('+(R.revrec&&R.revrec.t)+'); a $6,000 five-year asset reads a $1,200.00 difference, posts in one press and then ties; the firm book is untouched; a customer book shows no DashRite identity, sets up as '+(R.setup||'')+' and its book file reopens in a fresh company'));process.exit(bad.length?1:0);})();
+console.log('ledger: '+(bad.length?'faults '+bad.join('; '):'revenue recognition ties to the ledger ('+(R.revrec&&R.revrec.t)+'); a $6,000 five-year asset reads a $1,200.00 difference, posts in one press and then ties; the firm book is untouched; a customer book shows no DashRite identity, sets up as '+(R.setup||'')+' and its book file reopens in a fresh company; the Books homes read the same in both books'));process.exit(bad.length?1:0);})();
