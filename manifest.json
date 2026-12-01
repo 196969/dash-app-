@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "8c88cdab19510a2d18f20e1543707c6aee325b05afadd21cf109755e327f93d1",
-      "size": 9606883
+      "sha256": "d2083e9ed60d3bd1ce16a0f5b8087a6d4acaececc2113a9a512118162ae33a53",
+      "size": 9607445
     },
     "sweep/ledger.js": {
-      "sha256": "274d68698919d8cfba38098da77b97a694e50903fb94abdcf9b69e19a155acec",
-      "size": 10788
+      "sha256": "2c63f02f037b72e17708ee9f3638ec358dd2f3b0e36d0a55542884156b7f573c",
+      "size": 11349
     },
     "sweep/sweep.py": {
-      "sha256": "bd7daaa8f45d49cb5031d8c53fc1482bfcf7177900e291d7121e2e2143f35302",
-      "size": 52443
+      "sha256": "872256074cc3cd1998c6b79d552eb728a1cc3156999d0b946bdcce41c44c713f",
+      "size": 52779
     }
   },
-  "pass": "Item 527 separation fix: a customer book and its book file carry none of DashRite's records \u2014 clients, messages, documents, people, dates, entity, catalog, rulings; report views renamed for the customer",
+  "pass": "Item 531 Pass 2: report names a customer reads \u2014 no CEO numbering, BD reads sales, Founder reads Owner; the firm keeps its own names",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 22:40:56 UTC"
+  "written": "2026-12-01 22:46:53 UTC"
 }
