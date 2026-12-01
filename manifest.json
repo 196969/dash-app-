@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "773a7e08cf7d88636fe89c7fe22541a0434bb3fe8681119436131de75a86394b",
-      "size": 9553293
+      "sha256": "f9176408a9eafa877ac111f684a270e58827f8af7003e26527d859561bc9841b",
+      "size": 9556010
     },
     "sweep/decide.js": {
-      "sha256": "d3bc669a30d4a551fc3960418ed963afc8e16e1537cd69ede469bc828772ea81",
-      "size": 5923
+      "sha256": "4ff5c7ed47d0a78bf58e94e4a32b99a386ddf4e4caac266d2df13cb5c922d3b4",
+      "size": 6961
     },
     "sweep/sweep.py": {
-      "sha256": "2ae404324eac699a8128bfcd06222f8f0fdbca451e46fc578c3014932da218c1",
-      "size": 47064
+      "sha256": "e3fda1015ec6ceb95cb276c7ddfddd35fdf05754d7747d2eae74d0a2f0130459",
+      "size": 47307
     }
   },
-  "pass": "Item 530 Pass 3: every objective carries its result, purpose and action plan",
+  "pass": "Item 530 Pass 6: the Outcome lane lists the wins the book proves",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 20:26:51 UTC"
+  "written": "2026-12-01 20:29:39 UTC"
 }
