@@ -2,23 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "b2fe6bf90d1c16a025430a0c2f7f6e827ac0abfc93ecc188482e78a74fa69433",
-      "size": 9603084
+      "sha256": "6cfe2523362367ab8738559e8eba029271d61468340406ee8dd68fb7d952aa78",
+      "size": 9603714
     },
     "sweep/ledger.js": {
-      "sha256": "30355cb584f1f28191da7d028de8a133da34ca4ddf20e9cd5202650682c31230",
-      "size": 9653
-    },
-    "sweep/nav-screens.json": {
-      "sha256": "3863b4d743a020c5207a0b6840525fab489b7988d3a749506930080be11635e5",
-      "size": 7260
+      "sha256": "e07caa53b9bea00ba23ab4d676eeaa289dc05a436a08cb8bc1d00b35e9fe693e",
+      "size": 10477
     },
     "sweep/sweep.py": {
-      "sha256": "49522b1e4e4f6577cdf94bdf38917d05623b9c1750f9001bcc941cc2ab4adea9",
-      "size": 50513
+      "sha256": "593a92dd2181c9fe0cb8941d598140c750d0edc0f7deade539c36b6aa1162e47",
+      "size": 52140
     }
   },
-  "pass": "Item 527 Pass 9: the Books homes \u2014 Banking & reconciliation, Ledger & close, Reports & analysis, Tax, Money in and Money out \u2014 the same in both books; a saved book reopened by address keeps the address",
+  "pass": "Item 531 Pass 1: every drop-down holds its options in Firefox, Safari and older Chrome \u2014 45 template-filled lists made parse-safe; a static check and a known answer guard it",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 21:59:22 UTC"
+  "written": "2026-12-01 22:24:09 UTC"
 }
