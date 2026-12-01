@@ -1,16 +1,24 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "741c43ab3154ae726821820f298cee7947cd9379371b2633188e63e78d25eb08",
-      "size": 9543012
+    "founders-council-example.html": {
+      "sha256": "941b18d0a7940a44f94519818cee00f4a91a2641a5b14f1b702031353d6f73ce",
+      "size": 464462
     },
-    "sweep/books.js": {
-      "sha256": "df4e8a5c4ad3e245d0c0161dae0799363c2c8fe6d1652d15aa3375e98432ddd1",
-      "size": 17550
+    "founders-council.html": {
+      "sha256": "268ee46da2a7f1ca3d27d5e3a6e38cae383cb477dd3b5a95ef7a3f3624c74f06",
+      "size": 480864
+    },
+    "index.html": {
+      "sha256": "b7ef2e36fd0b9578e603d3832b3ff8a5bb4264e77484381ab108a1254a39b5ea",
+      "size": 9543437
+    },
+    "sweep/sweep.py": {
+      "sha256": "82f226a3d548bc06a84d24792b0e495842945e9fb29b79f4e234be23acfc2f7b",
+      "size": 45601
     }
   },
-  "pass": "Item 527 Batch 2 fix: the Books step picks options the way the sweep's browser can, and says what it saw when a control is missing",
+  "pass": "Item 530 Pass 1: Tony Robbins takes the Mindset seat as Chief Advisor to the Chair, directly after the Chair; 72 seats at 725",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 19:12:27 UTC"
+  "written": "2026-12-01 19:31:33 UTC"
 }
