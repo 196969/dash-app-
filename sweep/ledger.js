@@ -3,6 +3,7 @@
 // 3 a customer book, and its downloaded file, carry none of DashRite's records; it carries no DashRite identity and no internal Dash feature (Brain, Second Seat, RITE Edition, audit panels), sets up under its own name, and its book file downloads and reopens ·
 // 4 the Books homes (Banking & reconciliation, Ledger & close, Reports & analysis, Tax; Money in, Money out) read the same in both books ·
 // 5 the account drop-downs hold the whole chart in the browser running the sweep (Item 531) ·
+// 7 a fresh customer book reads none of the firm's finance plan, offers no firm header tool, and shows no firm wording on any Books screen (Item 531 Pass 3) ·
 // 8 an entry saved in the firm book is shown again when the book is reopened, and no load step throws (Item 527 repair) ·
 // 2 on a fresh customer company: an asset of $6,000 over 5 years, in service twelve months, gives a $1,200.00 schedule against $0.00 in 1590;
 //   one press posts it, and the reading then ties; the trial balance still balances.
@@ -55,6 +56,15 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
 // 6 Item 531 Pass 2: report names a customer reads; the firm keeps its own
 {for(const [q,tag] of [['?book=customer&co=12','customer'],['','firm']]){const p=await open(q,'reports');const t=await p.evaluate(()=>document.querySelector('main').innerText);await p.close();
  const m=t.match(/CEO \d+ ·|\bBD\b|Founder (pay|scorecard|time)/);if(tag==='customer'&&m)bad.push('ledger: the customer report library still reads "'+m[0]+'"');if(tag==='firm'&&!/CEO 4 · Pipeline & BD|Pipeline & BD/.test(t))bad.push('ledger: the firm report library lost its own names');}}
+// 7 Item 531 Pass 3: a fresh customer book shows none of the firm's wording, plan or personal examples on any Books screen
+{const p=await open('?book=customer&co=13','qbxhome');
+ const fin=await p.evaluate(()=>{const f=window.DashFin.read();return {q:f.q,costs:f.costs.length,rate:f.rate}});R.custFin=fin;
+ if(fin.q.some(x=>x)||fin.costs||fin.rate)bad.push('ledger: the customer book reads the firm finance plan (quarters '+fin.q.join('/')+', '+fin.costs+' cost lines, rate '+fin.rate+')');
+ const hdr=await p.evaluate(()=>[...document.querySelectorAll('main header button')].map(b=>b.textContent.trim()).filter(t=>/Talk to Dash|Dash Refresh|Present|New email|CEO pack/.test(t)));if(hdr.length)bad.push('ledger: the customer header offers a firm tool ('+hdr.join(', ')+')');
+ const ids=await p.evaluate(()=>window.DashBooks.nav().map(x=>Array.isArray(x)?x[0]:(x.id||x)));const re=/Everlast|DashRite|dashrite|Dash Rite|Edick|Timothy|Oleg|Gladshteyn|Fort Lauderdale|Broward|Florida|\bFL\b|Clearwater|Built RITE|Chair\b|Founder|Highlander/;const hits=[];
+ for(const id of ids){await p.evaluate(id=>{location.hash=id},id);await sleep(900);const m=await p.evaluate(src=>{const t=document.querySelector('main .m-scroll').innerText;const x=t.match(new RegExp(src));return x?x[0]:''},re.source);if(m)hits.push(id+' ('+m+')');}
+ R.custTerms=ids.length+' screens, '+hits.length+' with firm wording';if(hits.length)bad.push('ledger: customer screens carry firm wording: '+hits.slice(0,5).join(', '));if(ids.length<30)bad.push('ledger: the customer book lists only '+ids.length+' Books screens');
+ await p.close();}
 // 8 Item 527 repair: an entry saved in the firm book is shown again when the book is reopened, and no load step throws on any page of this run
 {const p=await open('','decisions');const set=async(sel,v)=>{const l=p.locator('main '+sel).first();await l.fill(v);await l.dispatchEvent('change');await sleep(150);};
  await set('input[aria-label="One sentence"]','Reload probe decision');await set('input[aria-label="The reasoning you want to be held to"]','Probe');await set('input.dec-first','Probe action');await set('input.dec-first-date','2026-12-02');await p.locator('main button',{hasText:'Record it'}).first().click();await sleep(4000);
