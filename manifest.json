@@ -2,19 +2,23 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "f30814237fd3f25110c253bdd8bdbf82b4c864784e389e2baab4b9bf0d37f4ff",
-      "size": 9602932
+      "sha256": "b2fe6bf90d1c16a025430a0c2f7f6e827ac0abfc93ecc188482e78a74fa69433",
+      "size": 9603084
     },
     "sweep/ledger.js": {
-      "sha256": "b78f9140756d2cc066899cd702fadda481832e93274e44a45c8f6e1653d17baf",
-      "size": 8358
+      "sha256": "30355cb584f1f28191da7d028de8a133da34ca4ddf20e9cd5202650682c31230",
+      "size": 9653
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "3863b4d743a020c5207a0b6840525fab489b7988d3a749506930080be11635e5",
+      "size": 7260
     },
     "sweep/sweep.py": {
-      "sha256": "d67c50cd7e928618e409d8cb29a0704c1d524e50968655ab03d93b7d4e192fdb",
-      "size": 49881
+      "sha256": "49522b1e4e4f6577cdf94bdf38917d05623b9c1750f9001bcc941cc2ab4adea9",
+      "size": 50513
     }
   },
-  "pass": "Item 527 Pass 8b: customer books show none of DashRite's internal Dash features \u2014 no Brain, Second Seat, RITE Edition label or audit panels (Chair, 1 Dec 2026)",
+  "pass": "Item 527 Pass 9: the Books homes \u2014 Banking & reconciliation, Ledger & close, Reports & analysis, Tax, Money in and Money out \u2014 the same in both books; a saved book reopened by address keeps the address",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 21:35:23 UTC"
+  "written": "2026-12-01 21:59:22 UTC"
 }
