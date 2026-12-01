@@ -2,7 +2,7 @@
    replaces the cached copy when online; cached shell served only when offline.
    Same-origin GET requests only. Registered from index.html; unsupported
    browsers and file:// skip registration silently. */
-const CACHE = 'dash-shell-v228';
+const CACHE = 'dash-shell-v229';
 const SHELL = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', (e) => {
@@ -27,6 +27,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (req.cache === 'no-store' || req.cache === 'no-cache' || req.cache === 'reload') return;   /* Item 523 · a read that asks for fresh bytes goes to the network: the build stamp's manifest, Dash Performance's register and its proof reads */
   const isShell = req.mode === 'navigate' || url.href.split('#')[0].split('?')[0] === SHELL || url.pathname === new URL(self.registration.scope).pathname;
   if (isShell) {
     /* Item 495 · the phone's own copy first, refreshed in the background; a newer build is announced to the page */
