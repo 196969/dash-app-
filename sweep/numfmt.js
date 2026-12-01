@@ -1,0 +1,11 @@
+// Item 525 Pass 3 · number formats remembered must print exactly what the browser's own formatter prints.
+// Known answer: 720 value, locale and option cases read the same on a blank page and inside Dash; one difference fails.
+// Usage: node numfmt.js <index-url> <out.json>
+const {chromium}=require('playwright');const fs=require('fs');
+const probe=()=>{const vals=[0,-0,1,-1,0.5,1234.5,-1234.567,1e21,NaN,Infinity,-Infinity,12000,66000.004,0.005,999999.995];const opts=[undefined,{minimumFractionDigits:2,maximumFractionDigits:2},{minimumFractionDigits:2},{maximumFractionDigits:0},{maximumFractionDigits:2},{minimumFractionDigits:0,maximumFractionDigits:2},{style:'currency',currency:'USD'},{style:'percent'}];const locs=[undefined,'en-US',['en-US']];const out=[];
+for(const v of vals)for(const l of locs)for(const o of opts){out.push(v.toLocaleString(l,o));out.push(new Number(v).toLocaleString(l,o));}return out;};
+(async()=>{const url=process.argv[2],outf=process.argv[3];let bad=[];const b=await chromium.launch();try{const c=await b.newContext({serviceWorkers:'block'});await c.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");await c.route(/api\.github\.com|dash-api-steel/,r=>r.abort());
+const p1=await c.newPage();await p1.goto('about:blank');const a=await p1.evaluate(probe);
+const p2=await c.newPage();const errs=[];p2.on('pageerror',e=>errs.push(String(e.message||e).slice(0,120)));await p2.goto(url+'#dash',{timeout:120000});await p2.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});const d=await p2.evaluate(probe);
+const diffs=a.map((x,i)=>[x,d[i]]).filter(([x,y])=>x!==y);if(diffs.length)bad.push('number formats differ from the browser in '+diffs.length+' of '+a.length+' cases, first: '+diffs[0][1]+' for '+diffs[0][0]);errs.forEach(e=>bad.push('page error: '+e));
+fs.writeFileSync(outf,JSON.stringify({bad,cases:a.length}));console.log(bad.length?'NUMFMT FAILED\nnumfmt: '+bad.join('; '):'NUMFMT PASSED · '+a.length+' cases print exactly as the browser’s own formatter');process.exit(bad.length?1:0);}finally{await b.close();}})().catch(e=>{console.log('NUMFMT FAILED\nnumfmt: '+String(e.message||e).slice(0,200));process.exit(1);});
