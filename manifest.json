@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "f9176408a9eafa877ac111f684a270e58827f8af7003e26527d859561bc9841b",
-      "size": 9556010
+      "sha256": "15f0134bdd5d0e7d5f558480107538ccbc9af8f2d581ff35632ff68c91905a17",
+      "size": 9573829
     },
     "sweep/decide.js": {
-      "sha256": "4ff5c7ed47d0a78bf58e94e4a32b99a386ddf4e4caac266d2df13cb5c922d3b4",
-      "size": 6961
+      "sha256": "a2b3194d4d481b9c59fdb47cdc3403b600a97046b43510f724e1b6ea727ff7fc",
+      "size": 9978
     },
     "sweep/sweep.py": {
-      "sha256": "e3fda1015ec6ceb95cb276c7ddfddd35fdf05754d7747d2eae74d0a2f0130459",
-      "size": 47307
+      "sha256": "53d4832bb2c8dc5486f18ca138a8acf951af138a84743e85bba002449d62e3ba",
+      "size": 47569
     }
   },
-  "pass": "Item 530 Pass 6: the Outcome lane lists the wins the book proves",
+  "pass": "Item 530 Pass 5: the Success Model library \u2014 the CRM and the eleven standalones, each graded from the book",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 20:29:39 UTC"
+  "written": "2026-12-01 20:38:35 UTC"
 }
