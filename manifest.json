@@ -2,19 +2,15 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "e594ecab85e918b46b265999a95631f88a5c03a10c8bf36fb05c9508ede3ae38",
-      "size": 9485958
-    },
-    "sweep/rendermem.js": {
-      "sha256": "45af4c1b8ba508c10ef25e68da915c3c81ecfe552d5b0e8f103c4e4a72e297a0",
-      "size": 2203
+      "sha256": "ea6377bfc42f487f978385147d7796830eaf180df0158f58b7cf222ce173d5c4",
+      "size": 9486147
     },
     "sweep/sweep.py": {
-      "sha256": "98de2ddcf1bc739c145c847b1bdcfaf5810420a849197464cb9c53b0429e9717",
-      "size": 38912
+      "sha256": "8d8423e4371a377f97424fc1ca3b7937cbac85a2c6ba575f448799df7d456756",
+      "size": 40279
     }
   },
-  "pass": "Item 525 Pass 1: Founders readings remembered within one render; the two fixed tables read once per page; render-memory step and plant 27",
+  "pass": "Item 525 Pass 2: the raw markup of every screen is hidden from the first frame; asset ids swapped in one pass; first-load step and plant 28",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 04:16:24 UTC"
+  "written": "2026-12-01 12:53:15 UTC"
 }
