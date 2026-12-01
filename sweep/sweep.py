@@ -316,6 +316,12 @@ def books(root, base, out):
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'books: no output'])[-1][:900])
     return [(r.stdout.strip().splitlines() or ['books: no output'])[-1][:1200]] if r.returncode else []
 
+def decide(root, base, out):
+    """Item 530 Pass 4: no decision without a first action, by known answer."""
+    r = subprocess.run(['node', os.path.join(HERE, 'decide.js'), base + 'index.html', out + '/decide.json'], capture_output=True, text=True)
+    print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'decide: no output'])[-1][:600])
+    return [(r.stdout.strip().splitlines() or ['decide: no output'])[-1][:600]] if r.returncode else []
+
 def bella(root, base, out):
     """Item 500: Bella finds screens by title and by two words, and answers money questions with known results."""
     r = subprocess.run(['node', os.path.join(HERE, 'bella.js'), base + 'index.html', out + '/bella.json'], capture_output=True, text=True)
@@ -328,7 +334,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)')
         bad = opens(glob.glob(out + '/st/*')); faults += ['download will not open: %s %s' % b for b in bad]
@@ -339,7 +345,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -351,7 +357,8 @@ def books_plants():
          ('match', "Math.abs((Number(p.signed) || 0) - l.amount) <= 0.01", "Math.abs((Number(p.signed) || 0) - l.amount) <= -1", 'books: after Add to the book, 3 lines remain unmatched'),
          ('batch', "if (Math.abs(d - c) >= 0.005) e.bad.push(", "if (false) e.bad.push(", 'wanted 1 posted, 1 skipped'),
          ('fx', "const jeUsd = Math.round(jeAmt * jeRate * 100) / 100;", "const jeUsd = jeAmt;", 'books: the EUR entry posts $100.00'),
-         ('cons', "const st0 = c.n === _coN ? s : c.data;", "const st0 = c.n === _coN ? s : null;", 'books: a company is left out of the consolidation')]
+         ('cons', "const st0 = c.n === _coN ? s : c.data;", "const st0 = c.n === _coN ? s : null;", 'books: a company is left out of the consolidation'),
+         ('first', "if (!String(x.firstAction || '').trim()) { this.flash('Name the first action. No decision is recorded without one.'); return; }", "", 'decide: a decision with no first action was recorded')]
     got = {}
     for name, old, new, want in P:
         tmp = tempfile.mkdtemp(prefix='books-plant-'); copy = os.path.join(tmp, 'repo')
@@ -359,7 +366,7 @@ def books_plants():
         ix = os.path.join(copy, 'index.html'); pre, src, post = decode(open(ix, encoding='utf-8').read()); assert src.count(old) == 1, name
         open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(old, new), post))
         srv, base = serve(copy)
-        try: f = books(copy, base, tmp)
+        try: f = (decide if name == 'first' else books)(copy, base, tmp)
         finally: srv.shutdown()
         got[name] = any(want in x for x in f); print('books plant %s caught: %s' % (name, got[name])); shutil.rmtree(tmp, ignore_errors=True)
     return got
@@ -426,9 +433,9 @@ def control():
     caught_rmem = any('rendermem: Rule 21 test: Violated' in x for x in g)
     caught_nf = any('numfmt: number formats differ from the browser' in x for x in g)
     caught_fl = any('firstload: the raw markup of every screen is no longer hidden' in x for x in g)
-    bp = books_plants(); caught_store = bp['store']; caught_parity = bp['parity']; caught_match = bp['match']; caught_batch = bp['batch']; caught_fx = bp['fx']; caught_cons = bp['cons']
-    ok = caught_chief and caught_store and caught_parity and caught_match and caught_batch and caught_fx and caught_cons and caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft and caught_map and caught_w and caught_left and caught_year and caught_ring and caught_claim and caught_cov and caught_leak and caught_sw and caught_rmem and caught_fl and caught_nf
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft, '- grey node turned green caught:', caught_map, '- perf: claimed cell not found caught:', caught_claim, '- perf: typed coverage caught:', caught_cov, '- perf: use log sent away caught:', caught_leak, '- perf: stale service-worker read caught:', caught_sw, '- seat weight off the 725 caught:', caught_w, '- leftover Edick seat caught:', caught_left, '- typed year caught:', caught_year, '- council ring colour off the ballot caught:', caught_ring, '- render reading its memory before writing it caught:', caught_rmem, '- raw screen markup laid out on first open caught:', caught_fl, '- remembered number format printing a different number caught:', caught_nf, '- customer book on the firm key caught:', caught_store, '- one-sided Books screens caught:', caught_parity, '- statement lines never matching caught:', caught_match, '- unbalanced batch entry posted caught:', caught_batch, '- currency rate dropped caught:', caught_fx, '- company left out of consolidation caught:', caught_cons, '- Chief Advisor seat out of order caught:', caught_chief)
+    bp = books_plants(); caught_store = bp['store']; caught_parity = bp['parity']; caught_match = bp['match']; caught_batch = bp['batch']; caught_fx = bp['fx']; caught_cons = bp['cons']; caught_first = bp['first']
+    ok = caught_first and caught_chief and caught_store and caught_parity and caught_match and caught_batch and caught_fx and caught_cons and caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft and caught_map and caught_w and caught_left and caught_year and caught_ring and caught_claim and caught_cov and caught_leak and caught_sw and caught_rmem and caught_fl and caught_nf
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft, '- grey node turned green caught:', caught_map, '- perf: claimed cell not found caught:', caught_claim, '- perf: typed coverage caught:', caught_cov, '- perf: use log sent away caught:', caught_leak, '- perf: stale service-worker read caught:', caught_sw, '- seat weight off the 725 caught:', caught_w, '- leftover Edick seat caught:', caught_left, '- typed year caught:', caught_year, '- council ring colour off the ballot caught:', caught_ring, '- render reading its memory before writing it caught:', caught_rmem, '- raw screen markup laid out on first open caught:', caught_fl, '- remembered number format printing a different number caught:', caught_nf, '- customer book on the firm key caught:', caught_store, '- one-sided Books screens caught:', caught_parity, '- statement lines never matching caught:', caught_match, '- unbalanced batch entry posted caught:', caught_batch, '- currency rate dropped caught:', caught_fx, '- company left out of consolidation caught:', caught_cons, '- Chief Advisor seat out of order caught:', caught_chief, '- decision without a first action caught:', caught_first)
     return ok
 
 if __name__ == '__main__':
