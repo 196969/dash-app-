@@ -5,16 +5,12 @@
       "sha256": "86f07bc5d58fd6e83869a286761e5bda329b87be0f163d804bb2be59ff88a0a1",
       "size": 9582979
     },
-    "sweep/decide.js": {
-      "sha256": "0326ff33249faea04a4836e1c230005155e7fb5237f5b280bcbd4af539ae3db1",
-      "size": 12905
-    },
-    "sweep/sweep.py": {
-      "sha256": "a2ffe702a259a0224b0331d7d1c0768552aaa7192b7469bc835ba619d985c684",
-      "size": 47788
+    "sweep/living.js": {
+      "sha256": "d8c5721dcd1d4cdf34e7dd7687156bfaeb7c11025524324dac4de3fe38c382bd",
+      "size": 7613
     }
   },
-  "pass": "Item 530 Pass 7: the seven forces, each with its home in Dash, and the loyalty reading the Client interest first seat reads",
+  "pass": "Item 530 sweep fix: the living ring check expects the Chief Advisor to the Chair after the governing seats, then Plan, then verify the work",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 20:43:42 UTC"
+  "written": "2026-12-01 20:54:19 UTC"
 }

@@ -1,5 +1,5 @@
 // Item 522 · The Living Brain known answers: node living.js <index-url> <out.json>
-// 1 the Founders 72 ring holds 72 seats, the Chair first, the four governing seats next, then Plan, then verify the work's seat, on the home screen and the Brain screen ·
+// 1 the Founders 72 ring holds 72 seats, the Chair first, the four governing seats next, then the Chief Advisor to the Chair and Plan, then verify the work's seat (Item 530), on the home screen and the Brain screen ·
 // 2 every seat's colour is the stance the app's own ballot gives it (agree, neutral, dissent, or grey for no reading) · 3 ambient motion is never a data pulse ·
 // 4 the home card draws the same 20 nodes with the same colours as the Brain map, and its button opens the map · 5 reduce-motion leaves nothing running ·
 // 6 no sideways scroll at 390 px on the home screen.
@@ -18,7 +18,7 @@ const H=await read('main .bmap-home');if(!H)throw new Error('no living map on th
 const ballot=await p.evaluate(()=>window.DashBallot&&window.DashBallot.run());
 const check=(where,X)=>{if(X.seats.length!==72)bad.push('living: '+where+' ring holds '+X.seats.length+' seats, wanted 72');
   const ks=X.seats.map(s=>s.k);if(ks[0]!=='chair')bad.push('living: '+where+' ring does not open with the Chair');
-  if(ks.slice(1,5).sort().join()!=='A1,A2,L1,L2')bad.push('living: '+where+' ring does not place the four governing seats next');if(ks[5]!=='cherny')bad.push('living: '+where+' ring places '+ks[5]+' sixth, wanted cherny');
+  if(ks.slice(1,5).sort().join()!=='A1,A2,L1,L2')bad.push('living: '+where+' ring does not place the four governing seats next');if(ks[5]!=='mindset'||ks[6]!=='cherny')bad.push('living: '+where+' ring places '+ks[5]+' then '+ks[6]+' after the governing seats, wanted mindset (Chief Advisor to the Chair, Item 530) then cherny');
   if(X.ai!==1)bad.push('living: '+where+' marks '+X.ai+' AI seats, wanted cherny alone');
   X.seats.forEach(s=>{if(COL[s.st]!==s.f){bad.push('living: '+where+' seat '+s.k+' reads '+s.st+' but is coloured '+s.f);}});
   if(ballot&&ballot.ran){const by={};ballot.votes.forEach(v=>{by[v.key]=/no reading yet|no read$/.test(String(v.reason||''))?'no reading':v.stance;});X.seats.forEach(s=>{if(by[s.k]!==s.st)bad.push('living: '+where+' seat '+s.k+' shows '+s.st+', the app ballot gives '+by[s.k]);});}
@@ -46,4 +46,4 @@ await m.goto(base+'#dash',{timeout:120000});await m.waitForSelector('aside butto
 const sw=await m.evaluate(()=>document.documentElement.scrollWidth);R.phone=sw;if(sw>390)bad.push('living: sideways scroll at 390 px on the home screen ('+sw+')');await ph.close();
 if(errs.length)bad.push('living: page error '+errs[0].slice(0,100));
 }catch(e){bad.push('living run failed: '+String(e.message||e).replace(/\s+/g,' ').slice(0,160));}finally{if(b)await b.close();}
-R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log('living: '+(bad.length?'faults '+bad.join('; '):'72 seats on both screens, the Chair, the four governing seats, then Plan, then verify the work; every seat coloured as the app ballot reads it; ambient motion never counted as a pulse; the home card draws the Brain map\'s 20 nodes and opens it; reduce-motion still on both screens; no sideways scroll at 390 px'));process.exit(bad.length?1:0);})();
+R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log('living: '+(bad.length?'faults '+bad.join('; '):'72 seats on both screens, the Chair, the four governing seats, then the Chief Advisor to the Chair and Plan, then verify the work; every seat coloured as the app ballot reads it; ambient motion never counted as a pulse; the home card draws the Brain map\'s 20 nodes and opens it; reduce-motion still on both screens; no sideways scroll at 390 px'));process.exit(bad.length?1:0);})();
