@@ -1,0 +1,1480 @@
+{
+"item": "Item 523",
+"source": "Item 476 capability matrix, measured on the live standalone pages on 27 November 2026",
+"asOf": "2026-11-27",
+"rule": "Coverage = (built cells whose code is found live + half of partial cells whose code is found live) / all cells. A cell marked built or partial whose code is not found reads red.",
+"standalones": [
+{
+"id": "command",
+"name": "Dash Command",
+"page": "app-command.html"
+},
+{
+"id": "books",
+"name": "Dash Books",
+"page": "app-books.html"
+},
+{
+"id": "growth",
+"name": "Dash Growth",
+"page": "app-growth.html"
+},
+{
+"id": "projects",
+"name": "Dash Operations",
+"page": "app-projects.html"
+},
+{
+"id": "people",
+"name": "Dash People",
+"page": "app-people.html"
+},
+{
+"id": "learn",
+"name": "Dash Learn",
+"page": "app-learn.html"
+},
+{
+"id": "portal",
+"name": "Dash Client Portal",
+"page": "app-portal.html"
+},
+{
+"id": "legal",
+"name": "Dash Legal",
+"page": "app-legal.html"
+},
+{
+"id": "acquisitions",
+"name": "Dash Deals",
+"page": "app-acquisitions.html"
+},
+{
+"id": "connectors",
+"name": "Dash Systems",
+"page": "app-connectors.html"
+}
+],
+"cells": [
+{
+"s": "command",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "command",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "command",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "command",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "command",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "command",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "command",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "command",
+"cap": "Cross-company rollup and KPI view",
+"core": true,
+"status": "built",
+"how": "Company rollup reads all ten standalones in one view",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Company rollup'"
+}
+},
+{
+"s": "command",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-command.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "command",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "command",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "command",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "command",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "command",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "books",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "books",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "books",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "books",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "books",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "books",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "books",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "books",
+"cap": "Cash forecast and receivables aging",
+"core": true,
+"status": "built",
+"how": "Cash coming in (by due month) and Receivables aging added to invoices and budget",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Receivables aging'"
+}
+},
+{
+"s": "books",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-books.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "books",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "books",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "books",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "books",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "books",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "growth",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "growth",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "growth",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "growth",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "growth",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "growth",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "growth",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "growth",
+"cap": "Deal pipeline with weighted forecast",
+"core": true,
+"status": "built",
+"how": "Deal pipeline register and Weighted forecast view",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Weighted forecast'"
+}
+},
+{
+"s": "growth",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-growth.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "growth",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "growth",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "growth",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "growth",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "growth",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "projects",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "projects",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "projects",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "projects",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "projects",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "projects",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "projects",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "projects",
+"cap": "Task board with owners and status",
+"core": true,
+"status": "built",
+"how": "Projects and tasks register and Work by owner view",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Projects and tasks'"
+}
+},
+{
+"s": "projects",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-projects.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "projects",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "projects",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "projects",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "projects",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "projects",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "people",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "people",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "people",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "people",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "people",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "people",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "people",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "people",
+"cap": "Employee records, time off and reviews",
+"core": true,
+"status": "built",
+"how": "Headcount and time off view added",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Headcount and time off'"
+}
+},
+{
+"s": "people",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-people.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "people",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "people",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "people",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "people",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "people",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "learn",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "learn",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "learn",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "learn",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "learn",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "learn",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "learn",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "learn",
+"cap": "Courses, assessments and gamification",
+"core": true,
+"status": "built",
+"how": "Learner leaderboard with points added",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Learner leaderboard'"
+}
+},
+{
+"s": "learn",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-learn.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "learn",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "learn",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "learn",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "learn",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "learn",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "portal",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "portal",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "portal",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "portal",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "portal",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "portal",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "portal",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "portal",
+"cap": "Requests with service level and satisfaction",
+"core": true,
+"status": "built",
+"how": "Service level view: open requests by priority and age, satisfaction trend",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Service level'"
+}
+},
+{
+"s": "portal",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-portal.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "portal",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "portal",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "portal",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "portal",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "portal",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "legal",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "legal",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "legal",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "legal",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "legal",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "legal",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "legal",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "legal",
+"cap": "Contract renewals and notice dates",
+"core": true,
+"status": "built",
+"how": "Contracts and renewals register with give-notice-by date, Renewals ahead view",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Renewals ahead'"
+}
+},
+{
+"s": "legal",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-legal.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "legal",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "legal",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "legal",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "legal",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "legal",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "acquisitions",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "acquisitions",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "acquisitions",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "acquisitions",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "acquisitions",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "acquisitions",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "acquisitions",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "acquisitions",
+"cap": "Valuation and buyer Q&A",
+"core": true,
+"status": "built",
+"how": "Valuation range and Buyer Q&A registers, Integration progress view",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Buyer Q&A'"
+}
+},
+{
+"s": "acquisitions",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-acquisitions.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "acquisitions",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "acquisitions",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "acquisitions",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "acquisitions",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "acquisitions",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+},
+{
+"s": "connectors",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
+}
+},
+{
+"s": "connectors",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "connectors",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "connectors",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "connectors",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "connectors",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "connectors",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "connectors",
+"cap": "Software spend and seat use",
+"core": true,
+"status": "built",
+"how": "Software subscriptions register and Spend and seats view",
+"probe": {
+"file": "standalone-extras.js",
+"needle": "'Spend and seats'"
+}
+},
+{
+"s": "connectors",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-connectors.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "connectors",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "connectors",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "connectors",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "connectors",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "connectors",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "built",
+"how": "Retail card on every page: catalog price, setup, users, bundles, free evaluation",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "' retail service'"
+}
+}
+]
+}
