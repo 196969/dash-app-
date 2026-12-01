@@ -1,6 +1,6 @@
 // Item 523 · Dash Performance known answers: node perf.js <index-url> <expected.json> <out.json>
 // expected.json is written by sweep.py from capability-register.json and the shipped files: the coverage and the colours worked out outside the app.
-// 1 the Performance Brain draws 140 cells and its coverage equals the one worked out outside the app; no cell reads "claimed, not found" ·
+// 1 the Performance Brain draws one cell per register row (154 since Item 529) and its coverage equals the one worked out outside the app; no cell reads "claimed, not found" ·
 // 2 GitHub fixture A gives pass rate 75%, change failure rate 25%, 0.9 deploys a week, 25 min commit to live, 48 h to restore, and green cells;
 //   fixture B (a planted failed run on the newest commit) gives 60%, 40%, "still open", an off-target Quality lane and blue cells; GitHub unreachable gives Not run ·
 // 3 Speed: a real reading on a normal load; the same page held back 4 s reads at least 3.5 s slower and off target; a browser that reports no vitals reads Blind ·
@@ -29,7 +29,7 @@ try{b=await chromium.launch();
 const c1=await ctxOf();const p=await c1.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const reqs=[];p.on('request',q=>reqs.push({u:q.url(),m:q.method(),d:q.postData()||''}));
 await open(p,'dash');await sleep(2500);await open(p,'brnsense');await sleep(2500);await open(p,'brnattend');await sleep(3000);
 const A=await readP(p);R.A={cov:A.cov,colours:tally(A),lanes:A.lanes.map(l=>[l.key,l.state,l.main])};
-const n=await p.locator('main .pf-card:not(.pf-home) .pf-n').count();if(n!==140)bad.push('perf: the Performance Brain draws '+n+' cells, wanted 140');
+const n=await p.locator('main .pf-card:not(.pf-home) .pf-n').count();const NC=E.cells||140;if(n!==NC)bad.push('perf: the Performance Brain draws '+n+' cells, wanted '+NC);
 const kc=await p.locator('main .pf-card:not(.pf-home) .pf-kpi-cov .pf-kval').innerText().catch(()=>'');if(kc!==Math.round(A.cov)+'%')bad.push('perf: the coverage figure in the top strip reads '+kc+', the board '+Math.round(A.cov)+'%');
 if(A.cov!==E.cov)bad.push('perf: coverage reads '+A.cov+'%, worked out outside the app as '+E.cov+'%');
 const red=A.cells.filter(c=>c.col==='red');if(red.length)bad.push('perf: claimed but not found: '+red.map(c=>c.s+' · '+c.cap).join(', '));
@@ -84,5 +84,5 @@ const ctl=await p9.evaluate(()=>!!(navigator.serviceWorker&&navigator.serviceWor
 const v2=await p9.evaluate(()=>fetch('perf-sw-probe.json',{cache:'no-store'}).then(r=>r.json()).then(j=>j.v).catch(()=>null));R.sw={ctl,v1,v2};if(!ctl)bad.push('perf: the service worker did not take control, so the fresh-read check could not run');else if(v2!==2)bad.push('perf: the service worker served a stale copy to a fresh read (got v'+v2+', wanted v2)');await c9.close();}finally{try{fs.unlinkSync(pf)}catch(e){}}}
 }catch(e){bad.push('perf run failed: '+String(e.message||e).replace(/\s+/g,' ').slice(0,180));}finally{if(b)await b.close();}
 R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
-console.log('perf: '+(bad.length?'faults '+bad.join('; '):'140 cells at '+E.cov+'% coverage, as worked out outside the app; GitHub fixtures give 75%, 25%, 0.9 a week, 25 min, 48 h, then 60%, 40% and blue cells for a planted failed run, and Not run when unreachable; speed reads '+R.lcp+' ms, '+R.slow+' ms held back, Blind with no vitals; use counted and never sent; outcome Empty, then moved by a planted $1,234; the home card agrees and opens the board; Excel downloads; reduce-motion still; no sideways scroll at 390 px; a fresh read is never served from the service worker cache'));
+console.log('perf: '+(bad.length?'faults '+bad.join('; '):(E.cells||140)+' cells at '+E.cov+'% coverage, as worked out outside the app; GitHub fixtures give 75%, 25%, 0.9 a week, 25 min, 48 h, then 60%, 40% and blue cells for a planted failed run, and Not run when unreachable; speed reads '+R.lcp+' ms, '+R.slow+' ms held back, Blind with no vitals; use counted and never sent; outcome Empty, then moved by a planted $1,234; the home card agrees and opens the board; Excel downloads; reduce-motion still; no sideways scroll at 390 px; a fresh read is never served from the service worker cache'));
 process.exit(bad.length?1:0);})();

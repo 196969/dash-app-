@@ -53,6 +53,11 @@
 "id": "connectors",
 "name": "Dash Systems",
 "page": "app-connectors.html"
+},
+{
+"id": "mentorship",
+"name": "Dash Mentorship",
+"page": "app-mentorship.html"
 }
 ],
 "cells": [
@@ -1475,6 +1480,149 @@
 "file": "standalone-kit.js",
 "needle": "' retail service'"
 }
+},
+{
+"s": "mentorship",
+"cap": "Interactive dashboard and charts",
+"core": false,
+"status": "built",
+"how": "Dashboard on every page: health ring, status tiles, clickable donuts that filter tables, six-month trend bars",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'On-time health: '"
 }
-]
+},
+{
+"s": "mentorship",
+"cap": "Targets with on-track and behind status",
+"core": false,
+"status": "built",
+"how": "Monthly target per tool with progress ring: green met, blue on track against the month’s pace, red behind",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Monthly target for '"
+}
+},
+{
+"s": "mentorship",
+"cap": "Excel workbook export",
+"core": false,
+"status": "built",
+"how": "Real .xlsx workbook: summary sheet plus one sheet per tool; each tool exports its own sheet",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Export Excel workbook'"
+}
+},
+{
+"s": "mentorship",
+"cap": "CSV import and export",
+"core": false,
+"status": "built",
+"how": "Kept from Item 467",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Import CSV'"
+}
+},
+{
+"s": "mentorship",
+"cap": "Print report",
+"core": false,
+"status": "built",
+"how": "Print report button with a print layout",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "'Print report'"
+}
+},
+{
+"s": "mentorship",
+"cap": "Alerts: what needs you",
+"core": false,
+"status": "built",
+"how": "Kept: dated items due in 14 days or past; flags",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function needs()"
+}
+},
+{
+"s": "mentorship",
+"cap": "Sample data and setup wizard",
+"core": false,
+"status": "built",
+"how": "Every tool now carries sample records; setup wizard kept",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "function wiz()"
+}
+},
+{
+"s": "mentorship",
+"cap": "Pairings, sessions, goals and a 90-day path",
+"core": true,
+"status": "built",
+"how": "Program overview, pairings, sessions and goals, and the growth path on the Mentorship page",
+"probe": {
+"file": "app-mentorship.html",
+"needle": "Pairings"
+}
+},
+{
+"s": "mentorship",
+"cap": "Works on a phone",
+"core": false,
+"status": "partial",
+"how": "Pages fit a phone screen; no installable app yet",
+"probe": {
+"file": "app-mentorship.html",
+"needle": "name=\"viewport\""
+}
+},
+{
+"s": "mentorship",
+"cap": "AI assistant",
+"core": false,
+"status": "partial",
+"how": "Insights worked out by rules from the records; a true AI assistant needs a server and an AI service",
+"probe": {
+"file": "standalone-kit.js",
+"needle": "ins.push("
+}
+},
+{
+"s": "mentorship",
+"cap": "Accounts and cloud sync",
+"core": false,
+"status": "server",
+"how": "Records stay in one browser; storage now runs through one adapter so a cloud store can plug in"
+},
+{
+"s": "mentorship",
+"cap": "Multi-user and permissions",
+"core": false,
+"status": "server",
+"how": "Needs accounts first"
+},
+{
+"s": "mentorship",
+"cap": "Integrations: bank, email, payments",
+"core": false,
+"status": "server",
+"how": "Needs a server and each provider’s agreement"
+},
+{
+"s": "mentorship",
+"cap": "Price and a way to buy",
+"core": false,
+"status": "partial",
+"how": "Priced in the catalog (Item 509); the page shows no buy step yet, measured 1 Dec 2026",
+"probe": {
+"file": "app-mentorship.html",
+"needle": "Dash Mentorship"
+}
+}
+],
+"note": "Item 529 (1 Dec 2026): Dash Mentorship added as the eleventh standalone; its price row is partial, as its page shows no buy step."
 }

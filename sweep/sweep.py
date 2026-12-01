@@ -270,7 +270,7 @@ def perf(root, base, out):
         elif c['status'] == 'partial': col['amber'] += 1; part += 1
         else: col['green'] += 1; found += 1
     cov = int((found + part / 2) / len(reg['cells']) * 1000 + 0.5) / 10
-    exp = os.path.join(out, 'perf-expected.json'); json.dump({'cov': cov, 'colours': col}, open(exp, 'w'))
+    exp = os.path.join(out, 'perf-expected.json'); json.dump({'cov': cov, 'colours': col, 'cells': len(reg['cells'])}, open(exp, 'w'))
     r = subprocess.run(['node', os.path.join(HERE, 'perf.js'), base + 'index.html', exp, out + '/perf.json', root], capture_output=True, text=True)
     line = (r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'perf: no output'])[-1]; print(line[:700])
     faults = [line[:900]] if r.returncode else []

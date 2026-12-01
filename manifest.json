@@ -1,12 +1,24 @@
 {
   "branch": "branch",
   "files": {
+    "capability-register.json": {
+      "sha256": "f260c120048b2de8e36ee3ade809286a7cb9cdaedfbffcc7fac1c4b9d1bf1f63",
+      "size": 35731
+    },
     "index.html": {
-      "sha256": "fc0b2588759f2f56424de7b4ccd90df4fe8c985ea3be22b0d77e5860fcc41e0e",
-      "size": 9488095
+      "sha256": "19948d120e6330be13901bcd828f6e9faeb8f0ef692eb4938c19a43fcac805d3",
+      "size": 9491493
+    },
+    "sweep/perf.js": {
+      "sha256": "a51e960e5cc44f338a2d9747b014176633c86d525f085102d0e35ae35d78416e",
+      "size": 15702
+    },
+    "sweep/sweep.py": {
+      "sha256": "4d1de6e6c66b65974028524f7e276624062a77ba5d928bf8df10cc0b4e69c7ae",
+      "size": 41305
     }
   },
-  "pass": "Items 526 and 528: Quick Links (QuickBooks, Intuit Dev, Vercel, ElevenLabs); Performance card last on Today",
+  "pass": "Item 529: Dash Performance becomes a one-line strip that opens to the wheel; Mentorship is the eleventh slice",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 16:07:31 UTC"
+  "written": "2026-12-01 16:33:28 UTC"
 }
