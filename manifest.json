@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "752d4e11ca5f53b1949c810d7fbead963128bac8dee4e63981172af62792012d",
-      "size": 9550178
+      "sha256": "773a7e08cf7d88636fe89c7fe22541a0434bb3fe8681119436131de75a86394b",
+      "size": 9553293
     },
     "sweep/decide.js": {
-      "sha256": "fd532b98a037fca74cad5036dddd0ef11c3d9380512c7fa11e5241124f6a9187",
-      "size": 4442
+      "sha256": "d3bc669a30d4a551fc3960418ed963afc8e16e1537cd69ede469bc828772ea81",
+      "size": 5923
     },
     "sweep/sweep.py": {
-      "sha256": "7ab910ac593a5e37ecb5bbd4b5f72acd9e6ed47cf4ae11959d891701d1f8311e",
-      "size": 46808
+      "sha256": "2ae404324eac699a8128bfcd06222f8f0fdbca451e46fc578c3014932da218c1",
+      "size": 47064
     }
   },
-  "pass": "Item 530 Pass 2: Today opens with one result, one number and three actions",
+  "pass": "Item 530 Pass 3: every objective carries its result, purpose and action plan",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 19:59:30 UTC"
+  "written": "2026-12-01 20:26:51 UTC"
 }
