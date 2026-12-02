@@ -248,7 +248,20 @@ def mentorcat(root):
     else:
         for (cn, cp), (pn, pp) in zip(cat, page):
             if pn not in cn or cp != pp + ' monthly': bad.append('mentorship catalog: %s reads %s in the catalog and %s a month on the page' % (pn, cp, pp))
-    print('mentorship catalog: three lines, each at the price its page publishes (%s)' % ', '.join(pp for _, pp in page) if not bad else '; '.join(bad))
+    # Item 532 Pass 3: the session window is declared once in Dash; the page states the same window and its calendar tests the same days
+    pg = open(os.path.join(root, 'app-mentorship.html'), encoding='utf-8').read()
+    mw = re.search(r"static MENTOR_WINDOW = Object\.freeze\(\{ days: \[([^\]]*)\], from: (\d+), to: (\d+), zone: '([^']*)' \}\)", src)
+    win = ''
+    if not mw: bad.append('mentorship window: Dash declares no session window')
+    else:
+        days = re.findall(r"'(\w+)'", mw.group(1)); hh = lambda n: '%d %s' % (n % 12 or 12, 'a.m.' if n < 12 else 'p.m.')
+        win = ' and '.join(d + 's' for d in days) + ', ' + hh(int(mw.group(2))) + ' to ' + hh(int(mw.group(3))) + ' ' + mw.group(4)
+        week = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+        wd = 'var WD=[%s];' % ','.join(str(week.index(d)) for d in days if d in week)
+        if pg.count(win) < 2: bad.append('mentorship window: the page does not state the window Dash declares (%s)' % win)
+        if wd not in pg: bad.append('mentorship window: the page calendar does not test the declared days (%s)' % wd)
+        if win in src: bad.append('mentorship window: Dash carries the window as typed text, where it must be derived')
+    print('mentorship catalog: three lines, each at the price its page publishes (%s); session window on the page as Dash declares it (%s)' % (', '.join(pp for _, pp in page), win) if not bad else '; '.join(bad))
     return bad
 
 def statutory(root):
@@ -513,7 +526,8 @@ def books_plants(shard=None, names=False):
          ('stmtsig', "Z.tied ? 'clear' : 'tripped', '', 'Open Reconcile under Bookkeeping", "'clear', '', 'Open Reconcile under Bookkeeping", 'books: the statement signal reads'),
          ('homecard', "const three = open.concat(acts).slice(0, 3).map(", "const three = open.concat(acts).slice(0, 2).map(", 'decide: a standalone home shows'),
          ('heldscr', "if (Component.CUST_HELD.has(c) || Component.CUST_HELD.has(v) || /^bkx/.test(c) || /^bkx/.test(v)) return false;", "void 0;", 'ledger: a screen a customer book can open shows what is not the customer book'),
-         ('heldrev', "const _revHeld = Component.BOOKMODE === 'customer' && [", "const _revHeld = false && [", 'ledger: a customer Period review or closing pack shows')]
+         ('heldrev', "const _revHeld = Component.BOOKMODE === 'customer' && [", "const _revHeld = false && [", 'ledger: a customer Period review or closing pack shows'),
+         ('homefold', "saFoldCls: (this.__saF.on && this.__saF.folded) ? 'sa-folded' : '',", "saFoldCls: '',", 'decide: a standalone home does not fold')]
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
