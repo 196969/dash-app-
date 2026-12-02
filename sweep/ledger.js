@@ -10,6 +10,7 @@
 //   one press posts it, and the reading then ties; the trial balance still balances.
 const {chromium}=require('playwright');const fs=require('fs');const [URL_,OUT]=process.argv.slice(2);const sleep=ms=>new Promise(r=>setTimeout(r,ms));const base=URL_.replace(/#.*$/,'');
 (async()=>{const bad=[];const R={};const errs=[];let b;try{b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1400,height:950}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){};window.print=()=>{};window.open=()=>null;");
+const FIRMRE=/Everlast|DashRite|dashrite|Dash Rite|Edick|Timothy|Oleg|Gladshteyn|Fort Lauderdale|Broward|Florida|\bFL\b|Clearwater|Built RITE|Chair\b|Founder|Highlander|AMEX|\u2022\u2022\s?\d{4}|\b[Rr]uling\b|#190|19 Aug 2026|launch window|single-member|QuickBooks|Hot List|Tune the Seat|partner track|Year One|[Hh]ot list|ROI model|\(Pass \d|[Ww]eighted pipeline|specialist bench|Declared reads|ABSENT|Refused \u2014|bkkp\.|connectors\.|\w\[\]|Second Seat|Dash Brain|\bBD\b/;   /* the words and field names a customer book must never show; Item 531 Passes 4 and 6 */
 const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,120)));p.on('console',m=>{if(m.type()==='error'&&/ReferenceError|TypeError|SyntaxError|RangeError/.test(m.text()))loadErrs.push(m.text().replace(/\s+/g,' ').slice(0,110))});await p.goto(base+q+'#'+h,{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);await p.evaluate(h=>{location.hash=h},h);await sleep(2000);return p;};
 // 1 firm book: revenue recognition ties to the ledger
 {const p=await open('','revrec');const r=await p.evaluate(()=>{const c=document.querySelector('main .revrec-tie');let led=null;try{const j=JSON.parse(localStorage.getItem('dashrite.book.v8')||'null');if(j&&j.data)led=-(j.data.coa||[]).filter(a=>a&&a.type==='Income').reduce((x,a)=>x+(Number(a.balance)||0),0);}catch(e){}return c?{s:c.dataset.state,t:c.querySelector('.revrec-tie-line').textContent,led}:{led}});R.revrec=r;
@@ -62,7 +63,7 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
  const fin=await p.evaluate(()=>{const f=window.DashFin.read();return {q:f.q,costs:f.costs.length,rate:f.rate}});R.custFin=fin;
  if(fin.q.some(x=>x)||fin.costs||fin.rate)bad.push('ledger: the customer book reads the firm finance plan (quarters '+fin.q.join('/')+', '+fin.costs+' cost lines, rate '+fin.rate+')');
  const hdr=await p.evaluate(()=>[...document.querySelectorAll('main header button')].map(b=>b.textContent.trim()).filter(t=>/Talk to Dash|Dash Refresh|Present|New email|CEO pack/.test(t)));if(hdr.length)bad.push('ledger: the customer header offers a firm tool ('+hdr.join(', ')+')');
- const ids=await p.evaluate(()=>window.DashBooks.nav().map(x=>Array.isArray(x)?x[0]:(x.id||x)));const re=/Everlast|DashRite|dashrite|Dash Rite|Edick|Timothy|Oleg|Gladshteyn|Fort Lauderdale|Broward|Florida|\bFL\b|Clearwater|Built RITE|Chair\b|Founder|Highlander|AMEX|\u2022\u2022\s?\d{4}|\b[Rr]uling\b|#190|19 Aug 2026|launch window|single-member|QuickBooks|Hot List|Tune the Seat|partner track|Year One/;const hits=[];
+ const ids=await p.evaluate(()=>window.DashBooks.nav().map(x=>Array.isArray(x)?x[0]:(x.id||x)));const re=FIRMRE;const hits=[];
  for(const id of ids){await p.evaluate(id=>{location.hash=id},id);await sleep(900);const m=await p.evaluate(src=>{const t=document.querySelector('main').innerText;const x=t.match(new RegExp(src));return x?x[0]:''},re.source);if(m)hits.push(id+' ('+m+')');}
  R.custTerms=ids.length+' screens, '+hits.length+' with firm wording';if(hits.length)bad.push('ledger: customer screens carry firm wording: '+hits.slice(0,5).join(', '));if(ids.length<45)bad.push('ledger: the customer book lists only '+ids.length+' screens');
  await p.close();}
@@ -81,6 +82,18 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
  {const c2=await b.newContext({viewport:{width:1400,height:950}});await c2.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");const d=await c2.newPage();d.on('pageerror',e=>errs.push(e.message.slice(0,120)));await d.goto(base+'#catalog',{timeout:120000});await d.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);
   const miss=await d.evaluate(()=>{const t=(document.querySelector('main')||document.body).innerText;return ['Dash Mentorship','Dash Self-Serve Software'].filter(x=>t.indexOf(x)<0)});await c2.close();R.firstCatalog=miss;
   if(miss.length)bad.push('ledger: a brand-new book opened at the catalog does not list '+miss.join(' or '));}}
+// 8d Item 531 Pass 6: every report in a fresh customer book. A report written around the firm's own figures reads Not run, and no tab shows a firm name, a firm term or a dollar figure that is not a sourced reference amount
+{const p=await open('?book=customer&co=15','reports');await sleep(700);
+ const n=await p.evaluate(()=>{const pk=document.getElementById('pack');const row=pk&&pk.parentElement.previousElementSibling;return row?row.querySelectorAll('button').length:0});
+ const REF=[2500,75,184500,5000,2000,16100,201750,340,25,1500,5,200,200000];const leaks=[];let heldSeen=0;
+ for(let i=0;i<n;i++){const lab=await p.evaluate(i=>{const pk=document.getElementById('pack');const x=pk.parentElement.previousElementSibling.querySelectorAll('button')[i];x.click();return x.innerText.trim()},i);await sleep(260);
+  const t=await p.evaluate(()=>document.getElementById('pack').parentElement.innerText);if(/Held until it reads your own book/.test(t))heldSeen++;
+  const w=t.match(new RegExp(FIRMRE.source));const figs=(t.match(/\$\s?[\d,]*[1-9][\d,]*(?:\.\d+)?/g)||[]).map(x=>Number(x.replace(/[$,]|\s/g,''))).filter(v=>REF.indexOf(v)<0);
+  if(w||figs.length)leaks.push(lab+' ('+(w?w[0]:'$'+figs[0])+')');}
+ R.custReports=n+' reports, '+heldSeen+' held, '+leaks.length+' leaking';
+ if(n<100)bad.push('ledger: the customer report library lists '+n+' reports, wanted over 100');
+ if(leaks.length)bad.push('ledger: a customer report shows what is not the customer book: '+leaks.slice(0,4).join(', '));
+ if(!heldSeen)bad.push('ledger: no report reads as held in a customer book');await p.close();}
 // 9 Item 531 Pass 4: the Planning home, the screen guard, the plan read from the customer's own Finance settings, and the owner's audit label
 {const P12=['finset','finplan','rollfc','workcap','cmdxcash','cmdxcapital','cmdxguard','ceoalloc','coreport','revmix','ceoprice','founder'];
  const p=await open('?book=customer&co=14','qbxhome');const nav=await p.evaluate(()=>window.DashBooks.nav());const side=await p.evaluate(()=>document.querySelector('aside').innerText);

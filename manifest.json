@@ -1,32 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    ".github/workflows/sweep.yml": {
-      "sha256": "b3c9e3f04e83cca217916ae531188fec9aeb57c91fd7b1c5a4a94e41ceb25b29",
-      "size": 5181
-    },
-    "app-learn.html": {
-      "sha256": "e1edb69df760c9b6f59f586a8a1dfb3ee08dab5f18a2ff30f3db6baebb171a5e",
-      "size": 14408
-    },
     "index.html": {
-      "sha256": "cd2d0c9fc775164f65759f29bf1648430c7ce824afe9283a97d4bebfd47c355d",
-      "size": 9647042
+      "sha256": "a4d56b1f50a24acfa521833bc59c1d1b2665bb8fc55f5fb7d7ae08fce9f8d3cf",
+      "size": 9652105
     },
     "sweep/ledger.js": {
-      "sha256": "2b7089d63b3dcd8adf3eac7e69d010135c7eb262b9abca01f7058f808adeef78",
-      "size": 21540
-    },
-    "sweep/perf.js": {
-      "sha256": "303c3e124392e5ffa7e3b57f3105cafd4e37e6bd584798fa0d4f87f64e6fa096",
-      "size": 16227
+      "sha256": "51004a7873845d2ae69608a54d9faa633ade317146cc5ee4f3fd88ded1be42a4",
+      "size": 23408
     },
     "sweep/sweep.py": {
-      "sha256": "e0ec5ced74936db75deb38683cc0612f5695f284d6ed24935539ba61ed22319a",
-      "size": 71838
+      "sha256": "875a0027c42bea5cdbb502db380672d678ec77882857857f08a49e67839edddf",
+      "size": 72305
     }
   },
-  "pass": "Item 534 Pass 1: the rulings decided on the Chair's delegation of 2 Dec 2026, built into Dash and its sweep",
+  "pass": "Item 531 Pass 6: customer books show no report, figure or wording that is not the customer's own, and each Books plant is read by the step its catch text names",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 12:49:53 UTC"
+  "written": "2026-12-02 13:30:32 UTC"
 }

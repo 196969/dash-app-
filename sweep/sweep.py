@@ -281,6 +281,7 @@ def statutory(root):
     for (x, want), t in zip(SE, se):
         if not isinstance(t, (int, float)) or abs(t - want) > 0.005: bad.append('statutory: self-employment tax on $%s of earnings reads $%s, the two rates and the wage base give $%s' % (format(x, ','), t, format(want, ',')))
     if 'const se = Component.seTax(seNet);' not in src: bad.append('statutory: the Year-end tax estimate works self-employment tax without the wage base')
+    if 'seven where equipment is depreciated' in src: bad.append('statutory: the receipt note gives a seven-year rule for equipment that the IRS record-keeping page does not')
     if 'const taxable = Math.max(0, qbiBase - qbi - FT.std);' not in src or 'const fed = Component.fedTax(taxable);' not in src: bad.append('statutory: the Year-end tax estimate no longer reads the federal table')
     yrs = sorted(set(re.findall(r'(\d{4}) single[- ]filer', src)) - {str(got.get('year'))})
     if yrs: bad.append('statutory: a screen prints %s beside single-filer, the table is for %s' % (', '.join(yrs), got.get('year')))
@@ -494,6 +495,7 @@ def books_plants(shard=None, names=False):
          ('internal', "if (Component.BOOKMODE === 'customer') { v.isBrnHubRead = false;", "if (false) { v.isBrnHubRead = false;", 'ledger: the customer book shows an internal Dash feature'),
          ('homes9', "['Tax', 'ph-folder', ['taxguide', 'yeartax']]", "['Year-end & tax', 'ph-folder', ['taxguide', 'yeartax']]", 'ledger: the firm book shows the Books homes'),
          ('firstcat', "this.setState(st => (st && st.locked) ? null : this._i463Merge(st));", "void 0;", 'ledger: a brand-new book opened at the catalog does not list'),
+        ('heldrep', 'static REPORTS_HELD = new Set(["pnl", ', 'static REPORTS_HELD = new Set([', 'ledger: a customer report shows what is not the customer book'),
         ('reopen', "merged.view = (() => { try { const h = this._hashRead();", "merged.view = 'dash'; void (() => { try { const h = this._hashRead();", 'ledger: a saved firm book opened at the catalog address shows dash'),
          ('rawsel', '<sc-raw-select aria-label="Debit account" class="input" value="{{ bkkpVM.je.drAccount }}" sc-camel-on-change="{{ bkkpVM.je.setDr }}"><option value="">Select…</option><sc-for list="{{ bkkpVM.je.acctOptions }}" as="o" hint-placeholder-count="10"><option value="{{ o.code }}">{{ o.label }}</option></sc-for></sc-raw-select>', '<select aria-label="Debit account" class="input" value="{{ bkkpVM.je.drAccount }}" sc-camel-on-change="{{ bkkpVM.je.setDr }}"><option value="">Select…</option><sc-for list="{{ bkkpVM.je.acctOptions }}" as="o" hint-placeholder-count="10"><option value="{{ o.code }}">{{ o.label }}</option></sc-for></select>', 'ledger: the Debit account drop-down holds'),
          ('firmrec', "Object.keys(S).forEach(k => { if (!STRUCT.has(k)) S[k] = zero(S[k]); });", "void STRUCT;", 'ledger: the customer book file carries firm records'),
@@ -515,10 +517,15 @@ def books_plants(shard=None, names=False):
         ix = os.path.join(copy, 'index.html'); pre, src, post = decode(open(ix, encoding='utf-8').read()); assert src.count(old) == 1, name
         open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(old, new), post))
         srv, base = serve(copy)
-        try: f = (decide if name in ('first', 'focus', 'rpm', 'wins', 'model', 'loyal') else (ledger if name in ('revtie', 'deppost', 'ident', 'bookfile', 'internal', 'homes9', 'reopen', 'rawsel', 'firmrec', 'replabel', 'persist', 'fin0', 'vehicle', 'planhome', 'guard', 'planfig', 'ownerlabel', 'cardname') else books))(copy, base, tmp)
+        try: f = _plant_step(want)(copy, base, tmp)   # Item 531 Pass 6: the step is read from the catch text, never from a typed list of names
         finally: srv.shutdown()
         got[name] = any(want in x for x in f); print('books plant %s caught: %s' % (name, got[name])); shutil.rmtree(tmp, ignore_errors=True)
     return got
+
+def _plant_step(want):
+    """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
+    head = want.split(':', 1)[0]
+    return {'decide': decide, 'ledger': ledger}.get(head, books)   # a catch text with no step named is the books step's own
 
 def _core():
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads."""
