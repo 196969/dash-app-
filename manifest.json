@@ -1,16 +1,32 @@
 {
   "branch": "branch",
   "files": {
+    "app-command.html": {
+      "sha256": "72e2c40dced6be0540d6f0b11599bd8d2fc458304f2dc65b1272a044460a4e41",
+      "size": 27776
+    },
+    "db-cfo-forecast-accuracy.html": {
+      "sha256": "f7247965fd4f68fbf712c805f2ef9c631f1502125f1da0313d800a18bd1510e1",
+      "size": 138192
+    },
+    "db-cy2027-plan.html": {
+      "sha256": "2a2740cd485fe314d3c99cdb268a2da5ce61c09c216d8e505465b90c4c62ab66",
+      "size": 132178
+    },
+    "db-practice.html": {
+      "sha256": "1a2d092063d7eadb10652be76301b2c9639b136868599dfe00639347f7f9590c",
+      "size": 140288
+    },
     "index.html": {
-      "sha256": "27e8fc3ed678be6f0333aa9937b5198e833419ef30dabd855728b9ed6772209d",
-      "size": 9674500
+      "sha256": "656fdbd99f71ad1d3cc7aa6be6abddd255383b01853599165d5bb09687a33c6d",
+      "size": 9683478
     },
     "sweep/sweep.py": {
-      "sha256": "994077d241beee1226100352fa50fd8334c4cb6227e653cf14f2b7ee92a766a0",
-      "size": 81171
+      "sha256": "b68d88117425f988c4b13df12dcc71e0fd267b42e9695e0a1869bdc218684a58",
+      "size": 84335
     }
   },
-  "pass": "Item 451 Pass 1",
+  "pass": "Item 451 Pass 2",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 17:46:47 UTC"
+  "written": "2026-12-02 20:30:59 UTC"
 }
