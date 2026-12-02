@@ -94,6 +94,32 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
  if(n<100)bad.push('ledger: the customer report library lists '+n+' reports, wanted over 100');
  if(leaks.length)bad.push('ledger: a customer report shows what is not the customer book: '+leaks.slice(0,4).join(', '));
  if(!heldSeen)bad.push('ledger: no report reads as held in a customer book');await p.close();}
+// 8e Item 531 Pass 7: every screen a fresh customer book can open by address, not only those in its sidebar. Each one is opened and read, and a held screen must not open
+{const c8=await b.newContext({viewport:{width:1400,height:950}});await c8.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){};window.print=()=>{};window.open=()=>null;");   /* its own browser context: a customer's other companies show in the consolidated report, and they are the customer's own figures */
+ const p=await c8.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,120)));await p.goto(base+'?book=customer&co=16#qbxhome',{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2600);
+ const REF=[2500,75,184500,5000,2000,16100,201750,340,25,1500,5,200,200000,2.56];const OKLINE=/QuickBooks Desktop IIF/;   /* 2.56 is the published section 179 limit in millions; the IIF line names a file format */
+ const ids=await p.evaluate(()=>window.DashBooks.reach());const held=await p.evaluate(()=>window.DashBooks.held());const leaks=[];let opened=0;
+ for(const id of ids){await p.evaluate(h=>{location.hash=h},id);await sleep(650);if(await p.evaluate(()=>window.DashBooks.view())!==id)continue;opened++;
+  const t=(await p.evaluate(()=>document.querySelector('main').innerText)).split('\n').filter(l=>!OKLINE.test(l)).join('\n');
+  const w=t.match(new RegExp(FIRMRE.source));const figs=(t.match(/\$\s?[\d,]*[1-9][\d,]*(?:\.\d+)?/g)||[]).map(x=>Number(x.replace(/[$,]|\s/g,''))).filter(v=>REF.indexOf(v)<0);
+  if(w||figs.length)leaks.push(id+' ('+(w?w[0]:'$'+figs[0])+')');}
+ const got=[];for(const id of held){await p.evaluate(h=>{window.DashBooks.go(h)},id);await sleep(450);if(await p.evaluate(()=>window.DashBooks.view())===id)got.push(id);}
+ R.custReach=ids.length+' screens open by address, '+opened+' read, '+held.length+' held, '+leaks.length+' leaking';
+ if(ids.length<120)bad.push('ledger: a customer book opens only '+ids.length+' screens by address, wanted over 120');
+ if(leaks.length)bad.push('ledger: a screen a customer book can open shows what is not the customer book: '+leaks.slice(0,5).join(', '));
+ if(held.length<30)bad.push('ledger: only '+held.length+' Books screens are held in a customer book, wanted every screen not yet certified');
+ if(got.length)bad.push('ledger: a customer book opens a held screen: '+got.slice(0,5).join(', '));
+ // 8f the Period reviews tabs and the closing-pack tabs, each one clicked and read
+ const tabLeaks=[];let heldTabs=0;
+ for(const scr of ['review','pack']){await p.evaluate(h=>{location.hash=h},scr);await sleep(1000);
+  const want=scr==='review'?['Monthly','Quarterly','Annual','Week over week','Month over month','Month trend','Year over year','Year-end trend','Month-end assessment','Year-end assessment']:['Week-end','Month-end','Year-end'];
+  for(const lab of want){const ok=await p.evaluate(l=>{const x=[...document.querySelectorAll('main .m-scroll button')].find(z=>z.innerText.trim()===l&&z.getBoundingClientRect().height>0);if(!x)return false;x.click();return true},lab);if(!ok){tabLeaks.push(scr+' has no '+lab+' tab');continue;}await sleep(420);
+   const t=await p.evaluate(()=>document.querySelector('main').innerText);if(/Held until it reads your own book/.test(t))heldTabs++;
+   const w=t.match(new RegExp(FIRMRE.source));const figs=(t.match(/\$\s?[\d,]*[1-9][\d,]*(?:\.\d+)?/g)||[]).map(x=>Number(x.replace(/[$,]|\s/g,''))).filter(v=>REF.indexOf(v)<0);if(w||figs.length)tabLeaks.push(scr+' / '+lab+' ('+(w?w[0]:'$'+figs[0])+')');}}
+ R.custTabs=heldTabs+' review and pack tabs held, '+tabLeaks.length+' leaking';
+ if(tabLeaks.length)bad.push('ledger: a customer Period review or closing pack shows what is not the customer book: '+tabLeaks.slice(0,4).join(', '));
+ if(heldTabs<10)bad.push('ledger: only '+heldTabs+' review and pack tabs read as held in a customer book, wanted ten');
+ await c8.close();}
 // 9 Item 531 Pass 4: the Planning home, the screen guard, the plan read from the customer's own Finance settings, and the owner's audit label
 {const P12=['finset','finplan','rollfc','workcap','cmdxcash','cmdxcapital','cmdxguard','ceoalloc','coreport','revmix','ceoprice','founder'];
  const p=await open('?book=customer&co=14','qbxhome');const nav=await p.evaluate(()=>window.DashBooks.nav());const side=await p.evaluate(()=>document.querySelector('aside').innerText);
