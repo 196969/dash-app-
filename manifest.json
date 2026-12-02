@@ -1,16 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    ".github/workflows/sweep.yml": {
-      "sha256": "eb156ca18c3758f95b7fe9a98d8a0a9292ea1a389dce47eb4a6ffd14401d4553",
-      "size": 4848
+    "index.html": {
+      "sha256": "30b4d9087de76c6b960965c95ff40f0168596f229b0f57eebbe992eb9416c908",
+      "size": 9644966
     },
     "sweep/sweep.py": {
-      "sha256": "d7976431a41b7a78110fea9179fa79ce0b65f6033988a63f3bdf30f3838f8928",
-      "size": 62025
+      "sha256": "c0f208133b1e36d96850ba36ac0bbaab30cdb37c0bb9b56e261f4650c779885c",
+      "size": 67221
     }
   },
-  "pass": "Item 533: the sweep runs in shares, side by side on separate machines, with one Verdict; no change to the app",
+  "pass": "Item 531 Pass 5: the federal estimate and the 1099 lines read the 2026 figures from one table, held to published known answers",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 04:40:43 UTC"
+  "written": "2026-12-02 04:58:06 UTC"
 }
