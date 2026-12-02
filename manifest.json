@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "be8f7f9889809f1e9b30c3f0beba306412d7e3ca405b8fdf60c3dda958d7282b",
-      "size": 9611542
+      "sha256": "00cd14065853aff865e30b3d40a21522bcba9c4907b126fdd064f8e07918620a",
+      "size": 9643175
     },
     "sweep/ledger.js": {
-      "sha256": "50538ad7f8ef9a7d8847f4d53c2c3458b6cc90bcba06bdbb84a4d35b1ea80612",
-      "size": 14735
+      "sha256": "0e4b65c95382d4b7ee27a1cff98e07acca5a2c06fcb70c301f3c4deac7295fe8",
+      "size": 19978
     },
     "sweep/sweep.py": {
-      "sha256": "956d1a297e29f18f01f462fd3551137e7675df91e4dea17f126e4f27c672a27a",
-      "size": 54942
+      "sha256": "814907ac98b63bcd1770db6df42f4cee67cbe32e1b03eef9c5351ed6e7c30c0a",
+      "size": 56581
     }
   },
-  "pass": "Item 531 Pass 3: a customer book starts from nothing and shows none of the firm's plan, wording or personal examples on its 35 Books screens; the reload plant reads the right message",
+  "pass": "Item 531 Pass 4: a customer book gains a Planning home of twelve screens and opens only its own screens; each Planning screen reads the customer's own Finance settings and ledger; the firm's card name, ruling note and Founder label leave customer books",
   "repo": "196969/dash-app-",
-  "written": "2026-12-01 23:48:02 UTC"
+  "written": "2026-12-02 01:31:50 UTC"
 }
