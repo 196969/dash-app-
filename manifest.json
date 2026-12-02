@@ -2,19 +2,23 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "a4d56b1f50a24acfa521833bc59c1d1b2665bb8fc55f5fb7d7ae08fce9f8d3cf",
-      "size": 9652105
+      "sha256": "12aad4b71670ed8ff983de3abc69c7e9a7ce49f97a9b2df5c6dda0e0e4405f24",
+      "size": 9654273
     },
-    "sweep/ledger.js": {
-      "sha256": "51004a7873845d2ae69608a54d9faa633ade317146cc5ee4f3fd88ded1be42a4",
-      "size": 23408
+    "sweep/books.js": {
+      "sha256": "bf9a422051b7253a27c284f1151f951b80a6b800aa509954ba1ba339ed0cbc52",
+      "size": 20108
+    },
+    "sweep/brainmap.js": {
+      "sha256": "8685d6efc8695b77c7dd37a06f28db8a45a00b00e1c3205aedd95c1150c5c9cb",
+      "size": 8477
     },
     "sweep/sweep.py": {
-      "sha256": "875a0027c42bea5cdbb502db380672d678ec77882857857f08a49e67839edddf",
-      "size": 72305
+      "sha256": "a21909d66c46c80f1b03904cfd3dde38175395103d6038211f56c7a3bb18f7d8",
+      "size": 72805
     }
   },
-  "pass": "Item 531 Pass 6: customer books show no report, figure or wording that is not the customer's own, and each Books plant is read by the step its catch text names",
+  "pass": "Item 527 Pass 10: the month lock reads the reconciliation result, and Brain carries a signal for the imported statement",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 13:30:32 UTC"
+  "written": "2026-12-02 13:43:14 UTC"
 }

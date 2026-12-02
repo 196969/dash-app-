@@ -12,13 +12,15 @@ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.messag
 await p.goto(URL_.replace(/#.*$/,'')+'#brnattend',{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(3500);
 if(!await p.evaluate(()=>!!window.DashBrainMap))throw new Error('window.DashBrainMap is missing from this build');
 // 1 and 2: every declared signal clear except the trial balance tie
-const ids=['decide','approvals','tie','cash30','runway','pipe','seq','bdquiet','posts','propage','followdue','rework','nextstep','checkin','learn','conc','backup','tiles'];
+const ids=['decide','approvals','tie','cash30','runway','pipe','seq','bdquiet','posts','propage','followdue','rework','nextstep','checkin','learn','conc','backup','tiles','stmtrec'];
 const rows=ids.map(id=>({id,name:id,value:'plant',state:id==='tie'?'tripped':'clear'}));
 const C=await p.evaluate(r=>window.DashBrainMap.classify(r,[],[]),rows);R.classify=C.stand.map(n=>n.id+':'+n.status);
 const amber=C.stand.filter(n=>n.status==='amber').map(n=>n.id);if(amber.join()!=='books')bad.push('brainmap: an untied trial balance turned '+(amber.join(', ')||'nothing')+' amber, wanted Books only');
 ['legal','acquisitions','mentorship'].forEach(k=>{const n=C.stand.find(x=>x.id===k);if(!n||n.status!=='grey')bad.push('brainmap: undeclared node '+k+' reads '+(n&&n.status)+', not grey');});
 ['command','growth','projects','people','learn','portal','connectors'].forEach(k=>{const n=C.stand.find(x=>x.id===k);if(!n||n.status!=='green')bad.push('brainmap: '+k+' with every declared signal clear reads '+(n&&n.status)+', not green');});
 const U=await p.evaluate(r=>window.DashBrainMap.classify(r,[],[]),rows.map(x=>x.id==='tie'?Object.assign({},x,{state:'unmeasured'}):x));const ub=U.stand.find(x=>x.id==='books');if(!ub||ub.status!=='grey')bad.push('brainmap: Books with an unmeasured signal reads '+(ub&&ub.status)+', not grey');
+// Item 527 E4: with every other signal clear, a statement that does not reconcile turns Books amber and nothing else
+const S2=await p.evaluate(r=>window.DashBrainMap.classify(r,[],[]),rows.map(x=>Object.assign({},x,{state:x.id==='stmtrec'?'tripped':'clear'})));const a2=S2.stand.filter(n=>n.status==='amber').map(n=>n.id);if(a2.join()!=='books')bad.push('brainmap: a statement that does not reconcile turned '+(a2.join(', ')||'nothing')+' amber, wanted Books only');
 // 3 and 4: pulses from record changes
 const e3=await p.evaluate(()=>window.DashBrainMap.events({inv:[['1006','Sent']],del:[],comms:3},{inv:[['1006','Paid']],del:[],comms:3}));R.e3=e3;
 if(!(e3.length===1&&e3[0].by==='brain'&&e3[0].to==='books'))bad.push('brainmap: a newly Paid invoice fired '+JSON.stringify(e3)+', wanted one Brain pulse to Books');
