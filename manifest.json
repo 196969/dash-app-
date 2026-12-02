@@ -1,20 +1,28 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "00cd14065853aff865e30b3d40a21522bcba9c4907b126fdd064f8e07918620a",
-      "size": 9643175
+    "Dash-Mentorship-CEO-Workbook.xlsx": {
+      "sha256": "e87312684fd5a70ecd38068f4b37ac54d1c8305a330e6d8a228ae29949c7a410",
+      "size": 24295
     },
-    "sweep/ledger.js": {
-      "sha256": "0e4b65c95382d4b7ee27a1cff98e07acca5a2c06fcb70c301f3c4deac7295fe8",
-      "size": 19978
+    "app-mentorship.html": {
+      "sha256": "5aabbcc4de7c169542ad5a39c70db1de00e497eae57f8df0a6f4f71fa8c7bddf",
+      "size": 35843
+    },
+    "standalone-kit.js": {
+      "sha256": "1037d276c17a1efa60dfddbf3c41001175f43eac98504076e529128054b671f7",
+      "size": 70125
+    },
+    "sweep/standalones.js": {
+      "sha256": "53874c8610d1c9b9a618cc27ad170c5826d81a8ffcee68d7a698404380a09fa6",
+      "size": 4787
     },
     "sweep/sweep.py": {
-      "sha256": "814907ac98b63bcd1770db6df42f4cee67cbe32e1b03eef9c5351ed6e7c30c0a",
-      "size": 56581
+      "sha256": "bcd3c20e7193cc60ee65f8e005308e2ce439646db871ecbc0b4012bcabc785bd",
+      "size": 57743
     }
   },
-  "pass": "Item 531 Pass 4: a customer book gains a Planning home of twelve screens and opens only its own screens; each Planning screen reads the customer's own Finance settings and ledger; the firm's card name, ruling note and Founder label leave customer books",
+  "pass": "Item 532 Pass 1: Dash Mentorship publishes its three approved tier prices and gains a retail card, the product strip, sample records and a CEO workbook; the standalone step reads the prices and plant 61 proves it",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 01:31:50 UTC"
+  "written": "2026-12-02 02:39:58 UTC"
 }

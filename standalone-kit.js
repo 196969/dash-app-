@@ -275,7 +275,7 @@
       var dated = regs.reduce(function (a, f) { return a + (f.t.due ? f.open : 0); }, 0), past = regs.reduce(function (a, f) { return a + f.past; }, 0), soon = regs.reduce(function (a, f) { return a + f.soon; }, 0), recs = regs.reduce(function (a, f) { return a + f.n; }, 0), flagged = regs.reduce(function (a, f) { return a + f.bad; }, 0);
       var bar = el('div', { cls: 'kd-noprint', style: 'display:flex;flex-wrap:wrap;gap:0 4px;margin-bottom:6px' });
       var bx = el('button', { cls: 'kit-b pri' }, 'Export Excel workbook'); bx.onclick = exportXlsx; bar.appendChild(bx);
-      var CEOWB = { command: 'Dash-Command', books: 'Dash-Books', growth: 'Dash-Growth', projects: 'Dash-Operations', people: 'Dash-People', learn: 'Dash-Learn', portal: 'Dash-Client-Portal', legal: 'Dash-Legal', acquisitions: 'Dash-Deals', connectors: 'Dash-Systems' };
+      var CEOWB = { command: 'Dash-Command', books: 'Dash-Books', growth: 'Dash-Growth', projects: 'Dash-Operations', people: 'Dash-People', learn: 'Dash-Learn', portal: 'Dash-Client-Portal', legal: 'Dash-Legal', acquisitions: 'Dash-Deals', connectors: 'Dash-Systems', mentorship: 'Dash-Mentorship' };
       if (CEOWB[cfg.key]) { var cw = el('a', { cls: 'kit-b', href: CEOWB[cfg.key] + '-CEO-Workbook.xlsx', download: '', title: 'The CEO workbook for this standalone: the records Dash holds, a live summary and one tab per tool' }, 'CEO workbook (Excel)'); bar.appendChild(cw); }
       var bp = el('button', { cls: 'kit-b' }, 'Print report'); bp.onclick = function () { window.print(); }; bar.appendChild(bp);
       if (Object.keys(filters).length) { var bc = el('button', { cls: 'kit-b' }, 'Clear chart filters'); bc.onclick = function () { tools.forEach(function (t) { if (filters[t.id]) setFilter(t, null); }); dash(); }; bar.appendChild(bc); }
@@ -364,8 +364,8 @@
         var rows = rowsOf(t).map(function (r) { return t.cols.map(function (c) { var v = r[c.k]; if (c.type === 'check') return v ? 'Yes' : 'No'; if (c.type === 'money' || c.type === 'num') return v === '' || v == null ? '' : num(v); return v == null ? '' : v; }).concat((t.calc || []).map(function (c) { try { return c.fn(r).text; } catch (e) { return ''; } })); });
         sheets.push({ name: t.title, rows: [head].concat(rows) });
       });
-      sheets.unshift({ name: 'Summary', rows: sum.concat([[], ['Exported', new Date().toLocaleString('en-US')], ['Source', (RETAIL[cfg.key] || [cfg.key])[0] + ' standalone, records saved in ' + (Store.where || 'this browser')]]) });
-      download('Dash ' + ((RETAIL[cfg.key] || [cfg.key])[0]).replace(/^Dash /, '') + ' - ' + new Date().toISOString().slice(0, 10) + '.xlsx', xlsx(sheets));
+      sheets.unshift({ name: 'Summary', rows: sum.concat([[], ['Exported', new Date().toLocaleString('en-US')], ['Source', (RETAIL[cfg.key] || [cfg.name || cfg.key])[0] + ' standalone, records saved in ' + (Store.where || 'this browser')]]) });
+      download('Dash ' + ((RETAIL[cfg.key] || [cfg.name || cfg.key])[0]).replace(/^Dash /, '') + ' - ' + new Date().toISOString().slice(0, 10) + '.xlsx', xlsx(sheets));
     }
 
     /* ---------- What needs you: dated rows within 14 days or past, not done ---------- */
@@ -479,7 +479,20 @@
     function banner() { bannerBox.innerHTML = ''; if (data.__sample) { bannerBox.appendChild(el('div', { cls: 'kit-banner' }, 'Sample records are loaded and marked as samples. Clear them before entering real figures: “Remove sample records” below.')); } }
 
     /* ---------- the retail card ---------- */
+    function plansCard() {   /* Item 532: tiers and prices as the page publishes them; nothing here is typed twice */
+      var P = cfg.plans, box = el('div', { cls: 'kit-tool', id: 'kit-plans' }), g = el('div', { cls: 'kd-buy' });
+      var a = el('div'); a.appendChild(el('div', { cls: 'kd-sub' }, cfg.name + ', from')); a.appendChild(el('div', { cls: 'p' }, P[0].price));
+      if (cfg.plansLead) a.appendChild(el('div', { cls: 'kit-p' }, cfg.plansLead));
+      a.appendChild(el('a', { cls: 'kit-b pri', href: SITE + 'contact.html', target: '_blank', rel: 'noopener' }, cfg.plansCta || 'Book your free evaluation'));
+      a.appendChild(el('a', { cls: 'kit-b', href: SITE + 'dash.html', target: '_blank', rel: 'noopener' }, 'See every standalone'));
+      g.appendChild(a);
+      var b = el('div'); b.appendChild(el('div', { cls: 'kd-sub' }, 'The tiers')); var ul = el('ul', { cls: 'kd-ins' });
+      P.forEach(function (p) { var li = el('li'); li.appendChild(el('strong', null, p.name + ', ' + p.price + '. ')); li.appendChild(document.createTextNode(p.holds)); ul.appendChild(li); });
+      b.appendChild(ul); if (cfg.plansNote) b.appendChild(el('div', { cls: 'kit-p' }, cfg.plansNote));
+      g.appendChild(b); box.appendChild(g); return box;
+    }
     function buyCard() {
+      if (cfg.plans && cfg.plans.length && cfg.name) return plansCard();
       var R = RETAIL[cfg.key]; if (!R) return null;
       var box = el('div', { cls: 'kit-tool' }), g = el('div', { cls: 'kd-buy' });
       var a = el('div'); a.appendChild(el('div', { cls: 'kd-sub' }, R[0] + ' retail service')); a.appendChild(el('div', { cls: 'p' }, '$' + R[1] + ' a month'));
@@ -523,7 +536,7 @@
     fa.onchange = function () { var f = fa.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { try { var o = JSON.parse(String(rd.result)); if (!o || o.standalone !== cfg.key || typeof o.data !== 'object') throw 0; data = o.data; save(); location.reload(); } catch (e) { alert('That file is not a backup of this standalone.'); } }; rd.readAsText(f); };
     var rmS = el('button', { cls: 'kit-b' }, 'Remove sample records'); rmS.onclick = function () { tools.forEach(function (t) { if (t.type !== 'checklist' && data[t.id]) data[t.id] = data[t.id].filter(function (r) { return !r.__sample; }); }); delete data.__sample; save(); location.reload(); };
     sx.appendChild(exAll); sx.appendChild(exX); sx.appendChild(imAll); sx.appendChild(fa); sx.appendChild(rmS); root.appendChild(sx);
-    var bc = buyCard(); if (bc) { root.appendChild(el('h2', null, 'Get ' + RETAIL[cfg.key][0])); root.appendChild(bc); }
+    var bc = buyCard(); if (bc) { root.appendChild(el('h2', null, 'Get ' + (RETAIL[cfg.key] ? RETAIL[cfg.key][0] : cfg.name))); root.appendChild(bc); }
     if (cfg.howto && cfg.howto.length) { root.appendChild(el('h2', null, 'How to use this standalone')); var ol = el('ol'); cfg.howto.forEach(function (h) { ol.appendChild(el('li', null, h)); }); root.appendChild(ol); }
     banner(); needs(); wiz();
   }
@@ -533,8 +546,8 @@
 /* Item 494 · product strip on every standalone */
 (function drProductStrip() {
   var m = location.pathname.match(/app-([a-z]+)\.html$/); if (!m) return; var app = m[1];
-  var NAMES = { books: 'Dash Books', command: 'Dash Command', growth: 'Dash Growth', projects: 'Dash Operations', people: 'Dash People', learn: 'Dash Learn', portal: 'Dash Client Portal', legal: 'Dash Legal', acquisitions: 'Dash Deals', connectors: 'Dash Systems' };
-  if (!NAMES[app]) return; var plans = app === 'acquisitions' ? 'offerings-all.html' : 'offering-' + app + '.html';
+  var NAMES = { books: 'Dash Books', command: 'Dash Command', growth: 'Dash Growth', projects: 'Dash Operations', people: 'Dash People', learn: 'Dash Learn', portal: 'Dash Client Portal', legal: 'Dash Legal', acquisitions: 'Dash Deals', connectors: 'Dash Systems', mentorship: 'Dash Mentorship' };
+  if (!NAMES[app]) return; var plans = app === 'acquisitions' ? 'offerings-all.html' : app === 'mentorship' ? '#tiers' : 'offering-' + app + '.html';   /* Mentorship's plans are the tiers on its own page */
   function add() { if (document.getElementById('drStrip')) return; var d = document.createElement('div'); d.id = 'drStrip'; d.setAttribute('role', 'contentinfo');
     d.style.cssText = 'margin:32px auto 16px;max-width:1100px;padding:12px 16px;border-top:1px solid rgba(195,198,212,.25);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:13px/1.5 Inter,system-ui,sans-serif;opacity:.92;';
     var L = function (t, h) { var a = document.createElement('a'); a.textContent = t; a.href = h; if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; } a.style.cssText = 'color:#6fb4ff;text-decoration:none;white-space:nowrap;'; return a; };
