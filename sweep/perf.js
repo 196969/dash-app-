@@ -5,7 +5,7 @@
 //   fixture B (a planted failed run on the newest commit) gives 60%, 40%, "still open", an off-target Quality lane and blue cells; GitHub unreachable gives Not run ·
 // 3 Speed: a real reading on a normal load; the same page held back 4 s reads at least 3.5 s slower and off target; a browser that reports no vitals reads Blind ·
 // 4 Use: three screens opened are counted, and no request carries the use log anywhere · 5 Outcome: a book with no invoices reads Empty; a Paid invoice
-//   planted through the restore control moves invoiced and collected by its amount · 6 targets the Chair has not set read "Target not set" ·
+//   planted through the restore control moves invoiced and collected by its amount · 6 the Delivery and Use targets ruled on 2 Dec 2026 are shown, and Use is graded ·
 // 7 the home card agrees with the board and opens it · 8 Excel export downloads · 9 reduce-motion leaves nothing running · 10 no sideways scroll at 390 px.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const [URL_,EXP,OUT,ROOT]=process.argv.slice(2);const E=JSON.parse(fs.readFileSync(EXP,'utf8'));const base=URL_.replace(/#.*$/,'').replace(/index\.html$/,'');
@@ -39,7 +39,10 @@ if(!/pass rate 75% \(3 of 4\)/.test(q.main)||q.state!=='warn')bad.push('perf: fi
 if(!/0\.9 deploys a week/.test(d.main)||!/commit to live 25 min median/.test(d.main)||!/change failure rate 25%/.test(d.main)||!/time to restore 48 h median/.test(d.main))bad.push('perf: fixture A Delivery reads "'+d.main+'", wanted 0.9 a week, 25 min, 25%, 48 h');
 const sp=lane(A,'speed');if(sp.state==='blind'||sp.state==='notrun'||A.vit.lcp==null)bad.push('perf: Speed reads '+sp.state+' on a normal load with no paint reading');
 const us=lane(A,'use');const opens=+((us.main.match(/^(\d+) screen open/)||[])[1]||0);if(opens<3)bad.push('perf: Use counts '+opens+' screen opens after three were opened');
-['delivery','use'].forEach(k=>{if(lane(A,k).target!=='Target not set')bad.push('perf: '+k+' target reads "'+lane(A,k).target+'", wanted Target not set');});
+/* Item 534: the two targets ruled on 2 Dec 2026 are shown, and Use is graded from the opens counted above */
+if(lane(A,'delivery').target.indexOf('At most one failed sweep open at a time, each restored within 24 hours')!==0)bad.push('perf: delivery target reads "'+lane(A,'delivery').target+'", not the target ruled');
+if(lane(A,'use').target.indexOf('Dash opened on four business days a week, with Today and Books each used weekly')!==0)bad.push('perf: use target reads "'+lane(A,'use').target+'", not the target ruled');
+if(opens>=3&&['ok','warn'].indexOf(us.state)<0)bad.push('perf: Use reads '+us.state+' with screens opened, wanted a graded state');
 const oc=lane(A,'outcome');if(new Date().getFullYear()!==2027&&!/^Target not set/.test(oc.target))bad.push('perf: Outcome target reads "'+oc.target+'" outside 2027, wanted Target not set');
 const dec=x=>{try{return decodeURIComponent(x)}catch(e){return x}};const leak=reqs.filter(x=>!x.u.startsWith(base)&&(/"days"|dash\.perf/.test(dec(x.u)+x.d)||(x.m!=='GET'&&/api\.github\.com/.test(x.u))));if(leak.length)bad.push('perf: usage data left the browser: '+leak.map(x=>x.m+' '+x.u.slice(0,80)).join(', '));
 R.offsite=[...new Set(reqs.filter(x=>!x.u.startsWith(base)).map(x=>x.m+' '+x.u.replace(/\?.*/,'').slice(0,70)))];

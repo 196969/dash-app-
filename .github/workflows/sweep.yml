@@ -11,6 +11,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 11 * * 1'   # Item 499: a weekly sweep every Monday, 11:17 UTC, even with no push
+# Item 534 (ruled 2 Dec 2026): a newer push cancels the older sweep on the same branch. The newest head carries every earlier commit,
+# so its Verdict is the one that counts. A cancelled run is neither a pass nor a failure, and Dash Performance leaves it out.
+concurrency:
+  group: sweep-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   core:
     name: Control share, the planted copy swept twice

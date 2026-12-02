@@ -76,7 +76,11 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
  /* 8b Item 531 Pass 4 repair: a saved firm book opened at a screen's own address shows that screen, read with no second navigation */
  {const d=await ctx.newPage();d.on('pageerror',e=>errs.push(e.message.slice(0,120)));await d.goto(base+'#catalog',{timeout:120000});await d.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);
   const at=await d.evaluate(()=>(window.DashFin&&window.DashFin.view)?window.DashFin.view():null);await d.close();R.address=at;
-  if(!st)bad.push('ledger: the address check had no saved firm book to reopen');else if(at!=='catalog')bad.push('ledger: a saved firm book opened at the catalog address shows '+at+', not the catalog');}}
+  if(!st)bad.push('ledger: the address check had no saved firm book to reopen');else if(at!=='catalog')bad.push('ledger: a saved firm book opened at the catalog address shows '+at+', not the catalog');}
+ /* 8c Item 534: a brand-new book, with nothing saved, lists every catalog family at its first load */
+ {const c2=await b.newContext({viewport:{width:1400,height:950}});await c2.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");const d=await c2.newPage();d.on('pageerror',e=>errs.push(e.message.slice(0,120)));await d.goto(base+'#catalog',{timeout:120000});await d.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);
+  const miss=await d.evaluate(()=>{const t=(document.querySelector('main')||document.body).innerText;return ['Dash Mentorship','Dash Self-Serve Software'].filter(x=>t.indexOf(x)<0)});await c2.close();R.firstCatalog=miss;
+  if(miss.length)bad.push('ledger: a brand-new book opened at the catalog does not list '+miss.join(' or '));}}
 // 9 Item 531 Pass 4: the Planning home, the screen guard, the plan read from the customer's own Finance settings, and the owner's audit label
 {const P12=['finset','finplan','rollfc','workcap','cmdxcash','cmdxcapital','cmdxguard','ceoalloc','coreport','revmix','ceoprice','founder'];
  const p=await open('?book=customer&co=14','qbxhome');const nav=await p.evaluate(()=>window.DashBooks.nav());const side=await p.evaluate(()=>document.querySelector('aside').innerText);
