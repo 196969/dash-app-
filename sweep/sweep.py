@@ -510,7 +510,8 @@ def books_plants(shard=None, names=False):
          ('cardname', "(a && a.code === '2210') ? { name: 'Credit card payable' }", "(a && a.code === '221X') ? { name: 'Credit card payable' }", 'ledger: customer screens carry firm wording'),
          ('lockrec', "const _clRec = _clSS.has ? !!_clSS.tied : (", "const _clRec = false ? !!_clSS.tied : (", 'books: a zero difference with statement lines missing reads'),
          ('lockgate', "if (!_isLocked && !_clAllDone) { const _open =", "if (false) { const _open =", 'books: the Audit trail locked a period'),
-         ('stmtsig', "Z.tied ? 'clear' : 'tripped', '', 'Open Reconcile under Bookkeeping", "'clear', '', 'Open Reconcile under Bookkeeping", 'books: the statement signal reads')]
+         ('stmtsig', "Z.tied ? 'clear' : 'tripped', '', 'Open Reconcile under Bookkeeping", "'clear', '', 'Open Reconcile under Bookkeeping", 'books: the statement signal reads'),
+         ('homecard', "const three = open.concat(acts).slice(0, 3).map(", "const three = open.concat(acts).slice(0, 2).map(", 'decide: a standalone home shows')]
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
