@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "f1642e02893c5e02a81d987645b6a0702f09caa64544465bee5782086e24c76f",
-      "size": 9658175
+      "sha256": "354c95537a45b154b7b6797f54b82c06105de7f7d38f85e7947f120c9c77079d",
+      "size": 9661218
     },
-    "sweep/decide.js": {
-      "sha256": "1773c99761c7669048e1c0a565ef770d3b441f8f3650fe0364c224b4f64f1726",
-      "size": 15924
+    "sweep/ledger.js": {
+      "sha256": "2bc0aa573e23f42b1e3ba87ebac5733112da3e0784ef9617bdab8bef3e1ff61f",
+      "size": 27339
     },
     "sweep/sweep.py": {
-      "sha256": "b4130f75e3970108e28da9cf3f15b90915f222508a460e4bca6fc8e58750a9cf",
-      "size": 72967
+      "sha256": "e588ec39fae07cf2664cd5758113460c216648d88f407ecbbe0ce94b053e29e8",
+      "size": 73662
     }
   },
-  "pass": "Item 530 Pass 2b: each of the eleven standalone homes leads with one result, one number and three actions",
+  "pass": "Item 531 Pass 7: a customer book opens only screens read clean, and every Books plant decides the verdict",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 13:59:25 UTC"
+  "written": "2026-12-02 14:34:13 UTC"
 }
