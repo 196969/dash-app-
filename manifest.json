@@ -1,16 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    ".github/workflows/sweep.yml": {
-      "sha256": "101387b8558036d9769addc2c3c7a5cee88567d91c15ee3de91b13a43a7cc455",
-      "size": 5463
+    "index.html": {
+      "sha256": "27e8fc3ed678be6f0333aa9937b5198e833419ef30dabd855728b9ed6772209d",
+      "size": 9674500
     },
     "sweep/sweep.py": {
-      "sha256": "f22b77d227fcb9bb7a1e1bbc2e6620482cd668303685f4e9d7695cb64c4ee809",
-      "size": 76460
+      "sha256": "994077d241beee1226100352fa50fd8334c4cb6227e653cf14f2b7ee92a766a0",
+      "size": 81171
     }
   },
-  "pass": "Item 533 Pass 2: the control's core share runs as two shares, one for each planted sweep",
+  "pass": "Item 451 Pass 1",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 15:14:24 UTC"
+  "written": "2026-12-02 17:46:47 UTC"
 }
