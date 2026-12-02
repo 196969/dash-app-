@@ -2,23 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "12aad4b71670ed8ff983de3abc69c7e9a7ce49f97a9b2df5c6dda0e0e4405f24",
-      "size": 9654273
+      "sha256": "f1642e02893c5e02a81d987645b6a0702f09caa64544465bee5782086e24c76f",
+      "size": 9658175
     },
-    "sweep/books.js": {
-      "sha256": "bf9a422051b7253a27c284f1151f951b80a6b800aa509954ba1ba339ed0cbc52",
-      "size": 20108
-    },
-    "sweep/brainmap.js": {
-      "sha256": "8685d6efc8695b77c7dd37a06f28db8a45a00b00e1c3205aedd95c1150c5c9cb",
-      "size": 8477
+    "sweep/decide.js": {
+      "sha256": "1773c99761c7669048e1c0a565ef770d3b441f8f3650fe0364c224b4f64f1726",
+      "size": 15924
     },
     "sweep/sweep.py": {
-      "sha256": "a21909d66c46c80f1b03904cfd3dde38175395103d6038211f56c7a3bb18f7d8",
-      "size": 72805
+      "sha256": "b4130f75e3970108e28da9cf3f15b90915f222508a460e4bca6fc8e58750a9cf",
+      "size": 72967
     }
   },
-  "pass": "Item 527 Pass 10: the month lock reads the reconciliation result, and Brain carries a signal for the imported statement",
+  "pass": "Item 530 Pass 2b: each of the eleven standalone homes leads with one result, one number and three actions",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 13:43:14 UTC"
+  "written": "2026-12-02 13:59:25 UTC"
 }
