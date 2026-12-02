@@ -1,28 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "Dash-Mentorship-CEO-Workbook.xlsx": {
-      "sha256": "e87312684fd5a70ecd38068f4b37ac54d1c8305a330e6d8a228ae29949c7a410",
-      "size": 24295
-    },
     "app-mentorship.html": {
-      "sha256": "5aabbcc4de7c169542ad5a39c70db1de00e497eae57f8df0a6f4f71fa8c7bddf",
-      "size": 35843
+      "sha256": "a661f934c829ea7e2287a345d1ac1dd75a640e93f3eb0a2a6f1950f62dc6a827",
+      "size": 35867
     },
-    "standalone-kit.js": {
-      "sha256": "1037d276c17a1efa60dfddbf3c41001175f43eac98504076e529128054b671f7",
-      "size": 70125
-    },
-    "sweep/standalones.js": {
-      "sha256": "53874c8610d1c9b9a618cc27ad170c5826d81a8ffcee68d7a698404380a09fa6",
-      "size": 4787
+    "index.html": {
+      "sha256": "32a318bc0aacc9f27bf4617806a7928d221c8c3887d77bd0ed4ed791dc04bc56",
+      "size": 9643875
     },
     "sweep/sweep.py": {
-      "sha256": "bcd3c20e7193cc60ee65f8e005308e2ce439646db871ecbc0b4012bcabc785bd",
-      "size": 57743
+      "sha256": "f3fd3406b4401062e4f4cbc9aa7837676325ff5980e79370500dc8e902de477c",
+      "size": 59545
     }
   },
-  "pass": "Item 532 Pass 1: Dash Mentorship publishes its three approved tier prices and gains a retail card, the product strip, sample records and a CEO workbook; the standalone step reads the prices and plant 61 proves it",
+  "pass": "Item 532 Pass 2: the Dash catalog lists Dash Mentorship's three tiers at the prices its page publishes, under the catalog's standing terms; the catalog step holds the two together and plant 62 proves it",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 02:39:58 UTC"
+  "written": "2026-12-02 03:09:48 UTC"
 }
