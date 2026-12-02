@@ -1,20 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    "app-mentorship.html": {
-      "sha256": "a661f934c829ea7e2287a345d1ac1dd75a640e93f3eb0a2a6f1950f62dc6a827",
-      "size": 35867
-    },
-    "index.html": {
-      "sha256": "32a318bc0aacc9f27bf4617806a7928d221c8c3887d77bd0ed4ed791dc04bc56",
-      "size": 9643875
+    "sweep/ledger.js": {
+      "sha256": "5f058ac7c3c5f922025e4e8f0eeba3004511192d4c86dbcf95d108d2c7fbf13a",
+      "size": 20728
     },
     "sweep/sweep.py": {
-      "sha256": "f3fd3406b4401062e4f4cbc9aa7837676325ff5980e79370500dc8e902de477c",
-      "size": 59545
+      "sha256": "c0980a8f1eacb68fa200aa1bcfa8cb86d86fe085aabfd459b911cba8310c5c6a",
+      "size": 59555
     }
   },
-  "pass": "Item 532 Pass 2: the Dash catalog lists Dash Mentorship's three tiers at the prices its page publishes, under the catalog's standing terms; the catalog step holds the two together and plant 62 proves it",
+  "pass": "Item 531 Pass 4 control repair: the reopen plant is read directly, a saved firm book opened at a screen's own address must show that screen; no change to the app",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 03:09:48 UTC"
+  "written": "2026-12-02 04:16:09 UTC"
 }
