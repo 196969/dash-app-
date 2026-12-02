@@ -507,7 +507,10 @@ def books_plants(shard=None, names=False):
          ('guard', "if (Component.BOOKMODE !== 'customer') return true; v = String(v || ''); if (!v) return true; const c = Component.DR_TWINS[v] || v;", "return true; const c = '';", 'ledger: a customer book opens a firm screen'),
          ('planfig', "if (Component.BOOKMODE === 'customer') return this._custFinplan(s, { M: M, today: TODAY_ISO });", "", 'ledger: a fresh customer Planning screen carries an internal feature or a figure'),
          ('ownerlabel', "(r && r.who === 'Founder') ? Object.assign({}, r, { who: 'Owner' })", "(r && r.who === 'Founder ') ? Object.assign({}, r, { who: 'Owner' })", 'ledger: a customer audit line reads Founder'),
-         ('cardname', "(a && a.code === '2210') ? { name: 'Credit card payable' }", "(a && a.code === '221X') ? { name: 'Credit card payable' }", 'ledger: customer screens carry firm wording')]
+         ('cardname', "(a && a.code === '2210') ? { name: 'Credit card payable' }", "(a && a.code === '221X') ? { name: 'Credit card payable' }", 'ledger: customer screens carry firm wording'),
+         ('lockrec', "const _clRec = _clSS.has ? !!_clSS.tied : (", "const _clRec = false ? !!_clSS.tied : (", 'books: a zero difference with statement lines missing reads'),
+         ('lockgate', "if (!_isLocked && !_clAllDone) { const _open =", "if (false) { const _open =", 'books: the Audit trail locked a period'),
+         ('stmtsig', "Z.tied ? 'clear' : 'tripped', '', 'Open Reconcile under Bookkeeping", "'clear', '', 'Open Reconcile under Bookkeeping", 'books: the statement signal reads')]
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}

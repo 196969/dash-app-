@@ -80,11 +80,25 @@ try{const j=await dl2('Journal','j.csv');if(!/EUR 100\.00 at 1\.1/.test(j)||!/Co
 await p.close();
 p=await open('','bkkprpt');await p.evaluate(()=>{location.hash='bkkprpt'});await sleep(1500);if(!/This book holds one company/.test(await p.evaluate(()=>document.querySelector('main').innerText)))bad.push('books: the firm book does not say it holds one company');await p.close();
 // the Technical support list, on the firm book after the separation check: an imported statement that does not reconcile is raised
-p=await open('','bkkprec');await p.evaluate(()=>{location.hash='bkkprec'});await sleep(1500);await p.locator('main input.bk-stmt-file').setInputFiles(fo);await sleep(1500);await p.evaluate(()=>{location.hash='support'});await sleep(1500);
-if(!/imported statement for 1000 Business checking does not reconcile/.test(await p.evaluate(()=>document.querySelector('main').innerText)))bad.push('books: Technical support does not raise the statement that does not reconcile');await p.close();
+p=await open('','bkkprec');
+// Item 527 E4: before any statement is imported the Brain signal reads Unmeasured, never Clear
+const sgn=async()=>{await p.evaluate(()=>{location.hash='brnsense'});await sleep(2500);const L=(await p.locator('main').innerText()).split('\n').map(x=>x.trim()).filter(Boolean);const i=L.findIndex(x=>x.startsWith('Imported statement reconciled · '));return i<0?'MISSING':L[i].split(' · ')[1];};
+let sg=await sgn();R.sig0=sg;if(sg!=='Unmeasured')bad.push('books: the statement signal reads '+sg+' before any import, wanted Unmeasured');
+await p.evaluate(()=>{location.hash='bkkprec'});await sleep(1500);await p.locator('main input.bk-stmt-file').setInputFiles(fo);await sleep(1500);await p.evaluate(()=>{location.hash='support'});await sleep(1500);
+if(!/imported statement for 1000 Business checking does not reconcile/.test(await p.evaluate(()=>document.querySelector('main').innerText)))bad.push('books: Technical support does not raise the statement that does not reconcile');
+sg=await sgn();R.sig1=sg;if(sg!=='Tripped')bad.push('books: the statement signal reads '+sg+' with three statement lines missing from the book, wanted Tripped');
+// Item 527 E3: one book item is ticked and the statement balance typed to match it, so the difference reads zero while three statement lines are still missing from the book
+await p.evaluate(()=>{location.hash='bkkprec'});await sleep(1500);await p.locator('main .bk-rec-tick').first().click();await sleep(800);
+let z=await p.evaluate(()=>window.DashBooks.stmt());const tot=Math.round((z.end-z.diff)*100)/100;const sb=p.locator('main input[aria-label="Statement balance"]');await sb.fill(String(tot));await sb.dispatchEvent('change');await sleep(900);
+z=await p.evaluate(()=>window.DashBooks.stmt());R.lockStmt=z;if(!(z.diff===0&&z.unmatched===3))bad.push('books: the lock scenario reads difference '+z.diff+' and '+z.unmatched+' unmatched, wanted 0 and 3');
+await p.evaluate(()=>{location.hash='bkkpclose'});await sleep(2000);const cs=await p.evaluate(()=>{const L=document.querySelector('main').innerText.split('\n').map(x=>x.trim()).filter(Boolean);const i=L.findIndex(x=>x==='Cash accounts reconciled');return i<0?'MISSING':L[i+1]});
+R.closeStep=cs;if(!/^The imported statement does not reconcile: 3 line\(s\) are not in the book/.test(cs))bad.push('books: a zero difference with statement lines missing reads "'+cs.slice(0,90)+'" on Month-end close, wanted the step refused');
+await p.evaluate(()=>{location.hash='bkkpaudit'});await sleep(2000);await p.locator('main button',{hasText:'Lock period'}).first().click();await sleep(1200);
+const pl=await p.evaluate(()=>{const m=document.querySelector('main').innerText.match(/Period .* is (Open|Locked)/);return m?m[1]:'MISSING'});R.lock=pl;if(pl!=='Open')bad.push('books: the Audit trail locked a period whose close steps are not done (reads '+pl+')');
+await p.close();
 fs.rmSync(tmp,{recursive:true,force:true});
 }catch(e){bad.push('books run failed: '+String(e.message||e).replace(/\s+/g,' ').replace(/"/g,"'").slice(0,300));}finally{if(b)await b.close();}
 if(errs.length&&!bad.some(x=>/page errors/.test(x)))bad.push('books: page error '+errs[0]);
 R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
-console.log('books: '+(bad.length?'faults '+bad.join('; '):'two books kept apart through a customer session; parity on '+R.custNav+' Books screens; OFX 3 lines at $449.43, one added by rule and ticked, difference $469.42, re-import adds 0, CSV adds 2 at $569.43; cash flow closes at -$19.99 and ties; customer trial balance holds only 1000 and 6110 at $19.99; support raises the unreconciled statement; company 2: class and location, a EUR entry at $110, an approved hold and a batch of 1 posted and 1 skipped; consolidated 6110 $234.99 across 2 companies; journal, IIF (4 entries) and vendor totals download'));
+console.log('books: '+(bad.length?'faults '+bad.join('; '):'two books kept apart through a customer session; parity on '+R.custNav+' Books screens; OFX 3 lines at $449.43, one added by rule and ticked, difference $469.42, re-import adds 0, CSV adds 2 at $569.43; cash flow closes at -$19.99 and ties; customer trial balance holds only 1000 and 6110 at $19.99; support raises the unreconciled statement; the statement signal reads Unmeasured, then Tripped; a zero difference with lines missing does not pass the close step, and the Audit trail does not lock; company 2: class and location, a EUR entry at $110, an approved hold and a batch of 1 posted and 1 skipped; consolidated 6110 $234.99 across 2 companies; journal, IIF (4 entries) and vendor totals download'));
 process.exit(bad.length?1:0);})();
