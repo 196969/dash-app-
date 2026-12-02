@@ -12,7 +12,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const b=await chromium.launch();const R=[];
 for(const id of IDS){const ctx=await b.newContext({viewport:{width:1500,height:950}});await ctx.addInitScript(INIT);const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,140)));p.on('dialog',d=>d.dismiss().catch(()=>{}));
   const rec={id,controls:[]};
-  try{await p.goto(URL_+'#'+id,{timeout:120000});await p.waitForSelector('aside button.m-nav',{timeout:60000});await sleep(1800);
+  try{await p.goto(URL_+'#'+id,{timeout:120000});await p.waitForSelector('aside button.m-nav',{timeout:60000});await sleep(1800);await p.evaluate(()=>{const fb=document.querySelector('main .sa-fold-btn');if(fb&&fb.getAttribute('aria-expanded')==='false')fb.click()});await sleep(350);   /* Item 530 Pass 2c: a folded home is opened before its controls are read */
     await p.evaluate(()=>{try{const P=Component.prototype;if(!P.__w){const f=P.flash;P.flash=function(m){window.__ev.push('flash:'+String(m).slice(0,90));return f.apply(this,arguments)};P.__w=1}}catch(e){window.__noflash=1}});
     rec.title=await p.evaluate(()=>(document.querySelector('header')||{innerText:''}).innerText.split('\n')[0]);
     rec.autoDialog=await p.evaluate(()=>{const d=document.querySelector('.dialog-backdrop,[role=dialog]');return d&&d.getBoundingClientRect().width?d.innerText.slice(0,60):''});
@@ -34,7 +34,7 @@ for(const id of IDS){const ctx=await b.newContext({viewport:{width:1500,height:9
           const still=await p.evaluate(()=>{const d=document.querySelector('.dialog-backdrop,[role=dialog],.modal');return !!(d&&d.getBoundingClientRect().width)});
           if(still){const cl=p.locator('.dialog-backdrop button, [role=dialog] button').filter({hasText:/^\s*(Close|Cancel|Done|Not now|Dismiss|×|✕)\s*$/i}).first();if(await cl.count()){await cl.click().catch(()=>{});await sleep(250)}}
           const still2=await p.evaluate(()=>{const d=document.querySelector('.dialog-backdrop,[role=dialog],.modal');return !!(d&&d.getBoundingClientRect().width)});
-          if(still2){await p.goto(URL_+'#'+id);await p.waitForSelector('aside button.m-nav');await sleep(1500);await p.evaluate(()=>{try{const P=Component.prototype;if(!P.__w){const f=P.flash;P.flash=function(m){window.__ev.push('flash:'+String(m).slice(0,90));return f.apply(this,arguments)};P.__w=1}}catch(e){}})}}
+          if(still2){await p.goto(URL_+'#'+id);await p.waitForSelector('aside button.m-nav');await sleep(1500);await p.evaluate(()=>{const fb=document.querySelector('main .sa-fold-btn');if(fb&&fb.getAttribute('aria-expanded')==='false')fb.click()});await sleep(350);await p.evaluate(()=>{try{const P=Component.prototype;if(!P.__w){const f=P.flash;P.flash=function(m){window.__ev.push('flash:'+String(m).slice(0,90));return f.apply(this,arguments)};P.__w=1}}catch(e){}})}}
       }catch(e){o.res='error';o.err=String(e.message).split('\n')[0].slice(0,100)}
       rec.controls.push(o)}
   }catch(e){rec.fault=String(e.message).split('\n')[0].slice(0,120)}

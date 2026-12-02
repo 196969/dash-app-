@@ -1,20 +1,32 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "354c95537a45b154b7b6797f54b82c06105de7f7d38f85e7947f120c9c77079d",
-      "size": 9661218
+    "app-mentorship.html": {
+      "sha256": "397dd94959007529f5f16641e4e51b7f2a6119775f03faeb8a5346e05a168270",
+      "size": 36264
     },
-    "sweep/ledger.js": {
-      "sha256": "2bc0aa573e23f42b1e3ba87ebac5733112da3e0784ef9617bdab8bef3e1ff61f",
-      "size": 27339
+    "index.html": {
+      "sha256": "161b5e88b06a6b19a0f463c101fa2cb06ebb1329f0d1acd449827729a3b4a533",
+      "size": 9662835
+    },
+    "sweep/a11y.js": {
+      "sha256": "6668cb4077f0ccd09e9e01d6070fb11612b3483af890c9f8885fcc30e3b1f39c",
+      "size": 2150
+    },
+    "sweep/deadbtn.js": {
+      "sha256": "6883c8f6d68c79b21ec83580aa996d5cc9a74efbea5d6a6c627f96c171ea3443",
+      "size": 7993
+    },
+    "sweep/decide.js": {
+      "sha256": "51420142b74dfb6468893183148c9de1c6b1a0522d1bbcec5fb3deda97929a40",
+      "size": 16787
     },
     "sweep/sweep.py": {
-      "sha256": "e588ec39fae07cf2664cd5758113460c216648d88f407ecbbe0ce94b053e29e8",
-      "size": 73662
+      "sha256": "f091481b582ff5767862b7bf3f2f140d1ceb8a141ced9ca8311f97065da949c3",
+      "size": 75129
     }
   },
-  "pass": "Item 531 Pass 7: a customer book opens only screens read clean, and every Books plant decides the verdict",
+  "pass": "Item 530 Pass 2c and Item 532 Pass 3: the standalone homes fold beneath their result card, and Dash Mentorship states its session window",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 14:34:13 UTC"
+  "written": "2026-12-02 15:14:12 UTC"
 }
