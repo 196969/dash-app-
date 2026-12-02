@@ -4,6 +4,7 @@
 # Item 498: each push also gets a Founders 72 ballot on its commit subject, kept as a run artifact.
 # Item 533: the control runs in shares, side by side on separate machines, beside the full sweep. One Verdict job reads
 # every share and prints the one CONTROL line. A share that left no reading, or a plant no share ran, fails the Verdict by name.
+# Item 533 Pass 2: the core share is two shares, one for each of its planted sweeps.
 name: Sweep
 on:
   push:
@@ -18,9 +19,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   core:
-    name: Control share, the planted copy swept twice
+    name: Control share, planted sweep
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { half: [1, 2] }   # Item 533 Pass 2: each planted sweep on its own machine; the Verdict names a half that left no reading
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,13 +38,13 @@ jobs:
           npm install --no-save playwright@1.47.2 axe-core@4.10.2
           npx playwright install --with-deps chromium
           pip install openpyxl==3.1.5
-      - name: Control share — the planted copy, swept twice
-        run: python3 sweep/sweep.py --control --part core --parts control-parts
+      - name: Control share — one of the two planted sweeps
+        run: python3 sweep/sweep.py --control --part core:${{ matrix.half }} --parts control-parts
       - name: Keep the reading for the Verdict
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: control-core
+          name: control-core-${{ matrix.half }}
           path: control-parts/
           if-no-files-found: ignore
   books:

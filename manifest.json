@@ -1,32 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    "app-mentorship.html": {
-      "sha256": "397dd94959007529f5f16641e4e51b7f2a6119775f03faeb8a5346e05a168270",
-      "size": 36264
-    },
-    "index.html": {
-      "sha256": "161b5e88b06a6b19a0f463c101fa2cb06ebb1329f0d1acd449827729a3b4a533",
-      "size": 9662835
-    },
-    "sweep/a11y.js": {
-      "sha256": "6668cb4077f0ccd09e9e01d6070fb11612b3483af890c9f8885fcc30e3b1f39c",
-      "size": 2150
-    },
-    "sweep/deadbtn.js": {
-      "sha256": "6883c8f6d68c79b21ec83580aa996d5cc9a74efbea5d6a6c627f96c171ea3443",
-      "size": 7993
-    },
-    "sweep/decide.js": {
-      "sha256": "51420142b74dfb6468893183148c9de1c6b1a0522d1bbcec5fb3deda97929a40",
-      "size": 16787
+    ".github/workflows/sweep.yml": {
+      "sha256": "101387b8558036d9769addc2c3c7a5cee88567d91c15ee3de91b13a43a7cc455",
+      "size": 5463
     },
     "sweep/sweep.py": {
-      "sha256": "f091481b582ff5767862b7bf3f2f140d1ceb8a141ced9ca8311f97065da949c3",
-      "size": 75129
+      "sha256": "f22b77d227fcb9bb7a1e1bbc2e6620482cd668303685f4e9d7695cb64c4ee809",
+      "size": 76460
     }
   },
-  "pass": "Item 530 Pass 2c and Item 532 Pass 3: the standalone homes fold beneath their result card, and Dash Mentorship states its session window",
+  "pass": "Item 533 Pass 2: the control's core share runs as two shares, one for each planted sweep",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 15:14:12 UTC"
+  "written": "2026-12-02 15:14:24 UTC"
 }
