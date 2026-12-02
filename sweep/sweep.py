@@ -539,6 +539,17 @@ def bella(root, base, out):
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'bella: no output'])[-1][:600])
     return [(r.stdout.strip().splitlines() or ['bella: no output'])[-1][:600]] if r.returncode else []
 
+def _standalone_issues(path):
+    """Item 535: one line for every issue the standalone step recorded, so a failed run names the page, the control and the fault in its own log."""
+    try:
+        out = []
+        for x in json.load(open(path, encoding='utf-8')):
+            if x.get('status') != 200: out.append('standalone issue: %s · the page answered %s' % (x.get('page'), x.get('status')))
+            for e in x.get('loadErrors') or []: out.append('standalone issue: %s · on load · %s' % (x.get('page'), str(e)[:300]))
+            for i in x.get('issues') or []: out.append('standalone issue: %s · %s · %s' % (x.get('page'), i.get('lb'), str(i.get('err') or i.get('errors'))[:300]))
+        return out
+    except Exception as e: return ['standalone issue: the report could not be read (%s)' % e]
+
 def sweep(root, quick=False, ceo=True, navonly=False):
     out = tempfile.mkdtemp(prefix='sweep-'); faults = []
     n, missing = links(root); print('links: %d local targets, %d missing %s' % (n, len(missing), missing))
@@ -547,7 +558,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     try:
         if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
-        if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)')
+        if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
             st = json.load(open(out + '/st/standalones.json', encoding='utf-8')); mm = [x for x in st if x.get('page') == 'mentorship']
             if not mm or 'mentorship' not in mm[0]: faults.append('mentorship retail: the standalone step did not read the Mentorship page')
@@ -607,7 +618,10 @@ def books_plants(shard=None, names=False):
          ('homecard', "const three = open.concat(acts).slice(0, 3).map(", "const three = open.concat(acts).slice(0, 2).map(", 'decide: a standalone home shows'),
          ('heldscr', "if (Component.CUST_HELD.has(c) || Component.CUST_HELD.has(v) || /^bkx/.test(c) || /^bkx/.test(v)) return false;", "void 0;", 'ledger: a screen a customer book can open shows what is not the customer book'),
          ('heldrev', "const _revHeld = Component.BOOKMODE === 'customer' && [", "const _revHeld = false && [", 'ledger: a customer Period review or closing pack shows'),
-         ('homefold', "saFoldCls: (this.__saF.on && this.__saF.folded) ? 'sa-folded' : '',", "saFoldCls: '',", 'decide: a standalone home does not fold')]
+         ('homefold', "saFoldCls: (this.__saF.on && this.__saF.folded) ? 'sa-folded' : '',", "saFoldCls: '',", 'decide: a standalone home does not fold'),
+         ('todaytop', '<div class="card rb-welcome" role="region" aria-label="Welcome" style="max-width: 1180px; margin-bottom: var(--space-3);">', '<div class="card rb-welcome" role="region" aria-label="Welcome" style="display: none; max-width: 1180px; margin-bottom: var(--space-3);">', 'decide: Today does not open on the Welcome card'),   # Item 535: the Welcome card is taken off the screen
+         ('todayedge', '<div class="card rb-welcome" role="region" aria-label="Welcome" style="max-width: 1180px; margin-bottom: var(--space-3);">', '<div class="card rb-welcome" role="region" aria-label="Welcome" style="max-width: 560px; margin-bottom: var(--space-3);">', 'decide: the Welcome card, the rhythm row and the one-result card on Today do not share their edges'),   # Item 535: the Welcome card goes back to its old width
+         ('rhythm', "g('quarter', 'Quarter', 'each quarter', ", "g('quarter', 'Quarterly', 'each quarter', ", 'decide: the rhythm boxes on Today read')]   # Item 535: one box takes its old name
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
