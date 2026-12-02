@@ -547,14 +547,17 @@ def _plant_step(want):
     head = want.split(':', 1)[0]
     return {'decide': decide, 'ledger': ledger}.get(head, books)   # a catch text with no step named is the books step's own
 
-def _core():
-    """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads."""
+def _core(half=None):
+    """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
+    Item 533 Pass 2: half 1 runs the first sweep only and half 2 the second only, so each can have a machine of its own.
+    Half 2 still lays every plant of the first sweep, because the second set is laid on top of them. A sweep not run returns None."""
     tmp = tempfile.mkdtemp(prefix='sweep-control-'); copy = os.path.join(tmp, 'repo')
     shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns('.git', '__pycache__', 'node_modules'))
     a = os.path.join(copy, 'apps.html'); open(a, 'a', encoding='utf-8').write('<a href="plant-missing-page.html">plant</a>')
     b = os.path.join(copy, 'app-books.html'); t = open(b, encoding='utf-8').read(); open(b, 'w', encoding='utf-8').write(t.replace('</body>', '<script>throw new Error("sweep control plant")</script></body>'))
     mp = os.path.join(copy, 'app-mentorship.html'); mt = open(mp, encoding='utf-8').read(); e61 = '>$600 a month for the 90-day term, $1,800 in all<'; assert mt.count(e61) == 1; open(mp, 'w', encoding='utf-8').write(mt.replace(e61, '>$500 a month for the 90-day term, $1,500 in all<'))   # plant 61: a tier price that was never approved; the standalone step must name it
-    f = sweep(copy, ceo=False)
+    f = sweep(copy, ceo=False) if half in (None, 1) else None
+    if half == 1: shutil.rmtree(tmp, ignore_errors=True); return f, None
     n = os.path.join(copy, 'sweep', 'nav-screens.json'); d = json.load(open(n, encoding='utf-8')); d[-1][1][-1][1].append(['plantscreen', 'Sweep control plant'])
     json.dump(d, open(n, 'w', encoding='utf-8'), ensure_ascii=False)
     sys.path.insert(0, ROOT); from codec import decode, encode   # plant 2: a screen in a header's sidebar list that no dropdown holds
@@ -635,13 +638,25 @@ def control(part=None, pdir='control-parts'):
         json.dump(bp, open(os.path.join(pdir, 'books-%d-of-%d.json' % (i, n)), 'w', encoding='utf-8'))
         print('CONTROL share books %d of %d: %d plants run, %d caught' % (i + 1, n, len(bp), sum(1 for v in bp.values() if v))); return bool(bp) and all(bp.values())
     if part == 'verdict':
-        try: c = json.load(open(os.path.join(pdir, 'core.json'), encoding='utf-8')); f, g = c['f'], c['g']
-        except Exception as e: print('CONTROL FAILED - the core share left no reading (%s)' % e); return False
+        f = g = None
+        if os.path.exists(os.path.join(pdir, 'core.json')):   # the core share run whole, on one machine
+            try: c = json.load(open(os.path.join(pdir, 'core.json'), encoding='utf-8')); f, g = c['f'], c['g']
+            except Exception as e: print('CONTROL FAILED - the core share left no reading (%s)' % e); return False
+        else:   # Item 533 Pass 2: the two halves, each from its own machine
+            for h in (1, 2):
+                try: c = json.load(open(os.path.join(pdir, 'core-%d.json' % h), encoding='utf-8')); assert c['half'] == h and isinstance(c['lines'], list)
+                except Exception as e: print('CONTROL FAILED - core share %d of 2 left no reading (%s)' % (h, e)); return False
+                if h == 1: f = c['lines']
+                else: g = c['lines']
         bp = {}
         for q in sorted(glob.glob(os.path.join(pdir, 'books-*.json'))): bp.update(json.load(open(q, encoding='utf-8')))
         miss = [k for k in books_plants(names=True) if k not in bp]
         if miss: print('CONTROL FAILED - %d Books plants were run by no share: %s' % (len(miss), ', '.join(miss))); return False
         return _verdict(f, g, bp)
+    if part in ('core:1', 'core:2'):
+        h = int(part[-1]); f, g = _core(h); r = f if h == 1 else g; os.makedirs(pdir, exist_ok=True)
+        json.dump({'half': h, 'lines': r}, open(os.path.join(pdir, 'core-%d.json' % h), 'w', encoding='utf-8'))
+        print('CONTROL share core %d of 2: its planted sweep reported %d fault lines' % (h, len(r))); return True
     assert part in (None, 'core'), part
     f, g = _core()
     if part == 'core':
