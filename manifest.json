@@ -1,16 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    "sweep/ledger.js": {
-      "sha256": "5f058ac7c3c5f922025e4e8f0eeba3004511192d4c86dbcf95d108d2c7fbf13a",
-      "size": 20728
+    ".github/workflows/sweep.yml": {
+      "sha256": "eb156ca18c3758f95b7fe9a98d8a0a9292ea1a389dce47eb4a6ffd14401d4553",
+      "size": 4848
     },
     "sweep/sweep.py": {
-      "sha256": "c0980a8f1eacb68fa200aa1bcfa8cb86d86fe085aabfd459b911cba8310c5c6a",
-      "size": 59555
+      "sha256": "d7976431a41b7a78110fea9179fa79ce0b65f6033988a63f3bdf30f3838f8928",
+      "size": 62025
     }
   },
-  "pass": "Item 531 Pass 4 control repair: the reopen plant is read directly, a saved firm book opened at a screen's own address must show that screen; no change to the app",
+  "pass": "Item 533: the sweep runs in shares, side by side on separate machines, with one Verdict; no change to the app",
   "repo": "196969/dash-app-",
-  "written": "2026-12-02 04:16:09 UTC"
+  "written": "2026-12-02 04:40:43 UTC"
 }

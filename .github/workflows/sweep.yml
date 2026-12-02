@@ -1,7 +1,9 @@
-# The standing sweep (Item 485): on every push to the Dash branch, the CEO area and the ten standalones are swept.
-# The control runs first and must catch its planted faults; then the full sweep must pass. A red run means do not ship.
+# The standing sweep (Item 485): on every push to the Dash branch, the CEO area and the standalones are swept.
+# The control must catch its planted faults, and the full sweep must pass. A red Verdict means do not ship.
 # Item 499: it also runs every Monday on its own.
 # Item 498: each push also gets a Founders 72 ballot on its commit subject, kept as a run artifact.
+# Item 533: the control runs in shares, side by side on separate machines, beside the full sweep. One Verdict job reads
+# every share and prints the one CONTROL line. A share that left no reading, or a plant no share ran, fails the Verdict by name.
 name: Sweep
 on:
   push:
@@ -10,9 +12,10 @@ on:
   schedule:
     - cron: '17 11 * * 1'   # Item 499: a weekly sweep every Monday, 11:17 UTC, even with no push
 jobs:
-  sweep:
+  core:
+    name: Control share, the planted copy swept twice
     runs-on: ubuntu-latest
-    timeout-minutes: 150   # Item 499: room for the added steps
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,9 +29,62 @@ jobs:
           npm install --no-save playwright@1.47.2 axe-core@4.10.2
           npx playwright install --with-deps chromium
           pip install openpyxl==3.1.5
-      - name: Control — the sweep must catch planted faults
-        run: python3 sweep/sweep.py --control
-      - name: Full sweep — CEO area, the ten standalones and every sidebar dropdown
+      - name: Control share — the planted copy, swept twice
+        run: python3 sweep/sweep.py --control --part core --parts control-parts
+      - name: Keep the reading for the Verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: control-core
+          path: control-parts/
+          if-no-files-found: ignore
+  books:
+    name: Control share, Books plants
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5] }   # six shares; the Verdict names any plant that no share ran
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the browser and the workbook reader
+        run: |
+          npm install --no-save playwright@1.47.2 axe-core@4.10.2
+          npx playwright install --with-deps chromium
+          pip install openpyxl==3.1.5
+      - name: Control share — every sixth Books plant, each on its own copy
+        run: python3 sweep/sweep.py --control --part books:${{ matrix.shard }}/6 --parts control-parts
+      - name: Keep the reading for the Verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: control-books-${{ matrix.shard }}
+          path: control-parts/
+          if-no-files-found: ignore
+  full:
+    name: Full sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the browser and the workbook reader
+        run: |
+          npm install --no-save playwright@1.47.2 axe-core@4.10.2
+          npx playwright install --with-deps chromium
+          pip install openpyxl==3.1.5
+      - name: Full sweep — CEO area, the standalones and every sidebar dropdown
         run: python3 sweep/sweep.py
       - name: Founders 72 ballot on this push (kept as a run artifact, never in the repository)
         if: always()
@@ -41,3 +97,29 @@ jobs:
         with:
           name: founders72-ballot
           path: ballot-*.json
+  verdict:
+    name: Verdict
+    needs: [core, books, full]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gather every share's reading
+        uses: actions/download-artifact@v4
+        with:
+          pattern: control-*
+          path: control-parts
+          merge-multiple: true
+      - name: Control — one verdict over every share
+        run: |
+          ls -1 control-parts || true
+          python3 sweep/sweep.py --control --part verdict --parts control-parts
+      - name: Full sweep — how its job ended (its own SWEEP line is in the Full sweep job)
+        if: always()
+        run: |
+          echo "The Full sweep job ended: ${{ needs.full.result }}"
+          test "${{ needs.full.result }}" = "success"

@@ -398,8 +398,9 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     finally: srv.shutdown()
     return faults
 
-def books_plants():
-    """Item 527 Batch 2: each Books plant on its own copy, read by the books step alone. Returns {plant: caught}."""
+def books_plants(shard=None, names=False):
+    """Item 527 Batch 2: each Books plant on its own copy, read by the books step alone. Returns {plant: caught}.
+    Item 533: shard=(i, n) runs every n-th plant from the i-th, so n shares together run each plant once; names=True returns the plant names and runs nothing."""
     sys.path.insert(0, ROOT); from codec import decode, encode
     P = [('store', "static get STORE() { return Component.BOOKMODE === 'customer' ? (Component.COMPANY === 1 ? 'dashbooks.customer.v1' : 'dashbooks.customer.co' + Component.COMPANY + '.v1') : 'dashrite.book.v8'; }", "static get STORE() { return 'dashrite.book.v8'; }", 'stored under the firm key'),
          ('parity', ".concat(navSpec.filter(g => g[0] === 'Books' || g[0] === 'Money in & out'))", ".concat(navSpec.filter(g => g[0] === 'Books'))", 'books: parity, one-sided Books screens: firm only [retainers, invoices'),
@@ -431,6 +432,8 @@ def books_plants():
          ('planfig', "if (Component.BOOKMODE === 'customer') return this._custFinplan(s, { M: M, today: TODAY_ISO });", "", 'ledger: a fresh customer Planning screen carries an internal feature or a figure'),
          ('ownerlabel', "(r && r.who === 'Founder') ? Object.assign({}, r, { who: 'Owner' })", "(r && r.who === 'Founder ') ? Object.assign({}, r, { who: 'Owner' })", 'ledger: a customer audit line reads Founder'),
          ('cardname', "(a && a.code === '2210') ? { name: 'Credit card payable' }", "(a && a.code === '221X') ? { name: 'Credit card payable' }", 'ledger: customer screens carry firm wording')]
+    if names: return [p[0] for p in P]
+    if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
     for name, old, new, want in P:
         tmp = tempfile.mkdtemp(prefix='books-plant-'); copy = os.path.join(tmp, 'repo')
@@ -443,7 +446,8 @@ def books_plants():
         got[name] = any(want in x for x in f); print('books plant %s caught: %s' % (name, got[name])); shutil.rmtree(tmp, ignore_errors=True)
     return got
 
-def control():
+def _core():
+    """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads."""
     tmp = tempfile.mkdtemp(prefix='sweep-control-'); copy = os.path.join(tmp, 'repo')
     shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns('.git', '__pycache__', 'node_modules'))
     a = os.path.join(copy, 'apps.html'); open(a, 'a', encoding='utf-8').write('<a href="plant-missing-page.html">plant</a>')
@@ -485,6 +489,10 @@ def control():
     c = "this._detail(d.name + ' — signed '"; assert src.count(c) == 1   # plant 4: a row button goes back to flashing a line; the dead-button step must name it
     open(ix, 'w', encoding='utf-8').write(encode(pre, src.replace(a, a + ", ['plantorphan', 'Orphan plant', 'ph-stack', '']").replace(b, "false ? 'tripped'").replace(c, "this.flash(d.name + ' \u2014 signed '").replace(e6, "bkcap: ['Dash Booking \\u00b7 Forecast'").replace(e5, "lab.textContent = 'Continue'; setTimeout(() => { lab.style.cssText = 'background:#16223c;color:#1f2d4d;font-size:12px;padding:2px 4px;opacity:1;'; bar.style.position = 'fixed'; bar.style.bottom = '0'; bar.style.left = '260px'; bar.style.zIndex = '9999'; bar.style.background = '#16223c'; }, 0);"), post))
     g = sweep(copy, navonly=True); shutil.rmtree(tmp, ignore_errors=True)
+    return f, g
+
+def _verdict(f, g, bp):
+    """One verdict from the core's fault lines and every Books plant's reading."""
     caught_link = any('plant-missing-page.html' in x for x in f); caught_err = any('standalone sweep' in x for x in f); caught_mprice = any('mentorship retail: tier 2 reads' in x for x in f); caught_mcat = any('mentorship catalog: Seat member reads $650 monthly' in x for x in g); caught_nav = any('Sweep control plant: not in dropdown' in x for x in g) and any('plantorphan sits in 0 dropdowns' in x for x in g)
     caught_sig = any('B:bdquiet=Clear' in x for x in g)
     caught_dead = any('docs/View' in x and '=flash' in x for x in g)
@@ -507,13 +515,38 @@ def control():
     caught_rmem = any('rendermem: Rule 21 test: Violated' in x for x in g)
     caught_nf = any('numfmt: number formats differ from the browser' in x for x in g)
     caught_fl = any('firstload: the raw markup of every screen is no longer hidden' in x for x in g)
-    bp = books_plants(); caught_store = bp['store']; caught_parity = bp['parity']; caught_match = bp['match']; caught_batch = bp['batch']; caught_fx = bp['fx']; caught_cons = bp['cons']; caught_first = bp['first']; caught_focus = bp['focus']; caught_rpm = bp['rpm']; caught_wins = bp['wins']; caught_model = bp['model']; caught_loyal = bp['loyal']; caught_revtie = bp['revtie']; caught_deppost = bp['deppost']; caught_ident = bp['ident']; caught_bookfile = bp['bookfile']; caught_internal = bp['internal']; caught_homes9 = bp['homes9']; caught_reopen = bp['reopen']; caught_rawsel = bp['rawsel']; caught_firmrec = bp['firmrec']; caught_replabel = bp['replabel']; caught_persist = bp['persist']; caught_fin0 = bp['fin0']; caught_vehicle = bp['vehicle']; caught_planhome = bp['planhome']; caught_guard = bp['guard']; caught_planfig = bp['planfig']; caught_ownerlabel = bp['ownerlabel']; caught_cardname = bp['cardname']
+    caught_store = bp['store']; caught_parity = bp['parity']; caught_match = bp['match']; caught_batch = bp['batch']; caught_fx = bp['fx']; caught_cons = bp['cons']; caught_first = bp['first']; caught_focus = bp['focus']; caught_rpm = bp['rpm']; caught_wins = bp['wins']; caught_model = bp['model']; caught_loyal = bp['loyal']; caught_revtie = bp['revtie']; caught_deppost = bp['deppost']; caught_ident = bp['ident']; caught_bookfile = bp['bookfile']; caught_internal = bp['internal']; caught_homes9 = bp['homes9']; caught_reopen = bp['reopen']; caught_rawsel = bp['rawsel']; caught_firmrec = bp['firmrec']; caught_replabel = bp['replabel']; caught_persist = bp['persist']; caught_fin0 = bp['fin0']; caught_vehicle = bp['vehicle']; caught_planhome = bp['planhome']; caught_guard = bp['guard']; caught_planfig = bp['planfig']; caught_ownerlabel = bp['ownerlabel']; caught_cardname = bp['cardname']
     ok = caught_mcat and caught_mprice and caught_planhome and caught_guard and caught_planfig and caught_ownerlabel and caught_cardname and caught_fin0 and caught_vehicle and caught_persist and caught_replabel and caught_firmrec and caught_rawsel and caught_homes9 and caught_reopen and caught_internal and caught_ident and caught_bookfile and caught_revtie and caught_deppost and caught_loyal and caught_model and caught_wins and caught_rpm and caught_focus and caught_first and caught_chief and caught_store and caught_parity and caught_match and caught_batch and caught_fx and caught_cons and caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft and caught_map and caught_w and caught_left and caught_year and caught_ring and caught_claim and caught_cov and caught_leak and caught_sw and caught_rmem and caught_fl and caught_nf
     print('CONTROL', 'PASSED' if ok else 'FAILED', '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft, '- grey node turned green caught:', caught_map, '- perf: claimed cell not found caught:', caught_claim, '- perf: typed coverage caught:', caught_cov, '- perf: use log sent away caught:', caught_leak, '- perf: stale service-worker read caught:', caught_sw, '- seat weight off the 725 caught:', caught_w, '- leftover Edick seat caught:', caught_left, '- typed year caught:', caught_year, '- council ring colour off the ballot caught:', caught_ring, '- render reading its memory before writing it caught:', caught_rmem, '- raw screen markup laid out on first open caught:', caught_fl, '- remembered number format printing a different number caught:', caught_nf, '- customer book on the firm key caught:', caught_store, '- one-sided Books screens caught:', caught_parity, '- statement lines never matching caught:', caught_match, '- unbalanced batch entry posted caught:', caught_batch, '- currency rate dropped caught:', caught_fx, '- company left out of consolidation caught:', caught_cons, '- Chief Advisor seat out of order caught:', caught_chief, '- decision without a first action caught:', caught_first, '- typed focus target caught:', caught_focus, '- objective complete without a purpose caught:', caught_rpm, '- win counted before it happened caught:', caught_wins, '- model check that cannot fail caught:', caught_model, '- Blind loyalty read as measured caught:', caught_loyal, '- revenue tie with the wrong sign caught:', caught_revtie, '- depreciation posted backwards caught:', caught_deppost, '- DashRite identity in a customer book caught:', caught_ident, '- empty book file caught:', caught_bookfile, '- internal Dash feature in a customer book caught:', caught_internal, '- a Books home renamed in the app only caught:', caught_homes9, '- a reopened book forced to Today caught:', caught_reopen, '- a drop-down emptied in older browsers caught:', caught_rawsel, '- firm records in a customer book caught:', caught_firmrec, '- firm report names in a customer book caught:', caught_replabel, '- a saved book not loaded after a reload caught:', caught_persist, '- the firm plan as a customer default caught:', caught_fin0, '- a personal worked example in a customer book caught:', caught_vehicle, '- a customer book with no Planning home caught:', caught_planhome, '- a customer book that opens a firm screen caught:', caught_guard, '- the firm plan on a customer Financial plan caught:', caught_planfig, '- a Founder label on a customer audit line caught:', caught_ownerlabel, '- the firm card name in a customer chart caught:', caught_cardname, '- an unapproved Mentorship tier price caught:', caught_mprice, '- a Mentorship catalog line at another price caught:', caught_mcat)
     return ok
 
+def control(part=None, pdir='control-parts'):
+    """Item 533: the control in shares, so the shares run side by side on separate machines.
+    part None runs it all in one go, as before. 'core' and 'books:I/N' each run a share and save what they read into pdir.
+    'verdict' reads pdir and gives the one verdict; a share that left no reading, or a plant no share ran, fails it by name."""
+    if part and part.startswith('books:'):
+        i, n = [int(x) for x in part[6:].split('/')]; assert 0 <= i < n, part
+        bp = books_plants((i, n)); os.makedirs(pdir, exist_ok=True)
+        json.dump(bp, open(os.path.join(pdir, 'books-%d-of-%d.json' % (i, n)), 'w', encoding='utf-8'))
+        print('CONTROL share books %d of %d: %d plants run, %d caught' % (i + 1, n, len(bp), sum(1 for v in bp.values() if v))); return bool(bp) and all(bp.values())
+    if part == 'verdict':
+        try: c = json.load(open(os.path.join(pdir, 'core.json'), encoding='utf-8')); f, g = c['f'], c['g']
+        except Exception as e: print('CONTROL FAILED - the core share left no reading (%s)' % e); return False
+        bp = {}
+        for q in sorted(glob.glob(os.path.join(pdir, 'books-*.json'))): bp.update(json.load(open(q, encoding='utf-8')))
+        miss = [k for k in books_plants(names=True) if k not in bp]
+        if miss: print('CONTROL FAILED - %d Books plants were run by no share: %s' % (len(miss), ', '.join(miss))); return False
+        return _verdict(f, g, bp)
+    assert part in (None, 'core'), part
+    f, g = _core()
+    if part == 'core':
+        os.makedirs(pdir, exist_ok=True); json.dump({'f': f, 'g': g}, open(os.path.join(pdir, 'core.json'), 'w', encoding='utf-8'))
+        print('CONTROL share core: the two planted sweeps reported %d and %d fault lines' % (len(f), len(g))); return True
+    return _verdict(f, g, books_plants())
+
 if __name__ == '__main__':
-    if '--control' in sys.argv: sys.exit(0 if control() else 1)
+    if '--control' in sys.argv:
+        _a = sys.argv; sys.exit(0 if control(_a[_a.index('--part') + 1] if '--part' in _a else None, _a[_a.index('--parts') + 1] if '--parts' in _a else 'control-parts') else 1)
     f = sweep(ROOT, quick='--quick' in sys.argv)
     print('SWEEP ' + ('PASSED' if not f else 'FAILED: ' + '; '.join(f)))
     sys.exit(1 if f else 0)
