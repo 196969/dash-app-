@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const URL_=process.argv[2];const DEFS=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));const OUT=process.argv[4]||'.';fs.mkdirSync(OUT,{recursive:true});
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const agoNY=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getDate()+' '+M[d.getMonth()];};const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();};
+const agoNY=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getDate()+' '+M[d.getMonth()];};const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();};const lastMon=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)-7);return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();};   /* Item 535 Pass 4: the Monday of the week before; never this week, always inside 14 days */
 const NAMES={bdquiet:'Worked BD leads gone quiet',posts:'Posting rhythm',propage:'Proposals out unanswered',checkin:'Weekly check-in',learn:'Screens read',approvals:'Changes waiting on the Owner',backup:'Backup currency',nextstep:'Open records with no next step',followdue:'Follow-ups past due',rework:'Rework share',pipe:'Weighted pipeline against plan'};
 const ids=[];DEFS.forEach(([h,subs])=>subs.forEach(([sl,items])=>items.forEach(([id])=>ids.push(id))));
 async function nav(p,hd,sl,lb){const H=p.locator('aside button.nav-dd[data-dd="'+hd+'"]');if(await H.getAttribute('aria-expanded')!=='true'){await H.click();await p.waitForTimeout(150)}
@@ -22,7 +22,7 @@ A.bdPipeline=[{id:91,company:'PlantCo',market:'Florida',tier:'A',dm:'',contacted
 B.bdPipeline=[{id:91,company:'PlantCo',market:'Florida',tier:'A',dm:'',contacted:agoNY(20),outcome:'Contacted',next:''},{id:92,company:'PlantCo Two',market:'Florida',tier:'A',dm:'',contacted:ago(40),outcome:'Nurture',next:''}];B.planYear=2027;
 A.posts=[1,2,3,4].map(n=>({id:900+n,day:ago(n),pillar:'Plant',hook:'Plant '+n,status:'Posted',reach:0,convos:0}));B.posts=[{id:901,day:ago(30),pillar:'Plant',hook:'Plant',status:'Posted',reach:0,convos:0}];
 A.estimates=[{id:'EST-P1',customer:'PlantEst',family:'x',sent:ago(2),status:'Proposal out',amount:100,state:'proposal'}];B.estimates=[{id:'EST-P1',customer:'PlantEst',family:'x',sent:agoNY(20),status:'Proposal out',amount:100,state:'proposal'}];A.proposals=[];B.proposals=[];A.docs=[];B.docs=[];
-A.checkins=[{id:1,week:'Week of '+ago(3),energy:4,wins:'p',blockers:'',priority:'p',submitted:true}];B.checkins=[{id:1,week:'Week of '+agoNY(30),energy:4,wins:'p',blockers:'',priority:'p',submitted:true}];
+A.checkins=[{id:1,week:'Week of '+lastMon(),energy:4,wins:'p',blockers:'',priority:'p',submitted:true}];B.checkins=[{id:1,week:'Week of '+agoNY(30),energy:4,wins:'p',blockers:'',priority:'p',submitted:true}];
 A.changeQueue=[];B.changeQueue=[{id:1,when:'now',by:'Plant',byRole:'Staff',kind:'note',summary:'plant'}];
 A.ctoBackups=[{id:1,when:ago(1),scope:'plant',restoreTested:true}];B.ctoBackups=[{id:1,when:ago(30),scope:'plant',restoreTested:true}];A.lastBackup='';B.lastBackup='';   /* Item 499: the export date now counts too, so both plants clear it */
 A.viewCounts={};ids.forEach(i=>A.viewCounts[i]=1);B.viewCounts={dash:1};
