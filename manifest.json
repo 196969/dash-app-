@@ -2,11 +2,23 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "a6253a445a99ea1668d196a7c27b24c1e10e73a60bda791ad4bf9d76d55aa8c1",
-      "size": 9685320
+      "sha256": "ff5932f51c62cdee124b172aead21f359fcae49b076ff192d857ea4e27cda3a9",
+      "size": 9691952
+    },
+    "link-check.html": {
+      "sha256": "4803c298e164347dc82630d1a1865cd4d27dacbb26f4b1cd54e528a71a355cde",
+      "size": 59646
+    },
+    "sweep/decide.js": {
+      "sha256": "d7210c5aae86c7c482f1dc64a4571f7d0908d24b8e0b965513bff7876a6f6dfd",
+      "size": 22497
+    },
+    "sweep/sweep.py": {
+      "sha256": "5023d8d1c57033985fcc271878c397b8174544ed0f3082a3a9fc9c665cefb8ba",
+      "size": 89782
     }
   },
-  "pass": "Item 537",
+  "pass": "Item 539 Pass 1 and 2",
   "repo": "196969/dash-app-",
-  "written": "2026-12-03 19:10:25 UTC"
+  "written": "2026-12-03 20:58:13 UTC"
 }
