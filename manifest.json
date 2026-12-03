@@ -1,24 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    "db-expense-and-burn.html": {
-      "sha256": "6e0daf1e6277489e2b7d7d5a06da924a04a5cd93101272fe18636c116f3a049c",
-      "size": 138506
-    },
-    "db-vendor-and-subscription.html": {
-      "sha256": "06c9adae0faeee808fdfe703940596e0dc743512015fc7f5bbae99174885c28e",
-      "size": 138742
-    },
     "index.html": {
-      "sha256": "53b4ec3fe8bf10885e460edb5ea50a97244ad6c8df890795ce2e0c092a654dd8",
-      "size": 9694002
+      "sha256": "1f2b414f432253d7dd33c9ba1548ebb21ce989c63e740c01c27991871fe246a9",
+      "size": 9694061
     },
-    "sweep/books.js": {
-      "sha256": "142372f65c4ac0dadba0249db26754d07582056adb27b9d1a95b8cd32161c087",
-      "size": 20138
+    "sweep/sweep.py": {
+      "sha256": "f0fcc7c0d47c04617da0d3bee08e3e05589f203bbb97a5df2b048b789c8edec7",
+      "size": 89780
     }
   },
-  "pass": "Item 539 Adobe removal",
+  "pass": "Item 539 Brain box size and PDF24 link",
   "repo": "196969/dash-app-",
-  "written": "2026-12-03 22:32:50 UTC"
+  "written": "2026-12-03 22:55:20 UTC"
 }
