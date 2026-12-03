@@ -2,15 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "1f2b414f432253d7dd33c9ba1548ebb21ce989c63e740c01c27991871fe246a9",
-      "size": 9694061
-    },
-    "sweep/sweep.py": {
-      "sha256": "f0fcc7c0d47c04617da0d3bee08e3e05589f203bbb97a5df2b048b789c8edec7",
-      "size": 89780
+      "sha256": "3253cde715609d7949af52a41989dcf3cfd027a666c010ed93c3c4df408c7cd9",
+      "size": 9691959
     }
   },
-  "pass": "Item 539 Brain box size and PDF24 link",
+  "pass": "Item 539 Passes 5 and 6",
   "repo": "196969/dash-app-",
-  "written": "2026-12-03 22:55:20 UTC"
+  "written": "2026-12-03 23:19:51 UTC"
 }
