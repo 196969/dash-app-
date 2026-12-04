@@ -1,0 +1,20 @@
+{
+  "branch": "branch",
+  "files": {
+    "sweep/books.js": {
+      "sha256": "fca51bd8dd7f41820f4bb9dbaa8074ecd0f3d16710a7cde24ed2ee4f8723a7e4",
+      "size": 21022
+    },
+    "sweep/signals.js": {
+      "sha256": "d580783ac8762ca4f754088b7d3a02bf3f20bf56b214a0c41e962ff837c028ce",
+      "size": 8739
+    },
+    "sweep/sweep.py": {
+      "sha256": "8f691639620d9d37b96a45b3029cd550ddf35daeef46283d7c879a2639de0b39",
+      "size": 109049
+    }
+  },
+  "pass": "Item 544 Pass 2: the sweep plants its own delivery, cash item and revenue wording",
+  "repo": "196969/dash-app-",
+  "written": "2026-12-04 19:39:07 UTC"
+}
