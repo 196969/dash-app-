@@ -2,15 +2,31 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "40c29647cd82031fb8b3c61f15810d4f6331aebb240589e956c1ce580d656dc1",
-      "size": 9784643
+      "sha256": "4cf938ef50fd5f32893714e61cdbf580fc75d8656107cb144f46a701e3daebfe",
+      "size": 9787669
+    },
+    "sweep/books.js": {
+      "sha256": "81a2e448b06da3423daadeade9452ba30e36afa424cba3d4958b98eab3e55c3d",
+      "size": 20361
+    },
+    "sweep/decide.js": {
+      "sha256": "be38a588057ec491ecc059710394132b5d588d89b25c8e907813a8d6962dc892",
+      "size": 23164
+    },
+    "sweep/ledger.js": {
+      "sha256": "22451290fdfb266b2e698cc8ca71b47a6290d5c47a858aa1a666857eb12e1b7e",
+      "size": 29869
+    },
+    "sweep/plantinv.js": {
+      "sha256": "b67459634348aabc5ffd2f66d5f9446ce71114d33c9bd625e44d82d5f754f356",
+      "size": 2771
     },
     "sweep/sweep.py": {
-      "sha256": "ed999e3a836d95bbf2a7ea4c24f60d5c1f25ed8e09a12c829867b2ce05329162",
-      "size": 102587
+      "sha256": "64beecd930573e228cd45df41442010e9b0233e4369234fa183bcdeecdb42827",
+      "size": 108925
     }
   },
-  "pass": "Item 543 Pass 2: Venmo dropped by the Chair",
+  "pass": "Item 544: Dash Books open at zero on 1 December 2026",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 15:26:47 UTC"
+  "written": "2026-12-04 18:41:32 UTC"
 }

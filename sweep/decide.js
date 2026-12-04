@@ -20,8 +20,11 @@ const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,120)
 await p.goto(URL_.replace(/#.*$/,'')+'#decisions',{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);await p.evaluate(()=>{location.hash='decisions'});await sleep(1500);
 // Pass 6: the Outcome lane lists the wins the book proves: a referral on file reads first, and third only at three
 {const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message.slice(0,120)));await q.goto(URL_.replace(/#.*$/,'')+'#brnattend',{timeout:120000});await q.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);await q.evaluate(()=>{location.hash='brnattend'});await sleep(2500);
- const w=await q.evaluate(()=>[...document.querySelectorAll('main .pf-lane[data-lane="outcome"] .pf-win')].map(e=>e.textContent.trim()));R.wins=w;
- if(!w.some(x=>/^First invoice paid/.test(x)))bad.push('decide: the Outcome lane does not list the first invoice paid ('+w.length+' wins)');
+ const wins=()=>q.evaluate(()=>[...document.querySelectorAll('main .pf-lane[data-lane="outcome"] .pf-win')].map(e=>e.textContent.trim()));const w0=await wins();R.wins0=w0;
+ // Item 544: the firm book opens at zero on 1 Dec 2026, so no invoice win shows until one is sent and paid through the app's own writers
+ if(w0.some(x=>/^First invoice paid/.test(x)))bad.push('decide: the zero book lists a first invoice paid ('+w0.find(x=>/^First invoice paid/.test(x))+')');
+ let w=w0;try{await require('./plantinv.js')(q,{client:'Planted Client',rate:1000});await q.evaluate(()=>{location.hash='brnattend'});await sleep(2000);w=await wins();}catch(e){bad.push('decide: the invoice plant failed ('+String(e.message).slice(0,90)+')');}R.wins=w;
+ if(!w.some(x=>/^First invoice paid \u2014 Planted Client \$1,000/.test(x)))bad.push('decide: after one $1,000 invoice is sent and paid, the Outcome lane does not list it as the first invoice paid ('+w.length+' wins)');
  if(!w.some(x=>/^First referral/.test(x)))bad.push('decide: the Outcome lane does not list the first referral');
  if(w.some(x=>/^Third referral/.test(x)))bad.push('decide: the Outcome lane lists a third referral with fewer than three on file');
  await q.close();}
