@@ -1,0 +1,25 @@
+{
+ "id": "app-portal.html",
+ "name": "Dash Client Portal — DashRite Advisory",
+ "short_name": "Dash Client Portal",
+ "description": "Dash Client Portal, a Dash standalone by DashRite Advisory LLC.",
+ "start_url": "app-portal.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0f1424",
+ "theme_color": "#0f1424",
+ "icons": [
+  {
+   "src": "icons/dash-mono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/dash-mono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

@@ -43,6 +43,7 @@
     '.kd-leg button{display:flex;align-items:center;gap:6px;background:none;border:0;color:#d8dceb;font:inherit;font-size:12px;cursor:pointer;padding:2px 0;text-align:left}.kd-leg button:hover{color:#fff;text-decoration:underline}' +
     '.kd-leg i{width:10px;height:10px;border-radius:3px;flex:none}.kd-seg{cursor:pointer;transition:opacity .15s}.kd-seg:hover{opacity:.75}' +
     '.kd-goal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#aab1c5}.kd-goal input{width:110px;background:#0f1424;color:#e9e9ed;border:1px solid #2b3552;border-radius:6px;padding:4px 6px;font:inherit}' +
+    '.kd-cal{margin-top:10px}.kd-cal h5{margin:8px 0 4px;font-size:13px;color:#bfe3ff;font-weight:600}.kd-cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.kd-cal-g span{font-size:12px;color:#aab1c5;text-align:center}.kd-cal-g div{min-height:34px;border:1px solid #2b3552;border-radius:6px;padding:2px 4px;font-size:12px;color:#d8dceb;background:#0f1424}.kd-cal-g div.on{border-color:#82A9FF;background:#16224a}.kd-cal-g div.nil{border:0;background:transparent}.kd-cal-g b{display:block;font-size:12px;color:#82A9FF;font-weight:600}' +
     '.kd-ins{margin:8px 0 0;padding-left:18px;font-size:13px;color:#d8dceb}.kd-ins li{margin:3px 0}.kd-filter{font-size:12px;color:#bfe3ff;margin:6px 0}' +
     '.kd-tip{position:fixed;pointer-events:none;background:#0b0f1c;border:1px solid #3b4a75;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;z-index:50;display:none}' +
     '.kd-buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.kd-buy .p{font-size:30px;font-weight:800;color:#fff}.kd-buy a.kit-b{text-decoration:none;display:inline-block}' +
@@ -164,6 +165,9 @@
   };
 
   function kitFinish(cfg) { /* Item 499 Pass A2, A4, A5 */
+    /* Item 547: the page installs as its own app. Its manifest is linked in the page head; Dash's own service worker (sw.js, the
+       same file and scope Dash registers) keeps the page for offline use after its first visit. Unsupported browsers and file:// skip it. */
+    try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
     try {
       if (!document.getElementById('kitBella')) { var bb = el('div', { id: 'kitBella' }); bb.setAttribute('role', 'search'); bb.setAttribute('aria-label', 'Ask Bella');   /* Item 500 Pass C */
         bb.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;padding:10px 12px;border:1px solid rgba(36,197,235,.45);border-radius:12px';
@@ -266,6 +270,23 @@
       if (drawers[t.id]) drawers[t.id]();
       var box = document.getElementById('tool-' + t.id); if (seg && box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    function calGrid(cal) {   /* Item 547: cal = { months: [{ y, m, label }], items: { 'YYYY-MM-DD': ['text', ...] } } */
+      var box = el('div', { cls: 'kd-cal' }), W = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], p = function (n) { return String(n).padStart(2, '0'); };
+      cal.months.forEach(function (mm) {
+        box.appendChild(el('h5', null, mm.label)); var g = el('div', { cls: 'kd-cal-g' }); g.setAttribute('role', 'grid'); g.setAttribute('aria-label', mm.label);
+        W.forEach(function (w) { g.appendChild(el('span', null, w)); });
+        var first = new Date(mm.y, mm.m, 1), lead = (first.getDay() + 6) % 7, n = new Date(mm.y, mm.m + 1, 0).getDate();
+        for (var i = 0; i < lead; i++) g.appendChild(el('div', { cls: 'nil' }));
+        for (var d = 1; d <= n; d++) {
+          var iso = mm.y + '-' + p(mm.m + 1) + '-' + p(d), it = (cal.items || {})[iso] || [], c = el('div', { cls: it.length ? 'on' : '' });
+          c.setAttribute('data-cal-date', iso); c.setAttribute('data-cal-n', String(it.length)); c.appendChild(document.createTextNode(String(d)));
+          if (it.length) { c.appendChild(el('b', null, '\u25cf ' + it.length)); c.title = it.join('\n'); c.setAttribute('aria-label', d + ' ' + mm.label + ': ' + it.join('; ')); }
+          g.appendChild(c);
+        }
+        box.appendChild(g);
+      });
+      return box;
+    }
     function helpers() { return { rows: function (id) { return data[id] || []; }, num: num, money: money, money0: money0, parseD: parseD, today: today, MON: MON, other: function (k) { return Store.load('dashkit-' + k) || {}; }, retail: RETAIL, colors: C, key: cfg.key }; }
 
     /* ---------- the dashboard ---------- */
@@ -348,6 +369,7 @@
         if (out.donut && out.donut.segs.some(function (s) { return s.value; })) { chs.appendChild(donut(out.donut.segs.map(function (s, i) { return { label: s.label, value: s.value, color: C[s.color] || s.color || PAL[i % PAL.length], fmt: s.fmt }; }), out.donut.center || '', out.donut.sub || '')); var lg = el('div', { cls: 'kd-leg' }); out.donut.segs.forEach(function (s, i) { if (!s.value) return; var b = el('div', { style: 'display:flex;gap:6px;align-items:center' }); var sw = el('i'); sw.style.background = C[s.color] || s.color || PAL[i % PAL.length]; b.appendChild(sw); b.appendChild(document.createTextNode(s.label + ' · ' + (s.fmt || s.value))); lg.appendChild(b); }); chs.appendChild(lg); }
         if (out.bars && out.bars.values.some(function (v) { return v; })) chs.appendChild(bars(out.bars.labels, out.bars.values, C[out.bars.tone] || C.blue, out.bars.money ? money0 : null, out.bars.w || 300, 100));
         if (chs.childNodes.length) card.appendChild(chs);
+        if (out.cal) card.appendChild(calGrid(out.cal));   /* Item 547: a month grid, Monday first; each day lists its dated records in its title */
         if (out.lines && out.lines.length) { var ul = el('ul', { cls: 'kd-ins' }); out.lines.forEach(function (s) { ul.appendChild(el('li', null, s)); }); card.appendChild(ul); }
         grid.appendChild(card);
       });
