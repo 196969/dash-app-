@@ -2,19 +2,15 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "057e8db1779b1b8b63252965e0315be20fe60acc1fd4b9038831c005529650d9",
-      "size": 9788520
+      "sha256": "31add6103bd49ae05e657d72aeaea143edde450a607c571d559722e258de027d",
+      "size": 9788787
     },
     "sweep/ledger.js": {
-      "sha256": "4b257264a51c670594d947d24f1da7599761792c7074466042eb639c4678120e",
-      "size": 29972
-    },
-    "sweep/sweep.py": {
-      "sha256": "ada5d483758865684442e3ca7c72d61675fb8b13ebb6eeb8f2525bb3cb7474d1",
-      "size": 109741
+      "sha256": "f6de25a6f178c61d55cfa6d3533fdf29b51260681d5a4cccd914a175d1f49f72",
+      "size": 30051
     }
   },
-  "pass": "Item 546: tax screens on verified sources",
+  "pass": "Item 546 Pass 2: the 1099 screen is held again in customer books",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 22:16:57 UTC"
+  "written": "2026-12-04 22:33:07 UTC"
 }
