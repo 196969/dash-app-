@@ -2,11 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "04ae660d9b1ef1c257d142cfd4db220de1ea653fcb6d211d9532a22dc93a0bf2",
-      "size": 9788201
+      "sha256": "057e8db1779b1b8b63252965e0315be20fe60acc1fd4b9038831c005529650d9",
+      "size": 9788520
+    },
+    "sweep/ledger.js": {
+      "sha256": "4b257264a51c670594d947d24f1da7599761792c7074466042eb639c4678120e",
+      "size": 29972
+    },
+    "sweep/sweep.py": {
+      "sha256": "ada5d483758865684442e3ca7c72d61675fb8b13ebb6eeb8f2525bb3cb7474d1",
+      "size": 109741
     }
   },
-  "pass": "Item 544 Pass 3: the Rule 21 test measures on a zero book",
+  "pass": "Item 546: tax screens on verified sources",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 20:34:50 UTC"
+  "written": "2026-12-04 22:16:57 UTC"
 }

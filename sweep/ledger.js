@@ -111,7 +111,7 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
  if(ids.length<120)bad.push('ledger: a customer book opens only '+ids.length+' screens by address, wanted over 120');
  if(leaks.length)bad.push('ledger: a screen a customer book can open shows what is not the customer book: '+leaks.slice(0,5).join(', '));
  /* Item 531 Pass 9: ten screens were released after reading clean, so the floor is the named set still uncertified, not a count */
- const MUSTHOLD=['bkshare','qbxpro','qbxwork','qbxenterprise','qbxtools','taxxprov','paydash','payrun','payslips','paycomp','payfounder','bkkp1099'];const unheld=MUSTHOLD.filter(x=>held.indexOf(x)<0);
+ const MUSTHOLD=['bkshare','qbxpro','qbxwork','qbxenterprise','qbxtools','paydash','payrun','payslips','paycomp','payfounder'];   /* Item 546: taxxprov and bkkp1099 are released, read for firm wording with every other screen a customer book can open */const unheld=MUSTHOLD.filter(x=>held.indexOf(x)<0);
  if(held.length<20||unheld.length)bad.push('ledger: only '+held.length+' Books screens are held in a customer book, wanted every screen not yet certified'+(unheld.length?' (open: '+unheld.join(', ')+')':''));
  if(got.length)bad.push('ledger: a customer book opens a held screen: '+got.slice(0,5).join(', '));
  // 8f the Period reviews tabs and the closing-pack tabs, each one clicked and read
