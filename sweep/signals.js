@@ -29,7 +29,9 @@ A.viewCounts={};ids.forEach(i=>A.viewCounts[i]=1);B.viewCounts={dash:1};
 const rw=k=>({entries:[{id:'REWORK-001',date:'2026-11-20',client:'Plant',what:'p',kind:k,cause:'',hours:'1',at:'2026-11-20'}],draft:{}});
 A.connectors=Object.assign({},A.connectors||{});A.connectors.x473=Object.assign({},A.connectors.x473||{},{dlvrework:rw('Checked: nothing came back')});
 B.connectors=Object.assign({},B.connectors||{});B.connectors.x473=Object.assign({},B.connectors.x473||{},{dlvrework:rw('Rework')});
-R.shipped=(st.invoices||[]).filter(i=>i&&!i.example&&isFinite(Date.parse(String(i.deliveredLong||'')))).length;
+/* Item 544: the firm book opens at zero on 1 Dec 2026 with no invoice, so each plant book carries one delivered, paid invoice through the book import; the rework share needs a delivery to measure against */
+const dlv={id:'P-DLV',customer:'PlantDelivered',type:'Final',terms:'Net-10',due:'',days:0,amount:100,status:'Paid',received:100,startedLong:'2 Nov 2026',deliveredLong:'20 Nov 2026',paidLong:'24 Nov 2026'};A.invoices=(A.invoices||[]).concat([dlv]);B.invoices=(B.invoices||[]).concat([dlv]);
+R.shipped=(A.invoices||[]).filter(i=>i&&!i.example&&isFinite(Date.parse(String(i.deliveredLong||'')))).length;
 const C=JSON.parse(JSON.stringify(A));C.estimates=[];C.docs=[{id:7,name:'PlantDoc (proposal)',party:'PlantDoc',kind:'Proposal',sent:ago(3),state:'Viewed',signed:''}];C.proposals=[{id:'P-1',client:'PlantProp',state:'Proposal out',date:ago(40),sentAt:ago(20)},{id:'P-2',client:'PlantDraft',state:'Proposal out',date:ago(40)}];
 for(const [k,S] of [['A',A],['B',B],['C',C]]){const f=OUT+'/plant-'+k+'.json';fs.writeFileSync(f,JSON.stringify({savedAt:new Date().toISOString(),state:S}));
  await nav(p,'Owner','Approvals & access','Enterprise access points');await p.locator('main input[type=file][accept=".json,application/json"]').first().setInputFiles(f);await p.waitForTimeout(1200);R[k]=await read(p);}

@@ -699,7 +699,7 @@ def books_plants(shard=None, names=False):
          ('wins', "if (RF.length >= 3) out.push(", "if (RF.length >= 1) out.push(", 'decide: the Outcome lane lists a third referral'),
          ('model', "yes(Number(s.setAside) > 0, 'funded'", "yes(Number(s.setAside) >= 0, 'funded'", 'decide: the Books model reads the tax set-aside'),
          ('loyal', "const blind = !sc.length;", "const blind = false;", 'decide: the loyalty reading is'),
-         ('revtie', "const ledRev = -coa.filter(", "const ledRev = coa.filter(", 'ledger: revenue recognition reads'),
+         ('revtie', "const ledRev = -coa.filter(", "const ledRev = coa.filter(", 'ledger: after one $1,000 invoice is sent and paid, revenue recognition reads'),   # Item 544: the plant is read on the invoice written through the app's writers
          ('deppost', "[{ account: '6400', debit: amt, credit: 0 }, { account: '1590', debit: 0, credit: amt }]", "[{ account: '6400', debit: 0, credit: amt }, { account: '1590', debit: amt, credit: 0 }]", 'ledger: after posting, depreciation reads'),
          ('ident', "bkFirm: Component.BOOKMODE !== 'customer',", "bkFirm: true,", 'ledger: the customer book shows DashRite identity'),
          ('bookfile', "savedAt: new Date().toISOString(), data: st }", "savedAt: new Date().toISOString(), data: {} }", 'ledger: the book file does not carry the book'),
