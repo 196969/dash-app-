@@ -651,7 +651,8 @@ def books_plants(shard=None, names=False):
          ('leadtyped', '...(ls => ({ score: String(ls.score), band: ls.band, scoreWhy: ls.why, scoreCls:', "...(ls => ({ score: '82', band: ls.band, scoreWhy: ls.why, scoreCls:", 'crm: a lead score does not agree with its parts'),   # Item 539 Pass 4: a lead score is typed, not worked out
          ('ruleauto', 'const SHOW = 12;', "const SHOW = 12; if (props.length && !(s.ruleLog || []).length) setTimeout(() => record(props[0], 'approved'), 0);", 'crm: a rule acted before anyone approved it'),   # Item 539 Pass 4: a rule acts without approval
          ('ticketdue', 'const due = new Date(opened.getFullYear(), opened.getMonth(), opened.getDate() + DUE[pr]);', 'const due = new Date(2026, 11, 31);', 'crm: a new High ticket is due by'),   # Item 539 Pass 4: a ticket due-by is typed
-         ('typedplan', 'ebitda: 0, cash: _cf.reserveTarget, ar: 0, pipe: 0 }', 'ebitda: 0, cash: 49119, ar: 0, pipe: 0 }', 'crm: the Cash target on Company performance reads')]   # Item 539 Pass 6: a typed target is put back on Company performance
+         ('typedplan', 'ebitda: 0, cash: _cf.reserveTarget, ar: 0, pipe: 0 }', 'ebitda: 0, cash: 49119, ar: 0, pipe: 0 }', 'crm: the Cash target on Company performance reads'),   # Item 539 Pass 6: a typed target is put back on Company performance
+         ('phonemap', '@media (max-width: 640px) { .bmap-wrap { display: none; } .bmap-phone { display: block; }', '@media (max-width: 640px) { .bmap-wrap { display: none; } .bmap-phone { display: none; }', 'brainmap: the phone map shows')]   # Item 539: the phone draws no Brain map
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
@@ -669,7 +670,7 @@ def books_plants(shard=None, names=False):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm}.get(head, books)   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap}.get(head, books)   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
