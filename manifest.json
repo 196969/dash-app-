@@ -2,15 +2,15 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "10780c5c201b291105a4a705310dd67cf5320a5deded1a9a274a6e007b41724b",
-      "size": 9785531
+      "sha256": "40c29647cd82031fb8b3c61f15810d4f6331aebb240589e956c1ce580d656dc1",
+      "size": 9784643
     },
     "sweep/sweep.py": {
-      "sha256": "6507cb937ca896d05869eb1e3bb35fadcb2967fc74ce2af6dd6bd8ef2c0f647d",
-      "size": 102572
+      "sha256": "ed999e3a836d95bbf2a7ea4c24f60d5c1f25ed8e09a12c829867b2ce05329162",
+      "size": 102587
     }
   },
-  "pass": "Item 543: Quick links grouped, analytics links, Wise as the bank of record, Venmo in the payment terms",
+  "pass": "Item 543 Pass 2: Venmo dropped by the Chair",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 14:59:00 UTC"
+  "written": "2026-12-04 15:26:47 UTC"
 }
