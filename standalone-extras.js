@@ -7,6 +7,7 @@
   function days(h, iso) { var x = h.parseD(iso); return x ? Math.round((x - h.today()) / 86400000) : null; }
   function monthsAhead(h, n) { var t = h.today(), out = []; for (var i = 0; i < n; i++) { var m = new Date(t.getFullYear(), t.getMonth() + i, 1); out.push({ y: m.getFullYear(), m: m.getMonth(), label: h.MON[m.getMonth()] }); } return out; }
   function inMonth(h, iso, mm) { var x = h.parseD(iso); return !!x && x.getFullYear() === mm.y && x.getMonth() === mm.m; }
+  var SEATS = ['Operations at Scale', 'Sales and Revenue', 'The First-Time Owner', 'Finance and the CFO Seat', 'People and Leadership', 'AI and Transformation'];   /* Item 547: the six seats, as Members lists them */
   var KEYS = ['command', 'books', 'growth', 'projects', 'people', 'learn', 'portal', 'legal', 'acquisitions', 'connectors'];
 
   window.DashKitExtra = {
@@ -206,6 +207,70 @@
           var m = S.reduce(function (a, r) { return a + h.num(r.monthly); }, 0), waste = S.reduce(function (a, r) { var s = h.num(r.seats), u = h.num(r.used); return a + (s > 0 && u < s && r.used !== '' ? h.num(r.monthly) * (s - u) / s : 0); }, 0);
           var by = {}; S.forEach(function (r) { var o = r.owner || '(no owner)'; by[o] = (by[o] || 0) + h.num(r.monthly); }); var names = Object.keys(by).slice(0, 6);
           return { chip: waste ? ['Unused seats', 'red'] : ['Lean', 'green'], tiles: [{ label: 'Monthly spend', value: h.money0(m), tone: 'blue' }, { label: 'Annual spend', value: h.money0(m * 12), tone: 'blue' }, { label: 'Spent on unused seats, monthly', value: h.money0(waste), tone: waste ? 'red' : 'green' }], bars: { labels: names.map(function (n) { return n.split(' ')[0].slice(0, 8); }), values: names.map(function (n) { return by[n]; }), money: true, tone: 'blue' } };
+        }
+      }]
+    },
+
+    /* Item 547: Dash Mentorship's core, closed on the page's own records: a Mentors register, mentor matching and a session calendar. */
+    mentorship: {
+      howto: ['List each mentor in Mentors with the seats they hold and how many members they can take; name the mentor on the member record once you pair them.', 'Read Mentor matching for who is waiting and who has a place free, and the Session calendar for the month ahead.'],
+      tools: [{
+        id: 'mentors', title: 'Mentors', purpose: 'Each mentor, the seats they hold and how many members they can take. Matching reads only this list and Members.',
+        label: 'name',
+        cols: [{ k: 'name', label: 'Mentor', type: 'text' }, { k: 'seat', label: 'Seat held', type: 'select', opts: SEATS }, { k: 'seat2', label: 'Second seat', type: 'select', opts: ['None'].concat(SEATS) }, { k: 'capacity', label: 'Members they can take', type: 'num' }, { k: 'status', label: 'Status', type: 'select', opts: ['Active', 'Paused'] }],
+        calc: [{ label: 'Places', fn: function (r) { var c = +r.capacity; if (!(c > 0)) return { text: 'Blind \u00b7 no capacity declared', bad: true }; return { text: c + ' declared' }; } }],
+        summary: function (R) { var a = R.filter(function (r) { return r.status === 'Active'; }).length; return R.length ? a + ' active of ' + R.length + '.' : 'No mentors yet.'; },
+        sample: [{ name: 'Sample mentor A', seat: 'Operations at Scale', seat2: 'None', capacity: '1', status: 'Active' }, { name: 'Sample mentor B', seat: 'Sales and Revenue', seat2: 'The First-Time Owner', capacity: '3', status: 'Active' }]
+      }],
+      panels: [{
+        title: 'Mentor matching', purpose: 'Each active member against the active mentors who hold their seat and have a place free, least loaded first.',
+        fn: function (data, h) {
+          var norm = function (x) { return String(x || '').trim().toLowerCase(); };
+          var mem = (data.members || []).filter(function (r) { return r.status === 'Active' && String(r.name || '').trim(); });
+          if (!mem.length) return { empty: 'Empty: no active member on this page.' };
+          var men = (data.mentors || []).filter(function (r) { return String(r.name || '').trim(); });
+          if (!men.length) return { empty: 'Empty: no mentor on the Mentors list yet. Add each mentor with the seats they hold and how many members they can take.' };
+          var holds = function (m, seat) { return !!seat && (m.seat === seat || m.seat2 === seat); };
+          var load = function (m) { return mem.filter(function (x) { return norm(x.mentor) === norm(m.name); }).length; };
+          var cap = function (m) { var c = h.num(m.capacity); return c > 0 ? c : 0; };
+          var used = function (m) { return load(m) + ' of ' + cap(m) + ' places used'; };
+          var open = [], done = [], nMatch = 0, nOpen = 0;
+          mem.forEach(function (x) {
+            var head = x.name + ' \u00b7 ' + (x.seat || 'no seat');
+            if (String(x.mentor || '').trim()) {
+              var m = men.filter(function (y) { return norm(y.name) === norm(x.mentor); })[0];
+              if (!m) { nOpen++; open.push(head + ' \u00b7 names ' + x.mentor + ', who is not on the Mentors list'); return; }
+              if (m.status !== 'Active') { nOpen++; open.push(head + ' \u00b7 ' + m.name + ' is paused'); return; }
+              if (!holds(m, x.seat)) { nOpen++; open.push(head + ' \u00b7 ' + m.name + ' does not hold this seat'); return; }
+              nMatch++; done.push(head + ' \u00b7 matched to ' + m.name + ' (' + used(m) + ')'); return;
+            }
+            nOpen++;
+            if (!x.seat) { open.push(head + ' \u00b7 Blind \u00b7 no seat on the member record'); return; }
+            var c = men.filter(function (m) { return m.status === 'Active' && holds(m, x.seat) && load(m) < cap(m); })
+              .sort(function (a, b) { return load(a) / cap(a) - load(b) / cap(b) || String(a.name).localeCompare(String(b.name)); });
+            open.push(head + ' \u00b7 unmatched \u00b7 ' + (c.length ? 'offer ' + c.slice(0, 2).map(function (m) { return m.name + ' (' + used(m) + ')'; }).join(' or ') : 'no mentor holding this seat has a place free'));
+          });
+          var free = men.filter(function (m) { return m.status === 'Active'; }).reduce(function (a, m) { return a + Math.max(0, cap(m) - load(m)); }, 0);
+          return { chip: nOpen ? [nOpen + ' to match', 'amber'] : ['All matched', 'green'],
+            tiles: [{ label: 'Matched', value: String(nMatch), tone: nMatch ? 'green' : 'grey' }, { label: 'To match', value: String(nOpen), tone: nOpen ? 'amber' : 'green' }, { label: 'Places free', value: String(free), tone: free ? 'blue' : 'red' }],
+            lines: open.concat(done) };
+        }
+      }, {
+        title: 'Session calendar', purpose: 'This month and next: sessions, commitments due, goal dates and office hours, each read from its own register.',
+        fn: function (data, h) {
+          var t = h.today(), months = [0, 1].map(function (i) { var m = new Date(t.getFullYear(), t.getMonth() + i, 1); return { y: m.getFullYear(), m: m.getMonth(), label: h.MON[m.getMonth()] + ' ' + m.getFullYear() }; });
+          var inWin = function (iso) { var x = h.parseD(iso); return !!x && months.some(function (mm) { return x.getFullYear() === mm.y && x.getMonth() === mm.m; }); };
+          var items = {}, all = [], add = function (iso, text) { if (!inWin(iso)) return; (items[iso] = items[iso] || []).push(text); all.push([iso, text]); };
+          (data.sessions || []).forEach(function (r) { add(r.date, 'Session \u00b7 ' + (r.member || 'no member') + ' \u00b7 ' + (r.kind || 'session')); if (!r.kept) add(r.due, 'Due \u00b7 ' + (r.next || 'commitment') + ' \u00b7 ' + (r.member || 'no member')); });
+          (data.goals || []).forEach(function (r) { if (!r.done) add(r.by, 'Goal date \u00b7 ' + (r.goal || 'goal') + ' \u00b7 ' + (r.member || 'no member')); });
+          (data.hours || []).forEach(function (r) { add(r.date, 'Office hours \u00b7 ' + (r.seat || 'no seat') + ' \u00b7 ' + (r.topic || 'no topic')); });
+          if (!all.length) return { empty: 'Empty: nothing dated this month or next. Log a session, a goal date or an office hour and it appears here.' };
+          var now = all.filter(function (a) { return h.parseD(a[0]) >= t; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+          var cnt = function (mm) { return all.filter(function (a) { var x = h.parseD(a[0]); return x.getFullYear() === mm.y && x.getMonth() === mm.m; }).length; };
+          return { chip: [all.length + ' dated', 'blue'],
+            tiles: [{ label: months[0].label, value: String(cnt(months[0])), tone: 'blue' }, { label: months[1].label, value: String(cnt(months[1])), tone: 'blue' }, { label: 'Ahead from today', value: String(now.length), tone: now.length ? 'green' : 'grey' }],
+            cal: { months: months, items: items },
+            lines: now.slice(0, 6).map(function (a) { return a[0] + ' \u00b7 ' + a[1]; }) };
         }
       }]
     }
