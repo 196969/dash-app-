@@ -2,23 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "6d358305635d5024e40b3bf06a0316b377235cc133031f70518471c9fd2cbc30",
-      "size": 9725244
+      "sha256": "ac31077d47d09ba8baaeead78641219f7a92f741882884fcb64e0faa6de687bc",
+      "size": 9737590
     },
-    "sweep/crm-label-screens.json": {
-      "sha256": "eae01d71e8d821ad3efec7d71641b771f3b30f3e2a542051f7ab51063338c6c5",
-      "size": 492
-    },
-    "sweep/crm.js": {
-      "sha256": "f675bcd5c4cea223f4fc824f59d5943420cec0739c106a1de4499c0c8781df74",
-      "size": 11147
+    "sweep/brainmap.js": {
+      "sha256": "3bb9b14824869281cfe54240497035e76ff85bdad581afb1331396e35376a8a4",
+      "size": 9780
     },
     "sweep/sweep.py": {
-      "sha256": "3d37be7bc61f05eab1975e5412f7aaf104e6b2ee8125f9f472b128a569f6477b",
-      "size": 92999
+      "sha256": "37d01bfe82849006b90427af1b4d3bc83948363df61de11c5742730e863880ed",
+      "size": 93305
     }
   },
-  "pass": "Item 539 Passes 3 and 4: named controls, lead score, approval-gated rules, ticket queue; guards for Passes 3, 4 and 6",
+  "pass": "Item 539: the phone Brain map, one link that reads the screen",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 00:25:54 UTC"
+  "written": "2026-12-04 00:49:20 UTC"
 }
