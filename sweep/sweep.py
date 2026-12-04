@@ -505,6 +505,22 @@ def decide(root, base, out):
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'decide: no output'])[-1][:600])
     return [(r.stdout.strip().splitlines() or ['decide: no output'])[-1][:600]] if r.returncode else []
 
+def crm(root, base, out):
+    """Item 539 Passes 3, 4 and 6, by known answer. Pass 3: no control reads only Open, Go or View, in the template or on a screen that carries
+    a named route, and no named route is blank. Pass 4: every HOT Leads row carries a lead score that agrees with its parts; a rule only
+    proposes until Approve is pressed; a High ticket in the Client Portal is due by the next day. Pass 6: the Company performance targets
+    read Finance settings."""
+    import re
+    sys.path.insert(0, ROOT); from codec import decode
+    src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]
+    tpl = src[:src.find('<script type="text/x-dc"')]
+    vague = [tpl[max(0, m.start() - 80):m.start()].split('<')[-1][:70] for m in re.finditer(r'>\s*(?:<i[^>]*></i>\s*)?(?:Open|Go|View)\s*(?:<i[^>]*></i>\s*)?</(?:button|a)>', tpl)]
+    bad = ['crm: a control reads only Open, Go or View in the template (<%s ...)' % vague[0]] if vague else []
+    print('crm: %d control(s) in the template read only Open, Go or View' % len(vague))
+    r = subprocess.run(['node', os.path.join(HERE, 'crm.js'), base + 'index.html', os.path.join(root, 'sweep', 'crm-label-screens.json'), out + '/crm.json'], capture_output=True, text=True)
+    print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'crm: no output'])[-1][:900])
+    return bad + ([(r.stdout.strip().splitlines() or ['crm: no output'])[-1][:900]] if r.returncode else [])
+
 def selects(root, base=None, out=None):
     """Item 531: Firefox, Safari and older Chrome drop unknown tags inside <select> while parsing, so a template loop there leaves an empty
     list. Every <select> holding a template tag must use the parse-safe sc-raw-select."""
@@ -556,7 +572,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
@@ -572,7 +588,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -629,7 +645,13 @@ def books_plants(shard=None, names=False):
          ('todayfollow', '<div class="card elev-sm dash-followups" role="region" aria-label="Follow-ups" style="', '<div class="card elev-sm dash-followups" role="region" aria-label="Follow-ups" style="display: none; ', 'decide: the Follow-ups box is not the box right before Back up the book on Today'),   # Item 535 Pass 4: the Follow-ups box is taken off the screen
          ('brainsmall', '<sc-for list="{{ homeMapVM.nodes }}" as="n" hint-placeholder-count="20"><g class="bmap-node" data-id="{{ n.id }}" sc-camel-on-click="{{ n.go }}" style="cursor: pointer;"><rect x="{{ n.rx }}" y="{{ n.ry }}" width="{{ n.w }}" height="{{ n.h }}" rx="22" fill="#121a30" stroke="{{ n.stroke }}" stroke-width="2"></rect><text class="bmap-label" x="{{ n.tx }}" y="{{ n.ty }}" font-size="15.8"', '<sc-for list="{{ homeMapVM.nodes }}" as="n" hint-placeholder-count="20"><g class="bmap-node" data-id="{{ n.id }}" sc-camel-on-click="{{ n.go }}" style="cursor: pointer;"><rect x="{{ n.rx }}" y="{{ n.ry }}" width="{{ n.w }}" height="{{ n.h }}" rx="19" fill="#121a30" stroke="{{ n.stroke }}" stroke-width="1.8"></rect><text class="bmap-label" x="{{ n.tx }}" y="{{ n.ty }}" font-size="11"', 'decide: the Brain card words on Today read'),   # Item 539: the words go back to small
          ('braintips', '<sc-for list="{{ homeMapVM.nodes }}" as="n" hint-placeholder-count="20"><g class="bmap-tip"', '<sc-for list="{{ homeMapVM.nodes }}" as="n" hint-placeholder-count="20"><g class="bmap-tipx"', 'decide: the Brain card on Today carries 0 hover cards'),   # Item 539: the hover cards are lost
-         ('todaylines', 'Founders 72 ring · {{ homeMapVM.council.note }}</div></sc-if></div></sc-if>', 'Founders 72 ring · {{ homeMapVM.council.note }}</div></sc-if><div style="font-size: 12px;">{{ homeMapVM.q3 }}</div></div></sc-if>', 'decide: the Brain card on Today carries text under the picture')]   # Item 536: the list of unread areas is put back under the picture
+         ('todaylines', 'Founders 72 ring · {{ homeMapVM.council.note }}</div></sc-if></div></sc-if>', 'Founders 72 ring · {{ homeMapVM.council.note }}</div></sc-if><div style="font-size: 12px;">{{ homeMapVM.q3 }}</div></div></sc-if>', 'decide: the Brain card on Today carries text under the picture'),   # Item 536: the list of unread areas is put back under the picture
+         ('vaguelabel', 'sc-camel-on-click="{{ r.jump }}" class="btn btn-ghost" style="font-size: 12px;">Go to <span class="drn-to" style="display: inline-block; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom;">{{ r.jumpTo }}</span></button>', 'sc-camel-on-click="{{ r.jump }}" class="btn btn-ghost" style="font-size: 12px;">Go</button>', 'crm: a control reads only'),   # Item 539 Pass 3: a named control goes back to a bare word
+         ('emptylabel', ", jumpTo: r.go ? self._drTitle(r.go) : ''", '', 'crm: a control on onething names no target'),   # Item 539 Pass 3: a named control loses its target
+         ('leadtyped', '...(ls => ({ score: String(ls.score), band: ls.band, scoreWhy: ls.why, scoreCls:', "...(ls => ({ score: '82', band: ls.band, scoreWhy: ls.why, scoreCls:", 'crm: a lead score does not agree with its parts'),   # Item 539 Pass 4: a lead score is typed, not worked out
+         ('ruleauto', 'const SHOW = 12;', "const SHOW = 12; if (props.length && !(s.ruleLog || []).length) setTimeout(() => record(props[0], 'approved'), 0);", 'crm: a rule acted before anyone approved it'),   # Item 539 Pass 4: a rule acts without approval
+         ('ticketdue', 'const due = new Date(opened.getFullYear(), opened.getMonth(), opened.getDate() + DUE[pr]);', 'const due = new Date(2026, 11, 31);', 'crm: a new High ticket is due by'),   # Item 539 Pass 4: a ticket due-by is typed
+         ('typedplan', 'ebitda: 0, cash: _cf.reserveTarget, ar: 0, pipe: 0 }', 'ebitda: 0, cash: 49119, ar: 0, pipe: 0 }', 'crm: the Cash target on Company performance reads')]   # Item 539 Pass 6: a typed target is put back on Company performance
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
@@ -647,7 +669,7 @@ def books_plants(shard=None, names=False):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger}.get(head, books)   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm}.get(head, books)   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
