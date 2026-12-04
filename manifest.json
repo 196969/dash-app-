@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "ac31077d47d09ba8baaeead78641219f7a92f741882884fcb64e0faa6de687bc",
-      "size": 9737590
+      "sha256": "1f09627f5993c72d12fc74907287c729c65c649572bb130a8774c4c58d35f79b",
+      "size": 9742008
     },
-    "sweep/brainmap.js": {
-      "sha256": "3bb9b14824869281cfe54240497035e76ff85bdad581afb1331396e35376a8a4",
-      "size": 9780
+    "sweep/phone.js": {
+      "sha256": "45e0b77f83c5e6596d105ef54a794aa1978532e060d13610cea485120818b047",
+      "size": 6511
     },
     "sweep/sweep.py": {
-      "sha256": "37d01bfe82849006b90427af1b4d3bc83948363df61de11c5742730e863880ed",
-      "size": 93305
+      "sha256": "b4415f9f63d61266ca04e1adce6f81a88940cf7eb26f0b8aa17130e97c15fe7f",
+      "size": 95532
     }
   },
-  "pass": "Item 539: the phone Brain map, one link that reads the screen",
+  "pass": "Item 540 Pass 1: Dash on a phone, one link",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 00:49:20 UTC"
+  "written": "2026-12-04 01:52:59 UTC"
 }

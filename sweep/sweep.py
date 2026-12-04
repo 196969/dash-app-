@@ -521,6 +521,13 @@ def crm(root, base, out):
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'crm: no output'])[-1][:900])
     return bad + ([(r.stdout.strip().splitlines() or ['crm: no output'])[-1][:900]] if r.returncode else [])
 
+def phone(root, base, out):
+    """Item 540: Dash on a phone, one link. At 390 px no screen read scrolls sideways or runs off the edge, no text is under 11 px,
+    no button is under 32 px, wide tables turn to cards, and the header and Continue bar stay compact; at 1400 px nothing changes."""
+    r = subprocess.run(['node', os.path.join(HERE, 'phone.js'), base + 'index.html', out + '/phone.json'], capture_output=True, text=True)
+    print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'phone: no output'])[-1][:900])
+    return [(r.stdout.strip().splitlines() or ['phone: no output'])[-1][:900]] if r.returncode else []
+
 def selects(root, base=None, out=None):
     """Item 531: Firefox, Safari and older Chrome drop unknown tags inside <select> while parsing, so a template loop there leaves an empty
     list. Every <select> holding a template tag must use the parse-safe sc-raw-select."""
@@ -572,7 +579,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
@@ -588,7 +595,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -652,7 +659,13 @@ def books_plants(shard=None, names=False):
          ('ruleauto', 'const SHOW = 12;', "const SHOW = 12; if (props.length && !(s.ruleLog || []).length) setTimeout(() => record(props[0], 'approved'), 0);", 'crm: a rule acted before anyone approved it'),   # Item 539 Pass 4: a rule acts without approval
          ('ticketdue', 'const due = new Date(opened.getFullYear(), opened.getMonth(), opened.getDate() + DUE[pr]);', 'const due = new Date(2026, 11, 31);', 'crm: a new High ticket is due by'),   # Item 539 Pass 4: a ticket due-by is typed
          ('typedplan', 'ebitda: 0, cash: _cf.reserveTarget, ar: 0, pipe: 0 }', 'ebitda: 0, cash: 49119, ar: 0, pipe: 0 }', 'crm: the Cash target on Company performance reads'),   # Item 539 Pass 6: a typed target is put back on Company performance
-         ('phonemap', '@media (max-width: 640px) { .bmap-wrap { display: none; } .bmap-phone { display: block; }', '@media (max-width: 640px) { .bmap-wrap { display: none; } .bmap-phone { display: none; }', 'brainmap: the phone map shows')]   # Item 539: the phone draws no Brain map
+         ('phonemap', '@media (max-width: 640px) { .bmap-wrap { display: none; } .bmap-phone { display: block; }', '@media (max-width: 640px) { .bmap-wrap { display: none; } .bmap-phone { display: none; }', 'brainmap: the phone map shows'),   # Item 539: the phone draws no Brain map
+         ('phonehead', ' main > header > div:last-child { width: 100%; justify-content: flex-start !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }', ' main > header > div:last-child { width: 100%; }', 'phone: the header stands too tall'),   # Item 540: the header tools wrap again
+         ('phonetext', ' main .card-kicker, main .tag, main .rag-pill,', ' main .x-card-kicker, main .x-tag, main .x-rag-pill,', 'phone: text under 11 px'),   # Item 540: small type comes back
+         ('phonetaps', ' main button { min-height: 36px !important; } main .btn { min-height: 40px !important; } main .btn-chip, main .btn-sm { min-height: 34px !important; }', '', 'phone: buttons under 32 px'),   # Item 540: tap targets shrink back
+         ('phonecards', "t.classList.add('pc-cards'); }); };", 'void 0; }); };', 'phone: a table wider than the phone stays a table'),   # Item 540: wide tables stay tables
+         ('phonedesk', 'applies at 640 px wide or less, so the web version is untouched. */ @media (max-width: 640px) {', 'applies at 640 px wide or less, so the web version is untouched. */ @media (min-width: 0px) {', 'phone: the web version at 1400 px'),   # Item 540: a phone rule reaches the web version
+         ('phonenext', ' #drNext { flex-wrap: nowrap !important; overflow-x: auto; margin: 6px 8px !important; padding: 6px 8px !important; scrollbar-width: none; }', '', 'phone: the Continue bar stands too tall')]   # Item 540: the Continue bar grows back
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
@@ -670,7 +683,7 @@ def books_plants(shard=None, names=False):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap}.get(head, books)   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone}.get(head, books)   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
