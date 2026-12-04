@@ -2,31 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "4cf938ef50fd5f32893714e61cdbf580fc75d8656107cb144f46a701e3daebfe",
-      "size": 9787669
-    },
-    "sweep/books.js": {
-      "sha256": "81a2e448b06da3423daadeade9452ba30e36afa424cba3d4958b98eab3e55c3d",
-      "size": 20361
-    },
-    "sweep/decide.js": {
-      "sha256": "be38a588057ec491ecc059710394132b5d588d89b25c8e907813a8d6962dc892",
-      "size": 23164
-    },
-    "sweep/ledger.js": {
-      "sha256": "22451290fdfb266b2e698cc8ca71b47a6290d5c47a858aa1a666857eb12e1b7e",
-      "size": 29869
-    },
-    "sweep/plantinv.js": {
-      "sha256": "b67459634348aabc5ffd2f66d5f9446ce71114d33c9bd625e44d82d5f754f356",
-      "size": 2771
-    },
-    "sweep/sweep.py": {
-      "sha256": "64beecd930573e228cd45df41442010e9b0233e4369234fa183bcdeecdb42827",
-      "size": 108925
+      "sha256": "04ae660d9b1ef1c257d142cfd4db220de1ea653fcb6d211d9532a22dc93a0bf2",
+      "size": 9788201
     }
   },
-  "pass": "Item 544: Dash Books open at zero on 1 December 2026",
+  "pass": "Item 544 Pass 3: the Rule 21 test measures on a zero book",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 18:41:32 UTC"
+  "written": "2026-12-04 20:34:50 UTC"
 }
