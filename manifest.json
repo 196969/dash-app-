@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "1f09627f5993c72d12fc74907287c729c65c649572bb130a8774c4c58d35f79b",
-      "size": 9742008
+      "sha256": "799869f1e5f21d5152fd9e52efa73757c9f589e14f275e84837254f0e11e2e0f",
+      "size": 9782170
     },
-    "sweep/phone.js": {
-      "sha256": "45e0b77f83c5e6596d105ef54a794aa1978532e060d13610cea485120818b047",
-      "size": 6511
+    "sweep/ledger.js": {
+      "sha256": "1569e336fb8064ad09144cc7979bcccc01ac2cba5a03e13f9741adeda18e4ecd",
+      "size": 29388
     },
     "sweep/sweep.py": {
-      "sha256": "b4415f9f63d61266ca04e1adce6f81a88940cf7eb26f0b8aa17130e97c15fe7f",
-      "size": 95532
+      "sha256": "be6137d4fee0c1244c3681457364271276a40cde94fca527743e186601489ccd",
+      "size": 96763
     }
   },
-  "pass": "Item 540 Pass 1: Dash on a phone, one link",
+  "pass": "Item 531 Pass 9: customer books read their own book",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 01:52:59 UTC"
+  "written": "2026-12-04 06:14:31 UTC"
 }

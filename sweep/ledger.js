@@ -85,15 +85,16 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
 // 8d Item 531 Pass 6: every report in a fresh customer book. A report written around the firm's own figures reads Not run, and no tab shows a firm name, a firm term or a dollar figure that is not a sourced reference amount
 {const p=await open('?book=customer&co=15','reports');await sleep(700);
  const n=await p.evaluate(()=>{const pk=document.getElementById('pack');const row=pk&&pk.parentElement.previousElementSibling;return row?row.querySelectorAll('button').length:0});
- const REF=[2500,75,184500,5000,2000,16100,201750,340,25,1500,5,200,200000];const leaks=[];let heldSeen=0;
+ const REF=[2500,75,184500,5000,2000,16100,201750,340,25,1500,5,200,200000];const leaks=[];let heldSeen=0;const firmLabs=[];const FIRMREP=/^(Key account plan|Proof bank|P&L monthly|Rate card|First-year plan|Sales objectives|Funnel targets|Startup cost tracker|Utilization by person|The regret test)/;   /* Item 531 Pass 9: the firm’s own reports a customer book does not list */
  for(let i=0;i<n;i++){const lab=await p.evaluate(i=>{const pk=document.getElementById('pack');const x=pk.parentElement.previousElementSibling.querySelectorAll('button')[i];x.click();return x.innerText.trim()},i);await sleep(260);
-  const t=await p.evaluate(()=>document.getElementById('pack').parentElement.innerText);if(/Held until it reads your own book/.test(t))heldSeen++;
+  const t=await p.evaluate(()=>document.getElementById('pack').parentElement.innerText);if(/Held until it reads your own book/.test(t))heldSeen++;if(FIRMREP.test(lab))firmLabs.push(lab);
   const w=t.match(new RegExp(FIRMRE.source));const figs=(t.match(/\$\s?[\d,]*[1-9][\d,]*(?:\.\d+)?/g)||[]).map(x=>Number(x.replace(/[$,]|\s/g,''))).filter(v=>REF.indexOf(v)<0);
   if(w||figs.length)leaks.push(lab+' ('+(w?w[0]:'$'+figs[0])+')');}
  R.custReports=n+' reports, '+heldSeen+' held, '+leaks.length+' leaking';
  if(n<100)bad.push('ledger: the customer report library lists '+n+' reports, wanted over 100');
  if(leaks.length)bad.push('ledger: a customer report shows what is not the customer book: '+leaks.slice(0,4).join(', '));
- if(!heldSeen)bad.push('ledger: no report reads as held in a customer book');await p.close();}
+ if(!heldSeen)bad.push('ledger: no report reads as held in a customer book');
+ if(firmLabs.length)bad.push('ledger: the customer report library lists a firm report ('+firmLabs.slice(0,3).join(', ')+')');await p.close();}
 // 8e Item 531 Pass 7: every screen a fresh customer book can open by address, not only those in its sidebar. Each one is opened and read, and a held screen must not open
 {const c8=await b.newContext({viewport:{width:1400,height:950}});await c8.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){};window.print=()=>{};window.open=()=>null;");   /* its own browser context: a customer's other companies show in the consolidated report, and they are the customer's own figures */
  const p=await c8.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,120)));await p.goto(base+'?book=customer&co=16#qbxhome',{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2600);
@@ -107,7 +108,9 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
  R.custReach=ids.length+' screens open by address, '+opened+' read, '+held.length+' held, '+leaks.length+' leaking';
  if(ids.length<120)bad.push('ledger: a customer book opens only '+ids.length+' screens by address, wanted over 120');
  if(leaks.length)bad.push('ledger: a screen a customer book can open shows what is not the customer book: '+leaks.slice(0,5).join(', '));
- if(held.length<30)bad.push('ledger: only '+held.length+' Books screens are held in a customer book, wanted every screen not yet certified');
+ /* Item 531 Pass 9: ten screens were released after reading clean, so the floor is the named set still uncertified, not a count */
+ const MUSTHOLD=['bkshare','qbxpro','qbxwork','qbxenterprise','qbxtools','taxxprov','paydash','payrun','payslips','paycomp','payfounder','bkkp1099'];const unheld=MUSTHOLD.filter(x=>held.indexOf(x)<0);
+ if(held.length<20||unheld.length)bad.push('ledger: only '+held.length+' Books screens are held in a customer book, wanted every screen not yet certified'+(unheld.length?' (open: '+unheld.join(', ')+')':''));
  if(got.length)bad.push('ledger: a customer book opens a held screen: '+got.slice(0,5).join(', '));
  // 8f the Period reviews tabs and the closing-pack tabs, each one clicked and read
  const tabLeaks=[];let heldTabs=0;
@@ -118,7 +121,7 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
    const w=t.match(new RegExp(FIRMRE.source));const figs=(t.match(/\$\s?[\d,]*[1-9][\d,]*(?:\.\d+)?/g)||[]).map(x=>Number(x.replace(/[$,]|\s/g,''))).filter(v=>REF.indexOf(v)<0);if(w||figs.length)tabLeaks.push(scr+' / '+lab+' ('+(w?w[0]:'$'+figs[0])+')');}}
  R.custTabs=heldTabs+' review and pack tabs held, '+tabLeaks.length+' leaking';
  if(tabLeaks.length)bad.push('ledger: a customer Period review or closing pack shows what is not the customer book: '+tabLeaks.slice(0,4).join(', '));
- if(heldTabs<10)bad.push('ledger: only '+heldTabs+' review and pack tabs read as held in a customer book, wanted ten');
+ if(heldTabs)bad.push('ledger: '+heldTabs+' Period review or pack tab(s) still read as held in a customer book');   /* Item 531 Pass 9: each tab now reads the customer book */
  await c8.close();}
 // 9 Item 531 Pass 4: the Planning home, the screen guard, the plan read from the customer's own Finance settings, and the owner's audit label
 {const P12=['finset','finplan','rollfc','workcap','cmdxcash','cmdxcapital','cmdxguard','ceoalloc','coreport','revmix','ceoprice','founder'];
@@ -140,6 +143,10 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
  await go('ceoprice');for(const [l,v] of [['Customer or prospect','Probe Supply'],['Product or service','Service plan'],['List price ($)','1000'],['Price given ($)','800'],['Why','Term'],['Approved by','Probe']])await set('input[aria-label="'+l+'"]',v);await p.locator('main button',{hasText:'Log the decision'}).first().click();await sleep(1200);
  t=await go('ceoprice');if(!/Given below list price 1 of 1 · \$200 under list price in total/.test(t))bad.push('ledger: the customer price log does not read the list price');
  t=await go('audit');if(/Founder/.test(t)||!/Owner Pricing decisions log/.test(t))bad.push('ledger: a customer audit line reads Founder');
+ {await go('reports');const rd=async lab=>{const ok=await p.evaluate(l=>{const pk=document.getElementById('pack');const x=pk&&[...pk.parentElement.previousElementSibling.querySelectorAll('button')].find(z=>z.innerText.trim()===l);if(!x)return false;x.click();return true},lab);await sleep(500);return ok?p.evaluate(()=>document.getElementById('pack').parentElement.innerText.replace(/\s+/g,' ')):''};   /* Item 531 Pass 9 */
+  const got=[/CY2027 \$144,000/.test(await rd('Plan vs actual')),/Total fixed per month \$8,000\.00/.test(await rd('Break-even')),/Annual target \$144,000\.00/.test(await rd('Forecast vs quota'))];
+  await go('pack');await p.evaluate(()=>{const x=[...document.querySelectorAll('main .m-scroll button')].find(z=>z.innerText.trim()==='Year-end');if(x)x.click();});await sleep(800);got.push(/Revenue target \(Finance settings\) \$144,000/.test(await p.evaluate(()=>document.querySelector('main').innerText.replace(/\s+/g,' '))));
+  R.planReports=got;if(got.some(x=>!x))bad.push('ledger: a customer plan report does not read Finance settings (plan, break-even, quota, year-end pack: '+got.join('/')+')');}
  await p.close();}
 }catch(e){bad.push('ledger run failed: '+String(e.message||e).replace(/\s+/g,' ').replace(/"/g,"'").slice(0,200));}finally{if(b)await b.close();}
 if(errs.length)bad.push('ledger: page error '+errs[0]);R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
