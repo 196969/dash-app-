@@ -340,7 +340,7 @@ def rulings(root):
 
 def banking(root):
     """Item 542: DashRite has no business bank account until Wise issues one, and its address carries no suite. Read in the shipped files:
-    the payroll set-up names no Wells Fargo checking, routing number or AMEX business card; no page prints the firm address with 2608; and the
+    the payroll set-up names no Wells Fargo checking or routing number and keeps the AMEX Business ••1005 company card; every page prints the firm address with 2608, as on Sunbiz; and the
     history of what the owner paid personally (Visa debit ••2826, AMEX ••2002) stays on the books."""
     import glob as _g
     sys.path.insert(0, root); from codec import decode
@@ -354,9 +354,10 @@ def banking(root):
     if 'Wells Fargo Business Checking' in src: bad.append('banking: the bank set-up names Wells Fargo Business Checking again')
     if "['bank', 'Open the business bank account', 'Wise Business" not in src: bad.append('banking: the bank set-up row no longer plans Wise')
     pages = [src] + [open(f, encoding='utf-8', errors='replace').read() for f in sorted(_g.glob(os.path.join(root, '*.html')))]
-    if any(re.search(r'Las Olas[^<\n]{0,40}2608|Suite 2608', t) for t in pages): bad.append('banking: a page prints the firm address with 2608')
+    if any(re.search(r'Las Olas (Blvd|Boulevard)(?!,? (Suite )?2608)', t) for t in pages): bad.append('banking: a page prints the firm address without 2608')
+    if 'Las Olas Boulevard, Suite 2608' not in src: bad.append('banking: the letter address no longer carries 2608')
     if src.count('Wells Fargo Visa debit \\u2022\\u20222826') < 13 or src.count('AMEX \u2022\u20222002') < 18: bad.append('banking: the owner-paid history on the books has changed')
-    print('banking: no business bank named before Wise, the AMEX \u2022\u20221005 company card kept, no suite on the address, owner-paid history kept' if not bad else '; '.join(bad))
+    print('banking: no business bank named before Wise, the AMEX \u2022\u20221005 company card kept, the address carries 2608 as on Sunbiz, owner-paid history kept' if not bad else '; '.join(bad))
     return bad
 
 def _call_args(text, i):
@@ -751,7 +752,7 @@ def _core(half=None):
     e63 = '[50400, 0.12]'; assert src.count(e63) == 1; src = src.replace(e63, '[48475, 0.12]')   # plant 63: one bracket back at the year before; the statutory step must name the tax that no longer ties
     e20 = 'Together: with Plan, then verify the work he tests'; assert src.count(e20) == 1; src = src.replace(e20, 'Together: with Edward Edick he tests')   # plant 20: a leftover Edick reference; the roster step must name it
     e70 = "bankName: '',\n      bankAccount: '',"; assert src.count(e70) == 1; src = src.replace(e70, "bankName: 'Wells Fargo',\n      bankAccount: 'Business Checking ••4417',")   # plant 70 bankback: the Wells Fargo seed put back; the banking step must name it
-    e71 = "L.push('1314 East Las Olas Boulevard · Fort Lauderdale, Florida 33301');"; assert src.count(e71) == 1; src = src.replace(e71, "L.push('1314 East Las Olas Boulevard, Suite 2608 · Fort Lauderdale, Florida 33301');")   # plant 71 suiteback: the suite put back on the letter address; the banking step must name it
+    e71 = "L.push('1314 East Las Olas Boulevard, Suite 2608 · Fort Lauderdale, Florida 33301');"; assert src.count(e71) == 1; src = src.replace(e71, "L.push('1314 East Las Olas Boulevard · Fort Lauderdale, Florida 33301');")   # plant 71 suitegone: 2608 dropped from the letter address (Chair, 4 Dec 2026: the address is the Sunbiz record, 2608 included); the banking step must name it
     e73 = "cardIssuer: 'American Express',\n      cardAccount: 'AMEX Business ••1005',"; assert src.count(e73) == 1; src = src.replace(e73, "cardIssuer: '',\n      cardAccount: '',")   # plant 73 cardgone: the company card cleared from the payroll set-up; the banking step must name it
     e72 = "Wells Fargo Visa debit \\u2022\\u20222826', amount: 9.12"; assert src.count(e72) == 1; src = src.replace(e72, "Business account \\u2014 Wise', amount: 9.12")   # plant 72 historykept: one owner-paid expense rewritten as if the business paid it; the banking step must name it
     e10 = "const legal = unowned ? "; assert src.count(e10) == 1; src = src.replace(e10, "const legal = false ? ")   # plant 10: the legal seats can no longer object; the ballot step must name it
@@ -789,7 +790,7 @@ def _verdict(f, g, bp):
     caught_year = any('finset: fresh year reads 500000' in x for x in g)
     caught_chief = any('roster: the list opens cherny' in x for x in g); caught_w = any('at weight 671' in x for x in g); caught_left = any('retired Edick seat still named in index.html' in x for x in g)
     caught_claim = any('claimed but not found: books · Print report' in x for x in g); caught_cov = any('coverage reads 71.4%, worked out outside the app as ' in x for x in g); caught_sw = any('served a stale copy to a fresh read' in x for x in g); caught_leak = any('usage data left the browser' in x and 'example.invalid' in x for x in g)
-    caught_bank = any('banking: the payroll set-up names Wells Fargo again' in x for x in g); caught_suite = any('banking: a page prints the firm address with 2608' in x for x in g); caught_hist = any('banking: the owner-paid history on the books has changed' in x for x in g); caught_card = any('banking: the company card' in x for x in g)   # Item 542, plants 70 to 72
+    caught_bank = any('banking: the payroll set-up names Wells Fargo again' in x for x in g); caught_suite = any('banking: the letter address no longer carries 2608' in x for x in g); caught_hist = any('banking: the owner-paid history on the books has changed' in x for x in g); caught_card = any('banking: the company card' in x for x in g)   # Item 542, plants 70 to 72
     caught_grounds = any('grounds: Food & Beverage Processing does not read' in x for x in g)
     caught_rmem = any('rendermem: Rule 21 test: Violated' in x for x in g)
     caught_nf = any('numfmt: number formats differ from the browser' in x for x in g)
