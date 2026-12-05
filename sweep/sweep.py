@@ -839,7 +839,9 @@ def books_plants(shard=None, names=False):
          ('custchain', "return key === 'strchain' && Component.BOOKMODE !== 'customer' && !(k && k.seeded)", "return key === 'strchain' && !(k && k.seeded)", 'strategy: a DashRite strategy line shows in a customer book'),   # plant 102
          ('phoneoff', '<label class="x473-check" style="flex: 1 1 260px; min-width: 0;', '<label class="x473-check" style="flex: 0 0 560px; min-width: 560px;', 'talent: at 390 px'),
          ('victoryback', "{ level: 'Core values', text: 'Respect, Integrity, Teamwork, Excellence.' }", "{ level: 'Core values', text: 'Respect, Integrity, Teamwork, Excellence. One meaningful victory at a time.' }", 'retired: the retired line'),   # plant 104: the retired line comes back in the firm's chain
-         ('herebacks', 'Thank you. The Dash Starts Now!', 'Thank you — the dash starts here.', 'retired: the retired line')]   # plant 105: the old line comes back on the receipt   # plant 103: a new screen runs off a phone   # plant 95: the Tickets box falls to the foot of Today on a phone   # plant 91: a chart is left shrunk on a phone   # Item 540: the Continue bar grows back
+         ('herebacks', 'Thank you. The Dash Starts Now!', 'Thank you — the dash starts here.', 'retired: the retired line'),
+         ('q1back', 'static FIN27 = {"q1": "18000",', 'static FIN27 = {"q1": "12000",', 'finset: fresh quarters read'),   # plant 106 (Item 551): the first quarter falls back to $12,000
+         ('i551skip', "const c = (data.connectors && typeof data.connectors === 'object') ? data.connectors : {}; if (c.i551Filed) return data;", "const c = (data.connectors && typeof data.connectors === 'object') ? data.connectors : {}; return data;", 'finset: a saved book holding 12000 opens')]   # plant 107 (Item 551): the load step is switched off   # plant 105: the old line comes back on the receipt   # plant 103: a new screen runs off a phone   # plant 95: the Tickets box falls to the foot of Today on a phone   # plant 91: a chart is left shrunk on a phone   # Item 540: the Continue bar grows back
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
@@ -857,7 +859,7 @@ def books_plants(shard=None, names=False):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r)}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
