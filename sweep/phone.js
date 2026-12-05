@@ -45,10 +45,11 @@ for(const v of CHARTS){await p.evaluate(h=>{location.hash=h},v);await sleep(1400
  if(c.off)bad.push('phone: a chart runs off the edge at 390 px on '+v+' ('+c.off+')');}
 if(!widened)bad.push('phone: no chart was widened on any chart screen read, so the chart rule is not proved');
 await p.evaluate(()=>{location.hash='dash'});await sleep(1800);
-const ORDER=async()=>q0.evaluate(()=>{const m=document.querySelector('main .m-scroll');const y=s=>{const e=m&&m.querySelector(':scope > '+s);return e&&e.getBoundingClientRect().height>0?Math.round(e.getBoundingClientRect().top):null};return {welcome:y('.rb-welcome'),one:y('.dash-onething'),brain:y('.bmap-card'),follow:y('.dash-followups'),rhythm:y('.dash-rhythm'),focus:y('.dash-focus'),hw:(document.querySelector('main .rb-welcome')||{getBoundingClientRect:()=>({height:0})}).getBoundingClientRect().height}});
+const ORDER=async()=>q0.evaluate(()=>{const m=document.querySelector('main .m-scroll');const y=s=>{const e=m&&m.querySelector(':scope > '+s);return e&&e.getBoundingClientRect().height>0?Math.round(e.getBoundingClientRect().top):null};return {welcome:y('.rb-welcome'),one:y('.dash-onething'),brain:y('.bmap-card'),follow:y('.dash-followups'),tickets:y('.dash-todaytk'),rhythm:y('.dash-rhythm'),focus:y('.dash-focus'),hw:(document.querySelector('main .rb-welcome')||{getBoundingClientRect:()=>({height:0})}).getBoundingClientRect().height}});
 let q0=p;const to=await ORDER();R.todayPhone=to;
 if(Object.values(to).some(v=>v===null))bad.push('phone: Today at 390 px is missing a box ('+JSON.stringify(to)+')');
 else if(!(to.welcome<to.one&&to.one<to.brain&&to.brain<to.follow&&to.follow<to.rhythm&&to.follow<to.focus))bad.push('phone: Today at 390 px does not lead with the welcome, the one thing today, the Brain card and the follow-ups ('+['welcome','one','brain','follow','rhythm','focus'].sort((a,b)=>to[a]-to[b]).join(' > ')+')');
+if(to.follow!==null&&to.tickets!==null&&!(to.follow<to.tickets&&to.tickets<to.rhythm))bad.push('phone: the Tickets box on Today at 390 px does not follow the follow-ups');   /* Item 549 */
 if(to.hw<60)bad.push('phone: the welcome card on Today is squeezed to '+Math.round(to.hw)+' px at 390 px');
 await ph.close();
 const dk=await b.newContext({viewport:{width:1400,height:950}});await dk.addInitScript(INIT);const q=await dk.newPage();q.on('pageerror',e=>errs.push(e.message.slice(0,140)));
@@ -59,7 +60,7 @@ if(d.toolsScroll==='auto'||d.toolsScroll==='scroll')bad.push('phone: the web ver
 if(d.hb.some(h=>h>32))bad.push('phone: the web version at 1400 px shows header buttons '+d.hb.join(', ')+' px tall, wanted their own 28 to 32');
 if(d.label==='none')bad.push('phone: the web version at 1400 px hides the Continue label');
 await q.evaluate(()=>{location.hash='dash'});await sleep(1800);q0=q;const tw=await ORDER();R.todayWeb=tw;   /* Item 548: the desktop order of Today is Item 535's, untouched */
-if(Object.values(tw).some(v=>v===null)||!(tw.welcome<tw.brain&&tw.brain<tw.one&&tw.one<tw.rhythm&&tw.rhythm<tw.focus&&tw.focus<tw.follow))bad.push('phone: Today at 1400 px is no longer in its desktop order ('+['welcome','one','brain','follow','rhythm','focus'].sort((a,b)=>tw[a]-tw[b]).join(' > ')+')');
+if(Object.values(tw).some(v=>v===null)||!(tw.welcome<tw.brain&&tw.brain<tw.one&&tw.one<tw.rhythm&&tw.rhythm<tw.focus&&tw.focus<tw.tickets&&tw.tickets<tw.follow))   /* Item 549: on the web the Tickets box sits right above Follow-ups, so Follow-ups stays the box before Back up the book (Item 535 Pass 4) */bad.push('phone: Today at 1400 px is no longer in its desktop order ('+['welcome','one','brain','follow','tickets','rhythm','focus'].sort((a,b)=>tw[a]-tw[b]).join(' > ')+')');
 await q.evaluate(()=>{location.hash='reason'});await sleep(1500);const dw=await q.evaluate(()=>document.querySelectorAll('main svg[data-pcw]').length+document.querySelectorAll('main .pc-chart').length);if(dw)bad.push('phone: the web version at 1400 px widens '+dw+' chart(s)');
 await dk.close();
 }catch(e){bad.push('phone: the step stopped: '+String(e.message||e).slice(0,160));}finally{if(b)await b.close();}

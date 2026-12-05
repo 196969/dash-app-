@@ -2,7 +2,8 @@
    One engine for every standalone page: an interactive dashboard (status colours, donut and trend charts, monthly
    targets), registers, checklists, the "What needs you" brief, setup by import, Excel and CSV export, a print report,
    sample data, the how-to guide and the retail card. Data is saved in this browser only (localStorage) unless a page
-   supplies window.DashKitStore; nothing is sent. States follow the Dash rule: Empty (no records yet) is shown as
+   supplies window.DashKitStore; no figure is sent. Item 549: "Ask this page" sends the words of a question and the names of the
+   page's own tiles and panels (digits removed) to Dash's server, which says which of them answers it; the answer is read on the page. States follow the Dash rule: Empty (no records yet) is shown as
    Empty, never as a zero that looks measured. */
 (function () {
   'use strict';
@@ -172,11 +173,32 @@
       if (!document.getElementById('kitBella')) { var bb = el('div', { id: 'kitBella' }); bb.setAttribute('role', 'search'); bb.setAttribute('aria-label', 'Ask Bella');   /* Item 500 Pass C */
         bb.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;padding:10px 12px;border:1px solid rgba(36,197,235,.45);border-radius:12px';
         var bl = el('label', null, 'Ask Bella'); bl.setAttribute('for', 'kitBellaQ'); bl.style.fontWeight = '700';
-        var bq = el('input', { id: 'kitBellaQ', type: 'text', placeholder: 'For example: what is my runway, or open the weekly review' }); bq.style.cssText = 'flex:1;min-width:200px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit';
-        var go = el('button', { cls: 'kit-b pri' }, 'Ask in Dash'); var send = function () { var q = String(bq.value || '').trim(); if (!q) { bq.focus(); return; } try { localStorage.setItem('dash.bella.handoff', JSON.stringify({ q: q, from: cfg.key, at: Date.now() })); } catch (e) {} location.href = 'index.html#askdash'; };
-        go.onclick = send; bq.onkeydown = function (e) { if (e.key === 'Enter') send(); };
-        var bn = el('div', null, 'Bella answers from your Dash book. Only the words of your question may go to Dash\u2019s server to work out what you mean; no figures are sent. Spoken audio is turned into text and never stored.'); bn.style.cssText = 'flex-basis:100%;font-size:12px;opacity:.8';
-        bb.appendChild(bl); bb.appendChild(bq); bb.appendChild(go); bb.appendChild(bn); var anc = document.getElementById('in') || document.getElementById('kit'); if (anc && anc.parentNode) anc.parentNode.insertBefore(bb, anc); }
+        var bq = el('input', { id: 'kitBellaQ', type: 'text', placeholder: 'For example: what is owed to me, or what needs me first' }); bq.style.cssText = 'flex:1;min-width:200px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit';
+        /* Item 549: Ask this page. Bella reads the question and picks which of this page's own tiles or panels answers it; the figure is read
+           from the page and never sent. Only the question and the tile and panel names, with every digit removed, go to Dash's server. */
+        var API = String(window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/+$/, '');
+        var ans = el('div', { id: 'kitAskAns' }); ans.setAttribute('role', 'status'); ans.setAttribute('aria-live', 'polite'); ans.style.cssText = 'flex-basis:100%;display:none;padding:8px 10px;border-radius:8px;background:rgba(48,81,162,.18)';
+        var show = function (main, note, state) { ans.innerHTML = ''; var a = el('div', { cls: 'kit-ask-main' }, main); a.style.cssText = 'font-size:14px;font-weight:600;text-wrap:pretty'; ans.appendChild(a); if (note) { var b = el('div', null, note); b.style.cssText = 'font-size:12px;opacity:.8;margin-top:2px;text-wrap:pretty'; ans.appendChild(b); } ans.dataset.state = state || ''; ans.style.display = 'block'; };
+        var strip = function (s) { return String(s || '').replace(/[$\u20ac\u00a3]?\d[\d,.:\/]*%?/g, '#').replace(/\s+/g, ' ').trim().slice(0, 90); };
+        var answers = function () { var out = [], root = document.querySelector('.w') || document.body;
+          [].forEach.call(root.querySelectorAll('.kd-tile'), function (t) { if (!t.offsetParent) return; var l = t.querySelector('.l'), v = t.querySelector('.v'); if (!l || !v) return; var c = t.closest('.kd-card'), h = c && c.querySelector('h4'); var name = (h ? h.textContent.trim() + ' \u00b7 ' : '') + l.textContent.trim(); out.push({ el: t, label: strip(name), say: name + ': ' + v.textContent.trim() }); });
+          [].forEach.call(root.querySelectorAll('.kd-card'), function (c) { var h = c.querySelector('h4'); if (!h || !c.offsetParent) return; var li = [].slice.call(c.querySelectorAll('.kd-tile')).filter(function (x) { return x.querySelector('.l') && x.querySelector('.v'); }).slice(0, 4).map(function (x) { return x.querySelector('.l').textContent.trim() + ' ' + x.querySelector('.v').textContent.trim(); }).concat([].slice.call(c.querySelectorAll('.kd-ins li')).map(function (x) { return x.textContent.trim(); })).slice(0, 4); out.push({ el: c, label: 'the panel ' + strip(h.textContent), say: h.textContent.trim() + (li.length ? ': ' + li.join(' \u00b7 ') : '') }); });
+          return out.slice(0, 120); };
+        var askPage = function () { var q = String(bq.value || '').trim(); if (!q) { bq.focus(); return; } var A = answers(); if (!A.length) { show('This page holds no figures to read yet.', 'Enter your figures or press Load sample, then ask again.', 'empty'); return; }
+          show('Reading your question\u2026', '', 'wait'); var acts = A.map(function (a, i) { return { id: 'page:' + i, label: 'Answer from this page: ' + a.label }; }); acts.push({ id: 'none', label: 'None of these answers the question' });
+          var ac = typeof AbortController === 'function' ? new AbortController() : null; var to = setTimeout(function () { try { if (ac) ac.abort(); } catch (e) {} }, 8000);
+          fetch(API + '/api/intent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, actions: acts, context: { view: 'standalone-' + cfg.key } }), signal: ac ? ac.signal : undefined })
+            .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (x) { clearTimeout(to); var d = x.d; var hit = x.ok && d && d.ok && /^page:\d+$/.test(String(d.action)) && (d.confidence || 0) >= 0.5 ? A[+String(d.action).slice(5)] : null;
+              if (!hit) { show('This page does not hold that answer.', 'Press Ask in Dash to ask Bella across your whole Dash book.', 'none'); return; }
+              show(hit.say, 'Read from this page\u2019s own records. Bella chose which figure answers the question; the figure itself never left the page.', 'hit'); ans.dataset.hit = String(d.action);
+              try { hit.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); hit.el.style.outline = '2px solid #24c5eb'; setTimeout(function () { hit.el.style.outline = ''; }, 2500); } catch (e) {} })
+            .catch(function () { clearTimeout(to); show('Bella could not be reached just now.', 'Press Ask in Dash, or try again in a moment.', 'off'); }); };
+        var ap = el('button', { cls: 'kit-b pri', id: 'kitAskPage' }, 'Ask this page'); ap.onclick = askPage;
+        var go = el('button', { cls: 'kit-b' }, 'Ask in Dash'); var send = function () { var q = String(bq.value || '').trim(); if (!q) { bq.focus(); return; } try { localStorage.setItem('dash.bella.handoff', JSON.stringify({ q: q, from: cfg.key, at: Date.now() })); } catch (e) {} location.href = 'index.html#askdash'; };
+        go.onclick = send; bq.onkeydown = function (e) { if (e.key === 'Enter') askPage(); };
+        var bn = el('div', null, 'Ask this page answers from this page\u2019s own figures. Ask in Dash answers from your whole Dash book. Only the words of your question and the names of this page\u2019s tiles go to Dash\u2019s server to work out what you mean; no figures are sent. Spoken audio in Dash is turned into text and never stored.'); bn.style.cssText = 'flex-basis:100%;font-size:12px;opacity:.8';
+        bb.appendChild(bl); bb.appendChild(bq); bb.appendChild(ap); bb.appendChild(go); bb.appendChild(ans); bb.appendChild(bn); var anc = document.getElementById('in') || document.getElementById('kit'); if (anc && anc.parentNode) anc.parentNode.insertBefore(bb, anc); }
       var host = document.querySelector('.w') || document.body; var title = (document.querySelector('h1') || {}).textContent || ('Dash ' + cfg.key);
       if (!document.getElementById('kitPrintHead')) { var ph = el('div', { id: 'kitPrintHead' }); ph.style.display = 'none'; ph.innerHTML = '<div style="font:700 15px Inter,system-ui,sans-serif">DashRite Advisory LLC</div><div style="font:600 13px Inter,system-ui,sans-serif"></div><div style="font:11px Inter,system-ui,sans-serif"></div>'; ph.children[1].textContent = title; ph.children[2].textContent = 'Printed ' + new Date().toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' }); document.body.insertBefore(ph, document.body.firstChild); }
       var FK = 'dash.kit.first.' + cfg.key, RK = 'dash.kit.rate.' + cfg.key; var seen = false; try { seen = localStorage.getItem(FK) === 'done'; } catch (e) {}
