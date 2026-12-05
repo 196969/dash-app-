@@ -110,19 +110,19 @@
       "size": 72636
     },
     "sweep/install.js": {
-      "sha256": "edceb799e957b10d70886852e83b0c7c54c8c1010f4cea9a3345b23989d9d244",
-      "size": 8426
+      "sha256": "274eac916724ca737ac99b9141723ca00052129254270033f7575a72d3d96c74",
+      "size": 8791
     },
     "sweep/standalones.js": {
       "sha256": "82b2f7e29dc96862372e19c0278f1902f026141c47e8232291c549f831a6a453",
       "size": 4787
     },
     "sweep/sweep.py": {
-      "sha256": "ab2c954629a70713f4acb80b499a3e2896633ef7cfbfcd77543a4370113fb870",
-      "size": 112251
+      "sha256": "8ac4785ce7055f7788d3f4f0e30156c89de9769603682bd46b4a9cfdf9ad7933",
+      "size": 112355
     }
   },
-  "pass": "Item 547: installable standalones; Mentorship matching and session calendar",
+  "pass": "Item 547, Passes 1 to 3: the delivered files at their current versions",
   "repo": "196969/dash-app-",
-  "written": "2026-12-04 22:53:26 UTC"
+  "written": "2026-12-05 01:40:15 UTC"
 }
