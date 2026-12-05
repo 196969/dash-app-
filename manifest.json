@@ -118,11 +118,11 @@
       "size": 4787
     },
     "sweep/sweep.py": {
-      "sha256": "8ac4785ce7055f7788d3f4f0e30156c89de9769603682bd46b4a9cfdf9ad7933",
-      "size": 112355
+      "sha256": "822d2c7f78ed880144eae3781ba5ca3c7d5c267c6b0eb1a68466c51daea67764",
+      "size": 118630
     }
   },
-  "pass": "Item 547, Passes 1 to 3: the delivered files at their current versions",
+  "pass": "Item 548 Passes 1 to 4: verified tax constants, customer payroll and 1099 settings, phone charts, phone-first Today",
   "repo": "196969/dash-app-",
-  "written": "2026-12-05 01:40:15 UTC"
+  "written": "2026-12-05 03:58:02 UTC"
 }

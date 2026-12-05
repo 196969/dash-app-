@@ -276,13 +276,20 @@ def statutory(root):
     src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]; bad = []
     a = re.search(r'static get FEDTAX\(\) \{[^\n]*\n', src); b = re.search(r'static fedTax\(x\) \{[^\n]*\n', src); c = re.search(r'static seTax\(base\) \{[^\n]*\n', src)
     if not a or not b or not c: return ['statutory: the app holds no federal table to read']
+    pr = re.search(r'static payRates\(s\) \{[^\n]*\n', src); pc = re.search(r'static payCalc\(e, R, gross\) \{[^\n]*\n', src)   # Item 548
+    if not pr or not pc: return ['statutory: the app holds no payroll rate source to read (payRates, payCalc)']
     PUB = [(12400, 1240), (50400, 5800), (105700, 17966), (201775, 41024), (256225, 58448), (640600, 192979.25), (0, 0), (30000, 3352)]
     SE = [(92350, 14129.55), (184500, 28228.5), (300000, 31578), (0, 0)]   # 12.4% to the 2026 wage base of $184,500, plus 2.9% on all of it
-    js = 'class Component { %s %s %s }\nconst F = Component.FEDTAX; console.log(JSON.stringify({ year: F.year, std: F.std, qbiAt: F.qbiAt, nec: F.nec, necLate: F.necLate, ssBase: F.ssBase, tax: %s.map(x => Component.fedTax(x)), se: %s.map(x => Component.seTax(x)) }));' % (a.group(0), c.group(0), b.group(0), json.dumps([x for x, _ in PUB]), json.dumps([x for x, _ in SE]))
+    # Item 548 known answers, one employee and one period of $10,000: the firm book at $180,000 year to date (Social Security stops at the $184,500 base, so $4,500 x 6.2% = $279; FUTA and Florida are spent); a fresh customer book (state Not run); the same customer with Ohio at 3.1% on $9,000 and nothing year to date ($7,000 x 0.6% = $42 FUTA, $9,000 x 3.1% = $279 state)
+    PAY = [('firm', {}, 180000, {'ss': 279, 'med': 145, 'fed': 1200, 'erFuta': 0, 'erSuta': 0, 'sutaOk': True}), ('customer', {}, 0, {'ss': 620, 'med': 145, 'erFuta': 42, 'erSuta': 0, 'sutaOk': False}), ('customer', {'sutaState': 'Ohio', 'sutaRate': '3.1', 'sutaBase': '9000'}, 0, {'ss': 620, 'erFuta': 42, 'erSuta': 279, 'sutaOk': True})]
+    js = 'class Component { static BM = "firm"; static get BOOKMODE() { return Component.BM; } %s %s %s %s %s }\nconst F = Component.FEDTAX; const pay = %s.map(([bm, y, ytd]) => { Component.BM = bm; const R = Component.payRates({ y27: y }); const c = Component.payCalc({ ytdGross: ytd }, R, 10000); return Object.assign({}, c, { sutaOk: R.sutaOk, note: R.burdenNote }); }); Component.BM = "firm"; console.log(JSON.stringify(Object.assign({}, F, { rows: null, tax: %s.map(x => Component.fedTax(x)), se: %s.map(x => Component.seTax(x)), pay })));' % (a.group(0), c.group(0), b.group(0), pr.group(0), pc.group(0), json.dumps([[bm, y, ytd] for bm, y, ytd, _ in PAY]), json.dumps([x for x, _ in PUB]), json.dumps([x for x, _ in SE]))
     r = subprocess.run(['node', '-e', js], capture_output=True, text=True)
     try: got = json.loads(r.stdout)
     except Exception: return ['statutory: the federal table could not be run (%s)' % (r.stderr.strip().splitlines() or ['no output'])[-1][:200]]
-    WANT = [('year', 2026, 'the tax year'), ('std', 16100, 'the standard deduction'), ('qbiAt', 201750, 'the section 199A threshold'), ('nec', 2000, 'the 1099-NEC threshold'), ('necLate', 340, 'the late information return figure'), ('ssBase', 184500, 'the Social Security wage base')]
+    WANT = [('year', 2026, 'the tax year'), ('std', 16100, 'the standard deduction'), ('qbiAt', 201750, 'the section 199A threshold'), ('nec', 2000, 'the 1099-NEC threshold'), ('necLate', 340, 'the late information return figure'), ('ssBase', 184500, 'the Social Security wage base'),
+            ('fica', 0.062, 'the Social Security rate (IRS Topic 751)'), ('medi', 0.0145, 'the Medicare rate (IRS Topic 751)'), ('futa', 0.006, 'the FUTA rate after the 5.4% credit (IRS Topic 759)'), ('futaBase', 7000, 'the FUTA wage base (IRS Topic 759)'),
+            ('s179', 2560000, 'the section 179 limit (Rev. Proc. 2025-32 section 4.24)'), ('s179Phase', 4090000, 'the section 179 phase-out (Rev. Proc. 2025-32 section 4.24)'), ('s179Suv', 32000, 'the section 179 SUV cap (Rev. Proc. 2025-32 section 4.24)'),
+            ('k401', 24500, 'the 401(k) deferral (IR-2025-111)'), ('k415', 72000, 'the section 415(c) cap (IRS COLA 2026)'), ('sepComp', 360000, 'the compensation cap (IRS COLA 2026)'), ('sepSelf', 0.2, 'the self-employed SEP rate (Publication 560 rate table)'), ('sepPlan', 0.25, 'the SEP plan rate (IRS SEP limits)')]   # Item 548, read 5 Dec 2026
     for k, v, name in WANT:
         if got.get(k) != v: bad.append('statutory: %s reads %s, the published figure is %s' % (name, got.get(k), v))
     tax = got.get('tax') or []
@@ -293,6 +300,17 @@ def statutory(root):
     if len(se) != len(SE): bad.append('statutory: %d self-employment readings came back, wanted %d' % (len(se), len(SE)))
     for (x, want), t in zip(SE, se):
         if not isinstance(t, (int, float)) or abs(t - want) > 0.005: bad.append('statutory: self-employment tax on $%s of earnings reads $%s, the two rates and the wage base give $%s' % (format(x, ','), t, format(want, ',')))
+    pay = got.get('pay') or []   # Item 548
+    if len(pay) != len(PAY): bad.append('statutory: %d payroll readings came back, wanted %d' % (len(pay), len(PAY)))
+    for (bm, y, ytd, want), g in zip(PAY, pay):
+        for k, v in want.items():
+            gv = g.get(k)
+            if (isinstance(v, bool) and gv is not v) or (not isinstance(v, bool) and (not isinstance(gv, (int, float)) or abs(gv - v) > 0.005)): bad.append('statutory: payroll in a %s book%s with $%s year to date reads %s %s, the published rates give %s' % (bm, ' with ' + y['sutaState'] if y else '', format(ytd, ','), k, gv, v))
+    if len(pay) > 1 and 'Not run' not in str(pay[1].get('note')): bad.append('statutory: a fresh customer book states a state unemployment rate it was never given (%s)' % pay[1].get('note'))
+    for lit, why in [('0.027', 'a state unemployment rate typed into a screen'), ('0.0765', 'an employer FICA rate typed into a screen'), ('gross * 0.12', 'federal withholding typed into a screen'), ('empTax * 0.45', 'a withholding share typed into a screen'), ('Up to 25% of net SE earnings', 'the SEP line gives the employee rate to the self-employed'), ('M2(2560000)', 'a section 179 limit typed into a screen'), ('M2(24500)', 'a 401(k) figure typed into a screen'), ('M2(72000)', 'a 415(c) cap typed into a screen'), ('M2(32000)', 'an SUV cap typed into a screen'), ('$23,500 deferral', 'last year\u2019s 401(k) deferral'), ('Math.min(70000', 'last year\u2019s 415(c) cap')]:
+        if lit in src: bad.append('statutory: %s (%s)' % (why, lit))
+    if 'Math.min(_T.k415, Math.min(_T.k401, netAdj) + _T.sepSelf * netAdj)' not in src: bad.append('statutory: the retirement panel no longer reads the 401(k) and 415(c) figures from the table')
+    if "row('§179 ' + _T5.year + ' limit', M2(_T5.s179), 0)" not in src: bad.append('statutory: the Startup report no longer reads the section 179 limit from the table')
     if "{ period: 'Q2 2026', date: 'Jun 15, 2026'" not in src or "{ q: 'Q2', due: 'Jun 15' }" not in src or re.search(r"Jun 16", src): bad.append('statutory: the second estimated payment does not read 15 June, the date on the IRS 2026 second-quarter calendar')   # Item 546
     if 'const se = Component.seTax(seNet);' not in src: bad.append('statutory: the Year-end tax estimate works self-employment tax without the wage base')
     if 'seven where equipment is depreciated' in src: bad.append('statutory: the receipt note gives a seven-year rule for equipment that the IRS record-keeping page does not')
@@ -310,7 +328,7 @@ def statutory(root):
         if amt != got.get('nec'): bad.append('statutory: a line sets the payee figure at $%s, the table\u2019s 1099-NEC threshold is $%s: %s' % (format(amt, ','), format(got.get('nec') or 0, ','), re.sub(r'\s+', ' ', m.group(0))[:90]))
     for m in re.finditer(r"(?:1099|[Cc]ontractors? paid|payee|Anyone paid)[^\n\]]{0,160}?\bM2?\((\d+)\)", src):
         bad.append('statutory: a line about a 1099 payee prints a typed figure, M(%s), not the table\u2019s: %s' % (m.group(1), re.sub(r'\s+', ' ', m.group(0))[:90]))
-    print('statutory: the federal table is for %s and meets %d published figures; %d tax readings tie to Rev. Proc. 2025-32' % (got.get('year'), len(WANT), len(PUB)) if not bad else '; '.join(bad))
+    print('statutory: the federal table is for %s and meets %d published figures; %d tax readings tie to Rev. Proc. 2025-32; %d payroll readings tie to the published rates, and a fresh customer book reads its state rate as Not run' % (got.get('year'), len(WANT), len(PUB), len(PAY)) if not bad else '; '.join(bad))
     return bad
 
 def rulings(root):
@@ -715,7 +733,7 @@ def books_plants(shard=None, names=False):
          ('internal', "if (Component.BOOKMODE === 'customer') { v.isBrnHubRead = false;", "if (false) { v.isBrnHubRead = false;", 'ledger: the customer book shows an internal Dash feature'),
          ('homes9', "['Tax', 'ph-folder', ['taxguide', 'yeartax']]", "['Year-end & tax', 'ph-folder', ['taxguide', 'yeartax']]", 'ledger: the firm book shows the Books homes'),
          ('firstcat', "this.setState(st => (st && st.locked) ? null : this._i463Merge(st));", "void 0;", 'ledger: a brand-new book opened at the catalog does not list'),
-        ('heldrep', 'static REPORTS_HELD = new Set(["startup"]);', 'static REPORTS_HELD = new Set([]);', 'ledger: a customer report shows what is not the customer book'),
+        ('heldrep', "const _suO = _cust ? led.filter(", "const _suO = _cust ? 125 + led.filter(", 'ledger: a customer report shows what is not the customer book'),   # Item 548: Startup & allowances is released, so the plant now puts the firm's $125 filing back into a customer's report
         ('reopen', "merged.view = (() => { try { const h = this._hashRead();", "merged.view = 'dash'; void (() => { try { const h = this._hashRead();", 'ledger: a saved firm book opened at the catalog address shows dash'),
          ('rawsel', '<sc-raw-select aria-label="Debit account" class="input" value="{{ bkkpVM.je.drAccount }}" sc-camel-on-change="{{ bkkpVM.je.setDr }}"><option value="">Select…</option><sc-for list="{{ bkkpVM.je.acctOptions }}" as="o" hint-placeholder-count="10"><option value="{{ o.code }}">{{ o.label }}</option></sc-for></sc-raw-select>', '<select aria-label="Debit account" class="input" value="{{ bkkpVM.je.drAccount }}" sc-camel-on-change="{{ bkkpVM.je.setDr }}"><option value="">Select…</option><sc-for list="{{ bkkpVM.je.acctOptions }}" as="o" hint-placeholder-count="10"><option value="{{ o.code }}">{{ o.label }}</option></sc-for></select>', 'ledger: the Debit account drop-down holds'),
          ('firmrec', "Object.keys(S).forEach(k => { if (!STRUCT.has(k)) S[k] = zero(S[k]); });", "void STRUCT;", 'ledger: the customer book file carries firm records'),
@@ -761,9 +779,17 @@ def books_plants(shard=None, names=False):
          ('phonehead', ' main > header > div:last-child { width: 100%; justify-content: flex-start !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }', ' main > header > div:last-child { width: 100%; }', 'phone: the header stands too tall'),   # Item 540: the header tools wrap again
          ('phonetext', ' main .card-kicker, main .tag, main .rag-pill,', ' main .x-card-kicker, main .x-tag, main .x-rag-pill,', 'phone: text under 11 px'),   # Item 540: small type comes back
          ('phonetaps', ' main button { min-height: 36px !important; } main .btn { min-height: 40px !important; } main .btn-chip, main .btn-sm { min-height: 34px !important; }', '', 'phone: buttons under 32 px'),   # Item 540: tap targets shrink back
-         ('phonecards', "t.classList.add('pc-cards'); }); };", 'void 0; }); };', 'phone: a table wider than the phone stays a table'),   # Item 540: wide tables stay tables
+         ('phonecards', "t.classList.add('pc-cards'); }); /* Item 548 Pass 3", "void 0; }); /* Item 548 Pass 3", 'phone: a table wider than the phone stays a table'),   # Item 540: wide tables stay tables
          ('phonedesk', 'applies at 640 px wide or less, so the web version is untouched. */ @media (max-width: 640px) {', 'applies at 640 px wide or less, so the web version is untouched. */ @media (min-width: 0px) {', 'phone: the web version at 1400 px'),   # Item 540: a phone rule reaches the web version
-         ('phonenext', ' #drNext { flex-wrap: nowrap !important; overflow-x: auto; margin: 6px 8px !important; padding: 6px 8px !important; scrollbar-width: none; }', '', 'phone: the Continue bar stands too tall')]   # Item 540: the Continue bar grows back
+         ('phonenext', ' #drNext { flex-wrap: nowrap !important; overflow-x: auto; margin: 6px 8px !important; padding: 6px 8px !important; scrollbar-width: none; }', '', 'phone: the Continue bar stands too tall'),
+         # Item 548 plants 85 to 91, each on its own copy and read by the step its catch text names
+         ('i1099seat', "threshold: _c1 ? (thr == null ? 'Not run \\u2014 not set in Finance settings; '", "threshold: _c1 ? (thr == null ? 'Not run \\u2014 threshold not declared on Tune the Seat; '", 'ledger: the customer 1099 screen names Tune the Seat'),   # plant 85: the customer 1099 screen names a firm screen again
+         ('custsuta', "const pct = cust ? num(y.sutaRate) : 2.7, base = cust ? num(y.sutaBase) : 7000", "const pct = 2.7, base = 7000", 'statutory: a fresh customer book states a state unemployment rate'),   # plant 86: a customer book types Florida's 2.7%
+         ('ret23500', "Math.min(_T.k401, netAdj)", "Math.min(23500, netAdj)", 'statutory: the retirement panel no longer reads'),   # plant 87: last year's 401(k) deferral typed back
+         ('s179typed', "row('§179 ' + _T5.year + ' limit', M2(_T5.s179), 0)", "row('§179 ' + _T5.year + ' limit', M2(2560000), 0)", 'statutory: a section 179 limit typed into a screen'),   # plant 88: the section 179 limit typed into the Startup report
+         ('todayphone', ".m-scroll:has(> .rb-welcome) > .dash-followups { order: -2; } ", "", 'phone: Today at 390 px does not lead with'),   # plant 89: the follow-ups fall back to the foot of Today on a phone
+         ('todaydesk', 'td[data-label=""]::before { content: none; } main .pc-chart', 'td[data-label=""]::before { content: none; } } @media (min-width: 0px) { main .pc-chart', 'phone: Today at 1400 px is no longer in its desktop order'),   # plant 90: the phone order of Today reaches the web version
+         ('chartsmall', "if (min === null || min >= 11) return; g.dataset.pcw", "if (true) return; g.dataset.pcw", 'phone: chart text under 11 px')]   # plant 91: a chart is left shrunk on a phone   # Item 540: the Continue bar grows back
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
@@ -781,7 +807,7 @@ def books_plants(shard=None, names=False):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone}.get(head, books)   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'statutory': lambda r, b, o: statutory(r)}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
