@@ -610,8 +610,9 @@ def install(root, base, out):
     """Item 547: every standalone installs as its own app (manifest, sized PNG icons, sw.js in control, Chrome's own installability check,
     proved able to fail on a page with no manifest), and Dash Mentorship's matching and calendar read their records by known answer."""
     r = subprocess.run(['node', os.path.join(HERE, 'install.js'), base, out + '/install.json'], capture_output=True, text=True)
-    print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'install: no output'])[-1][:1200])
-    return [(r.stdout.strip().splitlines() or ['install: no output'])[-1][:1200]] if r.returncode else []
+    lines = [l for l in r.stdout.splitlines() if l.startswith('install:')] or ['install: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    return [l[:600] for l in lines[:-1] or lines] if r.returncode else []   # every fault on its own line, so none is cut off (Item 547 Pass 2)
 
 def phone(root, base, out):
     """Item 540: Dash on a phone, one link. At 390 px no screen read scrolls sideways or runs off the edge, no text is under 11 px,
