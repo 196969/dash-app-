@@ -58,8 +58,18 @@ const readLabels=p=>p.evaluate(()=>{const m=document.querySelector('main');if(!m
   const t=await p.evaluate(()=>{const r=[...document.querySelectorAll('main .tk-row')].find(x=>/Sweep ticket/.test(x.textContent));if(!r)return null;const d=new Date();d.setDate(d.getDate()+1);const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return {due:r.dataset.due,want:iso,owner:r.querySelector('.tk-rowowner').value,status:r.querySelector('.tk-status').value,late:r.querySelector('.tk-late').textContent.trim()}});R.ticket=t;
   if(!t)bad.push('crm: a ticket opened in the Client Portal did not appear in the queue');
   else{if(t.due!==t.want)bad.push('crm: a new High ticket is due by '+t.due+', wanted '+t.want+' (one day from today)');if(t.owner!=='Bookkeeper')bad.push('crm: a new ticket shows owner '+t.owner+', wanted the owner chosen (Bookkeeper)');if(t.status!=='Open')bad.push('crm: a new ticket opens as '+t.status);if(t.late)bad.push('crm: a ticket due tomorrow reads '+t.late);
+   /* Item 549: Today's Tickets box reads the same queue. Its open count is the queue's own, and the new High ticket is listed with its owner */
+   const qOpen=await p.evaluate(()=>[...document.querySelectorAll('main .tk-row .tk-status')].filter(x=>x.value!=='Closed').length);
+   const readTk=async()=>{await p.evaluate(()=>{location.hash='dash'});await sleep(1800);return p.evaluate(()=>{const c=document.querySelector('main .dash-todaytk');return c?{line:c.querySelector('.ttk-line').textContent.trim(),rows:[...c.querySelectorAll('.ttk-row')].map(x=>x.textContent.replace(/\s+/g,' ').trim())}:null})};
+   const back=async()=>{await p.evaluate(()=>{location.hash='cpxportal'});await sleep(1500);if(await p.locator('main .sa-fold-btn').count()&&!(await p.locator('main .tk-subject').isVisible())){await p.locator('main .sa-fold-btn').first().click();await sleep(600);}};
+   const tk=await readTk();R.todayTk=tk;
+   if(!tk)bad.push('crm: Today carries no Tickets box');
+   else{if(tk.line.indexOf(qOpen+' open \u00b7 ')!==0)bad.push('crm: the Tickets box on Today reads "'+tk.line+'", wanted '+qOpen+' open, as the Client Portal queue holds');
+    if(qOpen<=3&&!tk.rows.some(x=>/Sweep ticket/.test(x)&&/High priority/.test(x)&&/Bookkeeper/.test(x)))bad.push('crm: the Tickets box on Today does not list the new High ticket with its owner');}
+   await back();
    await p.locator('main .tk-row',{hasText:'Sweep ticket'}).locator('.tk-status').selectOption('Closed');await sleep(1000);
-   const st=await p.evaluate(()=>{const r=[...document.querySelectorAll('main .tk-row')].find(x=>/Sweep ticket/.test(x.textContent));return r?r.querySelector('.tk-status').value:null});if(st!=='Closed')bad.push('crm: a ticket set to Closed reads '+st);}}
+   const st=await p.evaluate(()=>{const r=[...document.querySelectorAll('main .tk-row')].find(x=>/Sweep ticket/.test(x.textContent));return r?r.querySelector('.tk-status').value:null});if(st!=='Closed')bad.push('crm: a ticket set to Closed reads '+st);
+   const tk2=await readTk();R.todayTk2=tk2;if(tk2&&tk2.rows.some(x=>/Sweep ticket/.test(x)))bad.push('crm: the Tickets box on Today still lists a closed ticket');}}
  await ctx.close();}
 // ---- Company performance targets (Pass 6)
 {const {ctx,p}=await fresh('coreport');
@@ -72,4 +82,4 @@ const readLabels=p=>p.evaluate(()=>{const m=document.querySelector('main');if(!m
 const real=errs.filter(e=>!/fetch|Failed to load|CORS|network/i.test(e));if(real.length)bad.push('crm: page error: '+real[0]);
 fs.writeFileSync(OUT,JSON.stringify({bad,R},null,1));
 if(bad.length){console.log(bad.join(' | '));process.exit(1);}
-console.log('crm: '+R.labelScreens+' screens, '+R.named+' named controls, none reads only Open, Go or View; '+R.leadsOk+' lead scores agree with their parts; a rule waits for approval; a High ticket is due tomorrow; Cash target reads Finance settings');})();
+console.log('crm: '+R.labelScreens+' screens, '+R.named+' named controls, none reads only Open, Go or View; '+R.leadsOk+' lead scores agree with their parts; a rule waits for approval; a High ticket is due tomorrow and shows on the Today Tickets box until it closes; Cash target reads Finance settings');})();

@@ -101,28 +101,44 @@
       "sha256": "dc3776e1bce89372d29efa0c6b3e42055192d359b75e3b7d8d388b2887479703",
       "size": 108844
     },
+    "index.html": {
+      "sha256": "6adb132074d5c372a0120cb1bcb7e18f93f9ebb8ee35c94b5e46b80ff4d26abc",
+      "size": 9802285
+    },
     "standalone-extras.js": {
       "sha256": "c7d01b75f79f88a92611c10084075d4c64e22923ad957847d344ed89abdc2ef1",
       "size": 33847
     },
     "standalone-kit.js": {
-      "sha256": "4861934a7ad1835037b77d941d08e6ec2826a9b5abb6397da6d5352724d7502f",
-      "size": 72636
+      "sha256": "5158b527593ed695d4067f16d128f14bb54d6b86e55730d323ef2689d94c2aa7",
+      "size": 77520
+    },
+    "sweep/ask.js": {
+      "sha256": "a37b4122ca20bd81de3bd78d75af87c02176c1f966bcabccaefa4b231815efd1",
+      "size": 5136
+    },
+    "sweep/crm.js": {
+      "sha256": "17acd9af370267d1df6dc7be94b65cc2df95a578c6376de943e2cc3d330012e8",
+      "size": 12721
     },
     "sweep/install.js": {
       "sha256": "274eac916724ca737ac99b9141723ca00052129254270033f7575a72d3d96c74",
       "size": 8791
+    },
+    "sweep/phone.js": {
+      "sha256": "9ca8e564ca21607d60117cb9fbe4fc28d54999bd0d6b2ea0fcf4ff1b832c3e29",
+      "size": 11077
     },
     "sweep/standalones.js": {
       "sha256": "82b2f7e29dc96862372e19c0278f1902f026141c47e8232291c549f831a6a453",
       "size": 4787
     },
     "sweep/sweep.py": {
-      "sha256": "822d2c7f78ed880144eae3781ba5ca3c7d5c267c6b0eb1a68466c51daea67764",
-      "size": 118630
+      "sha256": "7b133b3468effdf7f60235976acedb78de8a3e27b85489ea4f42c6d6cd39e16a",
+      "size": 120943
     }
   },
-  "pass": "Item 548 Passes 1 to 4: verified tax constants, customer payroll and 1099 settings, phone charts, phone-first Today",
+  "pass": "Item 549: a Tickets box on Today, and Ask this page on the eleven standalones",
   "repo": "196969/dash-app-",
-  "written": "2026-12-05 03:58:02 UTC"
+  "written": "2026-12-05 05:35:00 UTC"
 }
