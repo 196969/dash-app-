@@ -110,8 +110,8 @@
       "size": 33847
     },
     "standalone-kit.js": {
-      "sha256": "5158b527593ed695d4067f16d128f14bb54d6b86e55730d323ef2689d94c2aa7",
-      "size": 77520
+      "sha256": "6a364b1d031a8b356f227454f33c24206af0c8a7410b8489aae73c56d73435c2",
+      "size": 78761
     },
     "sweep/ask.js": {
       "sha256": "a37b4122ca20bd81de3bd78d75af87c02176c1f966bcabccaefa4b231815efd1",
@@ -134,11 +134,11 @@
       "size": 4787
     },
     "sweep/sweep.py": {
-      "sha256": "7b133b3468effdf7f60235976acedb78de8a3e27b85489ea4f42c6d6cd39e16a",
-      "size": 120943
+      "sha256": "1715c724f7b9b4d3065cd558f7ad438b86d56c2b688021e4b9a2659f21cda511",
+      "size": 120945
     }
   },
-  "pass": "Item 549: a Tickets box on Today, and Ask this page on the eleven standalones",
+  "pass": "Item 549 Pass 2: Ask this page reads each panel block by block and uses the server's answer form",
   "repo": "196969/dash-app-",
-  "written": "2026-12-05 05:35:00 UTC"
+  "written": "2026-12-05 05:46:05 UTC"
 }
