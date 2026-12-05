@@ -1,16 +1,12 @@
 {
   "branch": "branch",
   "files": {
-    "sweep/install.js": {
-      "sha256": "274eac916724ca737ac99b9141723ca00052129254270033f7575a72d3d96c74",
-      "size": 8791
-    },
-    "sweep/sweep.py": {
-      "sha256": "8ac4785ce7055f7788d3f4f0e30156c89de9769603682bd46b4a9cfdf9ad7933",
-      "size": 112355
+    "sweep/perf.js": {
+      "sha256": "58a089f2cc4ccfa6ac64157668881ab4fda193ed222dbc9ff8233558e7538fb6",
+      "size": 16725
     }
   },
-  "pass": "Item 547 Pass 2: the install step proves its browser can fail, and names every fault",
+  "pass": "Item 547 Pass 3: the fresh-read check waits for the stored copy",
   "repo": "196969/dash-app-",
-  "written": "2026-12-05 00:27:39 UTC"
+  "written": "2026-12-05 01:38:56 UTC"
 }
