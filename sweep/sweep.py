@@ -518,7 +518,18 @@ def retired(root):
         t = open(os.path.join(root, f), encoding='utf-8').read()
         if re.search(r'\$500,000|\$500K|(?<![\d.])500000(?!\d)', t): bad.append('retired: %s still shows the retired CY2027 figure' % f)
     if 'Retired on 30 November 2026.' not in open(os.path.join(root, 'db-cy2027-plan.html'), encoding='utf-8').read(): bad.append('retired: db-cy2027-plan.html shows the old plan with no retirement notice')
-    print('retired: no retired plan figure stands in the app or on three pages, and the old plan page carries its notice' if not bad else '; '.join(bad))
+    # 5 Dec 2026, on the Chair's word: two brand lines are retired everywhere. "One meaningful victory at a time" is gone, and "The dash
+    # starts here" is now "The Dash Starts Now!". The words may be split by markup, so the read allows tags and spaces between them.
+    # The one place allowed to name a retired line is the rule that strips it from a saved Strategy chain; it is set aside by name.
+    G = r'(?:\s|&nbsp;|\u00a0|<[^>]{0,200}>)+'; LINE = re.compile('one' + G + 'meaningful' + G + 'victory|dash' + G + 'starts' + G + 'here', re.I)
+    SCRUB = "/ One meaningful victory at a time\\.?/i.test(e.text)) ? Object.assign({}, e, { text: e.text.replace(/ One meaningful victory at a time\\.?/i, '') }) : e) /* retired line, 5 Dec 2026 */"
+    if body.count(SCRUB) != 1: bad.append('retired: the rule that strips the retired line from a saved chain is missing or repeated')
+    for x in list(LINE.finditer(body.replace(SCRUB, '')))[:3]: bad.append('retired: the retired line "%s" stands in the app near: %s' % (re.sub(r'<[^>]*>|\s+', ' ', x.group(0))[:40], body.replace(SCRUB, '')[max(0, x.start() - 40):x.start()].replace('\n', ' ')))
+    for f in sorted(os.listdir(root)):
+        if f.endswith(('.html', '.js')) and f != 'index.html':
+            t = open(os.path.join(root, f), encoding='utf-8', errors='replace').read(); x = LINE.search(t)
+            if x: bad.append('retired: the retired line "%s" stands in %s' % (re.sub(r'<[^>]*>|\s+', ' ', x.group(0))[:40], f))
+    print('retired: no retired plan figure or retired line stands in the app or its pages, and the old plan page carries its notice' if not bad else '; '.join(bad))
     return bad
 
 def grounds(root, base, out):
@@ -826,7 +837,9 @@ def books_plants(shard=None, names=False):
          ('prinolive', "const priNoLive = pri.filter(p => !ini.some(x => !x.done && match(x.ties, p.text)));", "const priNoLive = [];", 'strategy: a priority with no initiative is not flagged'),   # plant 100
          ('actowner', "const actBad = act.filter(x => !x.owner || !/^\\d{4}-\\d{2}-\\d{2}$/.test(x.due));", "const actBad = [];", 'strategy: an action with no owner and no date passes'),   # plant 101
          ('custchain', "return key === 'strchain' && Component.BOOKMODE !== 'customer' && !(k && k.seeded)", "return key === 'strchain' && !(k && k.seeded)", 'strategy: a DashRite strategy line shows in a customer book'),   # plant 102
-         ('phoneoff', '<label class="x473-check" style="flex: 1 1 260px; min-width: 0;', '<label class="x473-check" style="flex: 0 0 560px; min-width: 560px;', 'talent: at 390 px')]   # plant 103: a new screen runs off a phone   # plant 95: the Tickets box falls to the foot of Today on a phone   # plant 91: a chart is left shrunk on a phone   # Item 540: the Continue bar grows back
+         ('phoneoff', '<label class="x473-check" style="flex: 1 1 260px; min-width: 0;', '<label class="x473-check" style="flex: 0 0 560px; min-width: 560px;', 'talent: at 390 px'),
+         ('victoryback', "{ level: 'Core values', text: 'Respect, Integrity, Teamwork, Excellence.' }", "{ level: 'Core values', text: 'Respect, Integrity, Teamwork, Excellence. One meaningful victory at a time.' }", 'retired: the retired line'),   # plant 104: the retired line comes back in the firm's chain
+         ('herebacks', 'Thank you. The Dash Starts Now!', 'Thank you — the dash starts here.', 'retired: the retired line')]   # plant 105: the old line comes back on the receipt   # plant 103: a new screen runs off a phone   # plant 95: the Tickets box falls to the foot of Today on a phone   # plant 91: a chart is left shrunk on a phone   # Item 540: the Continue bar grows back
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
@@ -844,7 +857,7 @@ def books_plants(shard=None, names=False):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'statutory': lambda r, b, o: statutory(r)}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r)}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
