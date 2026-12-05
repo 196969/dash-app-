@@ -29,6 +29,22 @@
             empty: used.length ? null : 'Empty: no other standalone holds real records in this browser yet. Sample records are not counted.'
           };
         }
+      }, { title: 'Strategy chain', purpose: 'The nine levels, read together: priorities with no live initiative, overdue actions, and the levels still empty. Worked out from Strategy chain on this page.',
+        fn: function (data, h) {   /* Item 550 Pass 3 */
+          var C = data.chain || []; if (!C.length) return { empty: 'Empty: no line in the Strategy chain yet.' };
+          var LV = ['Vision', 'Mission', 'Core values', 'Strategic priorities', 'Long-term goals', 'Initiatives', 'Strategies', 'Tactics', 'Action plan'];
+          var nz = function (x) { return String(x == null ? '' : x).trim().toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+          var match = function (a, b) { a = nz(a); b = nz(b); if (!a || !b) return false; if (a === b) return true; var s = a.length < b.length ? a : b, l = a.length < b.length ? b : a; return s.length >= 4 && l.indexOf(s) >= 0; };
+          var by = function (l) { return C.filter(function (r) { return r.level === l; }); };
+          var pri = by('Strategic priorities'), ini = by('Initiatives'), act = by('Action plan');
+          var noLive = pri.filter(function (p) { return !ini.some(function (x) { return !x.done && match(x.ties, p.text); }); });
+          var t0 = h.today(); var over = act.filter(function (a) { var d = h.parseD(a.due); return !a.done && d && d < t0; });
+          var missing = LV.filter(function (l) { return !by(l).length; });
+          return { chip: [(LV.length - missing.length) + ' of 9 levels', missing.length ? 'amber' : 'green'],
+            tiles: [{ label: 'Priorities', value: String(pri.length), tone: pri.length > 5 ? 'red' : pri.length ? 'blue' : 'grey' }, { label: 'No live initiative', value: pri.length ? String(noLive.length) : 'Empty', tone: pri.length ? (noLive.length ? 'red' : 'green') : 'grey' }, { label: 'Overdue actions', value: act.length ? String(over.length) : 'Empty', tone: act.length ? (over.length ? 'red' : 'green') : 'grey' }],
+            bars: { labels: ['Vision', 'Mission', 'Values', 'Prior.', 'Goals', 'Init.', 'Strat.', 'Tactic', 'Action'], values: LV.map(function (l) { return by(l).length; }), tone: 'blue', w: 320 },
+            lines: noLive.slice(0, 2).map(function (p) { return 'No live initiative: ' + p.text + '.'; }).concat(over.slice(0, 2).map(function (a) { return 'Overdue: ' + a.text + (a.owner ? ' (' + a.owner + ')' : '') + '.'; })).concat(missing.length ? ['Still empty: ' + missing.join(', ') + '.'] : []).concat(pri.length > 5 ? ['More than five priorities: focus is lost.'] : []) };
+        }
       }]
     },
 
@@ -111,6 +127,23 @@
           var rd = R.filter(function (r) { return r.done; }).length;
           return { tiles: [{ label: 'Employees', value: String(c('Employee')), tone: 'blue' }, { label: 'Contractors', value: String(c('Contractor')), tone: 'blue' }, { label: 'Open roles', value: String(c('Open role')), tone: c('Open role') ? 'amber' : 'green' }, { label: 'Reviews done', value: R.length ? rd + ' of ' + R.length : 'Empty', tone: R.length ? (rd === R.length ? 'green' : 'red') : 'grey' }],
             bars: { labels: M.map(function (m) { return m.label; }), values: M.map(function (mm) { return T.filter(function (r) { return inMonth(h, r.from, mm); }).reduce(function (a, r) { return a + dd(r); }, 0); }), tone: 'amber' } };
+        }
+      },
+      { title: 'Critical roles and loss exposure', purpose: 'Roles at risk, successors, bench depth and the people whose loss would hurt most. Worked out from Critical roles and Regrettable-loss segments on this page.',
+        fn: function (data, h) {   /* Item 550 Passes 1 and 2 */
+          var Ro = data.roles || [], Se = data.segments || []; if (!Ro.length && !Se.length) return { empty: 'Empty: no critical role or tagged person recorded yet.' };
+          var nz = function (x) { return String(x == null ? '' : x).trim().toLowerCase().replace(/\s+/g, ' '); };
+          var risks = function (r) { return ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'].filter(function (k) { return !!r[k]; }).length; };
+          var tags = function (p) { return ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9'].filter(function (k) { return !!p[k]; }).length; };
+          var live = Se.filter(function (p) { return !p.exit; });
+          var bench = function (r) { return live.filter(function (p) { return p.t3 && nz(p.succfor) && nz(p.succfor) === nz(r.role); }).length; };
+          var atRisk = Ro.filter(function (r) { return risks(r) >= 3; }), noSucc = Ro.filter(function (r) { return !String(r.succ || '').trim(); });
+          var exposed = live.filter(function (p) { return tags(p) >= 2 && !String(p.backup || '').trim(); });
+          var hired = Se.filter(function (p) { return h.parseD(p.start); }), both = hired.filter(function (p) { return h.parseD(p.exit); });
+          var early = both.filter(function (p) { var d = (h.parseD(p.exit) - h.parseD(p.start)) / 86400000; return d >= 0 && d <= 90; });
+          return { tiles: [{ label: 'Roles at risk', value: Ro.length ? String(atRisk.length) : 'Empty', tone: Ro.length ? (atRisk.length ? 'red' : 'green') : 'grey' }, { label: 'No named successor', value: Ro.length ? String(noSucc.length) : 'Empty', tone: Ro.length ? (noSucc.length ? 'amber' : 'green') : 'grey' }, { label: 'Exposed people', value: Se.length ? String(exposed.length) : 'Empty', tone: Se.length ? (exposed.length ? 'red' : 'green') : 'grey' }, { label: 'Early-exit rate', value: both.length && hired.length ? Math.round(early.length / hired.length * 100) + '%' : 'Not run', tone: both.length ? 'blue' : 'grey' }],
+            bars: Ro.length ? { labels: Ro.slice(0, 6).map(function (r) { return String(r.role || 'Role').slice(0, 8); }), values: Ro.slice(0, 6).map(risks), tone: 'red' } : null,
+            lines: Ro.slice(0, 4).map(function (r) { return (r.role || 'Role') + ': ' + risks(r) + ' of 6 risks, successor ' + (String(r.succ || '').trim() || 'Empty') + ', bench ' + bench(r) + '.'; }).concat(exposed.slice(0, 3).map(function (p) { return (p.person || 'Person') + ' is exposed: ' + tags(p) + ' tags and no backup.'; })) };
         }
       }]
     },

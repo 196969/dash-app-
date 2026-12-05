@@ -632,6 +632,24 @@ def ask(root, base, out):
     print('\n'.join(l[:600] for l in lines))
     return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
 
+def talent(root, base, out):
+    """Item 550 Passes 1 and 2: critical roles and regrettable-loss segments, by known answer through the screens' own writers: the risk count,
+    a role with no named successor read as Empty, a ready successor counted toward the bench, exposure that respects a backup, the early-exit
+    rate, a risk cleared on its own line, and both screens held at 390 px."""
+    r = subprocess.run(['node', os.path.join(HERE, 'talent.js'), base + 'index.html', out + '/talent.json'], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith('talent:')] or ['talent: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
+
+def strategy(root, base, out):
+    """Item 550 Pass 3: the Strategy chain, by known answer. The firm book opens on its own chain; a priority with no initiative, an action
+    with no owner or date, an overdue action, a goal with no number and six priorities are each flagged, on the screen, on Today and in the
+    Brain; Done clears an overdue action; the chain survives a reload; a customer book's one-pager reads Empty; 390 px holds."""
+    r = subprocess.run(['node', os.path.join(HERE, 'strategy.js'), base + 'index.html', out + '/strategy.json'], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith('strategy:')] or ['strategy: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
+
 def install(root, base, out):
     """Item 547: every standalone installs as its own app (manifest, sized PNG icons, sw.js in control, Chrome's own installability check,
     proved able to fail on a page with no manifest), and Dash Mentorship's matching and calendar read their records by known answer."""
@@ -698,7 +716,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
@@ -714,7 +732,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -800,7 +818,15 @@ def books_plants(shard=None, names=False):
          ('chartsmall', "if (min === null || min >= 11) return; g.dataset.pcw", "if (true) return; g.dataset.pcw", 'phone: chart text under 11 px'),
          # Item 549 plants 94 and 95
          ('todaytk', "const q = this._ticketsVM(s); const open = q.rows.filter(r => r.status !== 'Closed');", "const q = this._ticketsVM(s); const open = [];", 'crm: the Tickets box on Today reads'),   # plant 94: Today's Tickets box stops reading the queue
-         ('todaytkphone', ".m-scroll:has(> .rb-welcome) > .dash-todaytk { order: -1; } ", "", 'phone: the Tickets box on Today at 390 px does not follow the follow-ups')]   # plant 95: the Tickets box falls to the foot of Today on a phone   # plant 91: a chart is left shrunk on a phone   # Item 540: the Continue bar grows back
+         ('todaytkphone', ".m-scroll:has(> .rb-welcome) > .dash-todaytk { order: -1; } ", "", 'phone: the Tickets box on Today at 390 px does not follow the follow-ups'),
+         ('riskcount', "const risks = RK.filter(r => yes(e[r[0]]));", "const risks = RK.filter(r => yes(e[r[0]])).slice(1);", 'talent: the at-risk list reads'),   # plant 96: the risk count stops adding up
+         ('emptysucc', "noSucc: Rl.filter(r => !r.succ),", "noSucc: Rl.filter(r => false),", 'talent: a role with no named successor is not listed'),   # plant 97: an Empty successor reads as covered
+         ('benchcount', "bench: P.filter(p => !p.left && p.readyFor && p.readyFor === nz(role)).length", "bench: 0", 'talent: the bench reads'),   # plant 98: a ready successor stops counting toward the bench
+         ('backupexp', "exposed: tags.length >= 2 && !backup && !left", "exposed: tags.length >= 2 && !left", 'talent: the exposure list reads'),   # plant 99: the exposure list ignores the backup
+         ('prinolive', "const priNoLive = pri.filter(p => !ini.some(x => !x.done && match(x.ties, p.text)));", "const priNoLive = [];", 'strategy: a priority with no initiative is not flagged'),   # plant 100
+         ('actowner', "const actBad = act.filter(x => !x.owner || !/^\\d{4}-\\d{2}-\\d{2}$/.test(x.due));", "const actBad = [];", 'strategy: an action with no owner and no date passes'),   # plant 101
+         ('custchain', "return key === 'strchain' && Component.BOOKMODE !== 'customer' && !(k && k.seeded)", "return key === 'strchain' && !(k && k.seeded)", 'strategy: a DashRite strategy line shows in a customer book'),   # plant 102
+         ('phoneoff', '<label class="x473-check" style="flex: 1 1 260px; min-width: 0;', '<label class="x473-check" style="flex: 0 0 560px; min-width: 560px;', 'talent: at 390 px')]   # plant 103: a new screen runs off a phone   # plant 95: the Tickets box falls to the foot of Today on a phone   # plant 91: a chart is left shrunk on a phone   # Item 540: the Continue bar grows back
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     got = {}
@@ -818,7 +844,7 @@ def books_plants(shard=None, names=False):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'statutory': lambda r, b, o: statutory(r)}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'statutory': lambda r, b, o: statutory(r)}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.

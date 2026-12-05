@@ -1,144 +1,52 @@
 {
   "branch": "branch",
   "files": {
-    "app-acquisitions.html": {
-      "sha256": "54833f8f137411e8d4c540fdaf160f99bcdd234887e369d280b875b235296756",
-      "size": 10449
+    "DashRite - Critical Roles Risk Worksheet.docx": {
+      "sha256": "b9f9be3e17a73621661908a47cd759f1e684561d9e456552db420f731db9e0ba",
+      "size": 454520
     },
-    "app-acquisitions.webmanifest": {
-      "sha256": "fb72a5a4ac943ba068134b13eba39f0cb12e7db530000f047d70adf105943bfa",
-      "size": 564
-    },
-    "app-books.html": {
-      "sha256": "b09b4c73d31f71c76a22ffc99e8e1a99998817b7d20c6ff74be5c820018a64dd",
-      "size": 14668
-    },
-    "app-books.webmanifest": {
-      "sha256": "8cf129cb32ac2cba0a94d1cf0fb13d5e16a7fba6b7ec058241c4acc1669c74cf",
-      "size": 550
+    "DashRite - Strategy Chain Worksheet.docx": {
+      "sha256": "443f848565d782201f1591a33808affa2f2ecc0500d29ad3a0111e35a1eeb94a",
+      "size": 453598
     },
     "app-command.html": {
-      "sha256": "1ecf96c4f2a16191fbfc68d16001fc22780d00b49cfb1128129be29b8e060b73",
-      "size": 28073
-    },
-    "app-command.webmanifest": {
-      "sha256": "36f02321e817ef335cf9e160c261b702431fd401056fb891b1708cf84d158206",
-      "size": 560
-    },
-    "app-connectors.html": {
-      "sha256": "47d2ded2fed7ef3767107882ccb397c63838376f0f7f41e96c5bba072283cf66",
-      "size": 10713
-    },
-    "app-connectors.webmanifest": {
-      "sha256": "89cade487ab8abd34c133ca478fee92a45ca10b6cf6b64dbe1f2fca9979fad96",
-      "size": 566
-    },
-    "app-growth.html": {
-      "sha256": "223fa707281b07287a6041822c8c3ca05daf9a98c80c160a380206531ef4ee02",
-      "size": 25132
-    },
-    "app-growth.webmanifest": {
-      "sha256": "3c8a2cc735f5b2efc4a7f6271283f346202f8adf6baf90dbc730e0486ff928d0",
-      "size": 555
-    },
-    "app-learn.html": {
-      "sha256": "3e76cff25a8db384c1e279231171e43a2676ca7fdf672155a313ef38dcced173",
-      "size": 14703
-    },
-    "app-learn.webmanifest": {
-      "sha256": "493ad64df5c48dd4782435d44ac2f9b1b6e2bbd66f25e2cfd2cfa58a4ea312db",
-      "size": 550
-    },
-    "app-legal.html": {
-      "sha256": "d3e4760ec3566a6ff4328bcc7565a6a263e627a1d8dacb6d002a9eb0d2ce15be",
-      "size": 11752
-    },
-    "app-legal.webmanifest": {
-      "sha256": "8bce093777f4817e2bc1633b6a6f61e09992feaf41d98180e059ab73157c3dfb",
-      "size": 550
-    },
-    "app-mentorship.html": {
-      "sha256": "8527f5d8eba0839cae8e3951ef6fc4f35a95099f0a369ec026a0538c8494898a",
-      "size": 37170
-    },
-    "app-mentorship.webmanifest": {
-      "sha256": "526973d18db61dc666e8ee157e87d05da5152f9c1085113b97bd2b5473b67128",
-      "size": 575
+      "sha256": "6e2a7e63742a416cd2193a7ae825085a56491222d7f50dda06b2dfd2796f1cbf",
+      "size": 30015
     },
     "app-people.html": {
-      "sha256": "b9d5105b1cd93baf0c8b9e5a163811cecd0079cacf1d9f9cc4ebd3fc43023f8a",
-      "size": 15289
-    },
-    "app-people.webmanifest": {
-      "sha256": "e6a0f7861d9ae44c779fe498a6ecc5575293ddedfec9b2c3ff4b15aa8b5a7c04",
-      "size": 555
-    },
-    "app-portal.html": {
-      "sha256": "d790ee8cf810f06e2736cb3c72781a5ca68d799c165a3f582ac5515e9fb75c1c",
-      "size": 12287
-    },
-    "app-portal.webmanifest": {
-      "sha256": "b0c7e758080212bcaf1c671b83f50a8ab3d73d24648bf6780d0ee06259d68970",
-      "size": 576
-    },
-    "app-projects.html": {
-      "sha256": "ef16fefc04cfbcea71dbd8fcb349760323e823052ba9c0c50750b4633fe67af1",
-      "size": 12863
-    },
-    "app-projects.webmanifest": {
-      "sha256": "e185da430c0790db431ab2348c916c6dad5a4adc446ee4db86d4664ecb98c24b",
-      "size": 571
-    },
-    "icons/dash-mono-180.png": {
-      "sha256": "7527148492f5bb57d03aa66112f3febf4f01bfe10fac5337e5bf065cea3f9f7c",
-      "size": 22079
-    },
-    "icons/dash-mono-192.png": {
-      "sha256": "f24f9b8b602929d55dc7cdbfdf849492cbfc8a676073ec775884ea4281dcfa01",
-      "size": 27660
-    },
-    "icons/dash-mono-512.png": {
-      "sha256": "dc3776e1bce89372d29efa0c6b3e42055192d359b75e3b7d8d388b2887479703",
-      "size": 108844
+      "sha256": "96f529d8a419e1647c2dc2aa18a4fdfc88263327f61d6669737df25851ae0c15",
+      "size": 18096
     },
     "index.html": {
-      "sha256": "6adb132074d5c372a0120cb1bcb7e18f93f9ebb8ee35c94b5e46b80ff4d26abc",
-      "size": 9802285
+      "sha256": "9b0dd3714b11ba13d2a8318d455bf1c066c70386fb795ec31630fa1539fa151b",
+      "size": 9833984
     },
     "standalone-extras.js": {
-      "sha256": "c7d01b75f79f88a92611c10084075d4c64e22923ad957847d344ed89abdc2ef1",
-      "size": 33847
+      "sha256": "41aea972e66e4db5495cbed154691c21b0a8e44de4088c80e82590573af8001e",
+      "size": 39181
     },
-    "standalone-kit.js": {
-      "sha256": "6a364b1d031a8b356f227454f33c24206af0c8a7410b8489aae73c56d73435c2",
-      "size": 78761
+    "sweep/ceo-screens.json": {
+      "sha256": "90703423094dff861fe3d9cea7f7a178583988879c82c47be458dee8db1b335c",
+      "size": 1273
     },
-    "sweep/ask.js": {
-      "sha256": "a37b4122ca20bd81de3bd78d75af87c02176c1f966bcabccaefa4b231815efd1",
-      "size": 5136
+    "sweep/nav-screens.json": {
+      "sha256": "deeb4c800cbfc696378abfa89cace829676d05280b790d34f00bc5c3e7eb0ccf",
+      "size": 7334
     },
-    "sweep/crm.js": {
-      "sha256": "17acd9af370267d1df6dc7be94b65cc2df95a578c6376de943e2cc3d330012e8",
-      "size": 12721
-    },
-    "sweep/install.js": {
-      "sha256": "274eac916724ca737ac99b9141723ca00052129254270033f7575a72d3d96c74",
-      "size": 8791
-    },
-    "sweep/phone.js": {
-      "sha256": "9ca8e564ca21607d60117cb9fbe4fc28d54999bd0d6b2ea0fcf4ff1b832c3e29",
-      "size": 11077
-    },
-    "sweep/standalones.js": {
-      "sha256": "82b2f7e29dc96862372e19c0278f1902f026141c47e8232291c549f831a6a453",
-      "size": 4787
+    "sweep/strategy.js": {
+      "sha256": "b631e823f249835085d95343c6398d403a37602d3081ab77168b5b9dd1af668e",
+      "size": 10393
     },
     "sweep/sweep.py": {
-      "sha256": "1715c724f7b9b4d3065cd558f7ad438b86d56c2b688021e4b9a2659f21cda511",
-      "size": 120945
+      "sha256": "6fe5330770b3302de6b91e5bc02080adb97bd84300c4f9c8fd6db8d9dd52009f",
+      "size": 124393
+    },
+    "sweep/talent.js": {
+      "sha256": "b22d7709d112f4ab3c0fe555d76aef93a85cff3a4c2d0fa78d0a043f96c1be1f",
+      "size": 7028
     }
   },
-  "pass": "Repository tidy 5 Dec: DashRite - Dashboard Live Links.docx removed (linked from no page; copy kept for the governing set)",
+  "pass": "Item 550",
   "repo": "196969/dash-app-",
-  "written": "2026-12-05 12:50:51 UTC"
+  "written": "2026-12-05 15:17:19 UTC"
 }
