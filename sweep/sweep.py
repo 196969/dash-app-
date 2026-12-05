@@ -837,8 +837,8 @@ def _core(half=None):
     e84 = "(data.hours || []).forEach(function (r) { add(r.date,"; assert xt.count(e84) == 1; xt = xt.replace(e84, "([]).forEach(function (r) { add(r.date,")   # plant 84 calmiss: the calendar drops office hours
     open(xp, 'w', encoding='utf-8').write(xt)
     kp = os.path.join(copy, 'standalone-kit.js'); kt = open(kp, encoding='utf-8').read()   # Item 549 plants 92 and 93
-    e92 = "return { id: 'page:' + i, label: 'Answer from this page: ' + a.label };"; assert kt.count(e92) == 1; kt = kt.replace(e92, "return { id: 'page:' + i, label: 'Answer from this page: ' + a.label, value: a.say };")   # plant 92 askfigure: each name goes to the server with its figure beside it
-    e93 = "A[+String(d.action).slice(5)] : null;"; assert kt.count(e93) == 1; kt = kt.replace(e93, "A[(+String(d.action).slice(5) + 1) % A.length] : null;")   # plant 93 askwrong: the answer shown is the next tile's, not the one asked for
+    e92 = "return { id: 'ask:pg' + i, label: 'Answer from this page: ' + a.label };"; assert kt.count(e92) == 1; kt = kt.replace(e92, "return { id: 'ask:pg' + i, label: 'Answer from this page: ' + a.label, value: a.say };")   # plant 92 askfigure: each name goes to the server with its figure beside it
+    e93 = "A[+String(d.action).slice(6)] : null;"; assert kt.count(e93) == 1; kt = kt.replace(e93, "A[(+String(d.action).slice(6) + 1) % A.length] : null;")   # plant 93 askwrong: the answer shown is the next tile's, not the one asked for
     open(kp, 'w', encoding='utf-8').write(kt)
     f = sweep(copy, ceo=False) if half in (None, 1) else None
     if half == 1: shutil.rmtree(tmp, ignore_errors=True); return f, None

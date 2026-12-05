@@ -182,14 +182,25 @@
         var strip = function (s) { return String(s || '').replace(/[$\u20ac\u00a3]?\d[\d,.:\/]*%?/g, '#').replace(/\s+/g, ' ').trim().slice(0, 90); };
         var answers = function () { var out = [], root = document.querySelector('.w') || document.body;
           [].forEach.call(root.querySelectorAll('.kd-tile'), function (t) { if (!t.offsetParent) return; var l = t.querySelector('.l'), v = t.querySelector('.v'); if (!l || !v) return; var c = t.closest('.kd-card'), h = c && c.querySelector('h4'); var name = (h ? h.textContent.trim() + ' \u00b7 ' : '') + l.textContent.trim(); out.push({ el: t, label: strip(name), say: name + ': ' + v.textContent.trim() }); });
-          [].forEach.call(root.querySelectorAll('.kd-card'), function (c) { var h = c.querySelector('h4'); if (!h || !c.offsetParent) return; var li = [].slice.call(c.querySelectorAll('.kd-tile')).filter(function (x) { return x.querySelector('.l') && x.querySelector('.v'); }).slice(0, 4).map(function (x) { return x.querySelector('.l').textContent.trim() + ' ' + x.querySelector('.v').textContent.trim(); }).concat([].slice.call(c.querySelectorAll('.kd-ins li')).map(function (x) { return x.textContent.trim(); })).slice(0, 4); out.push({ el: c, label: 'the panel ' + strip(h.textContent), say: h.textContent.trim() + (li.length ? ': ' + li.join(' \u00b7 ') : '') }); });
+          var desc = {}; [].forEach.call(root.querySelectorAll('.kit-tool'), function (t) { var h = t.querySelector('h3'), d = t.querySelector('.kit-p'); if (h && d) desc[h.textContent.trim()] = d.textContent.trim().split(/\.\s/)[0]; });   /* a register's one-line description names what its panel is about */
+          var MON = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$|^Last six months|^Target/;
+          [].forEach.call(root.querySelectorAll('.kd-card'), function (c) { var h = c.querySelector('h4'); if (!h || !c.offsetParent) return; var name = h.textContent.trim();
+            var tx = function (x) { return String(x && x.innerText || '').replace(/\s+/g, ' ').trim(); }, li = [], K = [].slice.call(c.children);   /* each block of the panel as the page shows it: status, the big figure with its caption, the tiles, the breakdown */
+            for (var ki = 0; ki < K.length; ki++) { var k = K[ki], kc = ' ' + (k.getAttribute('class') || '') + ' ', s = '';
+              if (kc.indexOf(' kd-head ') >= 0) s = tx(k).replace(name, '').trim();
+              else if (kc.indexOf(' kd-big ') >= 0) { s = tx(k); var nx = K[ki + 1]; if (nx && (' ' + (nx.getAttribute('class') || '') + ' ').indexOf(' kd-sub ') >= 0 && !MON.test(tx(nx))) { s += ' ' + tx(nx); ki++; } }
+              else if (kc.indexOf(' kd-tiles ') >= 0) s = [].slice.call(k.querySelectorAll('.kd-tile')).map(function (x) { return tx(x.querySelector('.l')) + ' ' + tx(x.querySelector('.v')); }).join(' \u00b7 ');
+              else if (kc.indexOf(' kd-charts ') >= 0 || kc.indexOf(' kd-ins ') >= 0) s = tx(k).slice(0, 90);
+              else if (kc.indexOf(' kd-sub ') >= 0 && !MON.test(tx(k))) s = tx(k);
+              if (s) li.push(s); }
+            out.push({ el: c, label: 'the panel ' + strip(name) + (desc[name] ? ', ' + strip(desc[name]) : ''), say: name + (li.length ? ': ' + li.join(' \u00b7 ').slice(0, 220) : '') }); });
           return out.slice(0, 120); };
         var askPage = function () { var q = String(bq.value || '').trim(); if (!q) { bq.focus(); return; } var A = answers(); if (!A.length) { show('This page holds no figures to read yet.', 'Enter your figures or press Load sample, then ask again.', 'empty'); return; }
-          show('Reading your question\u2026', '', 'wait'); var acts = A.map(function (a, i) { return { id: 'page:' + i, label: 'Answer from this page: ' + a.label }; }); acts.push({ id: 'none', label: 'None of these answers the question' });
+          show('Reading your question\u2026', '', 'wait'); var acts = A.map(function (a, i) { return { id: 'ask:pg' + i, label: 'Answer from this page: ' + a.label }; }); acts.push({ id: 'none', label: 'None of these answers the question' });
           var ac = typeof AbortController === 'function' ? new AbortController() : null; var to = setTimeout(function () { try { if (ac) ac.abort(); } catch (e) {} }, 8000);
           fetch(API + '/api/intent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, actions: acts, context: { view: 'standalone-' + cfg.key } }), signal: ac ? ac.signal : undefined })
             .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, d: d }; }); })
-            .then(function (x) { clearTimeout(to); var d = x.d; var hit = x.ok && d && d.ok && /^page:\d+$/.test(String(d.action)) && (d.confidence || 0) >= 0.5 ? A[+String(d.action).slice(5)] : null;
+            .then(function (x) { clearTimeout(to); var d = x.d; var hit = x.ok && d && d.ok && /^ask:pg\d+$/.test(String(d.action)) && (d.confidence || 0) >= 0.5 ? A[+String(d.action).slice(6)] : null;
               if (!hit) { show('This page does not hold that answer.', 'Press Ask in Dash to ask Bella across your whole Dash book.', 'none'); return; }
               show(hit.say, 'Read from this page\u2019s own records. Bella chose which figure answers the question; the figure itself never left the page.', 'hit'); ans.dataset.hit = String(d.action);
               try { hit.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); hit.el.style.outline = '2px solid #24c5eb'; setTimeout(function () { hit.el.style.outline = ''; }, 2500); } catch (e) {} })
