@@ -700,6 +700,16 @@ def strategy(root, base, out):
     print('\n'.join(l[:600] for l in lines))
     return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
 
+def frx554(root, base, out):
+    """Item 554 Pass 1: Dash Fractionals carries the eight seats the Chair ruled final on 6 Dec 2026 (CEO, COO, CFO, CMO, CTO, CHRO, CIO, CPO),
+    by known answer: the hub chips, eight parts on every workspace, five problems in the CIO and CPO cold reads, Blind and never 0 on a fresh
+    book, the retired CRO, CSO and CLO addresses opening the hub with the ruling, the forms that moved to the CEO and CFO, the catalog family,
+    and no Fractionals screen saying nine, seven or six seats."""
+    r = subprocess.run(['node', os.path.join(HERE, 'frx554.js'), base + 'index.html', out + '/frx554.json'], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith('frx554:')] or ['frx554: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
+
 def install(root, base, out):
     """Item 547: every standalone installs as its own app (manifest, sized PNG icons, sw.js in control, Chrome's own installability check,
     proved able to fail on a page with no manifest), and Dash Mentorship's matching and calendar read their records by known answer."""
@@ -766,7 +776,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + frx554(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
@@ -782,7 +792,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + frx554(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -909,7 +919,14 @@ def books_plants(shard=None, names=False, only=None):
          ('arpaycr', "const income = (inv.ar553 && Number(inv.ar553.amt) > 0) ? '1100' : (", "const income = (false) ? '1100' : (", 'ar553: after Record payment'),   # plant 133: the payment credits revenue again
          ('ardeprel', "if (!f || !/^Final/i.test(String(f.type || ''))) return;", "if (true) return;", 'ar553: after the final invoice'),   # plant 134: the deposit never leaves 2200
          ('arpdfnr', "if (e && /^PDF software/.test(String(e.merchant || '')) && Math.abs(Number(e.amount) - 19.99) < 0.005 && /^not recorded$/i.test(String(e.paid || '').trim())) { n++; return Object.assign({}, e, { paid: 'Owner-paid' }); }", "if (false) { n++; }", 'ar553: the PDF software charge reads'),   # plant 135 (paired: step 4 of #190 puts Not recorded back)
-         ('araccform', "const months = Math.max(0, (n.getFullYear() - 2026) * 12 + n.getMonth() - 11);", "const months = Math.max(0, (n.getFullYear() - 2026) * 12 + n.getMonth() - 7);", 'ar553: the compliance accrual reads')]   # plant 136: the accrual counts from August formation again
+         ('araccform', "const months = Math.max(0, (n.getFullYear() - 2026) * 12 + n.getMonth() - 11);", "const months = Math.max(0, (n.getFullYear() - 2026) * 12 + n.getMonth() - 7);", 'ar553: the compliance accrual reads'),
+         # Item 554 Pass 1 plants 137 to 142: the eight seats
+         ('frxnine', "_frxSeatIds() { return ['CEO', 'COO', 'CFO', 'CMO', 'CTO', 'CHRO', 'CIO', 'CPO']; }", "_frxSeatIds() { return ['CEO', 'COO', 'CFO', 'CRO', 'CMO', 'CTO', 'CHRO', 'CIO', 'CPO']; }", 'frx554: the seat registry reads'),   # plant 137: the registry returns nine seats again
+         ('frxcroback', "const retired554 = /^frx(cro|cso|clo)$/.test(view0)", "const retired554 = /^frx(cso|clo)$/.test(view0)", 'frx554: the retired CRO address'),   # plant 138: the CRO address stops landing on the ruling
+         ('frxciocold', "    R554.CIO = [P(", "    R554.CIO0 = [P(", 'frx554: the CIO cold read carries'),   # plant 139: the CIO workspace loses its cold read
+         ('frxcpozero', "'invoices', 'high', 'Rank the offerings by revenue and fit, and grow the second line', s => { const by = {}; A(s.invoices).forEach(i => { const k = String(i.service || i.desc || i.item || 'Unnamed'); by[k] = (by[k] || 0) + (Number(i.amount) || 0); }); const tot = Object.keys(by).reduce((a, k) => a + by[k], 0); const top = Object.keys(by).sort((a, b) => by[b] - by[a])[0]; if (!top || tot <= 0) throw new Error('no billed amount on invoices[] to rank');", "'connectors', 'high', 'Rank the offerings by revenue and fit, and grow the second line', s => { const by = {}; A(s.invoices).forEach(i => { const k = String(i.service || i.desc || i.item || 'Unnamed'); by[k] = (by[k] || 0) + (Number(i.amount) || 0); }); const tot = Object.keys(by).reduce((a, k) => a + by[k], 0); const top = Object.keys(by).sort((a, b) => by[b] - by[a])[0]; if (!top || tot <= 0) return { hit: false, txt: '0% of billing from any offering' };", 'frx554: on a fresh book the CPO revenue-concentration problem reads'),   # plant 140: the CPO measure reads 0 instead of Blind
+         ('frxlegal', '["Fractional Chief Information Officer", "Monthly", "$6,000–$12,000 monthly"], ', '["Chief Legal Counsel seat, licensed attorney", "Monthly", "$4,000–$8,000 monthly"], ["Fractional Chief Information Officer", "Monthly", "$6,000–$12,000 monthly"], ', 'frx554: the catalog still carries'),   # plant 141: the legal seat comes back into the catalog
+         ('frxseven', "sec('The ' + SEATS.length + ' seats \\u00b7 '", "sec('The seven seats \\u00b7 '", 'frx554: frxhub says')]   # plant 142: a seat count is typed   # plant 136: the accrual counts from August formation again
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     if only: P = [x for x in P if x[0] in only]   # Item 553: run named plants alone, for a pass that adds plants
@@ -928,7 +945,7 @@ def books_plants(shard=None, names=False, only=None):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'ar553': ar553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'frx554': frx554, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'ar553': ar553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
