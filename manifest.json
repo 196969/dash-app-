@@ -1,28 +1,24 @@
 {
   "branch": "branch",
   "files": {
-    "db-cfo-forecast-accuracy.html": {
-      "sha256": "6770f8488906b37392799e39c7fbcf8233dd9078f67f9ed248c50d2ca13a597d",
-      "size": 138160
-    },
-    "db-cy2027-plan.html": {
-      "sha256": "007930611da6df7183db46433776bd8fdfc1fd1862545e8065c36d15cc590c6d",
-      "size": 132177
-    },
     "index.html": {
-      "sha256": "fdfd11542626d70bcecd86a525bde2419304471bc0eba9c367023e73cbdc87c4",
-      "size": 9836473
+      "sha256": "f26e33912dde2daefe13003e28b61d293bab3652ded839548333e6a16c03427f",
+      "size": 9884756
     },
-    "sweep/finset.js": {
-      "sha256": "f2b1a26a6e5c64d5839dc931e0878268b30f4f1ac8e6dbe078181dd7ad538029",
-      "size": 7990
+    "sweep/erp552.js": {
+      "sha256": "dbd79bc18afdd6bd02b9971d20c6dec19c7109b843dfeec604385c5ecc7bbeab",
+      "size": 12418
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "c64ef7f4c9b3f649c636be002f4042c94dd9ca5cb9558467baf3ff82575ab527",
+      "size": 7366
     },
     "sweep/sweep.py": {
-      "sha256": "66165e508beb9ab12941c4b309eed76cf76cde527e3e3c703a498e65dc74eb18",
-      "size": 126974
+      "sha256": "471543249e12c17cf3f15eb3b2738fb567b14c194847448344b8287b80c5446e",
+      "size": 129649
     }
   },
-  "pass": "Item 551",
+  "pass": "Item 552",
   "repo": "196969/dash-app-",
-  "written": "2026-12-05 18:56:04 UTC"
+  "written": "2026-12-06 00:22:37 UTC"
 }
