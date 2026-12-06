@@ -2,15 +2,23 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "5771bcf39fc6ba58b592d458ae904da15392e9f209757bc63103b4b6e4ed87b8",
-      "size": 9913936
+      "sha256": "22d0fe6d202908dc930a80ff6792e0b32ddc8df446a06c109aa5648c348cfc1f",
+      "size": 9924428
+    },
+    "sweep/ar553.js": {
+      "sha256": "bd4c383bd10713127fb3c9bc92d0704f69bb6332986cede19d42470a9164d23a",
+      "size": 8757
+    },
+    "sweep/i553.js": {
+      "sha256": "d3f853764a98fd44623a5bfdc1950bfdd052717e962a59ef9a7441335874e882",
+      "size": 13463
     },
     "sweep/sweep.py": {
-      "sha256": "3d850aa3afd828bb2a89f66bae81e7420dde7c6ed27002257298abf17f64f665",
-      "size": 134569
+      "sha256": "18f286b44c20cf22a8defaffe9b52afac0101e94b9a13c1ef9ecd431bfce773f",
+      "size": 136940
     }
   },
-  "pass": "Item 553 Pass 3 repair: nothing focusable inside an aria-hidden layout",
+  "pass": "Item 553 Pass 11",
   "repo": "196969/dash-app-",
-  "written": "2026-12-06 06:07:48 UTC"
+  "written": "2026-12-06 12:35:02 UTC"
 }

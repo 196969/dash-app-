@@ -10,7 +10,7 @@
 //    declares one) and reads it to a screen reader; Escape clears it and no mark title is left blank; a tap shows the tip; an engine chart
 //    reads its value by keyboard and no engine mark shows a pointer cursor without an action.
 //  · Pass 4 (how it ties): Reconciliations draws revenue, payables and cash from the book; the invoice step reads 1 · $1,500.00 and opens
-//    Invoices; an open invoice with 1100 untouched reads Ties on a cash basis; a PO billed before receipt reads Does not tie; the close
+//    Invoices; an open invoice posted to 1100 reads Ties (accrual basis since Pass 11); a PO billed before receipt reads Does not tie; the close
 //    names it and does not tick its reconciliation step.
 const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
@@ -76,7 +76,7 @@ const {chromium}=require('playwright');const fs=require('fs');const URL_=process
  const fl=await p.evaluate(()=>[...document.querySelectorAll('main .tie553-flow')].map(f=>({steps:[...f.querySelectorAll('.tie553-step')].map(b=>b.textContent.replace(/\s+/g,' ').trim()),state:((f.querySelector('.tie553-state')||{}).textContent||'').trim()})));R.flows=fl;
  if(fl.length!==3)bad.push('i553: How it ties draws '+fl.length+' flow(s), wanted revenue, payables and cash');else{
   const inv=fl[0].steps.find(x=>/^Invoices/.test(x))||'';if(!/^Invoices · 1 · \$1,500\.00$/.test(inv))bad.push('i553: How it ties reads "'+inv+'" for invoices, wanted 1 · $1,500.00 after the chain');
-  if(!/^Ties on a cash basis/.test(fl[0].state))bad.push('i553: How it ties revenue state reads "'+fl[0].state+'", wanted Ties on a cash basis with an invoice open and 1100 untouched');
+  if(!/^Ties — the open invoices equal 1100/.test(fl[0].state))bad.push('i553: How it ties revenue state reads "'+fl[0].state+'", wanted Ties with the invoice open and posted to 1100 (accrual basis, Item 553 Pass 11)');
   if(!/^Blind/.test(fl[1].state))bad.push('i553: How it ties payables reads "'+fl[1].state+'", wanted Blind with no purchase order');}
  await p.locator('main .tie553-step',{hasText:'Invoices'}).first().click();await sleep(900);if(await p.evaluate(()=>window.DashFin.view())!=='invoices')bad.push('i553: How it ties: the Invoices step does not open Invoices');
  await go('erppo');{const fill=async(l,v)=>{await p.locator('main [aria-label="'+l+'"]').first().fill(v);await sleep(150);};await fill('PO number','PO-9001');await fill('Vendor','Tie Test Co');await fill('Amount','300');await p.locator('main button',{hasText:'Raise the PO'}).click();await sleep(700);}
