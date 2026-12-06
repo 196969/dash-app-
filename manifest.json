@@ -1,24 +1,24 @@
 {
   "branch": "branch",
   "files": {
+    "db-fractionals-and-private-equity.html": {
+      "sha256": "cf58e1a2028b2f79d56dc2f16a1a9964b83e2604ae6f73f247f40413dbb8bacc",
+      "size": 135624
+    },
     "index.html": {
-      "sha256": "22d0fe6d202908dc930a80ff6792e0b32ddc8df446a06c109aa5648c348cfc1f",
-      "size": 9924428
+      "sha256": "e111ab28c526365fbdd35d2aacd9a22dfaf7408967e0d264afd9f0473a7c018b",
+      "size": 9930829
     },
-    "sweep/ar553.js": {
-      "sha256": "bd4c383bd10713127fb3c9bc92d0704f69bb6332986cede19d42470a9164d23a",
-      "size": 8757
-    },
-    "sweep/i553.js": {
-      "sha256": "d3f853764a98fd44623a5bfdc1950bfdd052717e962a59ef9a7441335874e882",
-      "size": 13463
+    "sweep/frx554.js": {
+      "sha256": "a1951b053679b2de090e31e4769de45e7a8e15e3b064f19f128868f098c435a8",
+      "size": 5904
     },
     "sweep/sweep.py": {
-      "sha256": "18f286b44c20cf22a8defaffe9b52afac0101e94b9a13c1ef9ecd431bfce773f",
-      "size": 136940
+      "sha256": "19a451950fd12a14a7826126702ff6e0c7f402c59718e6a9b5bc1a8d433ce1d6",
+      "size": 140297
     }
   },
-  "pass": "Item 553 Pass 11",
+  "pass": "Item 554 Pass 1",
   "repo": "196969/dash-app-",
-  "written": "2026-12-06 12:35:02 UTC"
+  "written": "2026-12-06 18:12:56 UTC"
 }
