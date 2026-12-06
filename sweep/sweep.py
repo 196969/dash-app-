@@ -663,6 +663,16 @@ def erp552(root, base, out):
     print('\n'.join(l[:600] for l in lines))
     return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
 
+def i553(root, base, out):
+    """Item 553: world-class ERP, by known answer through Dash's own writers. Pass 2 (data honesty): the dashboard reads the plan of record,
+    never the retired $68,250 year or $4,500 month; an unpaid invoice leaves Blended DSO Blind, never -Infinity; Sales analytics reads Blind
+    and No target set, never NaN; the Job projector reads the plan of record; a deal saved with a stage outside the board is flagged and
+    never blanks the app; the retired Won stamp is gone."""
+    r = subprocess.run(['node', os.path.join(HERE, 'i553.js'), base + 'index.html', out + '/i553.json'], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith('i553:')] or ['i553: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
+
 def strategy(root, base, out):
     """Item 550 Pass 3: the Strategy chain, by known answer. The firm book opens on its own chain; a priority with no initiative, an action
     with no owner or date, an overdue action, a goal with no number and six priorities are each flagged, on the screen, on Today and in the
@@ -738,7 +748,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + i553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
@@ -754,11 +764,11 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + i553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
-def books_plants(shard=None, names=False):
+def books_plants(shard=None, names=False, only=None):
     """Item 527 Batch 2: each Books plant on its own copy, read by the books step alone. Returns {plant: caught}.
     Item 533: shard=(i, n) runs every n-th plant from the i-th, so n shares together run each plant once; names=True returns the plant names and runs nothing."""
     sys.path.insert(0, ROOT); from codec import decode, encode
@@ -860,9 +870,15 @@ def books_plants(shard=None, names=False):
          ('histoff', 'hist: (Array.isArray(x.hist) ? x.hist : []).concat([{ from, to: dest, at: this.stamp() }])', 'hist: x.hist', 'erp552: the stage history'),   # plant 112 (Item 552)
          ('potol', 'const tol = Math.max(T.floor, (po || 0) * T.pct / 100);', 'const tol = 0;', 'erp552: the three-way match reads'),   # plant 113 (Item 552)
          ('potoday', "if (!Q || !Q.bad.length) return { show: false, top: [], line: '' };\n    const n = Q.bad.length;", "if (true) return { show: false, top: [], line: '' };\n    const n = Q.bad.length;", 'erp552: Today shows no purchase-order flag'),   # plant 114 (Item 552)
-         ('palrec', '      ...this._recordHits(s), /* Item 552', '      ...[], /* Item 552', 'erp552: Ctrl+K')]   # plant 115 (Item 552)
+         ('palrec', '      ...this._recordHits(s), /* Item 552', '      ...[], /* Item 552', 'erp552: Ctrl+K'),   # plant 115 (Item 552)
+         ('dsoinf', "const dsoDays = netRevenue > 0.005 ? Math.max(0, arTotal / (netRevenue / daysElapsed)) : null;", "const dsoDays = arTotal / (netRevenue / daysElapsed);", 'i553: invoices Blended DSO'),   # plant 116 (Item 553)
+         ('planyr', "static planYear(f, y) { if (y === 2026) return Component.plan26(f).reduce((a, x) => a + x, 0);", "static planYear(f, y) { if (y === 2026) return 68250;", 'i553: the dashboard year plan'),   # plant 117 (Item 553)
+         ('stagethrow', "const slaBreach = s.deals.filter(d => d.since > (stageCfg[d.stage] || [null, 0, Infinity])[2]);", "const slaBreach = s.deals.filter(d => d.since > stageCfg[d.stage][2]);", 'i553: the stage guard'),   # plant 118 (Item 553)
+         ('projgoal', "_goal553 = n('goal') || Component.planYear(_pf553, 2026)", "_goal553 = n('goal') || 169250", 'i553: projector gap to goal'),   # plant 119 (Item 553)
+         ('winnan', "label, value: Number.isFinite(_v) ? fmt(_v) : 'Blind',", "label, value: fmt(_v),", 'i553: sales analytics')]   # plant 120 (Item 553)
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
+    if only: P = [x for x in P if x[0] in only]   # Item 553: run named plants alone, for a pass that adds plants
     got = {}
     for name, old, new, want in P:
         tmp = tempfile.mkdtemp(prefix='books-plant-'); copy = os.path.join(tmp, 'repo')
@@ -878,7 +894,7 @@ def books_plants(shard=None, names=False):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'erp552': erp552, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'erp552': erp552, 'i553': i553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.

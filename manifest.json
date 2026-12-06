@@ -2,23 +2,23 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "f26e33912dde2daefe13003e28b61d293bab3652ded839548333e6a16c03427f",
-      "size": 9884756
+      "sha256": "91228c2e659fce272416874ea063a741408fb1b7619cee64cf8c49c84b8d87d3",
+      "size": 9896902
     },
-    "sweep/erp552.js": {
-      "sha256": "dbd79bc18afdd6bd02b9971d20c6dec19c7109b843dfeec604385c5ecc7bbeab",
-      "size": 12418
+    "sweep/i553.js": {
+      "sha256": "654edf9beab45e4238980bade3f861ba7d872d5472be7bfe5978e3c81a52bef4",
+      "size": 6637
     },
-    "sweep/nav-screens.json": {
-      "sha256": "c64ef7f4c9b3f649c636be002f4042c94dd9ca5cb9558467baf3ff82575ab527",
-      "size": 7366
+    "sweep/i553audit.js": {
+      "sha256": "bcc4db666df9b9a9a5eac7cbadf8698de2a526ed6e24549b85ba5d03a254e092",
+      "size": 6274
     },
     "sweep/sweep.py": {
-      "sha256": "471543249e12c17cf3f15eb3b2738fb567b14c194847448344b8287b80c5446e",
-      "size": 129649
+      "sha256": "69c1dee7e21cfa7544d89c9cade44a96380ee8e4d02bab12c70a1efbdcc6524b",
+      "size": 131762
     }
   },
-  "pass": "Item 552",
+  "pass": "Item 553 Pass 2: data honesty",
   "repo": "196969/dash-app-",
-  "written": "2026-12-06 00:22:37 UTC"
+  "written": "2026-12-06 04:33:29 UTC"
 }
