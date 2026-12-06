@@ -700,6 +700,38 @@ def strategy(root, base, out):
     print('\n'.join(l[:600] for l in lines))
     return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
 
+def demo(root, base, out):
+    """Item 553 Pass 9: the demo book opens from the customer set-up card in its own store, reads its known answer through Dash's own
+    journal writer (cash $45,615, net $20,615, the trial balance ties), survives a reload, says it is a demo and touches no other book."""
+    r = subprocess.run(['node', os.path.join(HERE, 'demo.js'), base + 'index.html', out + '/demo.json'], capture_output=True, text=True)
+    L = r.stdout.strip().splitlines(); print((L or [r.stderr.strip()[-200:] or 'demo: no output'])[-1][:400])
+    return [x for x in L if x.startswith('demo: ') and 'fault(s)' not in x and 'opens in its own store' not in x] or (['demo: no output'] if r.returncode else [])
+
+def vmode(root, base, out):
+    """Item 553 Passes 6 and 7: Simple folds every card past the fourth behind one button that names the count, Advanced folds none, the
+    choice survives a reload, and Trace figures opens on a card by click and by keyboard, naming the card's source or saying Blind."""
+    r = subprocess.run(['node', os.path.join(HERE, 'vmode.js'), base + 'index.html', out + '/vmode.json'], capture_output=True, text=True)
+    L = r.stdout.strip().splitlines(); print((L or [r.stderr.strip()[-200:] or 'vmode: no output'])[-1][:500])
+    return [x for x in L if x.startswith('vmode: ') and 'fault(s)' not in x and 'folds and unfolds' not in x] or (['vmode: no output'] if r.returncode else [])
+
+def bellaall(root, base, out):
+    """Item 553 Pass 7: Bella reaches every screen with no gap. Every titled screen, standalone and twin is asked "open <title>" on the firm
+    book, every screen a customer book carries is asked through that book's own Ask control, and a customer book's answers come from that
+    book alone, with no firm figure or client in them."""
+    faults = []
+    for mode in ('', 'customer'):
+        r = subprocess.run(['node', os.path.join(HERE, 'bellaall.js'), base + 'index.html', out + '/bellaall' + mode + '.json'] + ([mode] if mode else []), capture_output=True, text=True)
+        L = r.stdout.strip().splitlines(); print((L or [r.stderr.strip()[-200:] or 'bellaall: no output'])[-1][:400])
+        faults += [x for x in L if x.startswith('bellaall: ') and 'fault(s)' not in x and 'every one of' not in x] or (['bellaall: no output' + (' (customer)' if mode else '')] if r.returncode else [])
+    return faults
+
+def roundtrip(root, base, out):
+    """Item 553 Pass 9: the firm book leaves and comes back whole through Dash's own Back up and Restore controls, a restore replaces the
+    book rather than merging into it, and a file that is not a Dash backup changes nothing."""
+    r = subprocess.run(['node', os.path.join(HERE, 'roundtrip.js'), base + 'index.html', out + '/roundtrip'], capture_output=True, text=True)
+    print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'roundtrip: no output'])[-1][:500])
+    return [x for x in r.stdout.strip().splitlines() if x.startswith('roundtrip: ') and 'fault(s)' not in x and 'leaves and returns whole' not in x] or (['roundtrip: no output'] if r.returncode else [])
+
 def frx554(root, base, out):
     """Item 554 Pass 1: Dash Fractionals carries the eight seats the Chair ruled final on 6 Dec 2026 (CEO, COO, CFO, CMO, CTO, CHRO, CIO, CPO),
     by known answer: the hub chips, eight parts on every workspace, five problems in the CIO and CPO cold reads, Blind and never 0 on a fresh
@@ -776,7 +808,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + frx554(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
@@ -792,7 +824,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + frx554(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -929,7 +961,17 @@ def books_plants(shard=None, names=False, only=None):
          ('frxseven', "sec('The ' + SEATS.length + ' seats \\u00b7 '", "sec('The seven seats \\u00b7 '", 'frx554: frxhub says'),
          ('legalclear', "(kdOver.length || kdBare.length) ? 'tripped' : 'clear'", "'clear'", 'Brain signal plants failed: {"bad":["B:legaldates=Clear"'),   # plant 143 (Item 553 Pass 8): a past-due filing reads clear
          ('contraclear', "ctOpen.length ? 'tripped' : 'clear'", "'clear'", 'Brain signal plants failed: {"bad":["B:dealcontra=Clear"'),   # plant 144: an open contradiction reads clear
-         ('mentorclear', "stale.length ? 'tripped' : 'clear'", "'clear'", 'Brain signal plants failed: {"bad":["B:mentorsess=Clear"')]   # plant 145: a pair unseen for 40 days reads clear   # plant 142: a seat count is typed   # plant 136: the accrual counts from August formation again
+         ('mentorclear', "stale.length ? 'tripped' : 'clear'", "'clear'", 'Brain signal plants failed: {"bad":["B:mentorsess=Clear"'),
+         ('rtmerge', "const st = this._replaceBook(this._est1044Load(j.state || j)); delete st.modal; this.setState(st); this.flash('Restored from ' + f.name);", "const st = this._est1044Load(j.state || j); delete st.modal; this.setState(st); this.flash('Restored from ' + f.name);", 'roundtrip: the planted marker lingers'),   # plant 146 (Item 553 Pass 9): a restore merges into the open book again
+         ('rtloss', "const st = this._replaceBook(this._est1044Load(j.state || j)); delete st.modal; this.setState(st); this.flash('Restored from ' + f.name);", "const st = this._replaceBook(this._est1044Load(j.state || j)); delete st.modal; delete st.posts; this.setState(st); this.flash('Restored from ' + f.name);", 'roundtrip: the planted book read back differs in'),
+         ('bellatie', "const ex = ix.filter(e => e.n === n || e.n === 'the ' + n || 'the ' + e.n === n).sort((x, y) => (x.path === 'standalone') - (y.path === 'standalone'));", "const ex = ix.filter(e => e.n === n || e.n === 'the ' + n || 'the ' + e.n === n);", 'bellaall: Bella opened'),   # plant 148 (Item 553 Pass 7): a standalone's short name takes a screen's own title
+         ('custnav', "if (this._bellaHere(_q)) return; ", "", 'bellaall: Bella opened'),   # plant 149: the customer book's Ask control cannot open a screen
+         ('custqa', "this._copilotQA = this._bellaBookQA(_q, s) || this._booksCopilot(_q, s);", "this._copilotQA = this._booksCopilot(_q, s);", 'bellaall: the customer-book calculator read'),
+         ('foldnone', "const want = (fold && i >= FOLD) ? '1' : null;", "const want = null;", 'vmode: Simple on'),   # plant 151 (Item 553 Pass 6): Simple folds nothing
+         ('traceoff', "e.preventDefault(); e.stopPropagation(); open(top); }, true);", "e.preventDefault(); e.stopPropagation(); }, true);", 'vmode: Trace by click'),   # plant 152 (Pass 7): a pressed card opens no trace
+         ('simplelost', "try { localStorage.setItem(LS, 'simple'); } catch (e) {}", "", 'vmode: Simple did not survive a reload'),
+         ('demonoseed', "if (!saved && Component.DEMO) setTimeout(() => { try { this._demoSeed(); } catch (e) {} }, 0);", "", 'demo: the demo book reads'),   # plant 154 (Item 553 Pass 9): the demo opens empty
+         ('demostore', "Component.DEMO ? 'dashbooks.demo.v1' :", "Component.DEMO ? 'dashbooks.customer.v1' :", 'demo: the demo book is not in its own store')]   # plant 155: the demo writes into a customer company's store   # plant 153: the Simple choice is forgotten on reload   # plant 150: the customer book loses Bella's book answers   # plant 147: a restore drops a store   # plant 145: a pair unseen for 40 days reads clear   # plant 142: a seat count is typed   # plant 136: the accrual counts from August formation again
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     if only: P = [x for x in P if x[0] in only]   # Item 553: run named plants alone, for a pass that adds plants
@@ -948,7 +990,7 @@ def books_plants(shard=None, names=False, only=None):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'frx554': frx554, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'ar553': ar553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'Brain signal plants failed': signals, 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'frx554': frx554, 'roundtrip': roundtrip, 'bellaall': bellaall, 'vmode': vmode, 'demo': demo, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'ar553': ar553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'Brain signal plants failed': signals, 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.

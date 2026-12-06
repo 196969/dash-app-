@@ -1,20 +1,40 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "6a56c6331d60a34212e786e59c5fe71cb81547bed55564c11f15662f3f8ab643",
-      "size": 9935620
+    ".github/workflows/sweep.yml": {
+      "sha256": "d2142d56f0c003c83e0ed322f3d860240bd77269e1dc5767d5fbd28a4461504c",
+      "size": 5803
     },
-    "sweep/signals.js": {
-      "sha256": "79b2b41e1978cc29c4a591226428f52354fea5aff75516c81693a9068921b6a0",
-      "size": 10161
+    "index.html": {
+      "sha256": "00bc5de77f2c84aea742fedfaeb208b24f019958e96b7234615ab2113abee885",
+      "size": 9952870
+    },
+    "sweep/bellaall.js": {
+      "sha256": "1be7eb57c88493e3b9662be8b88a71af97490f8c9af262f2162791329f78579a",
+      "size": 6238
+    },
+    "sweep/demo.js": {
+      "sha256": "6260f7d18d1a635ae9ac6930a0962ce129ba1670cdfdccaead57f44830dc03e8",
+      "size": 3746
+    },
+    "sweep/frx554.js": {
+      "sha256": "71a396a39acd259477535b8ed6007caf370581d8d5593c21fbfca6a2373d4825",
+      "size": 5916
+    },
+    "sweep/roundtrip.js": {
+      "sha256": "712fb4c1643480d36a5ec0e00d434bafd80eb49f68fc46d6bb8707e078e0464d",
+      "size": 5711
     },
     "sweep/sweep.py": {
-      "sha256": "4609dbe20e9eb67e573db5b1aff2f32395423b2314e360f7418843fa8ea095f8",
-      "size": 140926
+      "sha256": "46cc9141031eb0f23bb39b8ad5dd332916851321e6fec20bce10d5cada6d1429",
+      "size": 146905
+    },
+    "sweep/vmode.js": {
+      "sha256": "0a9a486461e42a9f3a67cd737b38360fa086992b7bd8540c1c1585862e15b228",
+      "size": 7734
     }
   },
-  "pass": "Item 553 Pass 8",
+  "pass": "Item 553 Passes 6 7 9",
   "repo": "196969/dash-app-",
-  "written": "2026-12-06 18:35:12 UTC"
+  "written": "2026-12-06 21:26:49 UTC"
 }

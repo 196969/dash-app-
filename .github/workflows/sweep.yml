@@ -50,10 +50,10 @@ jobs:
   books:
     name: Control share, Books plants
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 80   # Item 553: share 0 of six ran 60 min 15 s and was cancelled on run 47686188042, so 22 plants went unread
     strategy:
       fail-fast: false
-      matrix: { shard: [0, 1, 2, 3, 4, 5] }   # six shares; the Verdict names any plant that no share ran
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }   # ten shares since Item 553 (150 plants); the Verdict names any plant that no share ran
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -68,7 +68,7 @@ jobs:
           npx playwright install --with-deps chromium
           pip install openpyxl==3.1.5
       - name: Control share — every sixth Books plant, each on its own copy
-        run: python3 sweep/sweep.py --control --part books:${{ matrix.shard }}/6 --parts control-parts
+        run: python3 sweep/sweep.py --control --part books:${{ matrix.shard }}/10 --parts control-parts
       - name: Keep the reading for the Verdict
         if: always()
         uses: actions/upload-artifact@v4
@@ -79,7 +79,7 @@ jobs:
   full:
     name: Full sweep
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120   # Item 553 adds the every-screen Bella, round-trip and view-mode steps, about 25 minutes more
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
