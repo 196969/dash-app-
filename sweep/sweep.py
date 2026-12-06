@@ -889,7 +889,7 @@ def books_plants(shard=None, names=False, only=None):
          ('potol', 'const tol = Math.max(T.floor, (po || 0) * T.pct / 100);', 'const tol = 0;', 'erp552: the three-way match reads'),   # plant 113 (Item 552)
          ('potoday', "if (!Q || !Q.bad.length) return { show: false, top: [], line: '' };\n    const n = Q.bad.length;", "if (true) return { show: false, top: [], line: '' };\n    const n = Q.bad.length;", 'erp552: Today shows no purchase-order flag'),   # plant 114 (Item 552)
          ('palrec', '      ...this._recordHits(s), /* Item 552', '      ...[], /* Item 552', 'erp552: Ctrl+K'),   # plant 115 (Item 552)
-         ('dsoinf', "const dsoDays = netRevenue > 0.005 ? Math.max(0, arTotal / (netRevenue / daysElapsed)) : null;", "const dsoDays = arTotal / (netRevenue / daysElapsed);", 'i553: invoices Blended DSO'),   # plant 116 (Item 553)
+         ('dsoinf', "const dsoDays = (netRevenue > 0.005 && paidIn553 > 0.005) ? Math.max(0, arTotal / (netRevenue / daysElapsed)) : null;", "const dsoDays = arTotal / (netRevenue / daysElapsed);", 'i553: invoices Blended DSO'),   # plant 116 (Item 553)
          ('planyr', "static planYear(f, y) { if (y === 2026) return Component.plan26(f).reduce((a, x) => a + x, 0);", "static planYear(f, y) { if (y === 2026) return 68250;", 'i553: the dashboard year plan'),   # plant 117 (Item 553)
          ('stagethrow', "const slaBreach = s.deals.filter(d => d.since > (stageCfg[d.stage] || [null, 0, Infinity])[2]);", "const slaBreach = s.deals.filter(d => d.since > stageCfg[d.stage][2]);", 'i553: the stage guard'),   # plant 118 (Item 553)
          ('projgoal', "_goal553 = n('goal') || Component.planYear(_pf553, 2026)", "_goal553 = n('goal') || 169250", 'i553: projector gap to goal'),   # plant 119 (Item 553)
