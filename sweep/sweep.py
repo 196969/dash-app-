@@ -885,7 +885,8 @@ def books_plants(shard=None, names=False, only=None):
          ('projgoal', "_goal553 = n('goal') || Component.planYear(_pf553, 2026)", "_goal553 = n('goal') || 169250", 'i553: projector gap to goal'),   # plant 119 (Item 553)
          ('winnan', "label, value: Number.isFinite(_v) ? fmt(_v) : 'Blind',", "label, value: fmt(_v),", 'i553: sales analytics'),   # plant 120 (Item 553)
          ('kitlive', "if (say) live.textContent = txt + '. ' + meta; return true; };", "return true; };", 'i553: the chart kit: the screen-reader line'),   # plant 121 (Item 553 Pass 3)
-         ('kittab', "if (!svg.hasAttribute('tabindex') && !svg.closest('button, a, [role=\"button\"]')) svg.setAttribute('tabindex', '0');", "", 'i553: the chart kit: a Live charts engine chart is not reachable'),   # plant 122
+         ('kittab', "{ svg.setAttribute('tabindex', '0'); svg.setAttribute('data-dr-tab', '1'); }", "{}", 'i553: the chart kit: a Live charts engine chart is not reachable'),   # plant 122
+         ('kithid', "const _hid = !!svg.closest('[aria-hidden=\"true\"]');", "const _hid = false;", 'brainmap: faults brainmap: accessibility aria-hidden-focus'),   # plant 131 (Item 553 Pass 3 repair)
          ('kittap', "if (e.pointerType === 'mouse') return; const m = e.target", "return; const m = e.target", 'i553: the chart kit: a tap'),   # plant 123
          ('kitcursor', "forEach(m => { m.style.cursor = 'help';", "forEach(m => { m.style.cursor = 'pointer';", 'i553: the chart kit: engine marks show a pointer'),   # plant 124
          ('closegate', "return { label: 'Every reconciliation ties to its source', done: !_rf.length,", "return { label: 'Every reconciliation ties to its source', done: true,", 'i553: the close ticks the reconciliation step'),   # plant 125 (Item 553 Pass 4)
