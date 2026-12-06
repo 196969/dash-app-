@@ -875,7 +875,11 @@ def books_plants(shard=None, names=False, only=None):
          ('planyr', "static planYear(f, y) { if (y === 2026) return Component.plan26(f).reduce((a, x) => a + x, 0);", "static planYear(f, y) { if (y === 2026) return 68250;", 'i553: the dashboard year plan'),   # plant 117 (Item 553)
          ('stagethrow', "const slaBreach = s.deals.filter(d => d.since > (stageCfg[d.stage] || [null, 0, Infinity])[2]);", "const slaBreach = s.deals.filter(d => d.since > stageCfg[d.stage][2]);", 'i553: the stage guard'),   # plant 118 (Item 553)
          ('projgoal', "_goal553 = n('goal') || Component.planYear(_pf553, 2026)", "_goal553 = n('goal') || 169250", 'i553: projector gap to goal'),   # plant 119 (Item 553)
-         ('winnan', "label, value: Number.isFinite(_v) ? fmt(_v) : 'Blind',", "label, value: fmt(_v),", 'i553: sales analytics')]   # plant 120 (Item 553)
+         ('winnan', "label, value: Number.isFinite(_v) ? fmt(_v) : 'Blind',", "label, value: fmt(_v),", 'i553: sales analytics'),   # plant 120 (Item 553)
+         ('kitlive', "if (say) live.textContent = txt + '. ' + meta; return true; };", "return true; };", 'i553: the chart kit: the screen-reader line'),   # plant 121 (Item 553 Pass 3)
+         ('kittab', "if (!svg.hasAttribute('tabindex') && !svg.closest('button, a, [role=\"button\"]')) svg.setAttribute('tabindex', '0');", "", 'i553: the chart kit: a Live charts engine chart is not reachable'),   # plant 122
+         ('kittap', "if (e.pointerType === 'mouse') return; const m = e.target", "return; const m = e.target", 'i553: the chart kit: a tap'),   # plant 123
+         ('kitcursor', "forEach(m => { m.style.cursor = 'help';", "forEach(m => { m.style.cursor = 'pointer';", 'i553: the chart kit: engine marks show a pointer')]   # plant 124
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     if only: P = [x for x in P if x[0] in only]   # Item 553: run named plants alone, for a pass that adds plants

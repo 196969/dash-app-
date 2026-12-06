@@ -1,11 +1,14 @@
 // Item 553 · node sweep/i553.js <index-url> <out.json>
-// Known answers through Dash's own writers, on a fresh firm book:
+// Known answers through Dash's own writers, on a fresh firm book (Passes 3 and 4 are listed after Pass 2):
 //  · Pass 2 (data honesty): the dashboard reads the plan of record (2026 window $53,500 with December from Finance settings, December plan
 //    $5,000), never the retired $68,250 year or $4,500 month; an invoice sent and not yet paid leaves Blended DSO Blind on Invoices and on
 //    Collections, never -Infinity; Sales analytics reads Blind for a win rate with no closed deal, says "No target set" where none is
 //    declared, and shows no NaN; the Job projector's gap to goal reads the plan of record and its December row carries no seeded plan;
 //    a deal saved by an older build with a stage outside the board is placed in the first column, flagged, and the board never throws;
 //    the retired Won stamp '13 Nov 12:40' is gone from the source.
+//  · Pass 3 (chart kit): a chart is reachable by keyboard; an arrow key shows the value with its as-of date (and source where the chart
+//    declares one) and reads it to a screen reader; Escape clears it and no mark title is left blank; a tap shows the tip; an engine chart
+//    reads its value by keyboard and no engine mark shows a pointer cursor without an action.
 const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:1300,height:900}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");
@@ -48,6 +51,23 @@ const {chromium}=require('playwright');const fs=require('fs');const URL_=process
   if(errs.length>e0)bad.push('i553: the stage guard: the board threw ('+errs[errs.length-1]+')');
   if(pl.indexOf('Stage Nine Test Co')<0)bad.push('i553: the stage guard: a deal with stage 9 vanished from the board');
   if(pl.indexOf('Stage not recognised (9)')<0)bad.push('i553: the stage guard: the deal with stage 9 is not flagged');}}
+ // ---- Pass 3: the chart kit — keyboard, touch and the screen-reader line
+ await go('expenses');await sleep(900);
+ const kit=await p.waitForSelector('main svg[data-dr-kit][tabindex="0"]',{state:'attached',timeout:5000}).then(()=>true,()=>false);
+ if(!kit)bad.push('i553: the chart kit: Expense ledger has no chart reachable by keyboard');else{
+  const h=await p.$('main svg[data-dr-kit][tabindex="0"]');await h.focus();await p.keyboard.press('ArrowRight');await sleep(250);
+  const k1=await p.evaluate(()=>({o:getComputedStyle(document.getElementById('drTip')).opacity,t:((document.getElementById('drTip').firstChild||{}).textContent||'').trim(),m:((document.querySelector('#drTip .dr-tip-meta')||{}).textContent||''),l:document.getElementById('drLive').textContent.trim()}));R.kit=k1;
+  if(k1.o!=='1'||!k1.t)bad.push('i553: the chart kit: a key press on a chart shows no tip');
+  else if(k1.l.indexOf(k1.t)!==0)bad.push('i553: the chart kit: the screen-reader line does not read the tip ('+k1.l+')');
+  if(k1.o==='1'&&!/^As of \d{1,2} \w{3}|^As of \w{3} \d{1,2}, \d{4}/.test(k1.m))bad.push('i553: the chart kit: the tip carries no as-of date ('+k1.m+')');
+  await p.keyboard.press('Escape');await sleep(250);if(await p.evaluate(()=>getComputedStyle(document.getElementById('drTip')).opacity)!=='0')bad.push('i553: the chart kit: Escape does not clear the tip');
+  const tl=await p.evaluate(()=>[...document.querySelectorAll('main svg[data-dr-kit] title')].filter(t=>!t.textContent.trim()).length);if(tl)bad.push('i553: the chart kit: '+tl+' mark title(s) left blank after the tip closed');}
+ let tp=await p.evaluate(()=>{const m=[...document.querySelectorAll('main svg[data-dr-kit] rect, main svg[data-dr-kit] circle, main svg[data-dr-kit] path')].find(x=>{const t=x.querySelector(':scope > title');return (t&&t.textContent.trim())||x.getAttribute('data-tip');});if(!m)return 'no mark';m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch'}));return 'sent';});if(tp==='sent'){await sleep(300);tp=await p.evaluate(()=>{const tip=document.getElementById('drTip');return getComputedStyle(tip).opacity+'|'+tip.textContent.trim();});}
+ R.tap=tp;if(!/^1\|./.test(tp))bad.push('i553: the chart kit: a tap on a chart mark shows no tip ('+tp+')');
+ await go('drlive');await sleep(1500);
+ const en=await p.evaluate(()=>{const s=document.querySelector('main .dr-chart svg[data-dr-kit]');return s?String(s.getAttribute('tabindex')):'none';});
+ if(en!=='0')bad.push('i553: the chart kit: a Live charts engine chart is not reachable by keyboard ('+en+')');else{const h=await p.$('main .dr-chart svg[data-dr-kit]');await h.focus();await p.keyboard.press('ArrowRight');await sleep(250);const t=await p.evaluate(()=>((document.getElementById('drTip').firstChild||{}).textContent||'').trim()+' | '+((document.querySelector('#drTip .dr-tip-meta')||{}).textContent||''));R.engine=t;if(!/: .* \| As of .* · ./.test(t))bad.push('i553: the chart kit: an engine chart reads no value, as-of date and source by keyboard ('+t+')');await p.keyboard.press('Escape');}
+ const pc=await p.evaluate(()=>[...document.querySelectorAll('main .dr-chart [data-tip]')].filter(m=>m.style.cursor==='pointer').length);if(pc)bad.push('i553: the chart kit: engine marks show a pointer cursor with no action ('+pc+')');
  // ---- the retired Won stamp
  const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');if(html.indexOf('13 Nov 12:40')>=0)bad.push('i553: the source still carries the retired stamp 13 Nov 12:40');
  if(errs.length)bad.push('i553: page error '+errs[0]);
