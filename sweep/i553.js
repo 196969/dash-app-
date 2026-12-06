@@ -9,6 +9,9 @@
 //  · Pass 3 (chart kit): a chart is reachable by keyboard; an arrow key shows the value with its as-of date (and source where the chart
 //    declares one) and reads it to a screen reader; Escape clears it and no mark title is left blank; a tap shows the tip; an engine chart
 //    reads its value by keyboard and no engine mark shows a pointer cursor without an action.
+//  · Pass 4 (how it ties): Reconciliations draws revenue, payables and cash from the book; the invoice step reads 1 · $1,500.00 and opens
+//    Invoices; an open invoice with 1100 untouched reads Ties on a cash basis; a PO billed before receipt reads Does not tie; the close
+//    names it and does not tick its reconciliation step.
 const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:1300,height:900}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");
@@ -68,6 +71,20 @@ const {chromium}=require('playwright');const fs=require('fs');const URL_=process
  const en=await p.evaluate(()=>{const s=document.querySelector('main .dr-chart svg[data-dr-kit]');return s?String(s.getAttribute('tabindex')):'none';});
  if(en!=='0')bad.push('i553: the chart kit: a Live charts engine chart is not reachable by keyboard ('+en+')');else{const h=await p.$('main .dr-chart svg[data-dr-kit]');await h.focus();await p.keyboard.press('ArrowRight');await sleep(250);const t=await p.evaluate(()=>((document.getElementById('drTip').firstChild||{}).textContent||'').trim()+' | '+((document.querySelector('#drTip .dr-tip-meta')||{}).textContent||''));R.engine=t;if(!/: .* \| As of .* · ./.test(t))bad.push('i553: the chart kit: an engine chart reads no value, as-of date and source by keyboard ('+t+')');await p.keyboard.press('Escape');}
  const pc=await p.evaluate(()=>[...document.querySelectorAll('main .dr-chart [data-tip]')].filter(m=>m.style.cursor==='pointer').length);if(pc)bad.push('i553: the chart kit: engine marks show a pointer cursor with no action ('+pc+')');
+ // ---- Pass 4: How it ties, every step opening its records, and the close gated on the tie-outs
+ await go('recs');await sleep(600);
+ const fl=await p.evaluate(()=>[...document.querySelectorAll('main .tie553-flow')].map(f=>({steps:[...f.querySelectorAll('.tie553-step')].map(b=>b.textContent.replace(/\s+/g,' ').trim()),state:((f.querySelector('.tie553-state')||{}).textContent||'').trim()})));R.flows=fl;
+ if(fl.length!==3)bad.push('i553: How it ties draws '+fl.length+' flow(s), wanted revenue, payables and cash');else{
+  const inv=fl[0].steps.find(x=>/^Invoices/.test(x))||'';if(!/^Invoices · 1 · \$1,500\.00$/.test(inv))bad.push('i553: How it ties reads "'+inv+'" for invoices, wanted 1 · $1,500.00 after the chain');
+  if(!/^Ties on a cash basis/.test(fl[0].state))bad.push('i553: How it ties revenue state reads "'+fl[0].state+'", wanted Ties on a cash basis with an invoice open and 1100 untouched');
+  if(!/^Blind/.test(fl[1].state))bad.push('i553: How it ties payables reads "'+fl[1].state+'", wanted Blind with no purchase order');}
+ await p.locator('main .tie553-step',{hasText:'Invoices'}).first().click();await sleep(900);if(await p.evaluate(()=>window.DashFin.view())!=='invoices')bad.push('i553: How it ties: the Invoices step does not open Invoices');
+ await go('erppo');{const fill=async(l,v)=>{await p.locator('main [aria-label="'+l+'"]').first().fill(v);await sleep(150);};await fill('PO number','PO-9001');await fill('Vendor','Tie Test Co');await fill('Amount','300');await p.locator('main button',{hasText:'Raise the PO'}).click();await sleep(700);}
+ const poId=await p.evaluate(()=>{const e=[...document.querySelectorAll('main input[aria-label^="Bill amount · "]')].pop();return e?e.getAttribute('aria-label').split(' · ')[1]:'';});
+ if(!poId)bad.push('i553: How it ties: no bill field to write the planted PO');else{const e=p.locator('main input[aria-label="Bill amount · '+poId+'"]');await e.fill('300');await e.press('Tab');await sleep(700);
+  await go('recs');const st=await p.evaluate(()=>((document.querySelectorAll('main .tie553-state')[1]||{}).textContent||'').trim());R.poState=st;if(!/^Does not tie — 1 purchase order/.test(st))bad.push('i553: How it ties payables reads "'+st+'", wanted Does not tie with one PO billed before receipt');}
+ await go('close');{const cl=await main();const m=cl.match(/(✓\n)?Every reconciliation ties to its source\n([^\n]*)/);R.closeRec=m?m[2]:'';
+  if(!m)bad.push('i553: the close carries no reconciliation step');else{if(m[1])bad.push('i553: the close ticks the reconciliation step while a tie-out fails');if(!/purchase order/.test(m[2]))bad.push('i553: the close does not name the purchase order that does not match ('+m[2].slice(0,120)+')');}}
  // ---- the retired Won stamp
  const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');if(html.indexOf('13 Nov 12:40')>=0)bad.push('i553: the source still carries the retired stamp 13 Nov 12:40');
  if(errs.length)bad.push('i553: page error '+errs[0]);

@@ -879,7 +879,10 @@ def books_plants(shard=None, names=False, only=None):
          ('kitlive', "if (say) live.textContent = txt + '. ' + meta; return true; };", "return true; };", 'i553: the chart kit: the screen-reader line'),   # plant 121 (Item 553 Pass 3)
          ('kittab', "if (!svg.hasAttribute('tabindex') && !svg.closest('button, a, [role=\"button\"]')) svg.setAttribute('tabindex', '0');", "", 'i553: the chart kit: a Live charts engine chart is not reachable'),   # plant 122
          ('kittap', "if (e.pointerType === 'mouse') return; const m = e.target", "return; const m = e.target", 'i553: the chart kit: a tap'),   # plant 123
-         ('kitcursor', "forEach(m => { m.style.cursor = 'help';", "forEach(m => { m.style.cursor = 'pointer';", 'i553: the chart kit: engine marks show a pointer')]   # plant 124
+         ('kitcursor', "forEach(m => { m.style.cursor = 'help';", "forEach(m => { m.style.cursor = 'pointer';", 'i553: the chart kit: engine marks show a pointer'),   # plant 124
+         ('closegate', "return { label: 'Every reconciliation ties to its source', done: !_rf.length,", "return { label: 'Every reconciliation ties to its source', done: true,", 'i553: the close ticks the reconciliation step'),   # plant 125 (Item 553 Pass 4)
+         ('tiememo', "const memo = /^1100\\b/.test(String(name)) &&", "const memo = false && /^1100\\b/.test(String(name)) &&", 'i553: How it ties revenue state'),   # plant 126
+         ('tiepo', "badPo = pos.filter(e => this._poMatch(e).bad);", "badPo = [];", 'i553: How it ties payables reads')]   # plant 127
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     if only: P = [x for x in P if x[0] in only]   # Item 553: run named plants alone, for a pass that adds plants

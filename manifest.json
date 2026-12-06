@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "ad10baa5ca8fe1b9831c4a7d3d99f325467f6091df65779f5b1227f622681d99",
-      "size": 9902084
+      "sha256": "b8719e59b6708665f0ff58965dfc69198756cb44465dd7e83631c252989399f9",
+      "size": 9910107
     },
     "sweep/i553.js": {
-      "sha256": "f4f61ffe7c515c7772d7d83f21fb545883545cab3c91c908b96bdd3f7c9cc67b",
-      "size": 10359
+      "sha256": "c93c22145580b043d184a7fe98409dccc4cce61b8eda8c7ae6a6e693c0eabedb",
+      "size": 13418
     },
     "sweep/sweep.py": {
-      "sha256": "daccf23b96581a1ed5b5838f275f177fbea5b621c9874b71ab1ef74afbbfc46c",
-      "size": 132511
+      "sha256": "cba923697a307a3349fdd2a48c09fc72b766c1cf4923a591dd69c0019ca4907b",
+      "size": 133084
     }
   },
-  "pass": "Item 553 Pass 3: one chart kit",
+  "pass": "Item 553 Pass 4: how it ties",
   "repo": "196969/dash-app-",
   "written": "2026-12-06 05:10:00 UTC"
 }
