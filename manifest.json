@@ -2,19 +2,19 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "b8719e59b6708665f0ff58965dfc69198756cb44465dd7e83631c252989399f9",
-      "size": 9910107
+      "sha256": "4a7b5305b83f4ff9d271ca886f1eff86d08f248f63a15f9ebc9c6d9871f170f2",
+      "size": 9913619
     },
-    "sweep/i553.js": {
-      "sha256": "c93c22145580b043d184a7fe98409dccc4cce61b8eda8c7ae6a6e693c0eabedb",
-      "size": 13418
+    "sweep/bella40.js": {
+      "sha256": "d4bf50d9b9bf49939344233d77dbed6739a7f5927653d2ff7a05ef638b0f12a3",
+      "size": 6854
     },
     "sweep/sweep.py": {
-      "sha256": "cba923697a307a3349fdd2a48c09fc72b766c1cf4923a591dd69c0019ca4907b",
-      "size": 133084
+      "sha256": "5e0406b5888a5cfaa8d41f225558dd49f549eb140882dc2e80de69a5b4909ced",
+      "size": 134406
     }
   },
-  "pass": "Item 553 Pass 4: how it ties",
+  "pass": "Item 553 Pass 5: Bella",
   "repo": "196969/dash-app-",
   "written": "2026-12-06 05:10:00 UTC"
 }

@@ -673,6 +673,14 @@ def i553(root, base, out):
     print('\n'.join(l[:600] for l in lines))
     return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
 
+def bella40(root, base, out):
+    """Item 553 Pass 5: Bella's 40-question bank on a seeded firm book, pass mark 40 of 40: 20 book answers with their known figure and a
+    source, 3 labelled calculations, 10 declines with no figure, and 7 requests to act that leave the book unchanged."""
+    r = subprocess.run(['node', os.path.join(HERE, 'bella40.js'), base + 'index.html', out + '/bella40.json'], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith('bella40:')] or ['bella40: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
+
 def strategy(root, base, out):
     """Item 550 Pass 3: the Strategy chain, by known answer. The firm book opens on its own chain; a priority with no initiative, an action
     with no owner or date, an overdue action, a goal with no number and six priorities are each flagged, on the screen, on Today and in the
@@ -748,7 +756,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + i553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
@@ -764,7 +772,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + i553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -882,7 +890,10 @@ def books_plants(shard=None, names=False, only=None):
          ('kitcursor', "forEach(m => { m.style.cursor = 'help';", "forEach(m => { m.style.cursor = 'pointer';", 'i553: the chart kit: engine marks show a pointer'),   # plant 124
          ('closegate', "return { label: 'Every reconciliation ties to its source', done: !_rf.length,", "return { label: 'Every reconciliation ties to its source', done: true,", 'i553: the close ticks the reconciliation step'),   # plant 125 (Item 553 Pass 4)
          ('tiememo', "const memo = /^1100\\b/.test(String(name)) &&", "const memo = false && /^1100\\b/.test(String(name)) &&", 'i553: How it ties revenue state'),   # plant 126
-         ('tiepo', "badPo = pos.filter(e => this._poMatch(e).bad);", "badPo = [];", 'i553: How it ties payables reads')]   # plant 127
+         ('tiepo', "badPo = pos.filter(e => this._poMatch(e).bad);", "badPo = [];", 'i553: How it ties payables reads'),   # plant 127
+         ('belladso', "if (open.length) return 'DSO is Blind: '", "if (false) return 'DSO is Blind: '", 'bella40: book answer "what is my DSO"'),   # plant 128 (Item 553 Pass 5)
+         ('bellatarget', "const _n = _tq ? Number((_F.q || [])[Number(_tq[1]) - 1]) : Number(_F.year);", "const _n = _tq ? 12000 : Number(_F.year);", 'bella40: book answer "what is my Q1 target"'),   # plant 129
+         ('bellarate', "(Number(taxRate) <= 1 ? Math.round(Number(taxRate) * 1000) / 10 : taxRate)", "taxRate", 'bella40: book answer "what is my tax set-aside"')]   # plant 130
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     if only: P = [x for x in P if x[0] in only]   # Item 553: run named plants alone, for a pass that adds plants
@@ -901,7 +912,7 @@ def books_plants(shard=None, names=False, only=None):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'erp552': erp552, 'i553': i553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
