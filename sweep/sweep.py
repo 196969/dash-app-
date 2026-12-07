@@ -1031,7 +1031,7 @@ def _core(half=None):
     e16 = "k.length >= 2 && k.every(hit)"; assert src.count(e16) == 1; src = src.replace(e16, "k.length >= 2 && k.some(hit)")   # plant 16: the walk-through picks on any word; the memo check must name it
     e17 = "return { comms: [{ id, date: today()"; assert src.count(e17) == 1; src = src.replace(e17, "return { commsPlant: [{ id, date: today()")   # plant 17: Save on a held call note files nothing; the draft check must name it
     e14 = "short: { food: 'Food & Beverage Processing',"; assert src.count(e14) == 1; src = src.replace(e14, "short: { food: 'Manufacturing & Industrial',")   # plant 14: food rows land on the wrong ground; the grounds step must name it
-    e18 = "if (!ids.length) { status = 'grey';"; assert src.count(e18) == 1; src = src.replace(e18, "if (!ids.length) { status = 'green';")   # plant 18: a node with no declared signal reads green; the brainmap step must name it
+    e18 = "const un = rows.filter(r => r.state !== 'clear'); status = 'grey'; read = 'Blind · '"; assert src.count(e18) == 1; src = src.replace(e18, "const un = rows.filter(r => r.state !== 'clear'); status = 'green'; read = 'Blind · '")   # plant 18 (re-laid, Item 553 Pass 9b): a node with no reading reads green; since Pass 8 no node is undeclared, so the Blind branch is the one planted
     e22 = "dissent: '#E5484D' }[v.stance]"; assert src.count(e22) == 1; src = src.replace(e22, "dissent: '#5fd39a' }[v.stance]")   # plant 22: dissenting seats painted green; living must name the mismatch
     e21 = 'const year = q.reduce((a, x) => a + x, 0);'; assert src.count(e21) == 1; src = src.replace(e21, 'const year = 500000;')   # plant 21: the year typed instead of derived; finset must name it
     e36 = "['council', 'Council', 'fndxcouncil', 'ph-users-three'], ['mindset', 'Chief Advisor to the Chair', 'fndxmindset', 'ph-brain'], ['cherny',"; assert src.count(e36) == 1; src = src.replace(e36, "['council', 'Council', 'fndxcouncil', 'ph-users-three'], ['cherny',").replace("['capital', 'Capital', 'fndxcapital', 'ph-vault'], ", "['capital', 'Capital', 'fndxcapital', 'ph-vault'], ['mindset', 'Chief Advisor to the Chair', 'fndxmindset', 'ph-brain'], ", 1)   # plant 36: the Chief Advisor seat slips back behind the technology seats; roster must name the order
@@ -1083,7 +1083,7 @@ def _verdict(f, g, bp):
     caught_carries = any('links nocarry, which is not a Dash screen' in x for x in g)
     caught_draft = any('draft: Save did not put the call note in the comms log' in x for x in g)
     caught_memo = any('memo: walk-through picked' in x for x in g)
-    caught_map = any('brainmap: undeclared node legal reads green' in x for x in g)
+    caught_map = any('brainmap: node legal with no reading reads green' in x for x in g)
     caught_ring = any('reads dissent but is coloured #5fd39a' in x for x in g)
     caught_year = any('finset: fresh year reads 500000' in x for x in g)
     caught_chief = any('roster: the list opens cherny' in x for x in g); caught_w = any('at weight 671' in x for x in g); caught_left = any('retired Edick seat still named in index.html' in x for x in g)
