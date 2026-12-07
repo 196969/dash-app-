@@ -1,12 +1,16 @@
 {
   "branch": "branch",
   "files": {
-    "founders-council-example.html": {
-      "sha256": "0b2d26f8fe906370641fdfb2a531545c024f0a116c7ab63edaccd3d99ddc2172",
-      "size": 464462
+    "db-fractionals-and-private-equity.html": {
+      "sha256": "bb9c7a50b127aeb4c45f349e32fb9b38ca10eb78fd09eefe374b9dd9416cbb7f",
+      "size": 135625
+    },
+    "signature.html": {
+      "sha256": "9f7a8371274ada4ad36f8651f9d54397b067f880ee5e2ded2290114c8ad5f617",
+      "size": 111190
     }
   },
-  "pass": "Founders council example page: two corrupted embedded scripts restored, 7 Dec",
+  "pass": "Alignment, 7 Dec: email signature brand line as ruled; fractionals dashboard header reads eight seats",
   "repo": "196969/dash-app-",
-  "written": "2026-12-07 15:49:02 UTC"
+  "written": "2026-12-07 15:56:55 UTC"
 }
