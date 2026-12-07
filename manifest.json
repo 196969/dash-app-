@@ -1,20 +1,12 @@
 {
   "branch": "branch",
   "files": {
-    "app-command.html": {
-      "sha256": "ee2cfc9bc7d1b1897d228f47f6212fbe793dea0c066853bbb11d53934f21fbac",
-      "size": 30031
-    },
-    "index.html": {
-      "sha256": "b97b008ba9419f4d1107924d40b8d03174c21cd888d2d0e7cc91b96f2977fa3e",
-      "size": 9952830
-    },
-    "links.html": {
-      "sha256": "c58933cdcc90a3d4fde1514ce3f1bffa4b3ee8f0b5e5f17405bbf899e4875da1",
-      "size": 15000
+    "founders-council-example.html": {
+      "sha256": "0b2d26f8fe906370641fdfb2a531545c024f0a116c7ab63edaccd3d99ddc2172",
+      "size": 464462
     }
   },
-  "pass": "Report count and Brain location, 6 Dec",
+  "pass": "Founders council example page: two corrupted embedded scripts restored, 7 Dec",
   "repo": "196969/dash-app-",
-  "written": "2026-12-07 05:04:36 UTC"
+  "written": "2026-12-07 15:49:02 UTC"
 }
