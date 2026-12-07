@@ -1,80 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "app-acquisitions.html": {
-      "sha256": "c4e202004e6fe1a53fd62e113d58438295ec4e26db88f0d9511ce1a8f997c55a",
-      "size": 10438
-    },
-    "apps.html": {
-      "sha256": "47946fe93a057310bbd2958569af8e5f31822ce9fd3a8bb695ebaf243b4b86e0",
-      "size": 4092
-    },
-    "db-standalone-product.html": {
-      "sha256": "af583814b773bf41ccb965234835441734a85592a9e990733c3e2ba9afd5a2c2",
-      "size": 138364
+    "app-command.html": {
+      "sha256": "ee2cfc9bc7d1b1897d228f47f6212fbe793dea0c066853bbb11d53934f21fbac",
+      "size": 30031
     },
     "index.html": {
       "sha256": "b97b008ba9419f4d1107924d40b8d03174c21cd888d2d0e7cc91b96f2977fa3e",
       "size": 9952830
     },
-    "link-check.html": {
-      "sha256": "0ac4262f2bf685bf71518cc1ead5ed9bcaed078d3f0269e739d6f0a3bcf9e0d9",
-      "size": 59631
-    },
     "links.html": {
-      "sha256": "088b529b125d33616b650c32697446a1f4f3b53560a18bebfd16771889015b9b",
+      "sha256": "c58933cdcc90a3d4fde1514ce3f1bffa4b3ee8f0b5e5f17405bbf899e4875da1",
       "size": 15000
-    },
-    "offering-books.html": {
-      "sha256": "4ae367a389096fdb8ebd195c44103d31666df3ac341c1d9b265fba5fb8cce74f",
-      "size": 1169712
-    },
-    "offering-command.html": {
-      "sha256": "11784cdf42532b55ae14c42347c6e7ecd965cde29dbc919ba96c589f99fd8405",
-      "size": 1169518
-    },
-    "offering-connectors.html": {
-      "sha256": "a75b83ec5da233056a986f7682a3e01e76e5e61241a29c1d329ca9252b110b9a",
-      "size": 1169336
-    },
-    "offering-growth.html": {
-      "sha256": "5b505dcf47f29f17ff50b838436b5edb3d8cc927c616bd5864242b08640f2d82",
-      "size": 1169421
-    },
-    "offering-interview-readiness.html": {
-      "sha256": "b8eb6f9bc301e06c36600de724b66a1deec9c0ab18ddf803763e0c025577d5a0",
-      "size": 1169901
-    },
-    "offering-learn.html": {
-      "sha256": "bb078fcf81ce4b350d1a7ecfebc700d8aad035389e22bedd4aa8d62c2941ef21",
-      "size": 1169313
-    },
-    "offering-legal.html": {
-      "sha256": "b8788825739c14403d3f33fab898d6a52c7cb788ad0f9faf76261ea5afdcedf0",
-      "size": 1169420
-    },
-    "offering-people.html": {
-      "sha256": "b0bec9ba82c0e630cffed5855b01c261a075acb0e940c2a7a0d2820d0684cdde",
-      "size": 1169362
-    },
-    "offering-portal.html": {
-      "sha256": "c484a9577632b395464021fc8f280e22dc3df2a3bd5a2cf39509c443d4c005fd",
-      "size": 1169449
-    },
-    "offering-projects.html": {
-      "sha256": "1092bbab1024c44e0e41e2259b1949e5c3928d4998fbf95533601242c427fd32",
-      "size": 1169432
-    },
-    "offerings-all.html": {
-      "sha256": "7670b6b86e1e62898f6c941bcd3619af066a0b4fb59ff598a1bd85ce9539eed5",
-      "size": 1216440
-    },
-    "sweep/sweep.py": {
-      "sha256": "ffa86a30d32a987bde0af212ae4d49a15cc58bdcbc45b931e92d99777433ba61",
-      "size": 147197
     }
   },
-  "pass": "Alignment scrub 6 Dec",
+  "pass": "Report count and Brain location, 6 Dec",
   "repo": "196969/dash-app-",
-  "written": "2026-12-07 01:26:10 UTC"
+  "written": "2026-12-07 05:04:36 UTC"
 }
