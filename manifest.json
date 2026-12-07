@@ -1,44 +1,80 @@
 {
   "branch": "branch",
   "files": {
-    ".github/workflows/sweep.yml": {
-      "sha256": "d2142d56f0c003c83e0ed322f3d860240bd77269e1dc5767d5fbd28a4461504c",
-      "size": 5803
+    "app-acquisitions.html": {
+      "sha256": "c4e202004e6fe1a53fd62e113d58438295ec4e26db88f0d9511ce1a8f997c55a",
+      "size": 10438
+    },
+    "apps.html": {
+      "sha256": "47946fe93a057310bbd2958569af8e5f31822ce9fd3a8bb695ebaf243b4b86e0",
+      "size": 4092
+    },
+    "db-standalone-product.html": {
+      "sha256": "af583814b773bf41ccb965234835441734a85592a9e990733c3e2ba9afd5a2c2",
+      "size": 138364
     },
     "index.html": {
-      "sha256": "00bc5de77f2c84aea742fedfaeb208b24f019958e96b7234615ab2113abee885",
-      "size": 9952870
+      "sha256": "b97b008ba9419f4d1107924d40b8d03174c21cd888d2d0e7cc91b96f2977fa3e",
+      "size": 9952830
     },
-    "sweep/bellaall.js": {
-      "sha256": "1be7eb57c88493e3b9662be8b88a71af97490f8c9af262f2162791329f78579a",
-      "size": 6238
+    "link-check.html": {
+      "sha256": "0ac4262f2bf685bf71518cc1ead5ed9bcaed078d3f0269e739d6f0a3bcf9e0d9",
+      "size": 59631
     },
-    "sweep/brainmap.js": {
-      "sha256": "0169f7525d329bbfe1d16308e1b9c8a1318a78f91ccca6e992eeb38ae3fe71e8",
-      "size": 9914
+    "links.html": {
+      "sha256": "088b529b125d33616b650c32697446a1f4f3b53560a18bebfd16771889015b9b",
+      "size": 15000
     },
-    "sweep/demo.js": {
-      "sha256": "6260f7d18d1a635ae9ac6930a0962ce129ba1670cdfdccaead57f44830dc03e8",
-      "size": 3746
+    "offering-books.html": {
+      "sha256": "4ae367a389096fdb8ebd195c44103d31666df3ac341c1d9b265fba5fb8cce74f",
+      "size": 1169712
     },
-    "sweep/frx554.js": {
-      "sha256": "71a396a39acd259477535b8ed6007caf370581d8d5593c21fbfca6a2373d4825",
-      "size": 5916
+    "offering-command.html": {
+      "sha256": "11784cdf42532b55ae14c42347c6e7ecd965cde29dbc919ba96c589f99fd8405",
+      "size": 1169518
     },
-    "sweep/roundtrip.js": {
-      "sha256": "712fb4c1643480d36a5ec0e00d434bafd80eb49f68fc46d6bb8707e078e0464d",
-      "size": 5711
+    "offering-connectors.html": {
+      "sha256": "a75b83ec5da233056a986f7682a3e01e76e5e61241a29c1d329ca9252b110b9a",
+      "size": 1169336
+    },
+    "offering-growth.html": {
+      "sha256": "5b505dcf47f29f17ff50b838436b5edb3d8cc927c616bd5864242b08640f2d82",
+      "size": 1169421
+    },
+    "offering-interview-readiness.html": {
+      "sha256": "b8eb6f9bc301e06c36600de724b66a1deec9c0ab18ddf803763e0c025577d5a0",
+      "size": 1169901
+    },
+    "offering-learn.html": {
+      "sha256": "bb078fcf81ce4b350d1a7ecfebc700d8aad035389e22bedd4aa8d62c2941ef21",
+      "size": 1169313
+    },
+    "offering-legal.html": {
+      "sha256": "b8788825739c14403d3f33fab898d6a52c7cb788ad0f9faf76261ea5afdcedf0",
+      "size": 1169420
+    },
+    "offering-people.html": {
+      "sha256": "b0bec9ba82c0e630cffed5855b01c261a075acb0e940c2a7a0d2820d0684cdde",
+      "size": 1169362
+    },
+    "offering-portal.html": {
+      "sha256": "c484a9577632b395464021fc8f280e22dc3df2a3bd5a2cf39509c443d4c005fd",
+      "size": 1169449
+    },
+    "offering-projects.html": {
+      "sha256": "1092bbab1024c44e0e41e2259b1949e5c3928d4998fbf95533601242c427fd32",
+      "size": 1169432
+    },
+    "offerings-all.html": {
+      "sha256": "7670b6b86e1e62898f6c941bcd3619af066a0b4fb59ff598a1bd85ce9539eed5",
+      "size": 1216440
     },
     "sweep/sweep.py": {
-      "sha256": "c432c0d1a7c189cd377ee6dc9653d4458b6e31afbd241130b20d2016dac2abf7",
-      "size": 147113
-    },
-    "sweep/vmode.js": {
-      "sha256": "0a9a486461e42a9f3a67cd737b38360fa086992b7bd8540c1c1585862e15b228",
-      "size": 7734
+      "sha256": "ffa86a30d32a987bde0af212ae4d49a15cc58bdcbc45b931e92d99777433ba61",
+      "size": 147197
     }
   },
-  "pass": "Item 553 Pass 9b",
+  "pass": "Alignment scrub 6 Dec",
   "repo": "196969/dash-app-",
-  "written": "2026-12-07 00:10:44 UTC"
+  "written": "2026-12-07 01:26:10 UTC"
 }
