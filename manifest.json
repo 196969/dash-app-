@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "c3c735c8363621812cc2db6de03dff52b25dfbcbd4c24c00ebba91d1c97fa48d",
-      "size": 9985366
+      "sha256": "449c322bf66ea9230e33057c0fa16dd2a6d73af249ec37b72ccf4acb15ef54db",
+      "size": 10005282
     }
   },
-  "pass": "Plain wording: \"not yet defined\" in place of \"undefined\" on the Velocity and throughput cards, so the QA sentinel no longer fires on a zero-revenue book",
+  "pass": "Dash Books build (Chair, 8 Dec): mileage log editable with confirm, the 2026 trips loaded, fuel out of travel under standard mileage, mileage expense form posting to 6230, cost report and deductions and allowances on the expense ledger and Tax deductions; the update notice compares page contents",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 22:50:00 UTC"
+  "written": "2026-12-08 23:36:48 UTC"
 }

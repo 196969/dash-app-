@@ -2,7 +2,7 @@
    replaces the cached copy when online; cached shell served only when offline.
    Same-origin GET requests only. Registered from index.html; unsupported
    browsers and file:// skip registration silently. */
-const CACHE = 'dash-shell-v229';
+const CACHE = 'dash-shell-v230';
 const SHELL = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', (e) => {
@@ -33,10 +33,11 @@ self.addEventListener('fetch', (e) => {
     /* Item 495 · the phone's own copy first, refreshed in the background; a newer build is announced to the page */
     const key = url.href.split('#')[0].split('?')[0];
     const work = caches.open(CACHE).then((c) => c.match(key).then((hit) => {
+      const was = hit ? hit.clone() : null;   /* 8 Dec 2026 · a newer build is judged by the page's own bytes, not by server headers, which differ between servers for the same page */
       const net = fetch(key, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
         if (res && res.ok) {
-          const copy = res.clone(); c.put(key, copy);
-          if (hit) { const a = hit.headers.get('etag') || hit.headers.get('last-modified') || String(hit.headers.get('content-length') || ''); const b = res.headers.get('etag') || res.headers.get('last-modified') || String(res.headers.get('content-length') || ''); if (a && b && a !== b) { c.put('__dash_updated__', new Response(key)); self.clients.matchAll({ type: 'window' }).then((cs) => cs.forEach((cl) => cl.postMessage({ type: 'dash-updated', page: key }))); } }
+          const copy = res.clone(); const fresh = res.clone(); c.put(key, copy);
+          if (was) { const dig = (r) => r.arrayBuffer().then((b) => crypto.subtle.digest('SHA-256', b)).then((d) => Array.from(new Uint8Array(d)).map((x) => x.toString(16).padStart(2, '0')).join('')); Promise.all([dig(was), dig(fresh)]).then(([a, b]) => { if (a && b && a !== b) { c.put('__dash_updated__', new Response(key)); self.clients.matchAll({ type: 'window' }).then((cs) => cs.forEach((cl) => cl.postMessage({ type: 'dash-updated', page: key }))); } }).catch(() => {}); }
         }
         return res;
       }).catch(() => hit || caches.match(req));
