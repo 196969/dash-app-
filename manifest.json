@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "7545aa05be34f96fa0386b95fd73e0c90c063d0c1dcdb617f52f05cd1ce9ced4",
-      "size": 9952830
+      "sha256": "e1c00620277bca542ba51aaac692a9258031f772f887fe21c72b30997da7ff2d",
+      "size": 9957722
     }
   },
-  "pass": "Alignment, 8 Dec: Capabilities Deck library line reads the 199-service menu, as the website does",
+  "pass": "Books fix, 8 Dec: expense account codes follow their own rows; capture takes a date",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 04:29:32 UTC"
+  "written": "2026-12-08 15:59:25 UTC"
 }
