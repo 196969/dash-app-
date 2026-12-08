@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "e1c00620277bca542ba51aaac692a9258031f772f887fe21c72b30997da7ff2d",
-      "size": 9957722
+      "sha256": "1a152bcc07d1151ae83425e4b1938dff6483f95c404f5316b802dbe5c236147e",
+      "size": 9960912
     }
   },
-  "pass": "Books fix, 8 Dec: expense account codes follow their own rows; capture takes a date",
+  "pass": "Books, 8 Dec: Anthropic bill closed and recurring entry moved to the 10th; new expenses coded at entry; a mismatched book is set aside, never discarded",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 15:59:25 UTC"
+  "written": "2026-12-08 16:27:59 UTC"
 }
