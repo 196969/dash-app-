@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "1a152bcc07d1151ae83425e4b1938dff6483f95c404f5316b802dbe5c236147e",
-      "size": 9960912
+      "sha256": "4f272c028b8bd414f5384b78447a2890dbe1308c4d92df74fb5ad867d08bffcd",
+      "size": 9962907
     }
   },
-  "pass": "Books, 8 Dec: Anthropic bill closed and recurring entry moved to the 10th; new expenses coded at entry; a mismatched book is set aside, never discarded",
+  "pass": "Books, 8 Dec: Chair answers \u2014 Delta Dental removed, bookkeeper bill closed, 1000 is the Wise business account",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 16:27:59 UTC"
+  "written": "2026-12-08 16:36:32 UTC"
 }
