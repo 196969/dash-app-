@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "6b23ae366e66458c1d54988f26dd07119cb26931e2022f87dd4dfd4bd0a7fb47",
-      "size": 9972411
+      "sha256": "3b87fb81276f5e3a5981dde475a246509fa4b1e7403591ce7e77aef283273bfe",
+      "size": 9974137
     }
   },
-  "pass": "Books, 8 Dec: Chair ruling — North Carolina rows removed from the books, codes kept with their rows, one reversing entry",
+  "pass": "Books, 8 Dec: Anthropic row tags repaired to 6110; North Carolina reversal reads each row’s category account",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 17:52:38 UTC"
+  "written": "2026-12-08 18:08:27 UTC"
 }
