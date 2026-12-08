@@ -1,16 +1,12 @@
 {
   "branch": "branch",
   "files": {
-    "db-fractionals-and-private-equity.html": {
-      "sha256": "bb9c7a50b127aeb4c45f349e32fb9b38ca10eb78fd09eefe374b9dd9416cbb7f",
-      "size": 135625
-    },
-    "signature.html": {
-      "sha256": "9f7a8371274ada4ad36f8651f9d54397b067f880ee5e2ded2290114c8ad5f617",
-      "size": 111190
+    "index.html": {
+      "sha256": "7545aa05be34f96fa0386b95fd73e0c90c063d0c1dcdb617f52f05cd1ce9ced4",
+      "size": 9952830
     }
   },
-  "pass": "Alignment, 7 Dec: email signature brand line as ruled; fractionals dashboard header reads eight seats",
+  "pass": "Alignment, 8 Dec: Capabilities Deck library line reads the 199-service menu, as the website does",
   "repo": "196969/dash-app-",
-  "written": "2026-12-07 15:56:55 UTC"
+  "written": "2026-12-08 04:29:32 UTC"
 }
