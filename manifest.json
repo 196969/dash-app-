@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "ad3213cc6bfbd03ce8d8755448d3b569e52193766a11b6001ea9a473ab652749",
-      "size": 9969224
+      "sha256": "6b23ae366e66458c1d54988f26dd07119cb26931e2022f87dd4dfd4bd0a7fb47",
+      "size": 9972411
     }
   },
-  "pass": "Books + Taxes, 8 Dec: one code list, year on every date, startup tags, real tax-ready checks, live book kept across builds",
+  "pass": "Books, 8 Dec: Chair ruling — North Carolina rows removed from the books, codes kept with their rows, one reversing entry",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 16:58:32 UTC"
+  "written": "2026-12-08 17:52:38 UTC"
 }
