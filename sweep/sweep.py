@@ -1086,7 +1086,7 @@ def _verdict(f, g, bp):
     caught_map = any('brainmap: node legal with no reading reads green' in x for x in g)
     caught_ring = any('reads dissent but is coloured #5fd39a' in x for x in g)
     caught_year = any('finset: fresh year reads 500000' in x for x in g)
-    caught_chief = any('roster: the list opens cherny' in x for x in g); caught_w = any('at weight 671' in x for x in g); caught_left = any('retired Edick seat still named in index.html' in x for x in g)
+    caught_chief = any('roster: the list opens platform' in x for x in g); caught_w = any('at weight 679' in x for x in g); caught_left = any('retired Edick seat still named in index.html' in x for x in g)
     caught_claim = any('claimed but not found: books · Print report' in x for x in g); caught_cov = any('coverage reads 71.4%, worked out outside the app as ' in x for x in g); caught_sw = any('served a stale copy to a fresh read' in x for x in g); caught_leak = any('usage data left the browser' in x and 'example.invalid' in x for x in g)
     caught_bank = any('banking: the payroll set-up names Wells Fargo again' in x for x in g); caught_suite = any('banking: the letter address no longer carries 2608' in x for x in g); caught_hist = any('banking: the owner-paid history on the books has changed' in x for x in g); caught_card = any('banking: the company card' in x for x in g); caught_wise = any('banking: Wise is not the bank of record' in x for x in g); caught_venmo = any('banking: Venmo is named again' in x for x in g)   # Item 542, plants 70 to 72
     caught_jun = any('statutory: the second estimated payment does not read 15 June' in x for x in g)   # Item 546, plant 80
