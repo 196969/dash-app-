@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "075233d0cb035eea7aabc1796530d5e7304b9b1224129017c8760e0ebc6aa7aa",
+      "sha256": "a19608ae8c1b1e47fa84aace824c0adbe260e8a9f81e53d50bdd1d7072c86e25",
       "size": 9984922
     }
   },
-  "pass": "Founders 72, 8 Dec (Chair ruling): executive council weights (15/13/12/12/11×5), seat order, eleven principles, seat codes renamed from surnames; sweep plant anchors current",
+  "pass": "History rewritten (Chair ruling 8 Dec): Founder names out of every past commit, the old Founders Council document removed from history, commit references pointed at the new history",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 19:10:18 UTC"
+  "written": "2026-12-08 20:09:27 UTC"
 }

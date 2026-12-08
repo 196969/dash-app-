@@ -386,7 +386,7 @@ def banking(root):
 def books0(root):
     """Item 544: Dash Books open at zero on 1 December 2026 and go live on 1 January 2027. Read in the shipped files: the seed carries no invoice and no
     revenue, the real setup expenses and the entries that post them stay, the seed trial balance ties with income, cash and receivables at zero, 3000 Owner
-    equity is derived by the reset step rather than typed, the CRM seed is what it was at 5954538, and new AMEX receipts are captured to the AMEX Business ••1005."""
+    equity is derived by the reset step rather than typed, the CRM seed is what it was at 9b8df14, and new AMEX receipts are captured to the AMEX Business ••1005."""
     sys.path.insert(0, root); from codec import decode
     src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]; bad = []
     a0 = src.rfind('\n', 0, src.find('contacts: ['))
@@ -434,11 +434,11 @@ def books0(root):
     if src.count("coa = coa.map(a => (a && a.code === '3000') ? Object.assign({}, a, { balance: Math.round(-others * 100) / 100 }) : a);") != 1: bad.append('books0: 3000 Owner equity is no longer derived as the tying figure in the reset step')
     if "this.setState(st => (st && st.locked) ? null : this._reset544(st));" not in src or "if (Component.BOOKMODE === 'customer') return null;" not in src[src.find('_reset544(st) {'):src.find('_reset544(st) {') + 1200]: bad.append('books0: the reset step no longer runs on load, or runs in a customer book')
     crm = {k: rows(arr(k)) for k in ('contacts', 'neighborhood', 'deals', 'hotlist', 'partners', 'activities', 'lost', 'estimates', 'bdPipeline', 'bdSent')}
-    want = {'contacts': 1, 'neighborhood': 1, 'deals': 0, 'hotlist': 10, 'partners': 5, 'activities': 6, 'lost': 5, 'estimates': 5, 'bdPipeline': 1, 'bdSent': 0}   # read from the seed at 5954538, before the reset
+    want = {'contacts': 1, 'neighborhood': 1, 'deals': 0, 'hotlist': 10, 'partners': 5, 'activities': 6, 'lost': 5, 'estimates': 5, 'bdPipeline': 1, 'bdSent': 0}   # read from the seed at 9b8df14, before the reset
     moved = ['%s %d (was %d)' % (k, crm[k], want[k]) for k in want if crm[k] != want[k]]
     if moved: bad.append('books0: the CRM seed moved: ' + ', '.join(moved))
     if "const v_paid = /amex|american express|card/.test(v_body) ? 'AMEX Business \\u2022\\u20221005'" not in src: bad.append('books0: a new AMEX receipt is no longer captured to the AMEX Business ••1005')
-    print('books0: the seed opens at zero (no invoice, income, cash and receivables at 0, trial balance %.2f), 30 real expenses and je-1 to je-8 kept, 3000 derived by the reset step, CRM seed as at 5954538, AMEX receipts to ••1005' % tb if not bad else '; '.join(bad))
+    print('books0: the seed opens at zero (no invoice, income, cash and receivables at 0, trial balance %.2f), 30 real expenses and je-1 to je-8 kept, 3000 derived by the reset step, CRM seed as at 9b8df14, AMEX receipts to ••1005' % tb if not bad else '; '.join(bad))
     return bad
 
 def _call_args(text, i):
