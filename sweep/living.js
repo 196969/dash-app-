@@ -18,7 +18,7 @@ const H=await read('main .bmap-home');if(!H)throw new Error('no living map on th
 const ballot=await p.evaluate(()=>window.DashBallot&&window.DashBallot.run());
 const check=(where,X)=>{if(X.seats.length!==72)bad.push('living: '+where+' ring holds '+X.seats.length+' seats, wanted 72');
   const ks=X.seats.map(s=>s.k);if(ks[0]!=='chair')bad.push('living: '+where+' ring does not open with the Chair');
-  if(ks.slice(1,5).sort().join()!=='A1,A2,L1,L2')bad.push('living: '+where+' ring does not place the four governing seats next');if(ks[5]!=='mindset'||ks[6]!=='cherny')bad.push('living: '+where+' ring places '+ks[5]+' then '+ks[6]+' after the governing seats, wanted mindset (Chief Advisor to the Chair, Item 530) then cherny');
+  if(ks.slice(1,5).sort().join()!=='A1,A2,L1,L2')bad.push('living: '+where+' ring does not place the four governing seats next');if(ks[5]!=='mindset'||ks[6]!=='platform')bad.push('living: '+where+' ring places '+ks[5]+' then '+ks[6]+' after the governing seats, wanted mindset (Chief Advisor to the Chair, Item 530) then cherny');
   if(X.ai!==1)bad.push('living: '+where+' marks '+X.ai+' AI seats, wanted cherny alone');
   X.seats.forEach(s=>{if(COL[s.st]!==s.f){bad.push('living: '+where+' seat '+s.k+' reads '+s.st+' but is coloured '+s.f);}});
   if(ballot&&ballot.ran){const by={};ballot.votes.forEach(v=>{by[v.key]=/no reading yet|no read$/.test(String(v.reason||''))?'no reading':v.stance;});X.seats.forEach(s=>{if(by[s.k]!==s.st)bad.push('living: '+where+' seat '+s.k+' shows '+s.st+', the app ballot gives '+by[s.k]);});}

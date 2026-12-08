@@ -28,7 +28,7 @@ const miss=[];const P={};const dir=path.dirname(path.resolve(OUT));
 const scr=await council(p);const own=await run(p);P.screen=scr;P.own={action:own.action,seats:own.seats,tally:own.tally,roster:[own.rosterSeats,own.rosterWeight]};
 if(!scr)miss.push('council screen tally not found');
 else{const [ag,se,act,wa,wt]=scr;if(+ag!==own.tally.agree||+se!==own.seats||act!==own.action||Math.abs(+wa-own.tally.weightAgree)>0.05||Math.abs(+wt-own.tally.weightAll)>0.05)miss.push('ballot differs from the council screen: screen '+scr.join('/')+' vs ballot '+[own.tally.agree,own.seats,own.action,own.tally.weightAgree,own.tally.weightAll].join('/'));}
-if(own.seats!==72||own.rosterWeight!==725)miss.push('roster is '+own.seats+' seats at '+own.rosterWeight+', not 72 at 725');
+if(own.seats!==72||own.rosterWeight!==737)miss.push('roster is '+own.seats+' seats at '+own.rosterWeight+', not 72 at 737');
 const base=await backup(p,dir);const st=base.state||base;
 const gov=r=>Object.fromEntries(r.votes.filter(v=>/^governing/.test(v.tier)).map(v=>[v.name,v.stance]));
 const A=JSON.parse(JSON.stringify(st));A.keyDates=(A.keyDates||[]).map(d=>Array.isArray(d)?[d[0],d[1],d[2]||'Timothy A. Edick'].concat(d.slice(3)):d);A.bkkp=Object.assign({},A.bkkp||{},{recHist:[{id:'REC-PLANT',account:'1000',acctName:'Plant',when:'plant',stmtBalance:0,clearedCount:0,clearedKeys:[],diff:0,locked:true}]});

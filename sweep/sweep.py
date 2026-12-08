@@ -180,7 +180,7 @@ def homes(root, base=None, out=None):
 
 def ballot(root, base, out):
     """Item 497: the Founders 72 ballot runs outside the app by the app's own rule. Known answers: the ballot on the council's own action
-    matches the council screen to the seat, the roster is 72 seats at 725.0, a book with every date owned and a reconciliation on file turns
+    matches the council screen to the seat, the roster is 72 seats at 737.0, a book with every date owned and a reconciliation on file turns
     all four governing seats to agree, and a book with an unowned compliance date and no reconciliation turns all four to dissent."""
     r = subprocess.run(['node', os.path.join(HERE, 'ballot.js'), base + 'index.html', '--probe', '--out', out + '/ballot-probe.json'], capture_output=True, text=True)
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'ballot: no output'])[-1][:600])
@@ -201,22 +201,22 @@ def nerve(root, base, out):
     return [(r.stdout.strip().splitlines() or ['nerve: no output'])[-1][:600]] if r.returncode else []
 
 def roster(root):
-    """Item 521: the Founders 72 roster as ruled 29 Nov 2026. Known answers: 67 advisory seats at weight 670 (with the Chair at 15 and four governing
-    seats at 10, 72 seats at 725); the “Plan, then verify the work” seat opens the advisory list with the technology seats behind him; no trace of the retired Edick seat in the
+    """Item 521: the Founders 72 roster as ruled 29 Nov 2026. Known answers (Chair ruling 8 Dec 2026): 67 advisory seats at weight 678 (with the Chair at 15 and four governing
+    seats at 11, 72 seats at 737); the Chief Advisor (13) opens the advisory list, then the platform and velocity seats (12) and business development (11); no trace of the retired Edick seat in the
     shipped files; the public council page carries the same seat and the same order."""
     sys.path.insert(0, root); from codec import decode
     src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]; faults = []
     i = src.find('_lensWeights() { return '); Wt = json.loads(src[i + 24:src.find('; }', i)])
     i = src.find('_lensKeys() { return ['); j = src.find(']; }', i); ks = re.findall(r"""\[\s*['"](\w+)['"]""", src[i + 22:j]); board = [k for k in ks if k in Wt]
-    if len(board) != 67 or sum(Wt[k] for k in board) != 670: faults.append('roster: advisory list holds %d seats at weight %d, wanted 67 at 670 (72 at 725 with the Chair and governing seats)' % (len(board), sum(Wt[k] for k in board)))
-    want = ['mindset', 'cherny', 'swlev', 'userplat', 'learn', 'companion', 'frontier', 'platform', 'trust', 'tabassi', 'schneier']   # Item 530: the Chief Advisor to the Chair opens the list
+    if len(board) != 67 or sum(Wt[k] for k in board) != 678 or [Wt[k] for k in board[:4]] != [13, 12, 12, 11]: faults.append('roster: advisory list holds %d seats at weight %d, wanted 67 at 678 (72 at 737 with the Chair and governing seats), executive weights 13, 12, 12, 11' % (len(board), sum(Wt[k] for k in board)))
+    want = ['mindset', 'platform', 'velocity', 'sales', 'planverify', 'swlev', 'userplat', 'learn', 'companion', 'frontier', 'trust']   # Item 530: the Chief Advisor to the Chair opens the list
     if board[:11] != want: faults.append('roster: the list opens ' + ', '.join(board[:11]) + ', wanted ' + ', '.join(want))
     for fn in ['index.html', 'founders-council.html', 'links.html']:
         txt = src if fn == 'index.html' else open(os.path.join(root, fn), encoding='utf-8').read()
         for m in re.finditer(r"(?<![A-Za-z])edick(?![A-Za-z@])|Edward Edick|Ed\u201d Edick|Ed” Edick", txt): faults.append('roster: retired Edick seat still named in ' + fn + ' near: ' + txt[max(0, m.start() - 40):m.start() + 20].replace('\n', ' ')); break
     fc = open(os.path.join(root, 'founders-council.html'), encoding='utf-8').read(); nm = re.findall(r'font-weight: 600;\\">([^<\\]+?)(?: <span|<\\u002F)', fc)
-    if len(nm) != 72 or nm[1] != 'Chief Advisor to the Chair' or nm[6:8] != ['Plan, then verify the work', 'Software leverage'] or nm[2] != 'Legal seat L1 · legal': faults.append('roster: the council page holds %d seats, seat 2 is %s and the advisory list opens with %s' % (len(nm), nm[1:2], nm[6:8]))
-    print('roster: ' + ('; '.join(faults) if faults else '72 seats at 725; the Chief Advisor to the Chair opens the advisory list, then the “Plan, then verify the work” seat and the technology seats; no trace of the Edick seat; the council page agrees'))
+    if len(nm) != 72 or nm[1] != 'Chief Advisor to the Chair' or nm[2:4] != ['Platform', 'Velocity'] or nm[4] != 'Legal seat L1 · legal' or nm[8] != 'Sales cure all': faults.append('roster: the council page holds %d seats, seat 2 is %s and the advisory list opens with %s' % (len(nm), nm[1:2], nm[6:8]))
+    print('roster: ' + ('; '.join(faults) if faults else '72 seats at 737; the Chief Advisor to the Chair (13) opens the advisory list, then the platform and velocity seats (12) and business development (11); no trace of the Edick seat; the council page agrees'))
     return faults
 
 def carries(root):
@@ -947,7 +947,7 @@ def books_plants(shard=None, names=False, only=None):
          ('belladso', "if (open.length) return 'DSO is Blind: '", "if (false) return 'DSO is Blind: '", 'bella40: book answer "what is my DSO"'),   # plant 128 (Item 553 Pass 5)
          ('bellatarget', "const _n = _tq ? Number((_F.q || [])[Number(_tq[1]) - 1]) : Number(_F.year);", "const _n = _tq ? 12000 : Number(_F.year);", 'bella40: book answer "what is my Q1 target"'),   # plant 129
          ('bellarate', "(Number(taxRate) <= 1 ? Math.round(Number(taxRate) * 1000) / 10 : taxRate)", "taxRate", 'bella40: book answer "what is my tax set-aside"'),   # plant 130
-         ('arspine', "const o = this._stampAudit(st, this._ar553(st, p(st)), si);", "const o = this._stampAudit(st, p(st), si);", 'ar553: after Send invoice'),   # plant 132 (Item 553 Pass 11): invoices post nothing at issue
+         ('arspine', "const o = this._stampAudit(st, this._ar553(st, this._expRekey(st, p(st))), si);", "const o = this._stampAudit(st, this._expRekey(st, p(st)), si);", 'ar553: after Send invoice'),   # plant 132 (Item 553 Pass 11): invoices post nothing at issue
          ('arpaycr', "const income = (inv.ar553 && Number(inv.ar553.amt) > 0) ? '1100' : (", "const income = (false) ? '1100' : (", 'ar553: after Record payment'),   # plant 133: the payment credits revenue again
          ('ardeprel', "if (!f || !/^Final/i.test(String(f.type || ''))) return;", "if (true) return;", 'ar553: after the final invoice'),   # plant 134: the deposit never leaves 2200
          ('arpdfnr', "if (e && /^PDF software/.test(String(e.merchant || '')) && Math.abs(Number(e.amount) - 19.99) < 0.005 && /^not recorded$/i.test(String(e.paid || '').trim())) { n++; return Object.assign({}, e, { paid: 'Owner-paid' }); }", "if (false) { n++; }", 'ar553: the PDF software charge reads'),   # plant 135 (paired: step 4 of #190 puts Not recorded back)
@@ -1034,8 +1034,8 @@ def _core(half=None):
     e18 = "const un = rows.filter(r => r.state !== 'clear'); status = 'grey'; read = 'Blind · '"; assert src.count(e18) == 1; src = src.replace(e18, "const un = rows.filter(r => r.state !== 'clear'); status = 'green'; read = 'Blind · '")   # plant 18 (re-laid, Item 553 Pass 9b): a node with no reading reads green; since Pass 8 no node is undeclared, so the Blind branch is the one planted
     e22 = "dissent: '#E5484D' }[v.stance]"; assert src.count(e22) == 1; src = src.replace(e22, "dissent: '#5fd39a' }[v.stance]")   # plant 22: dissenting seats painted green; living must name the mismatch
     e21 = 'const year = q.reduce((a, x) => a + x, 0);'; assert src.count(e21) == 1; src = src.replace(e21, 'const year = 500000;')   # plant 21: the year typed instead of derived; finset must name it
-    e36 = "['council', 'Council', 'fndxcouncil', 'ph-users-three'], ['mindset', 'Chief Advisor to the Chair', 'fndxmindset', 'ph-brain'], ['cherny',"; assert src.count(e36) == 1; src = src.replace(e36, "['council', 'Council', 'fndxcouncil', 'ph-users-three'], ['cherny',").replace("['capital', 'Capital', 'fndxcapital', 'ph-vault'], ", "['capital', 'Capital', 'fndxcapital', 'ph-vault'], ['mindset', 'Chief Advisor to the Chair', 'fndxmindset', 'ph-brain'], ", 1)   # plant 36: the Chief Advisor seat slips back behind the technology seats; roster must name the order
-    e19 = '"cherny": 10, "capital": 10,'; assert src.count(e19) == 1; src = src.replace(e19, '"cherny": 11, "capital": 10,')   # plant 19: the new seat carries weight 11; the roster step must name 726
+    e36 = "['council', 'Council', 'fndxcouncil', 'ph-users-three'], ['mindset', 'Chief Advisor to the Chair', 'fndxmindset', 'ph-brain'], ['platform',"; assert src.count(e36) == 1; src = src.replace(e36, "['council', 'Council', 'fndxcouncil', 'ph-users-three'], ['platform',").replace("['capital', 'Capital', 'fndxcapital', 'ph-vault'], ", "['capital', 'Capital', 'fndxcapital', 'ph-vault'], ['mindset', 'Chief Advisor to the Chair', 'fndxmindset', 'ph-brain'], ", 1)   # plant 36: the Chief Advisor seat slips back behind the technology seats; roster must name the order
+    e19 = '"planverify": 10, "capital": 10,'; assert src.count(e19) == 1; src = src.replace(e19, '"planverify": 11, "capital": 10,')   # plant 19: the new seat carries weight 11; the roster step must name 726
     e62 = '["Dash Mentorship Seat member, 90-day term", "Monthly", "$600 monthly"]'; assert src.count(e62) == 1; src = src.replace(e62, e62.replace('$600', '$650'))   # plant 62: a catalog line at a price the page does not publish; the catalog step must name it
     e66 = "['CY2027 revenue target', M(_plan27.year)],"; assert src.count(e66) == 1; src = src.replace(e66, "['CY2027 revenue target', M(500000)],")   # plant 66: the retired CY2027 figure typed back onto one screen; the retired-figures step must name it
     e65 = "(draws !== null && net > 0.004) ? (draws / net <= 0.5 ? 'Strong' : 'Watch') : 'Blind')"; assert src.count(e65) == 1; src = src.replace(e65, "'Strong')")   # plant 65: a status typed back onto the Payout ratio row; the typed-rows step must name the row

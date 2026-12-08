@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "fb948afd3b710860009d728dd14aafb12959e2097bd46e8f5e413ea5993919dc",
-      "size": 9979861
+      "sha256": "075233d0cb035eea7aabc1796530d5e7304b9b1224129017c8760e0ebc6aa7aa",
+      "size": 9984922
     }
   },
-  "pass": "Founders screen, 8 Dec (Chair Requirements lines 65–68, 81): no Founder name in public code or copy; principles shown; the Chair’s private record adds names in his own browser only",
+  "pass": "Founders 72, 8 Dec (Chair ruling): executive council weights (15/13/12/12/11×5), seat order, eleven principles, seat codes renamed from surnames; sweep plant anchors current",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 18:22:42 UTC"
+  "written": "2026-12-08 19:10:18 UTC"
 }
