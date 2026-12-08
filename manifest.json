@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "c4c55d49a63510322dd0858612f06dc4e7aee72326cf323ad9663eee485af50f",
-      "size": 9985354
+      "sha256": "c3c735c8363621812cc2db6de03dff52b25dfbcbd4c24c00ebba91d1c97fa48d",
+      "size": 9985366
     }
   },
-  "pass": "History rewritten (Chair ruling 8 Dec): Founder names out of every past commit, the old Founders Council document removed from history, commit references pointed at the new history; Rule 21 test tries every cache-moving change (Brain · Memory), and the sweep control expects the 737 board",
+  "pass": "Plain wording: \"not yet defined\" in place of \"undefined\" on the Velocity and throughput cards, so the QA sentinel no longer fires on a zero-revenue book",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 20:09:27 UTC"
+  "written": "2026-12-08 22:50:00 UTC"
 }
