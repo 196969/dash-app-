@@ -202,7 +202,7 @@ def nerve(root, base, out):
 
 def roster(root):
     """Item 521: the Founders 72 roster as ruled 29 Nov 2026. Known answers: 67 advisory seats at weight 670 (with the Chair at 15 and four governing
-    seats at 10, 72 seats at 725); Plan, then verify the work opens the advisory list with the technology seats behind him; no trace of the retired Edick seat in the
+    seats at 10, 72 seats at 725); the “Plan, then verify the work” seat opens the advisory list with the technology seats behind him; no trace of the retired Edick seat in the
     shipped files; the public council page carries the same seat and the same order."""
     sys.path.insert(0, root); from codec import decode
     src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]; faults = []
@@ -215,8 +215,8 @@ def roster(root):
         txt = src if fn == 'index.html' else open(os.path.join(root, fn), encoding='utf-8').read()
         for m in re.finditer(r"(?<![A-Za-z])edick(?![A-Za-z@])|Edward Edick|Ed\u201d Edick|Ed” Edick", txt): faults.append('roster: retired Edick seat still named in ' + fn + ' near: ' + txt[max(0, m.start() - 40):m.start() + 20].replace('\n', ' ')); break
     fc = open(os.path.join(root, 'founders-council.html'), encoding='utf-8').read(); nm = re.findall(r'font-weight: 600;\\">([^<\\]+?)(?: <span|<\\u002F)', fc)
-    if len(nm) != 72 or nm[1] != 'Chief Advisor to the Chair: model what works, keep it simple, act the same day · Chief Advisor to the Chair' or nm[6:8] != ['Plan, then verify the work · Plan, then verify the work', 'Gates · software leverage'] or any('Chief Advisor to the Chair' in x for x in nm): faults.append('roster: the council page holds %d seats, seat 2 is %s and the advisory list opens with %s' % (len(nm), nm[1:2], nm[6:8]))
-    print('roster: ' + ('; '.join(faults) if faults else '72 seats at 725; the Chief Advisor to the Chair opens the advisory list, then Plan, then verify the work and the technology seats; no trace of the Edick seat; the council page agrees'))
+    if len(nm) != 72 or nm[1] != 'Chief Advisor to the Chair' or nm[6:8] != ['Plan, then verify the work', 'Software leverage'] or nm[2] != 'Legal seat L1 · legal': faults.append('roster: the council page holds %d seats, seat 2 is %s and the advisory list opens with %s' % (len(nm), nm[1:2], nm[6:8]))
+    print('roster: ' + ('; '.join(faults) if faults else '72 seats at 725; the Chief Advisor to the Chair opens the advisory list, then the “Plan, then verify the work” seat and the technology seats; no trace of the Edick seat; the council page agrees'))
     return faults
 
 def carries(root):
@@ -1041,7 +1041,7 @@ def _core(half=None):
     e65 = "(draws !== null && net > 0.004) ? (draws / net <= 0.5 ? 'Strong' : 'Watch') : 'Blind')"; assert src.count(e65) == 1; src = src.replace(e65, "'Strong')")   # plant 65: a status typed back onto the Payout ratio row; the typed-rows step must name the row
     e64 = 'Dash Books is the system of record, ruled by the Chair on 1 December 2026.'; assert src.count(e64) == 1; src = src.replace(e64, 'QuickBooks Online is the system of record, ruled by the Chair on 29 November 2026.')   # plant 64: a superseded ruling put back; the rulings step must name it
     e63 = '[50400, 0.12]'; assert src.count(e63) == 1; src = src.replace(e63, '[48475, 0.12]')   # plant 63: one bracket back at the year before; the statutory step must name the tax that no longer ties
-    e20 = 'Together: with Plan, then verify the work he tests'; assert src.count(e20) == 1; src = src.replace(e20, 'Together: with Edward Edick he tests')   # plant 20: a leftover Edick reference; the roster step must name it
+    e20 = 'Together: with “Plan, then verify the work” he tests'; assert src.count(e20) == 1; src = src.replace(e20, 'Together: with Edward Edick he tests')   # plant 20: a leftover Edick reference; the roster step must name it
     e70 = "bankName: 'Wise Business',\n      bankAccount: '',"; assert src.count(e70) == 1; src = src.replace(e70, "bankName: 'Wells Fargo',\n      bankAccount: 'Business Checking ••4417',")   # plant 70 bankback: the Wells Fargo seed put back; the banking step must name it
     e71 = "L.push('1314 E Las Olas Blvd, 2608, Fort Lauderdale, FL 33301');"; assert src.count(e71) == 1; src = src.replace(e71, "L.push('1314 E Las Olas Blvd, Fort Lauderdale, FL 33301');")   # plant 71 suitegone: 2608 dropped from the letter address (Chair, 4 Dec 2026: the address is the Sunbiz record, 2608 included); the banking step must name it
     e73 = "cardIssuer: 'American Express',\n      cardAccount: 'AMEX Business ••1005',"; assert src.count(e73) == 1; src = src.replace(e73, "cardIssuer: '',\n      cardAccount: '',")   # plant 73 cardgone: the company card cleared from the payroll set-up; the banking step must name it

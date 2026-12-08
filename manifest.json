@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "3b87fb81276f5e3a5981dde475a246509fa4b1e7403591ce7e77aef283273bfe",
-      "size": 9974137
+      "sha256": "fb948afd3b710860009d728dd14aafb12959e2097bd46e8f5e413ea5993919dc",
+      "size": 9979861
     }
   },
-  "pass": "Books, 8 Dec: Anthropic row tags repaired to 6110; North Carolina reversal reads each row’s category account",
+  "pass": "Founders screen, 8 Dec (Chair Requirements lines 65–68, 81): no Founder name in public code or copy; principles shown; the Chair’s private record adds names in his own browser only",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 18:08:27 UTC"
+  "written": "2026-12-08 18:22:42 UTC"
 }
