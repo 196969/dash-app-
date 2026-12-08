@@ -2,11 +2,11 @@
   "branch": "branch",
   "files": {
     "index.html": {
-      "sha256": "4f272c028b8bd414f5384b78447a2890dbe1308c4d92df74fb5ad867d08bffcd",
-      "size": 9962907
+      "sha256": "ad3213cc6bfbd03ce8d8755448d3b569e52193766a11b6001ea9a473ab652749",
+      "size": 9969224
     }
   },
-  "pass": "Books, 8 Dec: Chair answers \u2014 Delta Dental removed, bookkeeper bill closed, 1000 is the Wise business account",
+  "pass": "Books + Taxes, 8 Dec: one code list, year on every date, startup tags, real tax-ready checks, live book kept across builds",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 16:36:32 UTC"
+  "written": "2026-12-08 16:58:32 UTC"
 }
