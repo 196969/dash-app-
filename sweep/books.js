@@ -19,9 +19,10 @@ const KEYS=['dashrite.book.v8','dash.autosave','dash.book.pub.v1'];const snap=p=
 let p=await open('','bkkprec');await save(p);if(!await p.evaluate(()=>!!window.DashBooks))throw new Error('window.DashBooks is missing from this build');
 const fm=await p.evaluate(()=>({mode:window.DashBooks.mode,nav:window.DashBooks.nav(),stmt:window.DashBooks.stmt()}));R.firmNav=fm.nav.length;
 if(fm.mode!=='firm')bad.push('books: the plain address opened the '+fm.mode+' book, wanted the firm book');if(fm.stmt.has)bad.push('books: the firm book reads an imported statement before any import');
-const firm0=await snap(p);if(!firm0[0][1])bad.push('books: the firm book was not saved under its own key');await p.close();
-// the customer book
+await p.close();
+// the customer book; the firm snapshot is read here, after the firm page has closed, so a late save of the firm page's own book cannot read as the customer session's doing (8 Dec 2026)
 p=await open('?book=customer','bkkprules');
+const firm0=await snap(p);if(!firm0[0][1])bad.push('books: the firm book was not saved under its own key');
 const cm=await p.evaluate(()=>({mode:window.DashBooks.mode,store:window.DashBooks.store,nav:window.DashBooks.nav(),aside:document.querySelector('aside').innerText}));R.custNav=cm.nav.length;
 if(cm.mode!=='customer')bad.push('books: ?book=customer opened the '+cm.mode+' book');
 if(cm.store===KEYS[0])bad.push('books: the customer book is stored under the firm key '+KEYS[0]);
