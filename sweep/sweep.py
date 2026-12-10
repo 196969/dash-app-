@@ -143,6 +143,7 @@ def homes(root, base=None, out=None):
         return json.loads(m.group(1)) if m else None
     tw, home, par = grab('DR_TWINS') or {}, grab('DR_HOME'), grab('DR_PARENT')
     if home is None or par is None: return ['homes: DR_HOME or DR_PARENT is missing from the app']
+    ret = grab('DR_RETIRED') or {}   # Item 554 Pass 2: retired seat addresses open the hub with the ruling; they are not screens inside it
     js = 'const o={' + ','.join(_method(src, m) for m in ('_navTree', '_x472Subs', '_x488Subs')) + '};const t=o._navTree({});const d=Object.assign({CEO:o._x472Subs()},o._x488Subs());process.stdout.write(JSON.stringify({t:t.map(g=>[g[0],g[1].map(x=>[x[0],x[1]])]),d:Object.fromEntries(Object.entries(d).map(([h,v])=>[h,v.map(x=>[x[0],x[2]])]))}))'
     r = subprocess.run(['node', '-e', js], capture_output=True, text=True)
     if r.returncode: return ['homes: sidebar could not be read']
@@ -160,7 +161,7 @@ def homes(root, base=None, out=None):
         except Exception: return v
     kc = _C(k for k, _ in tm); title = {k: _u(v) for k, v in tm if kc[k] == 1}
     for k in sorted(title):
-        if k in NOT_SCREENS or k in home or k in tw: continue
+        if k in NOT_SCREENS or k in home or k in tw or k in ret: continue
         if k not in par: faults.append('homes: screen has no home: ' + k)
     for k, v in par.items():
         if k in home: faults.append('homes: %s is in the sidebar and also has a parent' % k)
