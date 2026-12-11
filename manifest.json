@@ -1,12 +1,40 @@
 {
   "branch": "branch",
   "files": {
+    "DashRite - Quarterly Strategy Review Worksheet.docx": {
+      "sha256": "8b2a2843c57bc0c13aa1d8c2c21645c39a3c8041239d4fa3c2476d4bd2f89031",
+      "size": 302315
+    },
+    "DashRite - SWOT with Evidence Worksheet.docx": {
+      "sha256": "543cc79474cbf06e14905701e0058ff229ecb1aaf35ca8a9217c1b9f7103a6bb",
+      "size": 302433
+    },
+    "DashRite - Stakeholder Map Worksheet.docx": {
+      "sha256": "11592ed87f8b36cd721a37609aa8116cb6920e9b610117d8d557246ae14650c4",
+      "size": 302750
+    },
     "index.html": {
-      "sha256": "449c322bf66ea9230e33057c0fa16dd2a6d73af249ec37b72ccf4acb15ef54db",
-      "size": 10005282
+      "sha256": "d88accc13794fc42fa269387786a58110b8d725768ee05f4a005ba870b9c53c1",
+      "size": 10039014
+    },
+    "sweep/ceo-screens.json": {
+      "sha256": "08984a095883746fe110b02ad1451b7d446cf102eb1b5b20c64113241cb59c9e",
+      "size": 1322
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "fbdd39e48050efd0fcc6bf81d647d3c99ee6bce5a58a7e10a5dc4d4fae552d21",
+      "size": 7397
+    },
+    "sweep/stake.js": {
+      "sha256": "84100975d75fc8177d9da312949bf164b8d680157a9fdea85f1e931759b60dad",
+      "size": 11769
+    },
+    "sweep/sweep.py": {
+      "sha256": "822063abbe1efd56e8807e829966846678ccc98f5645ae98d3d20e933f069508",
+      "size": 148994
     }
   },
-  "pass": "Dash Books build (Chair, 8 Dec): mileage log editable with confirm, the 2026 trips loaded, fuel out of travel under standard mileage, mileage expense form posting to 6230, cost report and deductions and allowances on the expense ledger and Tax deductions; the update notice compares page contents",
+  "pass": "Item 556: Stakeholder map (Sales), SWOT with evidence and Quarterly strategy review (CEO), three Brain signals, Today box, Strategy one-pager rows, three client worksheets, sweep step stake and plants 156-162",
   "repo": "196969/dash-app-",
-  "written": "2026-12-08 23:36:48 UTC"
+  "written": "2026-12-11 13:22:23 UTC"
 }

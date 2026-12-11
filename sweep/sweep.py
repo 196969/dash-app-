@@ -701,6 +701,16 @@ def strategy(root, base, out):
     print('\n'.join(l[:600] for l in lines))
     return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
 
+def stake(root, base, out):
+    """Item 556: the stakeholder map, SWOT with evidence and the quarterly strategy review, by known answer. The grid places each person
+    from power and interest; a Manage closely person touched 20 days ago is due on the screen, on Today and in the Brain, and Touched today
+    clears all three; a SWOT point with no evidence reads Blind; three answers read 3 of 10 and a review dated 100 days ago reads overdue;
+    the Strategy one-pager carries both; a customer book reads Empty; 390 px holds."""
+    r = subprocess.run(['node', os.path.join(HERE, 'stake.js'), base + 'index.html', out + '/stake.json'], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith('stake:')] or ['stake: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
+
 def demo(root, base, out):
     """Item 553 Pass 9: the demo book opens from the customer set-up card in its own store, reads its known answer through Dash's own
     journal writer (cash $45,615, net $20,615, the trial balance ties), survives a reload, says it is a demo and touches no other book."""
@@ -809,7 +819,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + stake(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
         if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
         try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
@@ -825,7 +835,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + stake(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -971,7 +981,14 @@ def books_plants(shard=None, names=False, only=None):
          ('traceoff', "e.preventDefault(); e.stopPropagation(); open(top); }, true);", "e.preventDefault(); e.stopPropagation(); }, true);", 'vmode: Trace by click'),   # plant 152 (Pass 7): a pressed card opens no trace
          ('simplelost', "try { localStorage.setItem(LS, 'simple'); } catch (e) {}", "", 'vmode: Simple did not survive a reload'),
          ('demonoseed', "if (!saved && Component.DEMO) setTimeout(() => { try { this._demoSeed(); } catch (e) {} }, 0);", "", 'demo: the demo book reads'),   # plant 154 (Item 553 Pass 9): the demo opens empty
-         ('demostore', "Component.DEMO ? 'dashbooks.demo.v1' :", "Component.DEMO ? 'dashbooks.customer.v1' :", 'demo: the demo book is not in its own store')]   # plant 155: the demo writes into a customer company's store   # plant 153: the Simple choice is forgotten on reload   # plant 150: the customer book loses Bella's book answers   # plant 147: a restore drops a store   # plant 145: a pair unseen for 40 days reads clear   # plant 142: a seat count is typed   # plant 136: the accrual counts from August formation again
+         ('demostore', "Component.DEMO ? 'dashbooks.demo.v1' :", "Component.DEMO ? 'dashbooks.customer.v1' :", 'demo: the demo book is not in its own store'),
+         ('stkinterest', "const p = String(power || '') === 'High', i = String(interest || '') === 'High';", "const p = String(power || '') === 'High', i = String(power || '') === 'High';", 'stake: the grid reads'),   # plant 156 (Item 556): the quadrant ignores interest
+         ('stk14', "due: quad === 'Manage closely' && (days === null || days > 14)", "due: quad === 'Manage closely' && days === null", 'stake: a Manage closely person touched 20 days ago is not due'),   # plant 157: the 14-day rule is off
+         ('stktouch', "Object.assign({}, x, { last: today, tch: '' })", "Object.assign({}, x, { tch: '' })", 'stake: Touched today does not clear the flag'),   # plant 158: a touch does not clear the flag
+         ('swotblind', "backed: P.filter(p => !p.blind)", "backed: P", 'stake: SWOT reads'),   # plant 159: a Blind point counts as backed
+         ('strqtyped', "const ans = QS.filter(q => String(r[q[0]] || '').trim());", "const ans = QS.slice(0, 10);", 'stake: three answers read'),   # plant 160: the answered count is typed
+         ('strqdue', "overdue: days !== null && days > 92", "overdue: false", 'stake: a review dated 100 days ago does not read overdue'),   # plant 161: an overdue review is not flagged
+         ('onepager556', "const out = [row('SWOT with evidence',", "const out = []; return out; [row('SWOT with evidence',", 'stake: the Strategy one-pager does not carry')]   # plant 162: the one-pager drops SWOT and the review   # plant 155: the demo writes into a customer company's store   # plant 153: the Simple choice is forgotten on reload   # plant 150: the customer book loses Bella's book answers   # plant 147: a restore drops a store   # plant 145: a pair unseen for 40 days reads clear   # plant 142: a seat count is typed   # plant 136: the accrual counts from August formation again
     if names: return [p[0] for p in P]
     if shard is not None: P = P[shard[0]::shard[1]]
     if only: P = [x for x in P if x[0] in only]   # Item 553: run named plants alone, for a pass that adds plants
@@ -990,7 +1007,7 @@ def books_plants(shard=None, names=False, only=None):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'frx554': frx554, 'roundtrip': roundtrip, 'bellaall': bellaall, 'vmode': vmode, 'demo': demo, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'ar553': ar553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'Brain signal plants failed': signals, 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'stake': stake, 'frx554': frx554, 'roundtrip': roundtrip, 'bellaall': bellaall, 'vmode': vmode, 'demo': demo, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'ar553': ar553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'Brain signal plants failed': signals, 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.
