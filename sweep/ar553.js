@@ -56,7 +56,7 @@ const plantInvoice=require('./plantinv.js');
  await plantInvoice(p,{client:'Legacy Deposit Co',rate:1600});await sleep(2200);
  d=await book();R.released={b2200:bal(d,'2200'),b4000:bal(d,'4000'),b1100:bal(d,'1100'),je:(((d.bkkp||{}).journal||[])[0]||{}).memo};
  if(R.released.b2200!==0||R.released.b4000!==-3800||R.released.b1100!==1000)bad.push('ar553: after the final invoice 2200 reads '+R.released.b2200+', 4000 '+R.released.b4000+', 1100 '+R.released.b1100+'; wanted 0, -3800 and 1000 (the deposit moves to revenue)');
- if(!/^Deposit 2001 recognised — final invoice \d+ issued at delivery/.test(String(R.released.je||'')))bad.push('ar553: the deposit release reads "'+R.released.je+'"');
+ if(!/^Deposit 2001 recognized — final invoice \d+ issued at delivery/.test(String(R.released.je||'')))bad.push('ar553: the deposit release reads "'+R.released.je+'"');
  const tie=await recRow(/^\s*1100 · Accounts receivable/);if(!/Ties to its source/.test(tie))bad.push('ar553: 1100 after the saved book opened reads "'+tie.slice(0,160)+'"');
  if(errs.length)bad.push('ar553: page error '+errs[0]);
 }catch(e){bad.push('ar553: harness error '+String(e.message).slice(0,200));}finally{if(b)await b.close();}
