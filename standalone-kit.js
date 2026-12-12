@@ -247,6 +247,8 @@
     var KEY = 'dashkit-' + cfg.key, data = Store.load(KEY) || {};
     function save() { Store.save(KEY, data); }
     function rowsOf(t) { if (!data[t.id]) data[t.id] = t.type === 'checklist' ? {} : []; return data[t.id]; }
+    /* Item 571: seed rows are real records filed by the Chair (the 2027 gatherings), added once per browser and never again, so a removed row stays removed */
+    (function () { var S = data.__seeded || {}, n = 0; (cfg.tools || []).forEach(function (t) { if (!t.seed || S[t.id] || t.type === 'checklist') return; var R = rowsOf(t), lab = t.label || (t.cols[0] || {}).k; t.seed.forEach(function (r) { if (R.some(function (x) { return x && !x.__sample && lab && x[lab] === r[lab]; })) return; var c = {}; for (var q in r) c[q] = r[q]; R.push(c); n++; }); S[t.id] = new Date().toISOString().slice(0, 10); }); if (Object.keys(S).length) { data.__seeded = S; if (n || !Store.load(KEY).__seeded) save(); } })();
     var needBox, dashBox, tools = cfg.tools || [], drawers = {}, filters = {};
 
     /* ---------- tool facts used by the dashboard ---------- */

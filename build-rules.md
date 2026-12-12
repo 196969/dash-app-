@@ -101,3 +101,14 @@
 - Item 567 follow-up: the 4040 and 4050 rulings re-add their account when a restored book lost it, even if the ruling already ran.
 
 - Item 568: Dash Ascend prices set by the Founders 72 (Pulse $1,500/$2,500/$3,500; Momentum $1,750/$2,950/$3,950; Full $4,950/$8,950/$13,950; Subscription $395/$695/$1,095 a month; Coaching Track $495/$895 a month); DashRite's text check-in number (786) 972-1252 on the Weekly updates screen.
+
+## Item 571 · Dash Mentorship gatherings and sales tax in Dash Books and Dash Tax (12 Dec 2026)
+Closes section 12 of the Dash Mentorship build-out brief (12 Dec 2026).
+- `_ruling1212g` (firm book only): adds 6045 Dash Mentorship gatherings after 6040 and re-adds it if a restored book loses it; maps the expense category "Dash Mentorship gatherings — venue, AV, streaming, captions" to 6045; seeds once 18 classes (ten seats DM-S01–S10, eight 2027 gatherings DM-G…), six nexus states (FL, GA, TX, IL, NY, NV, each "CPA to rule") and 15 Taxability matrix lines (Texas memberships first).
+- New register `dmtax` Taxability matrix under Dash Tax › Tax registers. Nexus gains a Note field.
+- fracAcct: DM-EVT and "gathering ticket" route to 4040. `Component.dmAnnual`: a yearly mentor rate (DM-MEN-Y, DM-FEAT-Y, or "yearly"/"annual" on a 4040 line) posts Dr 1100 / Cr 2200 and opens a 12-month Deferred revenue schedule that recognizes to 4040; deposit release never touches it.
+- Project / class P&L adds class rows (seat or city) when a class has revenue or tagged cost.
+- Catalog: the gathering ticket line (price set per gathering in the Events P&L) and the DM invoice codes.
+- Standalone: the Events tool carries the eight 2027 gatherings (seeded once per browser via `seed`, a new standalone-kit feature), cost lines to 6045, Net from the total or the lines; the HR seat card reads "held in an advisory form beneath the Chair by the Executive HR Board Advisor".
+- Rulebook seed: Dash Mentorship Addendum 2 (DM2A, DM39A, DM41–DM59) is on the Chair's Desktop, never in the repo.
+- Known answers (sweep/i560.js): 6045 on the chart; matrix "15 across 7 states", "15 · first: Texas memberships"; nexus ≥ 6 states; Classes "18 active".
