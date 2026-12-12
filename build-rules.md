@@ -50,3 +50,14 @@
 - The Dash CRM is private to the Chair and carries the full pricing structure: the three member tiers (approved 1 Dec 2026), the mentor rates (ratified 12 Dec 2026), the Pricing structure panel and the CEO workbook's Mentor rates and Events P&L tabs. No price appears on dashriteadvisory.com.
 - New registers: Mentor candidates, Member pipeline, Dash Executive Leader Program, Certificate register (issued only with mentor sign-off and Chair confirmation; a completion certificate, never a certification), Development credits, Mirror Review, WhatsApp decisions, Advisory Bench decisions, Magazine features (consent first), Events and gatherings (go or no-go at eight confirmed; net for Dash Books). Panels: Pricing structure, Seat availability, Events P&L. The Mentors register caps capacity at three.
 - sweep/standalones.js expects 18 tools with 18 sample sets on Dash Mentorship.
+
+## Item 560 (12 Dec 2026): Dash CRM · A World-Class ERP Software Program
+- The product name rides the tab of every screen (screen first, then the name), the sidebar under the mark, every standalone and every dashboard, and the website Dash page.
+- The sidebar runs in the Chair's order: Work, CEO, Performance, Dash Brain, Clients, Sales, Business Development, Delivery, Money in & out, Books, Dash Tax, Dash Payroll, People, Learn, Tech & continuity, Owner, then the standalones. Proposals & Contracts folds into Sales and Marketing & Brand into Business Development. No screen address changed; DR_HOME, nav-screens.json and ceo-screens.json are regenerated from the app by the build, never typed.
+- New registers ride the x473 engine (connectors.x473.<key>) with `x5: 1` and a line prefix `pre`. Reads and the tool card come from `_x560`. A read with nothing on file says Empty; a read that cannot be computed says Blind with its reason.
+- The Rulebook seed is not in this repository: it is governance text, so it lives in the Complete Package and the Chair imports it. A customer book's Rulebook starts empty.
+- Dash prepares; the Chair pays, sends and files, and the CPA and the payroll provider file. Nothing in Item 560 sends, pays, files or enters a credential.
+- No client name on a public page: the standalones and dashboards carry none. The firm book's own seed in the app bundle still names the client (sweeps read it); that is the Chair's to rule on.
+- The chart kit (ck560.js, and the same code inside the app) gives every chart a name, keyboard focus, View as table (T or Enter), CSV and PNG export, reduced motion and a 390 px fit.
+- The model layer runs through dash-api /api/intent by kind (draft, find, ocr). With no key it reads Not run with the reason.
+- Sweep: sweep/i560.js by known answer; control plants 163 firmdec560 and 164 ask560.

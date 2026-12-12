@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Dash Command — DashRite Advisory LLC</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Dash Command — DashRite Advisory LLC · Dash CRM · A World-Class ERP Software Program</title>
 <link rel="manifest" href="app-command.webmanifest">
 <meta name="theme-color" content="#0f1424">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dash-mono-192.png">
@@ -23,4 +23,7 @@
   cols:[{k:'level',label:'Level',type:'select',opts:['Vision','Mission','Core values','Strategic priorities','Long-term goals','Initiatives','Strategies','Tactics','Action plan']},{k:'text',label:'Statement',type:'text'},{k:'ties',label:'Ties to (priority)',type:'text'},{k:'num',label:'Number (goal)',type:'num'},{k:'year',label:'Year (goal)',type:'num'},{k:'owner',label:'Owner (action)',type:'text'},{k:'due',label:'Due (action)',type:'date'},{k:'done',label:'Done',type:'check'}],
   calc:[{label:'Check',fn:function(r){var L=r.level;if(L==='Action plan'){if(!String(r.owner||'').trim()&&!r.due)return {text:'Needs an owner and a date',bad:true};if(!String(r.owner||'').trim())return {text:'Needs an owner',bad:true};if(!r.due)return {text:'Needs a date',bad:true};return {text:'Owned and dated'}}if(L==='Long-term goals'){if(!(+r.num>0))return {text:'Needs a number',bad:true};if(!/^20\d\d$/.test(String(r.year||'')))return {text:'Needs a year',bad:true};return {text:'Number and year'}}if(L==='Initiatives')return String(r.ties||'').trim()?{text:'Ties to '+String(r.ties).trim()}:{text:'Ties to no priority',bad:true};return L?{text:'Written'}:{text:'Needs a level',bad:true}}}],
   sample:[{level:'Strategic priorities',text:'Sample priority: grow repeat customers',ties:'',num:'',year:'',owner:'',due:'',done:false},{level:'Initiatives',text:'Sample initiative: a monthly customer check-in',ties:'Sample priority: grow repeat customers',num:'',year:'',owner:'',due:'',done:false},{level:'Action plan',text:'Sample action: call the top ten customers',ties:'',num:'',year:'',owner:'Sample owner',due:'2027-01-15',done:false}]}
-]});</script></body></html>
+]});</script><p class="dash-product" style="text-align:center;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.8;margin:28px 0 18px">Dash CRM · A World-Class ERP Software Program</p>
+<script src="ck560.js" defer></script>
+<script src="live560.js" defer></script>
+</body></html>

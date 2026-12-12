@@ -1,0 +1,80 @@
+// Item 560 · node sweep/i560.js <index-url> <out.json>
+// Dash CRM · A World-Class ERP Software Program, by known answer through Dash's own writers:
+//  · the tab and the sidebar carry the product name; the sidebar runs in the Chair's order with Performance, Dash Tax and Dash Payroll,
+//    and no Proposals & Contracts or Marketing & Brand header;
+//  · Rulebook: a three-rule seed imports as three rules, two named to a source and one Blind; Ask the Brain names T1 and its source for a
+//    question about prospect email, and answers "No rule on file" for a question no rule touches;
+//  · Brain Log: the same rule fixed twice reads as a repeat; the Friday check writes its line;
+//  · Firm decision ballot: council 40 to 30 with 47 of the Board backing a veto reads veto out; 46 with the Chief Advisor backing reads
+//    veto out; 46 with the Chief Advisor against rises to the Chair;
+//  · Approval matrix: Bill $0 to $1,000 and Bill $2,000 up reads the $1,000 to $2,000 gap;
+//  · Finance Calendar: the standard calendar loads 21 tasks by cadence;
+//  · Section 179 & MACRS: a $10,000 MACRS 5-year asset at 100% reads $2,000 in year one;
+//  · the chart kit names a chart, focuses it and opens its table with T; Escape closes it;
+//  · every new screen opens with no page error, and none runs off the edge at 390 px.
+const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const PN='Dash CRM · A World-Class ERP Software Program';
+const ORDER=['Work','CEO','Performance','Dash Brain','Clients','Sales','Business Development','Delivery','Money in & out','Books','Dash Tax','Dash Payroll','People','Learn','Tech & continuity','Owner'];
+const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp','modelhub','firmdec','mtgdec','credlimit','apprmatrix','writeoff','billrun','dimreg','vendcred','bankrule','closesign','interco','leases','csvmap','fincal','nexus','salestax','booktax','taxmap','sec179','cpapack','newhire','garnish','wcomp','f941','ptoacc','prmirror','sellcodes','sellpl','sellful','outcohort'];
+(async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
+ const ctx=await b.newContext({viewport:{width:1300,height:900}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");
+ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,140)));
+ await p.goto(URL_,{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);
+ const go=async h=>{await p.evaluate(h=>{location.hash=h},h);await sleep(1300);};
+ const fill=async(label,v)=>{const e=p.locator('main [aria-label="'+label+'"]').first();const tag=await e.evaluate(x=>x.tagName);if(tag==='SELECT')await e.selectOption(v);else{await e.fill(v);await e.press('Tab');}await sleep(150);};
+ const read=async n=>p.evaluate(n=>{const L=document.querySelector('main').innerText.split('\n').map(x=>x.trim()).filter(Boolean);const i=L.indexOf(n);return i<0?'MISSING':L[i+1];},n);
+ const has=async re=>p.evaluate(s=>new RegExp(s).test(document.querySelector('main').innerText),re);
+ const click=async t=>{await p.locator('main button',{hasText:t}).first().click();await sleep(700);};
+ // name and order
+ R.title=await p.title();if(!R.title.endsWith(PN))bad.push('i560: the tab reads "'+R.title+'", wanted the screen then the product name');
+ R.side=await p.evaluate(()=>{const e=document.querySelector('aside .dash-product');return e?e.textContent.trim():''});if(R.side!==PN)bad.push('i560: the sidebar does not carry the product name');
+ R.headers=await p.$$eval('aside button.nav-dd',bs=>bs.map(x=>x.dataset.dd));const top=R.headers.filter(h=>ORDER.indexOf(h)!==-1);
+ if(top.join('|')!==ORDER.join('|'))bad.push('i560: the menu order reads '+top.join(', '));
+ if(R.headers.some(h=>h==='Proposals & Contracts'||h==='Marketing & Brand'))bad.push('i560: a folded header is still in the sidebar');
+ // Rulebook and Ask the Brain
+ await go('rulebook');
+ const seed=[{rid:'T1',domain:'Sales and outreach',rule:'Prospect email is sent only from Outlook on the web, on the Chair’s word, to named recipients.',src:'Plant standard, T1',owner:'Chair',eff:'2026-12-01',review:'2027-06-01'},{rid:'B4',domain:'Build and delivery',rule:'Push immediately after the gate passes.',src:'Plant standard, B4'},{rid:'Z9',domain:'Preferences',rule:'Single documents come back as plain Word files.'}];
+ await p.locator('main input[type=file]').first().setInputFiles({name:'seed.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(seed))});await sleep(1200);
+ R.rules=await read('Rules on file');if(R.rules!=='3')bad.push('i560: the seed imports as "'+R.rules+'" rules, wanted 3');
+ R.src=await read('Named to a source clause');if(R.src!=='2 of 3')bad.push('i560: source clause reads "'+R.src+'", wanted 2 of 3');
+ R.pref=await read('Seat memory (Preferences)');if(!/^1 preference rule/.test(R.pref))bad.push('i560: Seat memory reads "'+R.pref+'"');
+ await fill('Ask the Brain','how is prospect email sent');await sleep(600);
+ R.ask=await p.evaluate(()=>{const c=document.querySelector('main .x560-tool');return c?c.innerText.replace(/\s+/g,' '):''});
+ if(!/T1 · Sales and outreach/.test(R.ask)||!/Source: Plant standard, T1/.test(R.ask))bad.push('i560: Ask the Brain does not name T1 and its source ("'+R.ask.slice(0,160)+'")');
+ await fill('Ask the Brain','zebra quantum aquarium');await sleep(600);
+ R.ask2=await p.evaluate(()=>{const c=document.querySelector('main .x560-tool');return c?c.innerText.replace(/\s+/g,' '):''});if(!/No rule on file answers that/.test(R.ask2))bad.push('i560: an unanswerable question does not read No rule on file');
+ R.asked=await read('Ask the Brain, so far');if(R.asked!=='2 asked · 1 answered from a rule on file')bad.push('i560: Brain metrics read "'+R.asked+'"');
+ // Brain Log: fix once
+ await go('brainlog');for(let i=0;i<2;i++){await fill('Kind','Fix');await fill('What went wrong','Plant fault '+i);await fill('Rule it broke (Rule ID)','T1');await fill('The fix','Plant fix');await click('Log it');}
+ R.repeat=await read('Fix once: rules fixed more than once');if(!/^T1 ×2/.test(R.repeat))bad.push('i560: a rule fixed twice reads "'+R.repeat+'", wanted T1 ×2');
+ await click('Run the Friday check now');R.friday=await has('Friday check: 2 logged this week');if(!R.friday)bad.push('i560: the Friday check did not write its line');
+ // Firm decision ballot
+ await go('firmdec');
+ const dec=async(w,ca,cd,bv,chief)=>{await fill('Decision',w);await fill('Council weight for',String(ca));await fill('Council weight against',String(cd));await fill('Board weight backing a veto',String(bv));await fill('Chief Advisor',chief);await click('Record the decision');};
+ await dec('Plant A',40,30,47,'Not voting');await dec('Plant B',40,30,46,'Backs the veto');await dec('Plant C',40,30,46,'Against the veto');
+ R.dec=await p.evaluate(()=>{const L=document.querySelector('main').innerText.split('\n').map(x=>x.trim());const f=n=>{const i=L.findIndex(x=>x.indexOf(n)!==-1&&/·/.test(x));return i<0?'':L[i+1]||''};return {a:f('Plant A'),b:f('Plant B'),c:f('Plant C')};});
+ if(!/the Board stops it \(veto out\)/.test(R.dec.a))bad.push('i560: firmdec veto out reads "'+R.dec.a.slice(0,120)+'"');
+ if(!/the Board stops it \(veto out\)/.test(R.dec.b))bad.push('i560: firmdec tie with the Chief Advisor backing reads "'+R.dec.b.slice(0,120)+'"');
+ if(!/rises to the Chair/.test(R.dec.c))bad.push('i560: firmdec tie with the Chief Advisor against reads "'+R.dec.c.slice(0,120)+'"');
+ // Approval matrix
+ await go('apprmatrix');const band=async(k,f,t,a)=>{await fill('Kind',k);await fill('From ($)',f);await fill('Up to ($)',t);await fill('Approver',a);await click('Add the band');};
+ await band('Bill','0','1000','Chair');await band('Bill','2000','','Chair');R.gap=await read('Gaps and overlaps');if(R.gap!=='Bill: gap $1,000 to $2,000')bad.push('i560: the approval matrix reads "'+R.gap+'"');
+ // Finance Calendar
+ await go('fincal');await click('Load the standard calendar');R.cad=await read('By cadence');if(R.cad!=='Daily 2 · Weekly 3 · Monthly 6 · Quarterly 4 · Annual 6')bad.push('i560: the Finance Calendar reads "'+R.cad+'"');
+ // Section 179 & MACRS
+ await go('sec179');await fill('Asset','Plant laptop');await fill('Cost ($)','10000');await fill('Business use (%)','100');await fill('Method','MACRS 5-year');await click('Add the asset');
+ R.dep=await read('First-year amount (half-year convention)');if(R.dep!=='$2,000')bad.push('i560: a $10,000 MACRS 5-year asset reads "'+R.dep+'" in year one, wanted $2,000');
+ // every new screen opens clean; 390 px holds
+ for(const id of NEW){errs.length=0;await go(id);const ok=await p.evaluate(()=>!!document.querySelector('main .x560-tool, main .card-kicker'));if(!ok)bad.push('i560: '+id+' did not render');if(errs.length)bad.push('i560: '+id+' page error '+errs[0]);}
+ await p.setViewportSize({width:390,height:844});R.wide=[];for(const id of ['rulebook','modelhub','closesign','firmdec']){await go(id);const w=await p.evaluate(()=>document.documentElement.scrollWidth);if(w>392)R.wide.push(id+' '+w);}if(R.wide.length)bad.push('i560: runs off the edge at 390 px: '+R.wide.join(', '));
+ await p.setViewportSize({width:1300,height:900});
+ // the chart kit
+ let ck=null;for(const h of ['dash','drlive','ceo','coreport','keyind']){await go(h);await sleep(1800);ck=await p.evaluate(()=>{const s=document.querySelector('svg[data-ck560]');return s?{role:s.getAttribute('role'),label:s.getAttribute('aria-label')||'',tab:s.getAttribute('tabindex')}:null});if(ck)break;}
+ R.chart=ck;if(!ck||ck.role!=='img'||!ck.label||ck.tab!=='0')bad.push('i560: no chart carries the kit ('+JSON.stringify(ck)+')');
+ else{await p.focus('svg[data-ck560]');await p.keyboard.press('t');await sleep(400);R.pop=await p.evaluate(()=>{const e=document.getElementById('ck560pop');return e?e.getAttribute('aria-label'):''});if(!/as a table$/.test(R.pop||''))bad.push('i560: T on a chart does not open its table');
+  await p.keyboard.press('Escape');await sleep(300);if(await p.evaluate(()=>!!document.getElementById('ck560pop')))bad.push('i560: Escape does not close the chart table');}
+ if(errs.length)bad.push('i560: page error '+errs[0]);
+}catch(e){bad.push('i560: run failed: '+String(e.message).slice(0,200))}finally{if(b)await b.close()}
+R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
+console.log('i560: name '+((R.title||'').endsWith(PN)?'on the tab':'missing')+' · rules '+R.rules+' · ask '+(/T1/.test(R.ask||'')?'names T1':'no')+' · repeat '+R.repeat+' · gap '+R.gap+' · calendar '+R.cad+' · year one '+R.dep+' · chart '+(R.chart?'kit on':'none')+' · faults '+bad.length);
+if(bad.length){bad.forEach(x=>console.log(x));process.exitCode=1}})();
