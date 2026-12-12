@@ -15,7 +15,7 @@
 const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const PN='Dash CRM · A World-Class ERP Software Program';
 const ORDER=['Work','CEO','Performance','Dash Brain','Clients','Sales','Business Development','Delivery','Money in & out','Books','Dash Tax','Dash Payroll','People','Learn','Tech & continuity','Owner'];
-const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp','modelhub','chanhub','firmdec','mtgdec','credlimit','apprmatrix','writeoff','billrun','dimreg','vendcred','bankrule','closesign','interco','leases','csvmap','fincal','nexus','salestax','booktax','taxmap','sec179','cpapack','newhire','garnish','wcomp','f941','ptoacc','prmirror','sellcodes','sellpl','sellful','outcohort'];
+const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp','modelhub','chanhub','firmdec','mtgdec','credlimit','apprmatrix','writeoff','billrun','dimreg','vendcred','bankrule','closesign','interco','leases','csvmap','fincal','nexus','salestax','booktax','taxmap','sec179','cpapack','newhire','garnish','wcomp','f941','ptoacc','prmirror','sellcodes','sellpl','sellful','outcohort','pfcycle','pfreview','pffeed','pftalent','pfplan','pfsucc','pfsurvey','pfcomp','pfskill','pfupdate','pfread'];
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:1300,height:900}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,140)));
@@ -37,6 +37,13 @@ const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp
  if(!R.ment)bad.push('i562: the Dash Mentorship overview has no ten-seat card');else if(R.ment.n!==10||!/Mentors Who Build Together/.test(R.ment.k))bad.push('i562: the Dash Mentorship overview reads '+R.ment.n+' seats ('+R.ment.k+'), wanted 10 under Mentors Who Build Together');
  await go('bkkpcoa');R.coa=await p.evaluate(()=>/4040[\s\S]{0,80}Dash Mentorship memberships/.test(document.querySelector('main').innerText));
  if(!R.coa)bad.push('i562: the chart of accounts has no 4040 Dash Mentorship memberships');
+ // Item 566 · Dash People Performance, by known answer through the registers' own forms
+ await go('pfsurvey');await fill('Survey','Plant S');await fill('Invited','10');await fill('Responded','8');await fill('Promoters (9 to 10)','5');await fill('Passives (7 to 8)','2');await fill('Detractors (0 to 6)','1');await click('Log the survey');
+ R.enps=await read('Latest eNPS');R.rr=await read('Latest response rate');if(R.enps!=='+50 · Plant S')bad.push('i566: eNPS reads "'+R.enps+'", wanted +50 · Plant S');if(!/^80% · 8 of 10/.test(R.rr||''))bad.push('i566: response rate reads "'+R.rr+'"');
+ await go('pfcomp');await fill('Person','Plant C');await fill('Band minimum','80000');await fill('Band midpoint','100000');await fill('Band maximum','120000');await fill('Current annual pay','90000');await fill('Proposed increase %','5');await fill('Budget pool for the cycle','4000');await click('Add to the cycle');
+ R.pool=await read('Proposed increases against the pool');R.cr=await read('Average compa-ratio');if(R.pool!=='$4,500 of $4,000 (113%) · over the pool')bad.push('i566: the pool reads "'+R.pool+'"');if(!/^0\.90 /.test(R.cr||''))bad.push('i566: compa-ratio reads "'+R.cr+'"');
+ await go('pfreview');await fill('About','Plant R');await fill('Relationship','Manager');await fill('Rating','4 · Exceeds');await click('Log the review');R.noev=await read('Ratings with no evidence');if(R.noev!=='1 · left out of calibration')bad.push('i566: a rating with no evidence reads "'+R.noev+'"');
+ await go('pfread');R.pread=await read('Engagement');if(!/^eNPS 50 · Plant S/.test(R.pread||''))bad.push('i566: the People read reads "'+R.pread+'"');
  // Rulebook and Ask the Brain
  await go('rulebook');
  const seed=[{rid:'T1',domain:'Sales and outreach',rule:'Prospect email is sent only from Outlook on the web, on the Chair’s word, to named recipients.',src:'Plant standard, T1',owner:'Chair',eff:'2026-12-01',review:'2027-06-01'},{rid:'B4',domain:'Build and delivery',rule:'Push immediately after the gate passes.',src:'Plant standard, B4'},{rid:'Z9',domain:'Preferences',rule:'Single documents come back as plain Word files.'}];
@@ -82,5 +89,5 @@ const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp
  if(errs.length)bad.push('i560: page error '+errs[0]);
 }catch(e){bad.push('i560: run failed: '+String(e.message).slice(0,200))}finally{if(b)await b.close()}
 R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
-console.log('i560: name '+((R.title||'').endsWith(PN)?'on the tab':'missing')+' · rules '+R.rules+' · ask '+(/T1/.test(R.ask||'')?'names T1':'no')+' · repeat '+R.repeat+' · gap '+R.gap+' · calendar '+R.cad+' · year one '+R.dep+' · chart '+(R.chart?'kit on':'none')+' · faults '+bad.length);
+console.log('i560: name '+((R.title||'').endsWith(PN)?'on the tab':'missing')+' · rules '+R.rules+' · ask '+(/T1/.test(R.ask||'')?'names T1':'no')+' · repeat '+R.repeat+' · gap '+R.gap+' · calendar '+R.cad+' · year one '+R.dep+' · chart '+(R.chart?'kit on':'none')+' · people eNPS '+R.enps+' · pool '+R.pool+' · faults '+bad.length);
 if(bad.length){bad.forEach(x=>console.log(x));process.exitCode=1}})();

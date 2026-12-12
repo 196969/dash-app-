@@ -78,3 +78,10 @@
 - Sweep: i560.js reads the ten-seat card.
 - The website and the Complete Package carry the same ten seats; the website shows no prices.
 - Chair confirmed (12 Dec 2026): Human Resources and People Operations sits beneath the Chair in an advisory form, held by the Executive HR Board Advisor, with no further candidates. The Seats tab reads so. Featured seats for the 2027 gatherings and the tagline are confirmed; event venues sit in the Complete Package.
+
+## Item 566 · Dash People Performance (12 Dec 2026)
+
+- Eleven registers under People, in the People Performance folder: People read, Review cycles, Reviews & 360, Feedback & recognition, Talent grid, Growth & performance plans, Succession, Engagement surveys & eNPS, Compensation cycle, Skills & competencies, Weekly updates. They join the existing Check-ins & 1:1s, Engagement pulse, Reviews, Growth & ladder, Compensation, Pay equity and OKRs.
+- People rate people: Dash counts, compares and flags, and never writes a rating, a potential call or a pay decision. A rating with no evidence reads Blind and stays out of calibration; the grid counts only calibrated lines; survey results under five answers are held.
+- Known answers (sweep/i560.js): 5 promoters, 2 passives and 1 detractor of 8 answers from 10 invited read eNPS +50 and 80%; pay $90,000 on a $100,000 midpoint at 5% against a $4,000 pool reads compa-ratio 0.90 and $4,500 of $4,000 (113%), over the pool; a rating with no evidence reads 1, left out of calibration.
+- The package lives in the Complete Package, Dash Packages, Dash People Performance - 12 Dec 2026 (14 Word documents and the workbook), never in this repo.
