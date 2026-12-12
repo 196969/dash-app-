@@ -2,27 +2,15 @@
   "branch": "branch",
   "files": {
     "build-rules.md": {
-      "sha256": "3d0caf659556e137e51f9fc6a815e4aa9acce8933231d248937e2f7eff0fd304",
-      "size": 14955
+      "sha256": "d7322670b13a04239e4e5c58a107816c3fad0b7fbb1962560074c65e486f67d9",
+      "size": 15087
     },
     "index.html": {
-      "sha256": "754792a67e483ab72e6e9d5707af6807fe408919e5931e64f382e474c19e6c16",
-      "size": 10224820
-    },
-    "sweep/ceo-screens.json": {
-      "sha256": "98d770c6b9215db3348feb659e8a4ec93b68cb01f925640b6b3a7b70784b1e09",
-      "size": 915
-    },
-    "sweep/i560.js": {
-      "sha256": "3f0a36e415396625339c5076a2a826f208abf186149a38cc8ecb5205300d405b",
-      "size": 15456
-    },
-    "sweep/nav-screens.json": {
-      "sha256": "8cf10326190502057d5b4ae9ebb4f3076718a71e2a674509ed003d2bec7bc281",
-      "size": 10416
+      "sha256": "5f4f9af11f91dd668b73dcb607b9ea752968ddf1c553ca54f2251ebda23d1550",
+      "size": 10225010
     }
   },
-  "pass": "Item 567: Dash Ascend",
+  "pass": "Item 567: rulings re-add 4040 and 4050",
   "repo": "196969/dash-app-",
-  "written": "2026-12-12 21:21:02 UTC"
+  "written": "2026-12-12 21:33:22 UTC"
 }
