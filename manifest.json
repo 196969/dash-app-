@@ -1,32 +1,28 @@
 {
   "branch": "branch",
   "files": {
-    "Dash-Mentorship-CEO-Workbook.xlsx": {
-      "sha256": "16aae67e1f2094c7fc6f6ebb3d116027cc68b1c85978b64460869d5ff13b969b",
-      "size": 28566
-    },
-    "app-mentorship.html": {
-      "sha256": "c87d670e34fbd34c5964cefb4e6b88ca011d48dd977f9f0316a0dd9a6871fe92",
-      "size": 41573
-    },
     "build-rules.md": {
-      "sha256": "e28768262e37d1834c4e0bdfebff709447bb4683ec7a2e6ca7f0e118a6468097",
-      "size": 11616
+      "sha256": "56188dd28880dbe90b1eca72f5d2ebf809bbd66abc34da0c9dd550db43e4943c",
+      "size": 12804
     },
     "index.html": {
-      "sha256": "4549ed6e8eb49b46ac78e150ef4db4900e7abcc8c611cf1a20c8c3048cdb92ed",
-      "size": 10150780
+      "sha256": "9cc6c226efb62463820ebc5753c346f76e20a2eda2e6cef492dff9c2bce30c39",
+      "size": 10179103
     },
-    "standalone-extras.js": {
-      "sha256": "f7da21593b07904da2ad0e221896edb80634c0a743a74ff527e1933518408135",
-      "size": 51533
+    "sweep/ceo-screens.json": {
+      "sha256": "98d770c6b9215db3348feb659e8a4ec93b68cb01f925640b6b3a7b70784b1e09",
+      "size": 915
     },
     "sweep/i560.js": {
-      "sha256": "14a7d3b7003cc9a2de7621e2a87821d7a51ecb6036ed892f3a1532a8a9887f90",
-      "size": 11965
+      "sha256": "efd042d3c5e7a849a04a0a66fe4fb98c6fc9b91819fbf497f642933536ac64ba",
+      "size": 13768
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "9f27f916df04bdc629fd788d258a8ce275e539853f943ef84ce9efa4439b5c88",
+      "size": 9920
     }
   },
-  "pass": "Item 565b",
+  "pass": "Item 566: Dash People Performance",
   "repo": "196969/dash-app-",
-  "written": "2026-12-12 20:21:21 UTC"
+  "written": "2026-12-12 20:25:39 UTC"
 }
