@@ -7,7 +7,7 @@
   function days(h, iso) { var x = h.parseD(iso); return x ? Math.round((x - h.today()) / 86400000) : null; }
   function monthsAhead(h, n) { var t = h.today(), out = []; for (var i = 0; i < n; i++) { var m = new Date(t.getFullYear(), t.getMonth() + i, 1); out.push({ y: m.getFullYear(), m: m.getMonth(), label: h.MON[m.getMonth()] }); } return out; }
   function inMonth(h, iso, mm) { var x = h.parseD(iso); return !!x && x.getFullYear() === mm.y && x.getMonth() === mm.m; }
-  var SEATS = ['Operations at Scale', 'Sales and Revenue', 'The First-Time Owner', 'Finance and the CFO Seat', 'People and Leadership', 'AI and Transformation'];   /* Item 547: the six seats, as Members lists them */
+  var SEATS = ['AI and Automation', 'Technology and IT Systems', 'Operations and Process Excellence', 'Growth, Scaling and Entrepreneurship', 'Sales and Revenue', 'Marketing, Brand and Visibility', 'Finance, Capital and Tax', 'Leadership and Executive Coaching', 'Health, Longevity and Wellness', 'Mindset, Relationships and Resilience', 'Human Resources and People Operations'];   /* Item 547: the six seats, as Members lists them */
   var KEYS = ['command', 'books', 'growth', 'projects', 'people', 'learn', 'portal', 'legal', 'acquisitions', 'connectors'];
 
   window.DashKitExtra = {
@@ -244,18 +244,95 @@
       }]
     },
 
-    /* Item 547: Dash Mentorship's core, closed on the page's own records: a Mentors register, mentor matching and a session calendar. */
+    /* Item 561: eleven seats, full pricing, two pipelines, the Dash Executive Leader Program, certificates, credits, the Mirror Review, WhatsApp and Advisory Bench logs, magazine features and events. Item 547: Dash Mentorship's core, closed on the page's own records: a Mentors register, mentor matching and a session calendar. */
     mentorship: {
       howto: ['List each mentor in Mentors with the seats they hold and how many members they can take; name the mentor on the member record once you pair them.', 'Read Mentor matching for who is waiting and who has a place free, and the Session calendar for the month ahead.'],
       tools: [{
         id: 'mentors', title: 'Mentors', purpose: 'Each mentor, the seats they hold and how many members they can take. Matching reads only this list and Members.',
         label: 'name',
-        cols: [{ k: 'name', label: 'Mentor', type: 'text' }, { k: 'seat', label: 'Seat held', type: 'select', opts: SEATS }, { k: 'seat2', label: 'Second seat', type: 'select', opts: ['None'].concat(SEATS) }, { k: 'capacity', label: 'Members they can take', type: 'num' }, { k: 'status', label: 'Status', type: 'select', opts: ['Active', 'Paused'] }],
-        calc: [{ label: 'Places', fn: function (r) { var c = +r.capacity; if (!(c > 0)) return { text: 'Blind \u00b7 no capacity declared', bad: true }; return { text: c + ' declared' }; } }],
+        cols: [{ k: 'name', label: 'Mentor', type: 'text' }, { k: 'seat', label: 'Seat held', type: 'select', opts: SEATS }, { k: 'seat2', label: 'Second seat', type: 'select', opts: ['None'].concat(SEATS) }, { k: 'capacity', label: 'Members they can take', type: 'num' }, { k: 'status', label: 'Status', type: 'select', opts: ['Active', 'Paused'] }, { k: 'founding', label: 'Founding Six', type: 'check' }, { k: 'fexp', label: 'Founding status ends', type: 'date' }, { k: 'mirror', label: 'Mirror test passed on', type: 'date' }, { k: 'pledge', label: 'Ethics pledge signed on', type: 'date' }, { k: 'consent', label: 'Consent to be named', type: 'check' }, { k: 'wa', label: 'WhatsApp seat group', type: 'text' }],
+        calc: [{ label: 'Places', fn: function (r) { var c = +r.capacity; if (!(c > 0)) return { text: 'Blind \u00b7 no capacity declared', bad: true }; if (c > 3) return { text: c + ' declared \u00b7 above the cap of three', bad: true }; return { text: c + ' declared' }; } }],
         summary: function (R) { var a = R.filter(function (r) { return r.status === 'Active'; }).length; return R.length ? a + ' active of ' + R.length + '.' : 'No mentors yet.'; },
-        sample: [{ name: 'Sample mentor A', seat: 'Operations at Scale', seat2: 'None', capacity: '1', status: 'Active' }, { name: 'Sample mentor B', seat: 'Sales and Revenue', seat2: 'The First-Time Owner', capacity: '3', status: 'Active' }]
+        sample: [{ name: 'Sample mentor A', seat: 'Operations and Process Excellence', seat2: 'None', capacity: '1', status: 'Active' }, { name: 'Sample mentor B', seat: 'Sales and Revenue', seat2: 'Growth, Scaling and Entrepreneurship', capacity: '3', status: 'Active' }]
+      }, {
+        id: 'candidates', title: 'Mentor candidates', purpose: 'Every mentor candidate from first conversation to seated. Reached only through the Chair’s own channels.', label: 'name',
+        cols: [{ k: 'name', label: 'Candidate', type: 'text' }, { k: 'seat', label: 'Seat', type: 'select', opts: SEATS }, { k: 'source', label: 'Source', type: 'text' }, { k: 'stage', label: 'Stage', type: 'select', opts: ['Sourced', 'Conversation', 'Mirror test', 'Application', 'Admitted', 'Seated', 'Declined'] }, { k: 'last', label: 'Last touch', type: 'date' }, { k: 'next', label: 'Next step', type: 'text' }],
+        summary: function (R) { var s = R.filter(function (r) { return r.stage === 'Seated'; }).length; return R.length ? R.length + ' candidates, ' + s + ' seated.' : 'No candidates yet.'; },
+        sample: [{ name: 'Sample candidate A', seat: 'AI and Automation', source: 'Chair’s LinkedIn', stage: 'Conversation', last: '', next: 'Mirror test' }]
+      }, {
+        id: 'pipeline', title: 'Member pipeline', purpose: 'Every prospective member from the Fit Assessment to seated.', label: 'name',
+        cols: [{ k: 'name', label: 'Name', type: 'text' }, { k: 'business', label: 'Business', type: 'text' }, { k: 'source', label: 'Source', type: 'text' }, { k: 'stage', label: 'Stage', type: 'select', opts: ['Fit Assessment', 'Fit call', 'Agreement', 'Baseline filed', 'Seated', 'Closed'] }, { k: 'route', label: 'Route', type: 'select', opts: ['Community', 'Seat member', 'Mastermind'] }, { k: 'nextdate', label: 'Next date', type: 'date' }],
+        summary: function (R) { return R.length ? R.length + ' in the pipeline.' : 'No prospects yet.'; },
+        sample: [{ name: 'Sample prospect A', business: 'Sample Co.', source: 'Office hours', stage: 'Fit call', route: 'Seat member', nextdate: '' }]
+      }, {
+        id: 'elp', title: 'Dash Executive Leader Program', purpose: 'Candidates and Executive Members: gates, quarter, the yearly number and board reads.', label: 'name',
+        cols: [{ k: 'name', label: 'Leader', type: 'text' }, { k: 'role', label: 'Role', type: 'text' }, { k: 'quarter', label: 'Quarter', type: 'select', opts: ['Q1 Foundations', 'Q2 Leading leaders', 'Q3 Executive presence', 'Q4 Give back', 'Completed'] }, { k: 'number', label: 'Yearly number', type: 'text' }, { k: 'evidence', label: 'Evidence', type: 'text' }, { k: 'status', label: 'Status', type: 'select', opts: ['Candidate', 'Executive Member'] }],
+        calc: [{ label: 'Evidence', fn: function (r) { return r.evidence ? { text: 'Held' } : { text: 'No evidence yet', bad: r.quarter === 'Completed' }; } }],
+        sample: [{ name: 'Sample leader A', role: 'Operations manager', quarter: 'Q1 Foundations', number: 'First-year retention', evidence: '', status: 'Candidate' }]
+      }, {
+        id: 'certs', title: 'Certificate register', purpose: 'Every certificate of completion, issued only when the mentor signs off and the Chair confirms. Not a professional certification.', label: 'number',
+        cols: [{ k: 'number', label: 'Certificate number', type: 'text' }, { k: 'member', label: 'Member', type: 'text' }, { k: 'cert', label: 'Certificate', type: 'select', opts: ['Seat Certificate of Completion', 'Dash Executive Leader Certificate'] }, { k: 'seat', label: 'Seat', type: 'select', opts: ['None'].concat(SEATS) }, { k: 'end', label: 'Completed on', type: 'date' }, { k: 'mentor', label: 'Mentor signed off', type: 'check' }, { k: 'chair', label: 'Chair confirmed', type: 'check' }],
+        calc: [{ label: 'Status', fn: function (r) { return r.mentor && r.chair ? { text: 'Issued' } : { text: 'Not issuable yet', bad: true }; } }],
+        sample: [{ number: 'DM-SAMPLE-0001', member: 'Sample member A', cert: 'Seat Certificate of Completion', seat: 'Sales and Revenue', end: '', mentor: false, chair: false }]
+      }, {
+        id: 'credits', title: 'Development credits', purpose: 'One credit per office hour attended, session taught, Dash Circle held or Mastermind board attended. Twelve a year renew the Executive Leader Certificate.', label: 'member',
+        cols: [{ k: 'member', label: 'Member', type: 'text' }, { k: 'date', label: 'Date', type: 'date' }, { k: 'activity', label: 'Activity', type: 'select', opts: ['Office hour attended', 'Session taught', 'Dash Circle held', 'Mastermind board attended'] }, { k: 'credits', label: 'Credits', type: 'num' }],
+        sample: [{ member: 'Sample member A', date: '', activity: 'Office hour attended', credits: '1' }]
+      }, {
+        id: 'mirror', title: 'Mirror Review', purpose: 'Each quarter every mentor names one thing the program is getting wrong; three are fixed with an owner and a date.', label: 'item',
+        cols: [{ k: 'date', label: 'Review date', type: 'date' }, { k: 'mentor', label: 'Raised by', type: 'text' }, { k: 'item', label: 'What we are getting wrong', type: 'text' }, { k: 'owner', label: 'Owner', type: 'text' }, { k: 'fixby', label: 'Fix by', type: 'date' }, { k: 'fixed', label: 'Fixed', type: 'check' }],
+        sample: [{ date: '', mentor: 'Sample mentor A', item: 'Session notes arrive late', owner: 'Chair', fixby: '', fixed: false }]
+      }, {
+        id: 'wa', title: 'WhatsApp decisions', purpose: 'WhatsApp is the conversation, never the record: every decision made there is logged here the same day.', label: 'decision',
+        cols: [{ k: 'date', label: 'Date', type: 'date' }, { k: 'group', label: 'Group', type: 'select', opts: ['Announcements', 'Mentor Council', 'Seat group', 'Admins'] }, { k: 'decision', label: 'Decision', type: 'text' }, { k: 'by', label: 'Logged by', type: 'text' }],
+        sample: [{ date: '', group: 'Mentor Council', decision: 'Sample: co-host schedule agreed', by: 'Chair' }]
+      }, {
+        id: 'bench', title: 'Advisory Bench decisions', purpose: 'Advice from the Executive Mentor Council and the Executive HR Board Advisor, and the Chair’s decision on each.', label: 'advice',
+        cols: [{ k: 'date', label: 'Date', type: 'date' }, { k: 'body', label: 'From', type: 'select', opts: ['Executive Mentor Council', 'Executive HR Board Advisor'] }, { k: 'advice', label: 'Advice', type: 'text' }, { k: 'decision', label: 'Chair’s decision', type: 'text' }],
+        sample: [{ date: '', body: 'Executive HR Board Advisor', advice: 'Sample: admit with a 90-day review', decision: '' }]
+      }, {
+        id: 'mag', title: 'Magazine features', purpose: 'Every person named or quoted in the Dash Mentorship Magazine, with consent on file first.', label: 'person',
+        cols: [{ k: 'issue', label: 'Issue', type: 'text' }, { k: 'person', label: 'Person', type: 'text' }, { k: 'feature', label: 'Feature', type: 'select', opts: ['Mentor Spotlight', 'Seat lesson', 'Mirror Corner', 'Event recap'] }, { k: 'consent', label: 'Consent on file', type: 'check' }, { k: 'ref', label: 'Consent reference', type: 'text' }],
+        calc: [{ label: 'Publishable', fn: function (r) { return r.consent && r.ref ? { text: 'Yes' } : { text: 'No consent on file', bad: true }; } }],
+        sample: [{ issue: 'One', person: 'Sample mentor A', feature: 'Mentor Spotlight', consent: false, ref: '' }]
+      }, {
+        id: 'events', title: 'Events and gatherings', purpose: 'Every gathering: city, month, the go or no-go read (eight confirmed 45 days out) and the event P&L for Dash Books. Prices are internal.', label: 'city',
+        cols: [{ k: 'city', label: 'City', type: 'select', opts: ['Virtual', 'Fort Lauderdale', 'Miami', 'Las Vegas', 'Dallas', 'Atlanta', 'Chicago', 'New York'] }, { k: 'date', label: 'Date', type: 'date' }, { k: 'venue', label: 'Venue', type: 'text' }, { k: 'host', label: 'Host', type: 'text' }, { k: 'confirmed', label: 'Confirmed attendees', type: 'num' }, { k: 'price', label: 'Member ticket price ($)', type: 'num' }, { k: 'paying', label: 'Paying members', type: 'num' }, { k: 'costs', label: 'Total costs ($)', type: 'num' }],
+        calc: [{ label: 'Go or no-go', fn: function (r) { if (r.confirmed === '' || r.confirmed == null) return { text: 'Blind' }; return +r.confirmed >= 8 ? { text: 'Go' } : { text: 'Virtual summit', bad: true }; } },
+          { label: 'Net ($)', fn: function (r) { if (r.price === '' || r.paying === '' || r.costs === '' || r.price == null || r.paying == null || r.costs == null) return { text: 'Blind' }; var n = (+r.price) * (+r.paying) - (+r.costs); return { text: '$' + n.toLocaleString('en-US'), bad: n < 0 }; } }],
+        sample: [{ city: 'Fort Lauderdale', date: '', venue: 'Sample venue', host: 'Chair', confirmed: '', price: '', paying: '', costs: '' }]
       }],
       panels: [{
+        title: 'Pricing structure', purpose: 'The approved member tiers (1 December 2026) and the mentor rates ratified on 12 December 2026. Private to the Chair; never on the website.',
+        fn: function (data, h) {
+          return { chip: ['Approved', 'green'],
+            tiles: [{ label: 'Community', value: '$99/mo', tone: 'blue' }, { label: 'Seat member', value: '$600/mo', tone: 'blue' }, { label: 'Mastermind', value: '$900/mo', tone: 'blue' }],
+            lines: ['Seat member and Mastermind run 90-day terms: $1,800 and $2,700. No setup fee; billed monthly in advance.', 'Mentors: Founding Six no fee for 24 months; mentors 7 to 24 $49 a month or $490 a year; after 24 seated and 10 measured pairings $79 a month or $790 a year; Featured $149 a month or $1,490 a year.', 'Pairings are unpaid between mentor and member. Paid client work runs through DashRite at 80/20. Nobody is paid for recruiting.'] };
+        }
+      }, {
+        title: 'Seat availability', purpose: 'Each of the eleven seats: open when a seated mentor has a place free, waitlist when every place is taken, closed when no mentor is seated.',
+        fn: function (data, h) {
+          var men = (data.mentors || []).filter(function (m) { return m.status === 'Active' && String(m.name || '').trim(); });
+          var mem = (data.members || []).filter(function (r) { return r.status === 'Active'; });
+          var lines = SEATS.map(function (s) {
+            var ms = men.filter(function (m) { return m.seat === s || m.seat2 === s; });
+            if (!ms.length) return s + ' · Closed';
+            var cap = ms.reduce(function (a, m) { var c = h.num(m.capacity); return a + (c > 0 ? c : 0); }, 0);
+            var used = mem.filter(function (r) { return r.seat === s && String(r.mentor || '').trim(); }).length;
+            return s + ' · ' + (used < cap ? 'Open' : 'Waitlist') + ' (' + used + ' of ' + cap + ' places)';
+          });
+          var open = lines.filter(function (l) { return /Open/.test(l); }).length;
+          return { chip: [open + ' open', open ? 'green' : 'amber'], lines: lines };
+        }
+      }, {
+        title: 'Events P&L', purpose: 'Ticket revenue less costs for every gathering with figures entered, for Dash Books.',
+        fn: function (data, h) {
+          var ev = (data.events || []).filter(function (r) { return r.price !== '' && r.paying !== '' && r.costs !== '' && r.price != null && r.paying != null && r.costs != null; });
+          if (!ev.length) return { empty: 'Empty: no gathering has its ticket price, paying members and costs entered yet.' };
+          var tot = 0; var lines = ev.map(function (r) { var n = (+r.price) * (+r.paying) - (+r.costs); tot += n; return (r.city || 'No city') + ' · net $' + n.toLocaleString('en-US'); });
+          return { chip: ['Net $' + tot.toLocaleString('en-US'), tot >= 0 ? 'green' : 'red'], lines: lines };
+        }
+      }, {
         title: 'Mentor matching', purpose: 'Each active member against the active mentors who hold their seat and have a place free, least loaded first.',
         fn: function (data, h) {
           var norm = function (x) { return String(x || '').trim().toLowerCase(); };

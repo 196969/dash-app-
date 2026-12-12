@@ -8,9 +8,9 @@
 const {chromium}=require('playwright');const fs=require('fs');const os=require('os');const path=require('path');
 const BASE=process.argv[2];const OUT=process.argv[3];
 const PAGES={command:'Dash Command',books:'Dash Books',growth:'Dash Growth',projects:'Dash Operations',people:'Dash People',learn:'Dash Learn',portal:'Dash Client Portal',legal:'Dash Legal',acquisitions:'Dash Deals',connectors:'Dash Systems',mentorship:'Dash Mentorship'};
-const WANT=['Sample member B · The First-Time Owner · unmatched · offer Sample mentor B (0 of 3 places used)',
- 'Sample member C · Operations at Scale · unmatched · no mentor holding this seat has a place free',
- 'Sample member A · Operations at Scale · matched to Sample mentor A (1 of 1 places used)'];
+const WANT=['Sample member B · Growth, Scaling and Entrepreneurship · unmatched · offer Sample mentor B (0 of 3 places used)',
+ 'Sample member C · Operations and Process Excellence · unmatched · no mentor holding this seat has a place free',
+ 'Sample member A · Operations and Process Excellence · matched to Sample mentor A (1 of 1 places used)'];
 (async()=>{   // each mode runs on a profile on disk: Chrome refuses to install from an off-the-record context
  const opt={viewport:{width:1200,height:900}};let ctx=null,how=null,probe=[];
  // Chrome's installability check answers nothing in some headless modes, even for a page with no manifest. Each mode is tried in turn,

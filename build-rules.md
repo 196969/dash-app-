@@ -44,3 +44,9 @@
 - The Board may veto out a passed motion or veto in a refused one. A veto needs more than half of the Board's 92 (the line is 46.5). On a tie the Chief Advisor's side decides. A Board seat that reads Blind casts nothing. The Chair rules last on everything.
 - No single seat vetoes. The Brain and Second Seat answer from the same Board record.
 - sweep/board559.js reads the seats, the line and six fixed cases; the control run plants a council seat on the Board and must catch it.
+
+## Item 561 (12 Dec 2026) — Dash Mentorship, the final build brief
+- Eleven seats, read from one list (SEATS in standalone-extras.js, the page cards, the Members and Office hours selects, and mentxSeats in Dash): AI and Automation; Technology and IT Systems; Operations and Process Excellence; Growth, Scaling and Entrepreneurship; Sales and Revenue; Marketing, Brand and Visibility; Finance, Capital and Tax; Leadership and Executive Coaching; Health, Longevity and Wellness; Mindset, Relationships and Resilience; Human Resources and People Operations.
+- The Dash CRM is private to the Chair and carries the full pricing structure: the three member tiers (approved 1 Dec 2026), the mentor rates (ratified 12 Dec 2026), the Pricing structure panel and the CEO workbook's Mentor rates and Events P&L tabs. No price appears on dashriteadvisory.com.
+- New registers: Mentor candidates, Member pipeline, Dash Executive Leader Program, Certificate register (issued only with mentor sign-off and Chair confirmation; a completion certificate, never a certification), Development credits, Mirror Review, WhatsApp decisions, Advisory Bench decisions, Magazine features (consent first), Events and gatherings (go or no-go at eight confirmed; net for Dash Books). Panels: Pricing structure, Seat availability, Events P&L. The Mentors register caps capacity at three.
+- sweep/standalones.js expects 18 tools with 18 sample sets on Dash Mentorship.
