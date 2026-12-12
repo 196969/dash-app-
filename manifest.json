@@ -1,12 +1,36 @@
 {
   "branch": "branch",
   "files": {
+    "app-portal.html": {
+      "sha256": "2eeda4dcfa11011442fd88776dbadb6de063b33004c7d9be108089edfb870bb9",
+      "size": 12593
+    },
+    "dashboards.html": {
+      "sha256": "e579b9a26ccbaebccee346bdb173d130adb352837e6fc31779b151bc7d524955",
+      "size": 135168
+    },
+    "db-client-engagement.html": {
+      "sha256": "68775d4c31140961995d4e10586dd58944abce069ef4e78ab0a068525349be60",
+      "size": 138381
+    },
+    "db-everlast-engagement.html": {
+      "sha256": "489103b9cd98a241b800dc2b255b05f1303ad97d3c1aa3b366b3e5417a923712",
+      "size": 523
+    },
     "index.html": {
-      "sha256": "5132be06b9749204119ff7dd0454532225c5d8af55c429eeaaeb37d5e2f33b96",
-      "size": 10143190
+      "sha256": "e0aa49c5724f79e74b522aa25322d1e277327d0bb603c52ed94dfdd26b3350dd",
+      "size": 10147902
+    },
+    "sweep/i560.js": {
+      "sha256": "f99ee3d97d318d5deadf79cb482be68e5ce6ffcf12c627daa2003ffc17ffd2bc",
+      "size": 10859
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "61273542dd8a173130d61e25aeacf9e92c0c0a5ac75a9e94fe6764220cfb195c",
+      "size": 9524
     }
   },
-  "pass": "Item 560",
+  "pass": "Item 560 rulings",
   "repo": "196969/dash-app-",
-  "written": "2026-12-12 17:23:35 UTC"
+  "written": "2026-12-12 17:58:44 UTC"
 }
