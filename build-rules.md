@@ -77,3 +77,4 @@
 - The CEO workbook's Seats tab reads The ten seats; AI and Automation covers the business technology underneath it. Recalculated with zero errors.
 - Sweep: i560.js reads the ten-seat card.
 - The website and the Complete Package carry the same ten seats; the website shows no prices.
+- Chair confirmed (12 Dec 2026): Human Resources and People Operations sits beneath the Chair in an advisory form, held by the Executive HR Board Advisor, with no further candidates. The Seats tab reads so. Featured seats for the 2027 gatherings and the tagline are confirmed; event venues sit in the Complete Package.
