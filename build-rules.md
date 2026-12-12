@@ -61,3 +61,12 @@
 - The chart kit (ck560.js, and the same code inside the app) gives every chart a name, keyboard focus, View as table (T or Enter), CSV and PNG export, reduced motion and a 390 px fit.
 - The model layer runs through dash-api /api/intent by kind (draft, find, ocr). With no key it reads Not run with the reason.
 - Sweep: sweep/i560.js by known answer; control plants 163 firmdec560 and 164 ask560.
+
+## Item 562 · Dash Mentorship across Dash (12 Dec 2026)
+
+- The in-app Dash Mentorship overview reads Mentors Who Build Together and the eleven seats, two or three mentors in each set; the launcher and the offering card say eleven seats.
+- The price catalog carries the three member tiers and the mentor rates ($49, $79, $149 a month, or $490, $790, $1,490 a year), with the Founding Six and founding-member rules. Prices stay in Dash only, never on the website.
+- Dash Books: `_ruling1212m` adds 4040 Dash Mentorship memberships after 4030 on the firm book (never in a customer book). `fracAcct` posts Dash Mentorship invoices to 4040, which counts as recurring revenue in every revenue and recurring read.
+- The Rulebook takes the Dash Mentorship addendum seed (DM1 to DM40), so Ask the Brain and the Second Seat answer from the Chair's rulings and the ratified Founders 72 decisions. The seed lives in the Complete Package, never in this repo.
+- The chart kit (ck560.js) leaves keyboard focus to Dash's own Item 553 chart kit inside Dash, so the control plant kittab is caught again.
+- Sweep: i560.js checks the eleven-seat card and 4040 on the chart of accounts.

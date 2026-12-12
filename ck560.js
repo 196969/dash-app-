@@ -19,7 +19,7 @@
       var b = svg.getBoundingClientRect(); if (b.width < 80 || b.height < 40) return;
       svg.setAttribute('data-ck560', '1'); if (!svg.getAttribute('role')) svg.setAttribute('role', 'img');
       if (!svg.getAttribute('aria-label') && !svg.getAttribute('aria-labelledby')) svg.setAttribute('aria-label', label(svg));
-      if (!svg.hasAttribute('tabindex')) svg.setAttribute('tabindex', '0');
+      if (!svg.hasAttribute('tabindex') && !(svg.closest('main') && window.DashFin)) svg.setAttribute('tabindex', '0');   /* inside Dash, the app's own chart kit (Item 553) owns keyboard focus */
     }); } catch (e) {}
   }
   function csvOf(R, nm) { var q = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return ['Item,Value'].concat(R.map(function (r) { return q(r[0]) + ',' + q(r[1]); })).join('\n') + '\n'; }
