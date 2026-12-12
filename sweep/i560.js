@@ -31,6 +31,7 @@ const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp
  R.headers=await p.$$eval('aside button.nav-dd',bs=>bs.map(x=>x.dataset.dd));const top=R.headers.filter(h=>ORDER.indexOf(h)!==-1);
  if(top.join('|')!==ORDER.join('|'))bad.push('i560: the menu order reads '+top.join(', '));
  if(R.headers.some(h=>h==='Proposals & Contracts'||h==='Marketing & Brand'))bad.push('i560: a folded header is still in the sidebar');
+ await go('dash');R.slack=await p.evaluate(()=>document.querySelectorAll('a[href="https://dashrite-advisory.slack.com/"]').length);if(!R.slack)bad.push('i560: no Slack link on the firm\'s home or quick links');
  // Rulebook and Ask the Brain
  await go('rulebook');
  const seed=[{rid:'T1',domain:'Sales and outreach',rule:'Prospect email is sent only from Outlook on the web, on the Chair’s word, to named recipients.',src:'Plant standard, T1',owner:'Chair',eff:'2026-12-01',review:'2027-06-01'},{rid:'B4',domain:'Build and delivery',rule:'Push immediately after the gate passes.',src:'Plant standard, B4'},{rid:'Z9',domain:'Preferences',rule:'Single documents come back as plain Word files.'}];
