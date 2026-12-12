@@ -1,28 +1,36 @@
 {
   "branch": "branch",
   "files": {
-    "app-command.html": {
-      "sha256": "1f01c1da4599dd45a047cc4e7f3bd68da4126ee477c572b11ee8b0bfddea9a71",
-      "size": 31137
+    "Dash-Mentorship-CEO-Workbook.xlsx": {
+      "sha256": "9a4f2899f24bb5512549dca3f696d5effbd3f3704bc93fac3bb0be8a9b703a45",
+      "size": 28623
+    },
+    "app-mentorship.html": {
+      "sha256": "bb7176294bc5c7f97b90892cd951f7c894284766d7343eb5787374c0f33055f8",
+      "size": 42182
     },
     "build-rules.md": {
-      "sha256": "76a376a4e8a4310d1c4f084ce67c1cda7e25ed513d2fd596bb1571c4a287bfff",
-      "size": 6149
+      "sha256": "bdb17000fb175c9e35258c26268d510f742f4aef4fcd3d37ca9eaff92c2c4f85",
+      "size": 7589
     },
     "index.html": {
-      "sha256": "1bfc0df849bb0ae8c4db18721cd96bd4f296d02d7589badc75371ed84ddf4981",
-      "size": 10044150
+      "sha256": "003d3e7c559fefb010b4ed190ccd651f2a7bfc9f881f8c6730415723e1da1f8b",
+      "size": 10044844
     },
-    "sweep/board559.js": {
-      "sha256": "a008740c8370ce17617dc50ca01a68ec0555e38d8f8f6ba9a45ed9c842606cc4",
-      "size": 5442
+    "standalone-extras.js": {
+      "sha256": "36c47a88da7db4fadb5292e84f547ebe8e5b0a36c988c5fe7eba8f1bf03b476d",
+      "size": 51565
     },
-    "sweep/sweep.py": {
-      "sha256": "f79c81a55dbbf981761525145c738e05dafc32a7f6829969058d1df2435dcd1d",
-      "size": 150276
+    "sweep/install.js": {
+      "sha256": "2f247c3c2f269f02b994a35998d0730ad69dc4abf5bc015ce4b9f19de0918199",
+      "size": 8835
+    },
+    "sweep/standalones.js": {
+      "sha256": "9ff02701f214c17ed28be894bf63c67f0f1bb209b8edf4c2d580a48e41c1755b",
+      "size": 4790
     }
   },
-  "pass": "Item 559 - Board of Advisors",
+  "pass": "Item 561 - Dash Mentorship final build",
   "repo": "196969/dash-app-",
-  "written": "2026-12-12 00:29:55 UTC"
+  "written": "2026-12-12 16:49:26 UTC"
 }
