@@ -97,3 +97,5 @@
 - Dash Books: `_ruling1212a` adds 4050 Dash Ascend packages and subscriptions after 4040; `fracAcct` posts Dash Ascend invoices there; recurring in every read. Price catalog entry with five packages marked Chair to set.
 - Known answers (sweep/i560.js): Plant M with one-on-ones 1 of 2 held, team eNPS +50, 1 leaver on 10, upward rating 4 reads 71 of 100; Assist reads None before any switch; Dash Ascend is a sidebar header.
 - The content folder lives on the Chair's Desktop (Dash Ascend - 12 Dec 2026), never in this repo; the Rulebook seed addendum AS1 to AS30 is imported into the live Dash.
+
+- Item 567 follow-up: the 4040 and 4050 rulings re-add their account when a restored book lost it, even if the ruling already ran.
