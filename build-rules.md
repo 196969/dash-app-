@@ -1,6 +1,6 @@
 # Build rules carried as files (Build Stack v4 ch.41 item 1) — each a Chair ruling, dated
 - Item 381 (9 Nov 2026): a public repository holds no governance records. State files, ballots and briefs go to the Complete Package; build-config.json points the state file outside the repository tree.
-- Item 368 (2 Nov 2026): the app roster (`_councilRoster()` in Dash) is the Founders 72 ballot: 72 seats, 725.0.
+- Item 368 (2 Nov 2026): the app roster (`_councilRoster()` in Dash) is the Founders 72 ballot: 72 seats, 725.0. Superseded 11 Dec 2026 by Item 559: 72 seats, 737.0, with the Board of Advisors.
 - Google/Gmail (Chair ruling, 10 Nov 2026): the Chair does not use Google. Dash names no Google or Gmail product as a firm channel, tool or connector; everything Google and Gmail is struck. Kept and named: the voice-guard names, the icon-font definitions, the data matchers on other parties' data, and the one roster career fact.
 - Gate (5 Nov 2026): raw plus a fresh clone agreeing; the API tree is third when it answers, its refusal recorded with status and time; exit codes are read from the program.
 - A Chair's figure is a claim, and so is the build session's: measure it before acting on it.
@@ -38,3 +38,9 @@
 - A dated record offers Add to calendar (.ics, RFC 5545).
 - The service worker serves each page from the device's copy first and refreshes it in the background; a newer build is announced with Reload now.
 - The firm book saves section by section; each person's screen state (view, tabs, filters, drafts) never goes to the firm.
+
+## Item 559 (11 Dec 2026) — Board of Advisors
+- Three tiers, read from the roster and never typed: the Council of 63 seats at weight 10 (630.0), the Board of Advisors of 8 seats at 92.0 (Chief Advisor mindset 13; platform and velocity 12; L1, L2, A1, A2 and sales 11 each), and the Chair at 15. Total 737.0.
+- The Board may veto out a passed motion or veto in a refused one. A veto needs more than half of the Board's 92 (the line is 46.5). On a tie the Chief Advisor's side decides. A Board seat that reads Blind casts nothing. The Chair rules last on everything.
+- No single seat vetoes. The Brain and Second Seat answer from the same Board record.
+- sweep/board559.js reads the seats, the line and six fixed cases; the control run plants a council seat on the Board and must catch it.
