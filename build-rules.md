@@ -99,3 +99,5 @@
 - The content folder lives on the Chair's Desktop (Dash Ascend - 12 Dec 2026), never in this repo; the Rulebook seed addendum AS1 to AS30 is imported into the live Dash.
 
 - Item 567 follow-up: the 4040 and 4050 rulings re-add their account when a restored book lost it, even if the ruling already ran.
+
+- Item 568: Dash Ascend prices set by the Founders 72 (Pulse $1,500/$2,500/$3,500; Momentum $1,750/$2,950/$3,950; Full $4,950/$8,950/$13,950; Subscription $395/$695/$1,095 a month; Coaching Track $495/$895 a month); DashRite's text check-in number (786) 972-1252 on the Weekly updates screen.
