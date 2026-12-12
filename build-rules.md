@@ -70,3 +70,10 @@
 - The Rulebook takes the Dash Mentorship addendum seed (DM1 to DM40), so Ask the Brain and the Second Seat answer from the Chair's rulings and the ratified Founders 72 decisions. The seed lives in the Complete Package, never in this repo.
 - The chart kit (ck560.js) leaves keyboard focus to Dash's own Item 553 chart kit inside Dash, so the control plant kittab is caught again.
 - Sweep: i560.js checks the eleven-seat card and 4040 on the chart of accounts.
+
+## Item 565 · Dash Mentorship: ten seats (12 Dec 2026)
+
+- Chair ruling: Technology and IT Systems is folded into AI and Automation. Every seat list now reads ten seats, numbered 1 to 10: the standalone's seat cards, the Members and Office hours selects, SEATS in standalone-extras.js, mentxSeats in Dash, the overview card, the launcher note, the offering card and the Seat availability panel.
+- The CEO workbook's Seats tab reads The ten seats; AI and Automation covers the business technology underneath it. Recalculated with zero errors.
+- Sweep: i560.js reads the ten-seat card.
+- The website and the Complete Package carry the same ten seats; the website shows no prices.

@@ -7,7 +7,7 @@
   function days(h, iso) { var x = h.parseD(iso); return x ? Math.round((x - h.today()) / 86400000) : null; }
   function monthsAhead(h, n) { var t = h.today(), out = []; for (var i = 0; i < n; i++) { var m = new Date(t.getFullYear(), t.getMonth() + i, 1); out.push({ y: m.getFullYear(), m: m.getMonth(), label: h.MON[m.getMonth()] }); } return out; }
   function inMonth(h, iso, mm) { var x = h.parseD(iso); return !!x && x.getFullYear() === mm.y && x.getMonth() === mm.m; }
-  var SEATS = ['AI and Automation', 'Technology and IT Systems', 'Operations and Process Excellence', 'Growth, Scaling and Entrepreneurship', 'Sales and Revenue', 'Marketing, Brand and Visibility', 'Finance, Capital and Tax', 'Leadership and Executive Coaching', 'Health, Longevity and Wellness', 'Mindset, Relationships and Resilience', 'Human Resources and People Operations'];   /* Item 547: the six seats, as Members lists them */
+  var SEATS = ['AI and Automation', 'Operations and Process Excellence', 'Growth, Scaling and Entrepreneurship', 'Sales and Revenue', 'Marketing, Brand and Visibility', 'Finance, Capital and Tax', 'Leadership and Executive Coaching', 'Health, Longevity and Wellness', 'Mindset, Relationships and Resilience', 'Human Resources and People Operations'];   /* Item 547: the six seats, as Members lists them */
   var KEYS = ['command', 'books', 'growth', 'projects', 'people', 'learn', 'portal', 'legal', 'acquisitions', 'connectors'];
 
   window.DashKitExtra = {
@@ -310,7 +310,7 @@
             lines: ['Seat member and Mastermind run 90-day terms: $1,800 and $2,700. No setup fee; billed monthly in advance.', 'Mentors: Founding Six no fee for 24 months; mentors 7 to 24 $49 a month or $490 a year; after 24 seated and 10 measured pairings $79 a month or $790 a year; Featured $149 a month or $1,490 a year.', 'Pairings are unpaid between mentor and member. Paid client work runs through DashRite at 80/20. Nobody is paid for recruiting.'] };
         }
       }, {
-        title: 'Seat availability', purpose: 'Each of the eleven seats: open when a seated mentor has a place free, waitlist when every place is taken, closed when no mentor is seated.',
+        title: 'Seat availability', purpose: 'Each of the ten seats: open when a seated mentor has a place free, waitlist when every place is taken, closed when no mentor is seated.',
         fn: function (data, h) {
           var men = (data.mentors || []).filter(function (m) { return m.status === 'Active' && String(m.name || '').trim(); });
           var mem = (data.members || []).filter(function (r) { return r.status === 'Active'; });

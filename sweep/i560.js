@@ -33,8 +33,8 @@ const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp
  if(R.headers.some(h=>h==='Proposals & Contracts'||h==='Marketing & Brand'))bad.push('i560: a folded header is still in the sidebar');
  await go('dash');R.slack=await p.evaluate(()=>document.querySelectorAll('a[href="https://dashrite-advisory.slack.com/"]').length);if(!R.slack)bad.push('i560: no Slack link on the firm\'s home or quick links');
  // Item 562 · Dash Mentorship across Dash: eleven seats on the overview, the mentor rates in the catalog, 4040 on the chart
- await go('mentxdash');R.ment=await p.evaluate(()=>{const c=document.querySelector('[aria-label="The eleven seats"]');return c?{k:(c.querySelector('.card-kicker')||{}).textContent||'',n:c.querySelectorAll('span[style*="font-weight: 600"]').length}:null;});
- if(!R.ment)bad.push('i562: the Dash Mentorship overview has no eleven-seat card');else if(R.ment.n!==11||!/Mentors Who Build Together/.test(R.ment.k))bad.push('i562: the Dash Mentorship overview reads '+R.ment.n+' seats ('+R.ment.k+'), wanted 11 under Mentors Who Build Together');
+ await go('mentxdash');R.ment=await p.evaluate(()=>{const c=document.querySelector('[aria-label="The ten seats"]');return c?{k:(c.querySelector('.card-kicker')||{}).textContent||'',n:c.querySelectorAll('span[style*="font-weight: 600"]').length}:null;});
+ if(!R.ment)bad.push('i562: the Dash Mentorship overview has no ten-seat card');else if(R.ment.n!==10||!/Mentors Who Build Together/.test(R.ment.k))bad.push('i562: the Dash Mentorship overview reads '+R.ment.n+' seats ('+R.ment.k+'), wanted 10 under Mentors Who Build Together');
  await go('bkkpcoa');R.coa=await p.evaluate(()=>/4040[\s\S]{0,80}Dash Mentorship memberships/.test(document.querySelector('main').innerText));
  if(!R.coa)bad.push('i562: the chart of accounts has no 4040 Dash Mentorship memberships');
  // Rulebook and Ask the Brain
