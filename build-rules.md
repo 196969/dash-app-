@@ -78,6 +78,7 @@
 - Sweep: i560.js reads the ten-seat card.
 - The website and the Complete Package carry the same ten seats; the website shows no prices.
 - Chair confirmed (12 Dec 2026): Human Resources and People Operations sits beneath the Chair in an advisory form, held by the Executive HR Board Advisor, with no further candidates. The Seats tab reads so. Featured seats for the 2027 gatherings and the tagline are confirmed; event venues sit in the Complete Package.
+- Founders 72 (12 Dec 2026): Moe Falah leads Growth, Robert Griffith second, David Meltzer invited through the Chair's LinkedIn. Gathering target dates (Thursday and Friday) and the sales-tax recommendation sit in the Complete Package; the CPA confirms sales tax, Texas first.
 
 ## Item 566 · Dash People Performance (12 Dec 2026)
 
