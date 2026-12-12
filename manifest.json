@@ -1,16 +1,28 @@
 {
   "branch": "branch",
   "files": {
-    "index.html": {
-      "sha256": "74691aa3497254171caa3b2313ee2c6e2656761324d084d4c6cecd2b6c36f2fc",
-      "size": 10038845
+    "app-command.html": {
+      "sha256": "1f01c1da4599dd45a047cc4e7f3bd68da4126ee477c572b11ee8b0bfddea9a71",
+      "size": 31137
     },
-    "sweep/ar553.js": {
-      "sha256": "877e328b865d4362104b31246366a78b8ebc85f0d311c9e4adbb729c21259f69",
-      "size": 8757
+    "build-rules.md": {
+      "sha256": "76a376a4e8a4310d1c4f084ce67c1cda7e25ed513d2fd596bb1571c4a287bfff",
+      "size": 6149
+    },
+    "index.html": {
+      "sha256": "1bfc0df849bb0ae8c4db18721cd96bd4f296d02d7589badc75371ed84ddf4981",
+      "size": 10044150
+    },
+    "sweep/board559.js": {
+      "sha256": "a008740c8370ce17617dc50ca01a68ec0555e38d8f8f6ba9a45ed9c842606cc4",
+      "size": 5442
+    },
+    "sweep/sweep.py": {
+      "sha256": "f79c81a55dbbf981761525145c738e05dafc32a7f6829969058d1df2435dcd1d",
+      "size": 150276
     }
   },
-  "pass": "Item 556 \u00b7 US English pass on the app's words, identifiers untouched",
+  "pass": "Item 559 - Board of Advisors",
   "repo": "196969/dash-app-",
-  "written": "2026-12-11 14:36:11 UTC"
+  "written": "2026-12-12 00:29:55 UTC"
 }
