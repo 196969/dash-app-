@@ -86,3 +86,14 @@
 - People rate people: Dash counts, compares and flags, and never writes a rating, a potential call or a pay decision. A rating with no evidence reads Blind and stays out of calibration; the grid counts only calibrated lines; survey results under five answers are held.
 - Known answers (sweep/i560.js): 5 promoters, 2 passives and 1 detractor of 8 answers from 10 invited read eNPS +50 and 80%; pay $90,000 on a $100,000 midpoint at 5% against a $4,000 pool reads compa-ratio 0.90 and $4,500 of $4,000 (113%), over the pool; a rating with no evidence reads 1, left out of calibration.
 - The package lives in the Complete Package, Dash Packages, Dash People Performance - 12 Dec 2026 (14 Word documents and the workbook), never in this repo.
+
+## Item 567 · Dash Ascend (12 Dec 2026)
+
+- Chair rulings: People Performance is renamed Dash Ascend; it is a sidebar header (after People, subtitle "Image First. Pulsing Momentum."), not a standalone; it is the performance management system for everyone who works for DashRite (employees, fractional operators, mentors, contractors) and the product installed for clients.
+- Four sub-folders: Pulse (asone, pfupdate, pffeed, pfsurvey, aswarn), Ascend (pfcycle, pfreview, pftalent, pfplan, pfsucc, aspromo, pfcomp, pfskill, asassist), Momentum (pfread as the Ascend scorecard, asgoal, asqbr, asteam), Lean & value (asleader, astier, askaizen, asvcp, asint, asexit, aschange). Screen addresses of Item 566 are kept.
+- Manager Effectiveness Score: 30 check-in completion (asone held), 30 team survey ((eNPS + 100) / 2), 20 retention (100 less leavers over headcount, asteam), 20 upward reviews ((average − 1) / 4 × 100); Blind until all four exist. Location and brand views on the scorecard.
+- Fractional operators: never an improvement plan or the pay guide; a wrong plan type raises a flag in the plans register and in Early warning.
+- Ascend Assist: drafts only; every feature off until a Switch line turns it on; drafts logged with a named reviewer; never rates or decides.
+- Dash Books: `_ruling1212a` adds 4050 Dash Ascend packages and subscriptions after 4040; `fracAcct` posts Dash Ascend invoices there; recurring in every read. Price catalog entry with five packages marked Chair to set.
+- Known answers (sweep/i560.js): Plant M with one-on-ones 1 of 2 held, team eNPS +50, 1 leaver on 10, upward rating 4 reads 71 of 100; Assist reads None before any switch; Dash Ascend is a sidebar header.
+- The content folder lives on the Chair's Desktop (Dash Ascend - 12 Dec 2026), never in this repo; the Rulebook seed addendum AS1 to AS30 is imported into the live Dash.

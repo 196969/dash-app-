@@ -14,8 +14,8 @@
 //  · every new screen opens with no page error, and none runs off the edge at 390 px.
 const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const PN='Dash CRM · A World-Class ERP Software Program';
-const ORDER=['Work','CEO','Performance','Dash Brain','Clients','Sales','Business Development','Delivery','Money in & out','Books','Dash Tax','Dash Payroll','People','Learn','Tech & continuity','Owner'];
-const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp','modelhub','chanhub','firmdec','mtgdec','credlimit','apprmatrix','writeoff','billrun','dimreg','vendcred','bankrule','closesign','interco','leases','csvmap','fincal','nexus','salestax','booktax','taxmap','sec179','cpapack','newhire','garnish','wcomp','f941','ptoacc','prmirror','sellcodes','sellpl','sellful','outcohort','pfcycle','pfreview','pffeed','pftalent','pfplan','pfsucc','pfsurvey','pfcomp','pfskill','pfupdate','pfread'];
+const ORDER=['Work','CEO','Performance','Dash Brain','Clients','Sales','Business Development','Delivery','Money in & out','Books','Dash Tax','Dash Payroll','People','Dash Ascend','Learn','Tech & continuity','Owner'];
+const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp','modelhub','chanhub','firmdec','mtgdec','credlimit','apprmatrix','writeoff','billrun','dimreg','vendcred','bankrule','closesign','interco','leases','csvmap','fincal','nexus','salestax','booktax','taxmap','sec179','cpapack','newhire','garnish','wcomp','f941','ptoacc','prmirror','sellcodes','sellpl','sellful','outcohort','pfcycle','pfreview','pffeed','pftalent','pfplan','pfsucc','pfsurvey','pfcomp','pfskill','pfupdate','pfread','asone','aswarn','aspromo','asgoal','asqbr','asteam','asassist','asleader','astier','askaizen','asvcp','asint','asexit','aschange'];
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:1300,height:900}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,140)));
@@ -43,7 +43,15 @@ const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp
  await go('pfcomp');await fill('Person','Plant C');await fill('Band minimum','80000');await fill('Band midpoint','100000');await fill('Band maximum','120000');await fill('Current annual pay','90000');await fill('Proposed increase %','5');await fill('Budget pool for the cycle','4000');await click('Add to the cycle');
  R.pool=await read('Proposed increases against the pool');R.cr=await read('Average compa-ratio');if(R.pool!=='$4,500 of $4,000 (113%) · over the pool')bad.push('i566: the pool reads "'+R.pool+'"');if(!/^0\.90 /.test(R.cr||''))bad.push('i566: compa-ratio reads "'+R.cr+'"');
  await go('pfreview');await fill('About','Plant R');await fill('Relationship','Manager');await fill('Rating','4 · Exceeds');await click('Log the review');R.noev=await read('Ratings with no evidence');if(R.noev!=='1 · left out of calibration')bad.push('i566: a rating with no evidence reads "'+R.noev+'"');
- await go('pfread');R.pread=await read('Engagement');if(!/^eNPS 50 · Plant S/.test(R.pread||''))bad.push('i566: the People read reads "'+R.pread+'"');
+ // Item 567 · Dash Ascend: the Manager Effectiveness Score by known answer (check-ins 50, survey 75, retention 90, upward 75 → 71), Assist off by default, its own header
+ await go('asone');for(const h of ['Yes','No · missed']){await fill('Person','Plant P');await fill('Manager','Plant M');await fill('Held',h);await click('Log the one-on-one');}
+ await go('pfsurvey');await fill('Survey','Plant MS');await fill('Team of (manager)','Plant M');await fill('Invited','10');await fill('Responded','8');await fill('Promoters (9 to 10)','5');await fill('Passives (7 to 8)','2');await fill('Detractors (0 to 6)','1');await click('Log the survey');
+ await go('asteam');await fill('Manager','Plant M');await fill('Average headcount','10');await fill('Leavers','1');await click('Add the team period');
+ await go('pfreview');await fill('About','Plant M');await fill('Relationship','Direct report (upward)');await fill('Rating','4 · Exceeds');await fill('Evidence (goal, number, document)','one-on-one log');await click('Log the review');
+ await go('pfread');R.mes=await read('Manager Effectiveness · Plant M');if(!/^71 of 100/.test(R.mes||''))bad.push('i567: Manager Effectiveness for Plant M reads "'+R.mes+'", wanted 71 of 100');
+ await go('asassist');R.assist=await read('Features on');if(!/^None/.test(R.assist||''))bad.push('i567: Ascend Assist reads "'+R.assist+'" before any switch, wanted None');
+ R.ascHdr=R.headers.indexOf('Dash Ascend')!==-1;if(!R.ascHdr)bad.push('i567: Dash Ascend is not a header in the sidebar');
+ await go('pfread');R.pread=await read('Engagement');if(!/^eNPS 50 · Plant M?S/.test(R.pread||''))bad.push('i566: the People read reads "'+R.pread+'"');
  // Rulebook and Ask the Brain
  await go('rulebook');
  const seed=[{rid:'T1',domain:'Sales and outreach',rule:'Prospect email is sent only from Outlook on the web, on the Chair’s word, to named recipients.',src:'Plant standard, T1',owner:'Chair',eff:'2026-12-01',review:'2027-06-01'},{rid:'B4',domain:'Build and delivery',rule:'Push immediately after the gate passes.',src:'Plant standard, B4'},{rid:'Z9',domain:'Preferences',rule:'Single documents come back as plain Word files.'}];
@@ -89,5 +97,5 @@ const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp
  if(errs.length)bad.push('i560: page error '+errs[0]);
 }catch(e){bad.push('i560: run failed: '+String(e.message).slice(0,200))}finally{if(b)await b.close()}
 R.bad=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));
-console.log('i560: name '+((R.title||'').endsWith(PN)?'on the tab':'missing')+' · rules '+R.rules+' · ask '+(/T1/.test(R.ask||'')?'names T1':'no')+' · repeat '+R.repeat+' · gap '+R.gap+' · calendar '+R.cad+' · year one '+R.dep+' · chart '+(R.chart?'kit on':'none')+' · people eNPS '+R.enps+' · pool '+R.pool+' · faults '+bad.length);
+console.log('i560: name '+((R.title||'').endsWith(PN)?'on the tab':'missing')+' · rules '+R.rules+' · ask '+(/T1/.test(R.ask||'')?'names T1':'no')+' · repeat '+R.repeat+' · gap '+R.gap+' · calendar '+R.cad+' · year one '+R.dep+' · chart '+(R.chart?'kit on':'none')+' · MES '+R.mes+' · people eNPS '+R.enps+' · pool '+R.pool+' · faults '+bad.length);
 if(bad.length){bad.forEach(x=>console.log(x));process.exitCode=1}})();
