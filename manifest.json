@@ -1,16 +1,32 @@
 {
   "branch": "branch",
   "files": {
+    "build-rules.md": {
+      "sha256": "e8fa04e0d9fe90ff3eaf9750812e40d1808067a7461d9e3832edac70a7431fc6",
+      "size": 10618
+    },
+    "ck560.js": {
+      "sha256": "0980fb609e4ae21aa9d8ca2f901f61c17c9e50bd53255a1661bb1a23284d3a6f",
+      "size": 7472
+    },
     "index.html": {
-      "sha256": "1dbf9fe51a720339b5f823340aae3a9146d11ade04c34e08b880b983d8a90fe8",
-      "size": 10148393
+      "sha256": "ca7e46601564458960ea3a8777ee327f8cd55af6dab2c082345abb0220fefbb7",
+      "size": 10150932
+    },
+    "sweep/ceo-screens.json": {
+      "sha256": "98d770c6b9215db3348feb659e8a4ec93b68cb01f925640b6b3a7b70784b1e09",
+      "size": 915
     },
     "sweep/i560.js": {
-      "sha256": "061f0dd2479a15003958811460c835b4993c957fbf178caa8ecff92a321e4ac6",
-      "size": 11070
+      "sha256": "9ea9f925aeed8a8d86047a1a786db688436bab9dcce93bf142d3ee7a0b3f3c92",
+      "size": 11971
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "61273542dd8a173130d61e25aeacf9e92c0c0a5ac75a9e94fe6764220cfb195c",
+      "size": 9524
     }
   },
-  "pass": "Item 560 Slack links",
+  "pass": "Item 562: Dash Mentorship across Dash; chart kit defers to Item 553",
   "repo": "196969/dash-app-",
-  "written": "2026-12-12 18:45:40 UTC"
+  "written": "2026-12-12 19:39:41 UTC"
 }
