@@ -7,8 +7,8 @@
 <meta name="description" content="Dash Ascend by DashRite Advisory: weekly check-ins, recognition, anonymous surveys, goals, reviews and development plans for every person in a company, each with their own sign-in.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="dash-theme.css?v=576b">
-<script src="dash-shell.js?v=576"></script>
+<link rel="stylesheet" href="dash-theme.css?v=577">
+<script src="dash-shell.js?v=577"></script>
 <style>
 /* Dash Ascend's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -87,7 +87,7 @@
     Teamwork: ['Works alone and keeps information back', 'Helps when asked', 'Shares information and covers for teammates without being asked', 'Lifts others\u2019 results as well as their own', 'Builds teams that win without them in the room'],
     Excellence: ['Below the role\u2019s standard on results or quality', 'Meets part of the standard', 'Meets the role\u2019s standard every week', 'Beats the standard and improves the way the work is done', 'Sets a new standard others are measured against']
   };
-  // Item 576 · the survey bank (dash-api 006: ascend_bank()), the half-year round of upward reviews, and the Manager Effectiveness Score.
+  // Item 577 · the survey bank (dash-api 007: ascend_bank()), the half-year round of upward reviews, and the Manager Effectiveness Score.
   var BANK = { tools: 'I have the tools and information I need to do my job well', recognised: 'I am recognized when I do good work', growth: 'I see a path to grow here', trust: 'I trust the decisions of our leaders', teamwork: 'My team works well together', purpose: 'I know how my work connects to company goals', feedback: 'I get useful feedback on my work', stay: 'I see myself working here two years from now', wellbeing: 'I can do my job without burning out', inclusion: 'I feel I belong on this team' };
   var UPWARD = [['expect', 'Sets clear expectations and priorities'], ['feedback', 'Gives me useful, timely feedback'], ['growth', 'Helps me grow'], ['respect', 'Treats people with respect and keeps their word']];
   function half(d) { d = d || new Date(); return d.getFullYear() + '-H' + (d.getMonth() < 6 ? 1 : 2); }
@@ -104,7 +104,7 @@
     var score = miss.length ? null : Math.round(0.3 * parts.one + 0.3 * parts.survey + 0.2 * parts.retention + 0.2 * parts.upward);
     return { score: score, parts: parts, missing: miss };
   }
-  window.DashAscend = { mes: mes, version: '576' };
+  window.DashAscend = { mes: mes, version: '577' };
   function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'x' + Date.now() + Math.random().toString(16).slice(2); }
 
   // ---------------------------------------------------------------- the two stores

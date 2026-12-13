@@ -55,8 +55,8 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   const im=await main(p);if(!im.includes('1 added')||!im.includes('lines 2 skipped'))bad('adding many people did not report 1 added and line 2 skipped');
   await nav(p,'My team');if(!/Pat Lee[\s\S]*Sample manager/.test(await main(p)))bad('an imported person did not take the manager named on their line');
   await nav(p,'Scorecard');const sc=await main(p);if(!sc.includes('By location')||!sc.includes('Tampa'))bad('the scorecard has no location view');if(!/Manager Effectiveness Score[\s\S]*Blind/.test(sc))bad('the Manager Effectiveness Score does not read Blind without its four inputs');
-  // Item 576 · the model standalone: the kit, the Manager Effectiveness Score by known answer (Item 567: 1 of 2 held, eNPS +50, 1 leaver on 10, upward 4 reads 71), retention, Jump to, org chart, person pages, upward reviews, the survey bank, Assist, Needs you, the calendar
-  if(await p.evaluate('window.DashShell&&window.DashShell.version')!=='576')bad('the DashRite kit (dash-shell.js) is not loaded');
+  // Item 577 · the model standalone: the kit, the Manager Effectiveness Score by known answer (Item 567: 1 of 2 held, eNPS +50, 1 leaver on 10, upward 4 reads 71), retention, Jump to, org chart, person pages, upward reviews, the survey bank, Assist, Needs you, the calendar
+  if(await p.evaluate('window.DashShell&&window.DashShell.version')!=='577')bad('the DashRite kit (dash-shell.js) is not loaded');
   const m71=await p.evaluate('window.DashAscend.mes({oneOnOnes:{held:1,of:2},enps:50,retention:{leavers:1,headcount:10},upward:4})');if(m71.score!==71)bad('the Manager Effectiveness Score does not read 71 on the Item 567 known answer ('+m71.score+')');
   const mb=await p.evaluate('window.DashAscend.mes({oneOnOnes:{held:1,of:2},enps:null,retention:{leavers:1,headcount:10},upward:4})');if(mb.score!==null||!mb.missing.join().includes('team eNPS'))bad('the score is not Blind, naming team eNPS, when the survey is held');
   if(!/Sample manager[\s\S]*\(1 left of \d\)/.test(await main(p)))bad('the scorecard does not read the sample manager\'s leaver into retention');

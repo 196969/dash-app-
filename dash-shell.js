@@ -1,4 +1,4 @@
-/* dash-shell.js · the DashRite standalone shell helpers (Item 576, 13 Dec 2026). First used by Dash Ascend; built for every app-*.html.
+/* dash-shell.js · the DashRite standalone shell helpers (Item 577, 13 Dec 2026). First used by Dash Ascend; built for every app-*.html.
    window.DashShell gives a page: the light/dark switch (remembered in this browser), Jump to (Ctrl+K or Cmd+K), a toast, the
    "newer build is ready" bar, CSV and calendar (.ics) downloads, and a print report. It stores nothing but the theme choice and sends
    nothing anywhere. Every call is safe to make more than once. */
@@ -103,5 +103,5 @@
   function print(title) { var t = document.title; if (title) document.title = title; window.print(); setTimeout(function () { document.title = t; }, 500); }
 
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, version: '576' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, version: '577' };
 })();

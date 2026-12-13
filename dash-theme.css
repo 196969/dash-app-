@@ -1,6 +1,6 @@
-/* dash-theme.css · the DashRite standalone design kit (Item 576, 13 Dec 2026). First used by Dash Ascend; built for every app-*.html.
-   Adopt it: <link rel="stylesheet" href="dash-theme.css?v=576"> after the page's own <style>, <script src="dash-shell.js?v=576"></script>,
-   and <body class="dk">. Bump ?v= on every change (now 576b): sw.js serves a cached copy of any other file until its address changes.
+/* dash-theme.css · the DashRite standalone design kit (Item 577, 13 Dec 2026). First used by Dash Ascend; built for every app-*.html.
+   Adopt it: <link rel="stylesheet" href="dash-theme.css?v=577"> after the page's own <style>, <script src="dash-shell.js?v=577"></script>,
+   and <body class="dk">. Bump ?v= on every change (now 577): sw.js serves a cached copy of any other file until its address changes.
    Tokens follow the DashRite palette (Brand Messaging Record): navy #0D1625, steel #18599A, blue #0094C5, cyan #00D2E5, crimson #C6001A.
    Light is the default; data-theme="dark" on <html> switches. The spectrum is the one bold device: the active marker and progress. */
 :root{color-scheme:light;
