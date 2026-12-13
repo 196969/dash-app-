@@ -6,7 +6,7 @@
     try { var raw = localStorage.getItem('dashrite.book.v8'); if (raw) { var j = JSON.parse(raw); d = j && j.data ? j.data : null; at = j && j.savedAt ? String(j.savedAt) : ''; } } catch (e) { d = null; }
     var el = document.createElement('div'); el.id = 'live560'; el.setAttribute('role', 'status');
     el.style.cssText = 'font:12.5px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:8px 14px;margin:0;border-bottom:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.10);';
-    if (!d) { el.textContent = 'Live book: Empty — no Dash book in this browser yet. Open Dash CRM · A World-Class ERP Software Program to start one.'; }
+    if (!d) { el.textContent = 'Live book: Empty — no Dash book in this browser yet. Open Dash House · A World-Class ERP Software Program to start one.'; }
     else {
       var inv = Array.isArray(d.invoices) ? d.invoices : []; var open = 0; inv.forEach(function (v) { var a = Number(v.total != null ? v.total : v.amount) || 0, r = Number(v.paidAmount || v.received || 0) || 0; if (String(v.status || '').toLowerCase() !== 'paid' && a - r > 0.005) open += a - r; });
       var x = (d.connectors && d.connectors.x473) || {}; var rules = x.rulebook && Array.isArray(x.rulebook.entries) ? x.rulebook.entries.length : 0;

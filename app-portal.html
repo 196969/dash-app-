@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Dash Client Portal — DashRite Advisory LLC · Dash CRM · A World-Class ERP Software Program</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Dash Client Portal — DashRite Advisory LLC · Dash House · A World-Class ERP Software Program</title>
 <link rel="manifest" href="app-portal.webmanifest">
 <meta name="theme-color" content="#0f1424">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dash-mono-192.png">
@@ -19,7 +19,7 @@
   cols:[{k:'client',label:'Client',type:'text'},{k:'date',label:'Date',type:'date'},{k:'score',label:'Score (0-10)',type:'num'},{k:'comment',label:'Comment',type:'text'}],
   calc:[{label:'Band',fn:function(r){if(r.score==='')return{text:'Not scored'};var s=+r.score;return s>=9?{text:'Promoter'}:s>=7?{text:'Passive'}:{text:'Detractor',bad:true}}}],
   summary:function(R){var v=R.filter(function(r){return r.score!==''&&r.score!=null});if(!v.length)return 'No scores yet.';var p=v.filter(function(r){return +r.score>=9}).length,d=v.filter(function(r){return +r.score<=6}).length;return 'Net score '+Math.round((p-d)/v.length*100)+' from '+v.length+' response'+(v.length===1?'':'s')+'.'}}
-]});</script><p class="dash-product" style="text-align:center;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.8;margin:28px 0 18px">Dash CRM · A World-Class ERP Software Program</p>
+]});</script><p class="dash-product" style="text-align:center;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.8;margin:28px 0 18px">Dash House · A World-Class ERP Software Program</p>
 <script src="ck560.js" defer></script>
 <script src="live560.js" defer></script>
 </body></html>

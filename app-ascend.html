@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Ascend — DashRite Advisory LLC · Dash CRM · A World-Class ERP Software Program</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Ascend — DashRite Advisory LLC · Dash House · A World-Class ERP Software Program</title>
 <script>/* Item 581: Dash Ascend lives at its own address; the old GitHub address forwards there, keeping a sign-in link's token */if(location.hostname==='196969.github.io')location.replace('https://ascend.dashriteadvisory.com/'+location.search+location.hash);</script>
 <link rel="manifest" href="app-ascend.webmanifest">
 <meta name="theme-color" content="#0D1625">
@@ -36,7 +36,7 @@
   <div id="demoNote"></div>
   <main id="main" class="dk-content" tabindex="-1"><div class="c">Loading Dash Ascend…</div></main>
   <footer class="dk-foot">People rate people; Dash Ascend counts, compares and flags. TEdick@dashriteadvisory.com · Built RITE!
-   <p class="dash-product" style="margin:8px 0 0">Dash CRM · A World-Class ERP Software Program</p></footer>
+   <p class="dash-product" style="margin:8px 0 0">Dash House · A World-Class ERP Software Program</p></footer>
  </div>
 </div>
 <script>
@@ -408,7 +408,7 @@
       add($demo, h('div', { 'class': 'demo' }, h('div', { 'class': 'row' }, h('span', null, 'Sample company in this browser. View it as each person to see exactly what an admin, a manager and an employee can read.'), who)));
     }
   }
-  function title(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; document.title = (t === 'Dash Ascend' ? '' : t + ' \u00b7 ') + 'Dash Ascend \u2014 DashRite Advisory LLC \u00b7 Dash CRM \u00b7 A World-Class ERP Software Program'; }
+  function title(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; document.title = (t === 'Dash Ascend' ? '' : t + ' \u00b7 ') + 'Dash Ascend \u2014 DashRite Advisory LLC \u00b7 Dash House \u00b7 A World-Class ERP Software Program'; }
 
   function render() {
     header();
@@ -1074,7 +1074,7 @@
       var nm = inp(), pk = sel([['full', 'Ascend Full'], ['pulse', 'Ascend Pulse'], ['momentum', 'Ascend Momentum']], 'full'), ae = inp({ type: 'email' }), an = inp();
       s.appendChild(h('h2', null, 'DashRite: set up a client company'));
       s.appendChild(card(null, h('div', { 'class': 'row' }, field('Company name', nm), field('Package', pk)), h('div', { 'class': 'row' }, field('First admin’s name', an), field('First admin’s work email', ae)),
-        h('p', { 'class': 'small muted' }, 'The admin signs in at this page with that email and adds their own people. Prices and invoices stay in the Dash CRM.'),
+        h('p', { 'class': 'small muted' }, 'The admin signs in at this page with that email and adds their own people. Prices and invoices stay in the Dash House.'),
         h('button', { type: 'button', 'class': 'btn', onclick: function () {
           var e = ae.value.trim().toLowerCase();
           if (!nm.value.trim() || !an.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { S.msg = { text: 'Add the company name, the admin’s name and a valid email.', bad: true }; return companyPicker(); }

@@ -252,3 +252,10 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Prices live in Dash House only (Chair ruling 3). The standalones show none: the kit's buy card now offers the 14-day trial on the product's own address, or, for a retired standalone, says where it went. The Command rollup no longer quotes a retail price.
 - Revenue accounts on the firm book (never a customer book): 4055 Dash CRM, 4060 Dash Books, 4065 Dash Legal, 4070 Dash Client Portal, 4075 Dash Learning and Development subscriptions, beside 4040 and 4050; invoice codes DCRM-, DBK-, DLG-, DCP-, DLD- post to them; all five count as recurring revenue in every revenue and recurring read. A restored book that lost any of them gets them back (connectors.r1213s).
 - The owner card's bundle list reads the Dash Suite terms from the Dash Software family.
+
+## Item 584 · Dash House: the private system's name (13 Dec 2026)
+- Chair ruling (13 Dec 2026): the GitHub Dash CRM is the Chair's private house, Dash House, for the CEO and the Founders only; "Dash CRM" now names only the new customer product at crm.dashriteadvisory.com.
+- Renamed everywhere the private system is meant: the product name on every tab (Dash House · A World-Class ERP Software Program), the sidebar mark, Dash Brain and the Second Seat, the Founders 72 council and lens screens, every standalone and dashboard footer, the apps page, the links page, the manifests and the sweeps (181 places in 83 files); dash-api comments and the model layer; the HOT Leads briefing and links pages.
+- Kept as Dash CRM, because they name the customer product: the Dash Software catalog rows, account 4055 Dash CRM subscriptions, its invoice codes and the kit's new-home links.
+- Build records above this item keep the name used on their day; they are history.
+- The website still describes the old Dash CRM page; it becomes the Dash family page in Item 594.

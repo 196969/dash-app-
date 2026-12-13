@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Dash Books — DashRite Advisory LLC · Dash CRM · A World-Class ERP Software Program</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Dash Books — DashRite Advisory LLC · Dash House · A World-Class ERP Software Program</title>
 <link rel="manifest" href="app-books.webmanifest">
 <meta name="theme-color" content="#0f1424">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dash-mono-192.png">
@@ -22,7 +22,7 @@
  {id:'salestax',title:'Sales tax tracking',purpose:'Taxable sales per period, the tax expected at your rate, what was collected and the filing date. Confirm the rate and whether it applies with your CPA.',due:'due',label:'period',doneCol:'filed',
   cols:[{k:'period',label:'Period',type:'text'},{k:'sales',label:'Taxable sales',type:'money'},{k:'rate',label:'Rate %',type:'num'},{k:'collected',label:'Collected',type:'money'},{k:'due',label:'Filing due',type:'date'},{k:'filed',label:'Filed',type:'check'}],
   calc:[{label:'Expected',fn:function(r){return{text:DashKit.money((+r.sales||0)*(+r.rate||0)/100)}}},{label:'Gap',fn:function(r){var g=(+r.collected||0)-(+r.sales||0)*(+r.rate||0)/100;return{text:DashKit.money(g),bad:Math.abs(g)>=0.01}}}]}
-]});</script><p class="dash-product" style="text-align:center;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.8;margin:28px 0 18px">Dash CRM · A World-Class ERP Software Program</p>
+]});</script><p class="dash-product" style="text-align:center;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.8;margin:28px 0 18px">Dash House · A World-Class ERP Software Program</p>
 <script src="ck560.js" defer></script>
 <script src="live560.js" defer></script>
 </body></html>

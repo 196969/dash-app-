@@ -1,5 +1,5 @@
 // Item 560 · node sweep/i560.js <index-url> <out.json>
-// Dash CRM · A World-Class ERP Software Program, by known answer through Dash's own writers:
+// Dash House · A World-Class ERP Software Program, by known answer through Dash's own writers:
 //  · the tab and the sidebar carry the product name; the sidebar runs in the Chair's order with Performance, Dash Tax and Dash Payroll,
 //    and no Proposals & Contracts or Marketing & Brand header;
 //  · Rulebook: a three-rule seed imports as three rules, two named to a source and one Blind; Ask the Brain names T1 and its source for a
@@ -13,7 +13,7 @@
 //  · the chart kit names a chart, focuses it and opens its table with T; Escape closes it;
 //  · every new screen opens with no page error, and none runs off the edge at 390 px.
 const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const PN='Dash CRM · A World-Class ERP Software Program';
+const PN='Dash House · A World-Class ERP Software Program';
 const ORDER=['Work','CEO','Performance','Dash Brain','Clients','Sales','Business Development','Delivery','Money in & out','Books','Dash Tax','Dash Payroll','People','Dash Ascend','Learn','Tech & continuity','Owner'];
 const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp','modelhub','chanhub','firmdec','mtgdec','credlimit','apprmatrix','writeoff','billrun','dimreg','vendcred','bankrule','closesign','interco','leases','csvmap','fincal','nexus','salestax','booktax','taxmap','sec179','cpapack','dmtax','exteam','critrole','capmatrix','exsearch','excoach','dtickets','netreg','mirrorst','mirrorcit','leaddiag','opshealth','capplan','stategate','monthrpt','pbiexp','erpimpl','svclog','svcstd','clretain','onbcheck','activate','asnine','aslevel','asscore','asroot','asrole','asmeet','newhire','garnish','wcomp','f941','ptoacc','prmirror','sellcodes','sellpl','sellful','outcohort','pfcycle','pfreview','pffeed','pftalent','pfplan','pfsucc','pfsurvey','pfcomp','pfskill','pfupdate','pfread','asone','aswarn','aspromo','asgoal','asqbr','asteam','asassist','asleader','astier','askaizen','asvcp','asint','asexit','aschange'];
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();

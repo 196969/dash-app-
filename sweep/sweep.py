@@ -703,7 +703,7 @@ def board559(root, base, out):
     return [l[:600] for l in lines[1:] or lines] if r.returncode else []
 
 def i560(root, base, out):
-    """Item 560: Dash CRM · A World-Class ERP Software Program by known answer: the product name on the tab and the sidebar, the Chair's
+    """Item 560: Dash House · A World-Class ERP Software Program by known answer: the product name on the tab and the sidebar, the Chair's
     menu order, the Rulebook seed and Ask the Brain with its source, fix once in the Brain Log and the Friday check, the firm decision
     ballot at the 46.5 line, the approval matrix gap, the standard Finance Calendar, a MACRS first year, the chart kit, every new screen
     clean and 390 px holding."""
@@ -772,7 +772,7 @@ def ascend(root, base, out):
     return [x for x in lines if 'fault(s)' not in x] or (['ascend: no output ' + r.stderr.strip()[-200:]] if r.returncode else [])
 
 def publishing(root, base, out):
-    """Item 576: Dash Publishing, the standalone with its own sign-in (Dash Publishing LLC, kept outside the Dash CRM by Rulebook MB19),
+    """Item 576: Dash Publishing, the standalone with its own sign-in (Dash Publishing LLC, kept outside the Dash House by Rulebook MB19),
     by known answer on the sample house and on a stand-in sign-in library. The database's access rules are proved in dash-api
     supabase/test_006.sh."""
     r = subprocess.run(['node', os.path.join(HERE, 'publishing.js'), base], capture_output=True, text=True)

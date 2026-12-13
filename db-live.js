@@ -1,4 +1,4 @@
-/* Item 499 Pass R2 · db-live.js: a "Live from your Dash book" panel on each dashboard page. It reads only the derived summary the Dash CRM
+/* Item 499 Pass R2 · db-live.js: a "Live from your Dash book" panel on each dashboard page. It reads only the derived summary the Dash House
    publishes on this device (dash.book.pub.v1), and only while the book is not passphrase-protected. Nothing is typed; each figure names its rule. */
 (function () {
   var F = {
