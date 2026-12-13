@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Ascend — DashRite Advisory LLC · Dash House · A World-Class ERP Software Program</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Ascend — DashRite Advisory LLC</title>
 <script>/* Item 581: Dash Ascend lives at its own address; the old GitHub address forwards there, keeping a sign-in link's token */if(location.hostname==='196969.github.io')location.replace('https://ascend.dashriteadvisory.com/'+location.search+location.hash);</script>
 <link rel="manifest" href="app-ascend.webmanifest">
 <meta name="theme-color" content="#0D1625">
@@ -36,7 +36,7 @@
   <div id="demoNote"></div>
   <main id="main" class="dk-content" tabindex="-1"><div class="c">Loading Dash Ascend…</div></main>
   <footer class="dk-foot">People rate people; Dash Ascend counts, compares and flags. TEdick@dashriteadvisory.com · Built RITE!
-   <p class="dash-product" style="margin:8px 0 0">Dash House · A World-Class ERP Software Program</p></footer>
+   <p class="dash-product" style="margin:8px 0 0">The Dash family by DashRite Advisory LLC</p></footer>
  </div>
 </div>
 <script>
@@ -144,6 +144,11 @@
       { id: 'i5', company_id: 'sample', kind: 'praise', person_id: 'p3', author_id: 'p5', version: 1, created_at: new Date().toISOString(), data: { value: 'Teamwork', note: 'Covered my payroll calls on Friday without being asked.' } },
       { id: 'i6', company_id: 'sample', kind: 'review', person_id: 'p4', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'manager', cycle: 'H1 2027', rating: 3, evidence: 'Met the account target in two of three months.', strengths: 'Client relationships', growth: 'Pipeline follow-up', shared: false } }
     ];
+    (function () { var y = new Date().getFullYear(), d = function (m, dd) { return y + '-' + String(m).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); }, n = new Date().toISOString();
+      I.push({ id: 'i20', company_id: 'sample', kind: 'timeoff', person_id: 'p3', author_id: 'p3', version: 1, created_at: n, data: { from: d(12, 22), to: d(12, 23), hours: 16, type: 'vacation', status: 'requested' } },
+        { id: 'i21', company_id: 'sample', kind: 'oneonone', person_id: 'p3', author_id: 'p2', version: 1, created_at: n, data: { date: d(12, 18), agenda: ['Quarter priorities', 'Training plan'], agreed: '' } },
+        { id: 'i22', company_id: 'sample', kind: 'hrdate', person_id: null, author_id: 'p1', version: 1, created_at: n, data: { title: 'Post the OSHA 300A summary', due: (y + 1) + '-02-01', owner: 'Sample admin', done: false } },
+        { id: 'i23', company_id: 'sample', kind: 'safety', person_id: null, author_id: 'p1', version: 1, created_at: n, data: { date: d(3, 14), employee: 'Privacy case', privacy_case: true, case_type: 'injury', outcome: 'days_away', days_away: 3, days_restricted: 0, where: 'Warehouse', what: 'Strained back lifting a carton' } }); })();
     var me = 'p1', taken = {}, answers = [], upTaken = {}, upAns = [];
     function person(id) { return P.filter(function (p) { return p.id === id; })[0]; }
     function manages(target) { var p = person(target), n = 0; while (p && p.manager_id && n < 25) { if (p.manager_id === me) return true; p = person(p.manager_id); n++; } return false; }
@@ -166,15 +171,26 @@
       people: function () { return Promise.resolve(P.map(function (p) { return Object.assign({}, p, { user_id: p.id === me ? 'me' : 'u-' + p.id }); })); },
       items: function () { return Promise.resolve(I.filter(canRead).map(function (i) { return JSON.parse(JSON.stringify(i)); })); },
       addItem: function (cid, kind, personId, data) {
+        if (Object.keys(data || {}).some(function (k) { return /^(pay|salary|wages?|rate|hourly_rate|pay_rate|compensation|comp|bonus|ssn|sin|tin|ein|bank|bank_account|account_number|routing|routing_number|iban|tax_id)$/i.test(k); })) return Promise.reject(new Error('Pay and identity numbers are not kept in Dash Ascend; pay lives in Dash Books.'));
+        if ((kind === 'hrdate' || kind === 'safety') && !isAdmin()) return Promise.reject(new Error('The HR calendar and the safety log are kept by the admin.'));
+        if (kind === 'ack' && personId !== me) return Promise.reject(new Error('Each person signs for themselves.'));
+        if (kind === 'offboard' && (personId === me || !(manages(personId) || isAdmin()))) return Promise.reject(new Error('A manager or the admin starts an offboarding for someone else.'));
+        if (kind === 'timeoff' && !(Number(data.hours) > 0)) return Promise.reject(new Error('Time off is recorded in hours, more than 0.'));
+        if (kind === 'timeoff' && personId === me && !(manages(personId) || isAdmin()) && (data.status || 'requested') !== 'requested') return Promise.reject(new Error('A request starts as requested; the manager approves it.'));
+        if (kind === 'ack') data = Object.assign({}, data, { signed_at: new Date().toISOString() });
+        if (kind === 'safety' && data.privacy_case) data = Object.assign({}, data, { employee: 'Privacy case' });
         if (kind === 'goal' && data.level === 'company' && !isAdmin()) return Promise.reject(new Error('Only the admin sets a company goal.'));
         if (kind === 'feedback' && (personId === me || ['given', 'request'].indexOf(data.type || 'given') === -1)) return Promise.reject(new Error('Feedback goes to a colleague, not to yourself.'));
-        if (kind !== 'praise' && kind !== 'feedback' && !(kind === 'goal' && data.level === 'company') && !(personId === me || manages(personId) || isAdmin())) return Promise.reject(new Error('You can only write for yourself or the people who report to you.'));
+        if (['praise', 'feedback', 'ack', 'offboard', 'hrdate', 'safety'].indexOf(kind) === -1 && !(kind === 'goal' && data.level === 'company') && !(personId === me || manages(personId) || isAdmin())) return Promise.reject(new Error('You can only write for yourself or the people who report to you.'));
         if (kind === 'review' && personId === me && data.type !== 'self') return Promise.reject(new Error('You write a self review of yourself, not a manager review.'));
         I.push({ id: uid(), company_id: cid, kind: kind, person_id: personId, author_id: me, version: 1, created_at: new Date().toISOString(), data: data }); return Promise.resolve();
       },
       updateItem: function (id, data, version) {
         var i = I.filter(function (x) { return x.id === id; })[0]; if (!i) return Promise.reject(new Error('That record is gone.'));
-        if (!(i.author_id === me || isAdmin())) return Promise.reject(new Error('Only the author or the admin changes this record.'));
+        if (i.kind === 'ack') return Promise.reject(new Error('A signed acknowledgment cannot be changed.'));
+        var decider = isAdmin() || (i.person_id && manages(i.person_id));
+        if (!(i.author_id === me || isAdmin() || (i.kind === 'timeoff' && decider) || (i.kind === 'oneonone' && (decider || i.person_id === me)))) return Promise.reject(new Error('Only the author or the admin changes this record.'));
+        if (i.kind === 'timeoff' && !decider && (data.status === 'approved' || data.status === 'declined') && data.status !== i.data.status) return Promise.reject(new Error('Only the manager or the admin approves or declines time off.'));
         if (i.version !== version) return Promise.reject(new Error('Someone saved this record after you opened it. Reload and try again.'));
         i.data = data; i.version++; return Promise.resolve();
       },
@@ -320,13 +336,19 @@
     ['org', 'Org chart', function () { return true; }, 'Manage'],
     ['talent', 'Talent & readiness', function () { return isManager() && has('full'); }, 'Manage'],
     ['scorecard', 'Scorecard', function () { return isManager() && has('momentum'); }, 'Manage'],
+    ['oneones', '1:1s', function () { return true; }, 'Performance'],
+    ['timeoff', 'Time off', function () { return true; }, 'HR'],
+    ['policies', 'Policies', function () { return true; }, 'HR'],
+    ['offboarding', 'Offboarding', function () { return isManager(); }, 'HR'],
+    ['hrcal', 'HR calendar', function () { return isAdmin(); }, 'HR'],
+    ['safety', 'Safety log', function () { return isAdmin(); }, 'HR'],
     ['people', 'People & settings', function () { return isAdmin(); }, 'Company'],
     ['profile', 'My profile', function () { return true; }, 'You'],
     ['privacy', 'Data & privacy', function () { return true; }, 'You'],
     ['guide', 'How it works', function () { return true; }, 'You'],
     ['person', 'Person', function () { return !!personById(S.personId); }, '', true]
   ];
-  var GROUPS = ['', 'Performance', 'Engagement', 'Manage', 'Company', 'You'];
+  var GROUPS = ['', 'Performance', 'Engagement', 'Manage', 'HR', 'Company', 'You'];
   function nav() {
     clear($nav);
     GROUPS.forEach(function (g) {
@@ -408,14 +430,14 @@
       add($demo, h('div', { 'class': 'demo' }, h('div', { 'class': 'row' }, h('span', null, 'Sample company in this browser. View it as each person to see exactly what an admin, a manager and an employee can read.'), who)));
     }
   }
-  function title(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; document.title = (t === 'Dash Ascend' ? '' : t + ' \u00b7 ') + 'Dash Ascend \u2014 DashRite Advisory LLC \u00b7 Dash House \u00b7 A World-Class ERP Software Program'; }
+  function title(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; document.title = (t === 'Dash Ascend' ? '' : t + ' \u00b7 ') + 'Dash Ascend \u2014 DashRite Advisory LLC'; }
 
   function render() {
     header();
     if (!S.store) return;
     if (!S.company) { clear($nav); title('Dash Ascend', 'Image First. Pulsing Momentum.'); return companyPicker(); }
     if (!S.me) { clear($nav); clear($main); title(S.company.name, 'DashRite view'); add($main, h('div', { 'class': 'c' }, h('h3', null, S.company.name), h('p', null, 'You can see this company as DashRite, but you are not one of its people, so there is no week to show.'), S.operator ? h('p', { 'class': 'muted' }, 'To work inside it, have the company admin add your email as a person. Performance records show here only while the admin has DashRite support access switched on.') : null)); return; }
-    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback }[S.view];
+    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     nav();
@@ -979,6 +1001,106 @@
     list('Feedback for me', S.items.filter(function (i) { return i.kind === 'feedback' && i.data.type !== 'request' && i.person_id === S.me.id; }), 'Empty: no feedback yet. Asking for it is the fastest way to get some.');
     if (isManager()) { var ids = {}; reportsOf(S.me.id, true).forEach(function (p) { ids[p.id] = 1; }); list('Feedback about my team', S.items.filter(function (i) { return i.kind === 'feedback' && i.data.type !== 'request' && ids[i.person_id]; }), 'Empty.'); }
     list('Feedback I gave', S.items.filter(function (i) { return i.kind === 'feedback' && i.data.type !== 'request' && i.author_id === S.me.id; }), 'Empty.');
+  }
+
+  // ---------------------------------------------------------------- Item 592 · HR in Ascend (Dash People merged in, 13 Dec 2026)
+  // 1:1 agendas, time off in hours, policy acknowledgments, offboarding, the HR compliance calendar and the OSHA safety log.
+  // Pay never appears in Ascend: pay bands and pay runs live in Dash Books.
+  function mine(kind) { return S.items.filter(function (i) { return i.kind === kind; }); }
+  function rowsOf(list, line, empty) { return list.length ? h('div', null, list.map(function (i) { return h('div', { 'class': 'check' }, line(i)); })) : h('p', { 'class': 'muted' }, empty); }
+  function upd(i, patch, ok) { return act(S.store.updateItem(i.id, Object.assign({}, i.data, patch), i.version), ok); }
+  function oneones() {
+    var s = section('1:1s', 'A shared agenda for each one-on-one. Either of you adds to it; the manager records what was agreed.');
+    var who = isManager() ? [[S.me.id, 'Me with my manager']].concat(reportsOf(S.me.id, true).map(function (p) { return [p.id, 'Me with ' + p.name]; })) : [[S.me.id, 'Me with my manager']];
+    var p = sel(who, S.me.id, { 'aria-label': 'Whose 1:1' }), d = inp({ type: 'date', value: today(), 'aria-label': '1:1 date' }), ag = h('textarea', { 'aria-label': 'Agenda items, one a line' });
+    s.appendChild(card('Open a 1:1', field('Whose 1:1', p), field('Date', d), field('Agenda, one item a line', ag), h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      if (!d.value) { S.msg = { text: 'Choose the date.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, 'oneonone', p.value, { date: d.value, agenda: ag.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), agreed: '' }), '1:1 opened for ' + fmtDate(d.value) + '.');
+    } }, 'Open the 1:1')));
+    var list = mine('oneonone').sort(function (a, b) { return String(b.data.date).localeCompare(String(a.data.date)); });
+    s.appendChild(card('1:1s', rowsOf(list, function (i) {
+      var add1 = inp({ 'aria-label': 'Add to the agenda of ' + nameOf(i.person_id) + ' on ' + fmtDate(i.data.date) }), agreed = inp({ value: i.data.agreed || '', 'aria-label': 'What was agreed on ' + fmtDate(i.data.date) });
+      return h('div', { style: 'flex:1' }, h('div', { 'class': 'small muted' }, nameOf(i.person_id) + ' · ' + fmtDate(i.data.date)),
+        h('ul', { 'class': 'small', style: 'margin:4px 0;padding-left:18px' }, (i.data.agenda || []).map(function (x) { return h('li', null, x); })),
+        h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' }, add1, h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { if (!add1.value.trim()) return; upd(i, { agenda: (i.data.agenda || []).concat([add1.value.trim()]) }, 'Added to the agenda.'); } }, 'Add')),
+        i.person_id !== S.me.id || isAdmin() ? h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap;margin-top:6px' }, agreed, h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { upd(i, { agreed: agreed.value.trim() }, 'Agreed actions saved.'); } }, 'Save what was agreed')) : (i.data.agreed ? h('div', { 'class': 'small' }, 'Agreed: ' + i.data.agreed) : null));
+    }, 'Empty: no 1:1s yet. Open one above.')));
+  }
+  function timeoff() {
+    var s = section('Time off', 'Ask for time off in hours. Your manager approves or declines it, and the year’s approved hours add up here. Pay is never shown in Ascend.');
+    var f = inp({ type: 'date', value: today(), 'aria-label': 'First day off' }), t = inp({ type: 'date', 'aria-label': 'Last day off' }), hrs = inp({ type: 'number', min: '0.5', step: '0.5', value: '8', 'aria-label': 'Hours' }), why = sel([['vacation', 'Vacation'], ['sick', 'Sick'], ['personal', 'Personal'], ['other', 'Other']], 'vacation', { 'aria-label': 'Kind of time off' });
+    s.appendChild(card('Ask for time off', field('First day', f), field('Last day', t), field('Hours', hrs), field('Kind', why), h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      var n = Number(hrs.value); if (!f.value || !(n > 0)) { S.msg = { text: 'Give the first day and the hours.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, 'timeoff', S.me.id, { from: f.value, to: t.value || f.value, hours: n, type: why.value, status: 'requested' }), 'Time off requested: ' + n + ' hours from ' + fmtDate(f.value) + '. Your manager decides it.');
+    } }, 'Ask')));
+    var yr = new Date().getFullYear(), took = mine('timeoff').filter(function (i) { return i.person_id === S.me.id && i.data.status === 'approved' && String(i.data.from).slice(0, 4) === String(yr); }).reduce(function (a, i) { return a + Number(i.data.hours || 0); }, 0);
+    s.appendChild(card('My time off in ' + yr, h('p', { style: 'margin:0' }, h('b', null, took + ' hours'), ' approved')));
+    function line(i) {
+      var decide = i.person_id !== S.me.id && i.data.status === 'requested';
+      return h('div', { style: 'flex:1' }, h('div', null, h('b', null, nameOf(i.person_id)), ' · ' + fmtDate(i.data.from) + (i.data.to && i.data.to !== i.data.from ? ' to ' + fmtDate(i.data.to) : '') + ' · ' + i.data.hours + ' hours · ' + (i.data.type || '')),
+        h('div', { 'class': 'small ' + (i.data.status === 'approved' ? 'ok' : 'muted') }, 'Status: ' + i.data.status),
+        decide ? h('div', { style: 'display:flex;gap:6px;margin-top:6px' }, h('button', { type: 'button', 'class': 'btn small', onclick: function () { upd(i, { status: 'approved' }, 'Approved.'); } }, 'Approve'), h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { upd(i, { status: 'declined' }, 'Declined.'); } }, 'Decline')) : null,
+        i.person_id === S.me.id && i.data.status === 'requested' ? h('button', { type: 'button', 'class': 'btn small ghost', style: 'margin-top:6px', onclick: function () { upd(i, { status: 'cancelled' }, 'Request cancelled.'); } }, 'Cancel request') : null);
+    }
+    s.appendChild(card('My requests', rowsOf(mine('timeoff').filter(function (i) { return i.person_id === S.me.id; }), line, 'Empty: no requests yet.')));
+    if (isManager()) s.appendChild(card('My team’s requests', rowsOf(mine('timeoff').filter(function (i) { return i.person_id !== S.me.id; }), line, 'Empty: nothing to decide.')));
+  }
+  function policies() {
+    var s = section('Policies', 'Read each policy and sign that you have. A signature records the policy, its version and the time, and cannot be changed.');
+    var pol = (S.company.settings && S.company.settings.policies) || [{ policy: 'Employee handbook', version: '2027.1' }, { policy: 'Code of conduct', version: '2027.1' }, { policy: 'Safety rules', version: '2027.1' }];
+    s.appendChild(card('To sign', h('div', null, pol.map(function (p) {
+      var done = mine('ack').filter(function (a) { return a.person_id === S.me.id && a.data.policy === p.policy && a.data.version === p.version; })[0];
+      return h('div', { 'class': 'check' }, h('span', { 'class': 'dot' + (done ? ' done' : '') }, done ? '✓' : '?'), h('div', { style: 'flex:1' }, h('b', null, p.policy), ' · version ' + p.version, done ? h('div', { 'class': 'small ok' }, 'Signed ' + fmtDate(String(done.data.signed_at || done.created_at || '').slice(0, 10)) + '.') : h('div', null, h('button', { type: 'button', 'class': 'btn small', style: 'margin-top:6px', onclick: function () { act(S.store.addItem(S.company.id, 'ack', S.me.id, { policy: p.policy, version: p.version }), 'Signed: ' + p.policy + '.'); } }, 'I have read it and I sign'))));
+    }))));
+    if (isAdmin()) {
+      var active = S.people.filter(function (p) { return p.active; });
+      s.appendChild(card('Who has signed', h('div', null, pol.map(function (p) { var n = active.filter(function (x) { return mine('ack').some(function (a) { return a.person_id === x.id && a.data.policy === p.policy && a.data.version === p.version; }); }).length; return h('div', { 'class': 'small' }, p.policy + ' ' + p.version + ': ' + n + ' of ' + active.length + ' signed'); }))));
+    }
+  }
+  function offboarding() {
+    var s = section('Offboarding', 'When someone leaves: the last day, the handover and the access to close, each step with a date. Final pay is run in Dash Books.');
+    var STEPS = ['Handover notes written', 'Equipment returned', 'System access closed', 'Benefits notice sent', 'Exit conversation held'];
+    var who = sel([['', 'Choose a person']].concat((isAdmin() ? S.people.filter(function (p) { return p.active && p.id !== S.me.id; }) : reportsOf(S.me.id, true)).map(function (p) { return [p.id, p.name]; })), '', { 'aria-label': 'Who is leaving' }), last = inp({ type: 'date', 'aria-label': 'Last day' });
+    s.appendChild(card('Start an offboarding', field('Who is leaving', who), field('Last day', last), h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      if (!who.value || !last.value) { S.msg = { text: 'Choose the person and the last day.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, 'offboard', who.value, { last_day: last.value, steps: STEPS.map(function (x) { return { step: x, done: false }; }) }), 'Offboarding started for ' + nameOf(who.value) + '.');
+    } }, 'Start')));
+    s.appendChild(card('Open offboardings', rowsOf(mine('offboard'), function (i) {
+      return h('div', { style: 'flex:1' }, h('div', null, h('b', null, nameOf(i.person_id)), ' · last day ' + fmtDate(i.data.last_day)), h('div', null, (i.data.steps || []).map(function (st, k) {
+        var c = h('input', { type: 'checkbox', checked: !!st.done, 'aria-label': st.step + ' for ' + nameOf(i.person_id), onchange: function () { var steps = i.data.steps.map(function (x, j) { return j === k ? { step: x.step, done: c.checked } : x; }); upd(i, { steps: steps }, 'Saved.'); } });
+        return h('label', { 'class': 'small', style: 'display:block' }, c, ' ' + st.step);
+      })));
+    }, 'Empty: no one is leaving.')));
+  }
+  function hrcal() {
+    var s = section('HR calendar', 'Every HR compliance date with a named owner: postings, filings, training and policy reviews. Overdue dates come first.');
+    var t = inp({ 'aria-label': 'What is due' }), d = inp({ type: 'date', 'aria-label': 'Due date' }), o = inp({ value: S.me.name, 'aria-label': 'Owner' });
+    s.appendChild(card('Add a date', field('What is due', t), field('Due', d), field('Owner', o), h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      if (!t.value.trim() || !d.value) { S.msg = { text: 'Say what is due and when.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, 'hrdate', null, { title: t.value.trim(), due: d.value, owner: o.value.trim(), done: false }), 'Added: ' + t.value.trim() + ', due ' + fmtDate(d.value) + '.');
+    } }, 'Add')));
+    var now = today(), list = mine('hrdate').slice().sort(function (a, b) { return String(a.data.due).localeCompare(String(b.data.due)); });
+    s.appendChild(card('Dates', rowsOf(list, function (i) {
+      var late = !i.data.done && String(i.data.due) < now;
+      return h('div', { style: 'flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap' }, h('span', { 'class': 'dot' + (i.data.done ? ' done' : '') }, i.data.done ? '✓' : late ? '!' : '•'), h('div', { style: 'flex:1' }, h('b', null, i.data.title), h('div', { 'class': 'small ' + (late ? 'err' : 'muted') }, (late ? 'Overdue · ' : 'Due ') + fmtDate(i.data.due) + (i.data.owner ? ' · ' + i.data.owner : ''))),
+        i.data.done ? null : h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { upd(i, { done: true }, 'Marked done.'); } }, 'Mark done'));
+    }, 'Empty: add the first date above.')));
+  }
+  function safety() {
+    var s = section('Safety log', 'The OSHA 300 log, the 301 incident details and the 300A year summary. A privacy case keeps the employee’s name off the log. Counsel reviews the log before it is relied on.');
+    var d = inp({ type: 'date', 'aria-label': 'Date of injury or illness' }), emp = inp({ 'aria-label': 'Employee name' }), priv = h('input', { type: 'checkbox', 'aria-label': 'Privacy case' }),
+      ty = sel([['injury', 'Injury'], ['skin', 'Skin disorder'], ['respiratory', 'Respiratory condition'], ['poisoning', 'Poisoning'], ['hearing', 'Hearing loss'], ['other_illness', 'All other illnesses']], 'injury', { 'aria-label': 'Case type' }),
+      out = sel([['other_recordable', 'Other recordable case'], ['days_away', 'Days away from work'], ['job_transfer', 'Job transfer or restriction'], ['death', 'Death']], 'other_recordable', { 'aria-label': 'Outcome' }),
+      away = inp({ type: 'number', min: '0', value: '0', 'aria-label': 'Days away' }), restr = inp({ type: 'number', min: '0', value: '0', 'aria-label': 'Days on restriction' }), where = inp({ 'aria-label': 'Where it happened' }), what = h('textarea', { 'aria-label': 'What happened (301)' });
+    s.appendChild(card('Record a case', field('Date', d), field('Employee', emp), h('label', { 'class': 'small', style: 'display:block;margin-top:6px' }, priv, ' Privacy case (the name is withheld from the log)'), field('Case type', ty), field('Outcome', out), field('Days away', away), field('Days on restriction', restr), field('Where', where), field('What happened', what), h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      if (!d.value || (!priv.checked && !emp.value.trim())) { S.msg = { text: 'Give the date and the employee, or mark it a privacy case.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, 'safety', null, { date: d.value, employee: priv.checked ? 'Privacy case' : emp.value.trim(), privacy_case: priv.checked, case_type: ty.value, outcome: out.value, days_away: Number(away.value || 0), days_restricted: Number(restr.value || 0), where: where.value.trim(), what: what.value.trim() }), 'Case recorded on the log.');
+    } }, 'Record')));
+    var yr = new Date().getFullYear(), year = mine('safety').filter(function (i) { return String(i.data.date).slice(0, 4) === String(yr); });
+    var cnt = function (k, v) { return year.filter(function (i) { return i.data[k] === v; }).length; }, sum = function (k) { return year.reduce(function (a, i) { return a + Number(i.data[k] || 0); }, 0); };
+    s.appendChild(card('300A summary · ' + yr, h('div', { 'class': 'small' }, 'Deaths ' + cnt('outcome', 'death') + ' · days-away cases ' + cnt('outcome', 'days_away') + ' · transfer or restriction cases ' + cnt('outcome', 'job_transfer') + ' · other recordable cases ' + cnt('outcome', 'other_recordable')), h('div', { 'class': 'small' }, 'Days away ' + sum('days_away') + ' · days on restriction ' + sum('days_restricted')), h('div', { 'class': 'small muted' }, 'Post the 300A from February 1 to April 30 where notices are posted.')));
+    s.appendChild(card('300 log', rowsOf(mine('safety').slice().sort(function (a, b) { return String(b.data.date).localeCompare(String(a.data.date)); }), function (i) { return h('div', { style: 'flex:1' }, h('b', null, i.data.employee), ' · ' + fmtDate(i.data.date) + ' · ' + i.data.case_type.replace('_', ' ') + ' · ' + i.data.outcome.replace('_', ' ') + (i.data.days_away ? ' · ' + i.data.days_away + ' days away' : ''), i.data.what ? h('div', { 'class': 'small muted' }, i.data.what) : null); }, 'Empty: no recordable cases.')),
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - OSHA 300 log ' + yr + '.csv', [['Case', 'Employee', 'Date', 'Where', 'What happened', 'Case type', 'Outcome', 'Days away', 'Days on restriction']].concat(year.map(function (i, k) { return [k + 1, i.data.employee, i.data.date, i.data.where || '', i.data.what || '', i.data.case_type, i.data.outcome, i.data.days_away || 0, i.data.days_restricted || 0]; }))); } }, 'Download the 300 log (CSV)'));
   }
 
   // Upward review: each person reviews their manager twice a year; the answer keeps no name and results are held under three.

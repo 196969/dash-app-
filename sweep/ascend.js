@@ -126,6 +126,13 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   const unl=await p.evaluate(`[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.getAttribute('aria-label')&&!(e.id&&document.querySelector('label[for="'+e.id+'"]'))).length`);if(unl)bad(unl+' controls carry no label');
   // Item 581 · phone notifications: the sample says it sends nothing
   await as(p,'p3');await nav(p,'My profile');if(!(await main(p)).includes('Phone notifications')||!(await main(p)).includes('The sample company sends nothing'))bad('the sample has no phone-notifications card saying it sends nothing');
+  // Item 592 · HR in Ascend: who sees each HR screen, the manager decides time off, a signature, the safety log's privacy case and the 300A
+  {const want={p1:'1:1s,Time off,Policies,Offboarding,HR calendar,Safety log',p2:'1:1s,Time off,Policies,Offboarding',p3:'1:1s,Time off,Policies'};
+   for(const id of Object.keys(want)){await as(p,id);const got=(await p.$$eval('nav button',e=>e.map(x=>x.textContent))).filter(x=>['1:1s','Time off','Policies','Offboarding','HR calendar','Safety log'].includes(x)).join(',');if(got!==want[id])bad(id+' HR screens read "'+got+'", not "'+want[id]+'"')}
+   await as(p,'p3');await nav(p,'Time off');if(await p.$('button:text-is("Approve")'))bad('an employee can approve time off');
+   await as(p,'p2');await nav(p,'Time off');const ap=await p.$('button:text-is("Approve")');if(!ap)bad('the manager has no Approve on a report\'s request');else{await ap.click();await p.waitForTimeout(200);if(!(await main(p)).includes('Status: approved'))bad('the manager\'s approval did not hold')}
+   await as(p,'p1');await nav(p,'Safety log');const sm=await main(p);if(!sm.includes('Privacy case')||!sm.includes('days-away cases 1')||!sm.includes('Days away 3'))bad('the safety log or its 300A summary does not read its known answer');
+   await as(p,'p3');await nav(p,'Policies');await p.click('button:text-is("I have read it and I sign") >> nth=0');await p.waitForTimeout(200);if(!(await main(p)).includes('Signed'))bad('a policy signature did not record')}
   if(p.__errs.length)bad('page errors on the sample: '+p.__errs.slice(0,3).join(' | '));
   // 7 · accounts on (stand-in library): the sign-in is linked, the admin's sections show, a check-in is written as the signed-in person
   p=await page(ON);const t=await p.innerText('body');
