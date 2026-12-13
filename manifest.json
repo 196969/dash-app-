@@ -2,23 +2,19 @@
   "branch": "branch",
   "files": {
     "app-publishing.html": {
-      "sha256": "79db3271851debd3ad921d3e2a05b43dabd8b79dc58ac4f324478d7d733d790e",
-      "size": 76264
+      "sha256": "d2a0f10acdc544a92cc416d14979647352f0efef1b9f3d8aee7a5ae00a0750d0",
+      "size": 75398
     },
     "app-publishing.webmanifest": {
-      "sha256": "a8c38e034147f43d4b26304b64db64513bf2df60f2c32d1b39d14e52a664a048",
+      "sha256": "d8eb42dfcdc45239d312d15dec3f89451721b3510450dc4da35f963b7bfbdf00",
       "size": 577
     },
     "build-rules.md": {
-      "sha256": "a001f8ea6b8e0fcd7961b3c5705a7cd48d139bfaf2b73fd5fbd155db8eef1a5d",
-      "size": 36591
-    },
-    "sweep/publishing.js": {
-      "sha256": "63d120b09297c6712654f3d9980d9d1ba6369a2ab6a6850cbbf1ae4b13b70e01",
-      "size": 12515
+      "sha256": "00cc73823d057c574e7bacce8f9b6d3a825322ed188dededd58403b14f61594f",
+      "size": 38439
     }
   },
-  "pass": "Item 576b: Dash Publishing on the Standalone Standard",
+  "pass": "Item 576c: Dash Publishing on the Dash family palette",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 15:06:51 UTC"
+  "written": "2026-12-13 15:47:31 UTC"
 }

@@ -6,8 +6,8 @@
  "start_url": "app-publishing.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#F6F2EA",
- "theme_color": "#1B2A41",
+ "background_color": "#0f1424",
+ "theme_color": "#0f1424",
  "icons": [
   {
    "src": "icons/pub-192.png",
