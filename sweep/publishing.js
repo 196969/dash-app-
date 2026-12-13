@@ -14,12 +14,12 @@ function q(t){var rows=DB[t]||[],op='select';var b={select:function(){return b},
 return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:{id:'u1',email:'owner@pub.test'}}}})},signOut:function(){return Promise.resolve()},signInWithOtp:function(){return Promise.resolve({})}},from:q,rpc:function(n,a){window.__calls.push(['rpc',n,a]);return Promise.resolve({data:n==='pub_claim'?0:true,error:null})}}}};`;
 const FAKE_OUT=FAKE.replace("getSession:function(){return Promise.resolve({data:{session:{user:{id:'u1',email:'owner@pub.test'}}}})}","getSession:function(){return Promise.resolve({data:{session:null}})}").replace("signInWithOtp:function(){return Promise.resolve({})}","signInWithOtp:function(a){window.__calls.push(['otp',a]);return Promise.resolve({})}");
 (async()=>{const b=await chromium.launch();
- async function page(cfg,lib){const ctx=await b.newContext({viewport:{width:1200,height:900}});
+ async function page(cfg,lib,o){o=o||{};const ctx=await b.newContext({viewport:{width:1200,height:900}});if(o.store!=null)await ctx.addInitScript(v=>{try{localStorage.setItem('dash-publishing-place',v)}catch(e){}},o.store);
   await ctx.route('https://dash-api-steel.vercel.app/**',r=>r.fulfill({status:200,json:cfg,headers:{'access-control-allow-origin':'*'}}));
   await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({status:200,body:lib||FAKE,contentType:'application/javascript'}));
   const p=await ctx.newPage();p.__errs=[];p.on('pageerror',e=>p.__errs.push(e.message));p.on('dialog',d=>d.dismiss().catch(()=>{}));
   p.on('download',d=>{p.__dl=(p.__dl||0)+1});
-  await p.goto(BASE+'app-publishing.html',{waitUntil:'load'});await p.waitForTimeout(700);return p}
+  await p.goto(BASE+'app-publishing.html'+(o.hash||''),{waitUntil:'load'});await p.waitForTimeout(700);return p}
  const main=p=>p.innerText('main');const nav=async(p,n)=>{await p.click('nav button:text-is("'+n+'")');await p.waitForTimeout(120)};
  const navs=p=>p.$$eval('nav button',e=>e.map(x=>x.textContent));
  const as=async(p,id)=>{await p.selectOption('select[aria-label="View the sample as"]',id);await p.waitForTimeout(150)};
@@ -68,6 +68,21 @@ const FAKE_OUT=FAKE.replace("getSession:function(){return Promise.resolve({data:
   await nav(p,'Settings & export');await p.click('button:has-text("Download the six files")');await p.waitForTimeout(600);if((p.__dl||0)<6)bad('the export gave '+(p.__dl||0)+' files, wanted 6');
   const d0=p.__dl||0;await p.click('button:has-text("Launch calendar")');await p.waitForTimeout(300);if((p.__dl||0)!==d0+1)bad('the launch calendar file did not download');
   await nav(p,'Data & privacy');if(!(await main(p)).includes('Never the number'))bad('Data & privacy does not say the EIN number is never kept');await p.click('button:has-text("Download my records")');await p.waitForTimeout(300);if((p.__dl||0)!==d0+2)bad('Download my records gave no file');
+  // 7c · Item 576e: Refresh stays put; the title page edits its details and refuses a link that is not https; remove takes two clicks; the skip link leaves the address alone
+  await nav(p,'Launches');await p.click('button:text-is("Refresh")');await p.waitForTimeout(250);if(!(await p.innerText('#pageTitle')).includes('Launches'))bad('Refresh does not stay on the screen it was pressed on');
+  await nav(p,'Titles');await p.click('main button:has-text("The Sample Guide, Book One")');await p.waitForTimeout(150);
+  if(!(await p.$('button:has-text("All titles")')))bad('the title page has no way back to all titles');
+  await p.click('summary:has-text("Edit the details")');await p.waitForTimeout(80);
+  await p.fill('input[aria-label="Store page link"]','javascript:alert(1)');await p.click('button:has-text("Save the details")');await p.waitForTimeout(150);
+  if(!(await main(p)).includes('must start with https://'))bad('the title page saves a link that is not https');
+  await p.fill('input[aria-label="Store page link"]','https://example.com/book-one');await p.fill('input[aria-label="Pages"]','33');await p.fill('textarea[aria-label="Notes"]','Plant note');await p.click('button:has-text("Save the details")');await p.waitForTimeout(200);
+  { const tp=await main(p);if(!tp.includes('Plant note'))bad('the title page does not show the notes it saved');
+    const href=await p.evaluate(`(document.querySelector('main a[href^="https://example.com"]')||{}).href||''`);if(href!=='https://example.com/book-one')bad('the store link is not shown as a link: '+href); }
+  await p.click('button:has-text("All titles")');await p.waitForTimeout(150);if(!(await p.innerText('#pageTitle')).includes('Titles'))bad('the way back does not open Titles');
+  await nav(p,'Launches');{ const n0=(await p.$$('main .check')).length;const rm=(await p.$$('main .check .rm'))[0];await rm.click();await p.waitForTimeout(80);
+    const armed=(await rm.innerText().catch(()=>''))==='Confirm remove';
+    if(!armed)bad('remove does not ask for a second click');else{await rm.click();await p.waitForTimeout(200);const n1=(await p.$$('main .check')).length;if(n1!==n0-1)bad('the second click did not remove the task ('+n0+' then '+n1+')');} }
+  { const h0=await p.evaluate('location.hash');await p.focus('a.sr');await p.keyboard.press('Enter');await p.waitForTimeout(80);if((await p.evaluate('location.hash'))!==h0)bad('the skip link changes the address'); }
   for(const x of await navs(p)){await nav(p,x)}
   await p.setViewportSize({width:390,height:800});await p.waitForTimeout(150);const sw=await p.evaluate('document.documentElement.scrollWidth');if(sw>392)bad('scrolls sideways at 390 px ('+sw+')');
   const unl=await p.evaluate(`[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.getAttribute('aria-label')&&!(e.id&&document.querySelector('label[for="'+e.id+'"]'))).length`);if(unl)bad(unl+' controls carry no label');
@@ -79,9 +94,18 @@ const FAKE_OUT=FAKE.replace("getSession:function(){return Promise.resolve({data:
   p=await page(ON);const t=await p.innerText('body');
   if(!t.includes('Signed in as owner@pub.test'))bad('signed in: the header does not name the signed-in email');
   if(!t.includes('Costs & profit'))bad('signed in: the owner has no Costs & profit');
-  await nav(p,'Titles');await p.fill('input[aria-label="Title"]','Plant title');await p.click('button:has-text("Add the title")');await p.waitForTimeout(250);
+  await nav(p,'Titles');if(await p.$('summary:has-text("Add a title")'))await p.click('summary:has-text("Add a title")');await p.fill('input[aria-label="Title"]','Plant title');await p.click('button:has-text("Add the title")');await p.waitForTimeout(250);
   const calls=await p.evaluate('window.__calls');if(!calls.some(c=>c[0]==='rpc'&&c[1]==='pub_claim'))bad('signed in: the sign-in is never linked (pub_claim not called)');
   const ins=calls.filter(c=>c[0]==='insert'&&c[1]==='pub_items').pop();if(!ins||ins[2].entered_by!=='p1'||ins[2].kind!=='title'||ins[2].house_id!=='h1')bad('signed in: the title is not written as the signed-in person in their house');
   if(p.__errs.length)bad('page errors signed in: '+p.__errs.slice(0,3).join(' | '));
+  // 8b · Item 576e: where you were is kept. The address wins, then this browser's last place; the worst stored value falls back to Today
+  { await nav(p,'Titles');await nav(p,'Launches');await p.goBack().catch(()=>{});await p.waitForTimeout(400);const bt=await p.evaluate("(document.getElementById('pageTitle')||{}).innerText||location.href").catch(()=>'left the page');if(!String(bt).includes('Titles'))bad('Back does not return to the previous screen (it shows '+String(bt).slice(0,60)+')'); }
+  { const q=await page(ON,FAKE,{hash:'#launches'});if(!(await q.innerText('#pageTitle')).includes('Launches'))bad('a reload on #launches does not reopen Launches');
+    const q2=await page(ON,FAKE,{hash:'#title/t1'});if(!(await q2.innerText('#pageTitle')).includes('Real Book'))bad('a reload on a title page does not reopen that title'); }
+  { const q=await page(ON,FAKE,{store:JSON.stringify({house:'h1',view:'rights',title:null})});if(!(await q.innerText('#pageTitle')).includes('Rights'))bad('opening again does not resume where you left off (stored Rights)'); }
+  for(const w of ['not json at all','{"house":"h1","view":"<img src=x onerror=alert(1)>","title":"../../x"}','{"house":"h1","view":"title","title":"gone"}','{"house":"h1","view":"people","title":null,"__proto__":{"x":1}}','{"house":"other","view":"costs"}','[]','null']){
+    const q=await page(ON,FAKE,{store:w});const tt=await q.innerText('#pageTitle');
+    if(!/Today|Titles|People/.test(tt))bad('with the stored place '+w.slice(0,40)+' the page opens '+tt);
+    if(q.__errs.length)bad('with the stored place '+w.slice(0,40)+' the page errors: '+q.__errs[0]); }
  }catch(e){bad('the run stopped: '+String(e.message||e).slice(0,200))}
  await b.close();F.forEach(x=>console.log(x));console.log('publishing: '+F.length+' fault(s)');process.exit(F.length?1:0)})();

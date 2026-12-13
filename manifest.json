@@ -2,15 +2,23 @@
   "branch": "branch",
   "files": {
     "app-publishing.html": {
-      "sha256": "8b54cd157a4add5d1000ac54942fcf50b0396a15404ac0eb119c42b7ee31bee6",
-      "size": 75608
+      "sha256": "032579070c1ca01f06ecad0dfaf16c179d82d1159050abe0c2b8d7f436dbbb4a",
+      "size": 90490
     },
     "build-rules.md": {
-      "sha256": "0a56de91ef7813c4b31d78475204815232d4e08aba5b7bf3d0b42d5ee3368043",
-      "size": 38735
+      "sha256": "af3a581722485d483c28924913c30555425d760c22434e25d46678729d313568",
+      "size": 42827
+    },
+    "sweep/publishing.js": {
+      "sha256": "d829f269a2193102840cffb2147a4a7673123f14874e32f5174d451f539528c2",
+      "size": 16815
+    },
+    "sweep/sweep.py": {
+      "sha256": "242822b8ac483263c01a0db8c289f7ac3607e114e55eb5d047b07bc3c5da75b1",
+      "size": 157591
     }
   },
-  "pass": "Item 576d: Dash Publishing opens the house at once",
+  "pass": "Item 576e: Dash Publishing full upgrade",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 16:27:32 UTC"
+  "written": "2026-12-13 17:38:12 UTC"
 }

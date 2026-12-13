@@ -26,6 +26,15 @@
 <style id="pub-kit">
 /* Dash Publishing on the Dash family palette (Chair ruling, 13 Dec 2026): the kit's DashRite colours as on Dash CRM and Dash Ascend; the Dash Publishing logo stays. */
 .dk-tools{flex-wrap:wrap}.dk-tools button{white-space:nowrap}
+#main:focus{outline:none}
+.backbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px}
+.linkbtn{all:unset;cursor:pointer;color:var(--dk-link);font-weight:500}.linkbtn:hover{text-decoration:underline}.linkbtn:focus-visible{outline:2px solid var(--dk-focus);outline-offset:2px;border-radius:4px}
+.rm{all:unset;cursor:pointer;color:var(--dk-soft);font-size:12px;padding:2px 6px;border-radius:6px}.rm:hover{color:var(--dk-red)}.rm.arm{color:#fff;background:var(--dk-red)}.rm:focus-visible{outline:2px solid var(--dk-focus)}
+.check .rm{margin-left:auto}
+.ext a{color:var(--dk-link)}
+.notes{white-space:pre-wrap;margin:0}
+details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-style:none}details.edit>summary::-webkit-details-marker{display:none}details.edit>summary::before{content:'\25B8  '}details.edit[open]>summary::before{content:'\25BE  '}details.edit[open]>summary{margin-bottom:12px}
+.who .me b,.who .me span{white-space:nowrap}
 </style>
 <script src="dash-shell.js?v=578"></script>
 </head><body class="dk">
@@ -52,9 +61,9 @@
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var CHANNELS = ['KDP (Amazon)', 'IngramSpark', 'Draft2Digital', 'Apple Books', 'Kobo', 'Audible (ACX)', 'Direct sales', 'Other'];
+  var CHANNELS = ['KDP (Amazon)', 'IngramSpark', 'Draft2Digital', 'Apple Books', 'Kobo', 'Barnes & Noble Press', 'Google Play Books', 'Audible (ACX)', 'Lemon Squeezy', 'Payhip', 'Direct sales', 'Other'];
   var STATUSES = ['Idea', 'Writing', 'Editing', 'Production', 'Launching', 'Live', 'Retired'];
-  var COSTS = ['Editing', 'Cover design', 'Formatting', 'ISBNs', 'Proof copies', 'Advertising', 'Audio narration', 'Printing', 'Software', 'Other'];
+  var COSTS = ['Editing', 'Proofreading', 'Cover design', 'Formatting', 'ISBNs', 'Copyright registration', 'Proof copies', 'Author copies', 'Advertising', 'Marketing', 'Launch events', 'Audio narration', 'Printing', 'Store and payment fees', 'Software', 'LLC and state filing', 'Business tax receipts', 'Registered agent', 'Professional fees', 'Other'];
   var RIGHTS = ['Print', 'Ebook', 'Audio', 'Translation', 'Film and TV', 'Large print', 'Serial'];
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, ics: function () {}, print: function () { window.print(); }, toast: function () {}, updates: function () {}, palette: function () { return null; }, themeButton: function () { return null; }, openPalette: function () {} };
@@ -89,6 +98,11 @@
   function chart(points, fmt, label) { var max = Math.max.apply(null, points.map(function (p) { return p.v == null ? 0 : Math.abs(p.v); }).concat([1])); return h('div', { 'class': 'chart', role: 'img', 'aria-label': label + ': ' + points.map(function (p) { return p.l + ' ' + (p.v == null ? 'none' : fmt(p.v)); }).join(', ') }, points.map(function (p) { return h('div', { 'class': 'col' }, h('div', { 'class': 'v' }, p.v == null ? '—' : fmt(p.v)), h('div', { 'class': 'b', style: 'height:' + (p.v == null ? 2 : Math.max(2, Math.round(90 * Math.abs(p.v) / max))) + 'px' }), h('div', { 'class': 'l' }, p.l)); })); }
   function pill(t, k) { return h('span', { 'class': 'pill ' + (k || '') }, t); }
   function uid() { return 's' + Math.random().toString(36).slice(2, 10); }
+  function safeUrl(u) { u = String(u || '').trim(); return /^https:\/\/[^\s<>"']+$/i.test(u) ? u : null; }
+  function extLink(u, text) { var v = safeUrl(u); return v ? h('a', { href: v, target: '_blank', rel: 'noopener noreferrer' }, text) : null; }
+  function until(iso) { var d = days(iso); if (d == null) return null; return d > 1 ? 'in ' + d + ' days' : d === 1 ? 'tomorrow' : d === 0 ? 'today' : d === -1 ? 'yesterday' : (-d) + ' days ago'; }
+  // Remove takes two clicks: the first arms it, the second within five seconds removes. No browser dialog.
+  function removeBtn(label, run) { var b = h('button', { type: 'button', 'class': 'rm', 'aria-label': 'Remove ' + label }, 'Remove'), t = null; b.addEventListener('click', function () { if (b.classList.contains('arm')) { clearTimeout(t); run(); return; } b.classList.add('arm'); b.textContent = 'Confirm remove'; t = setTimeout(function () { b.classList.remove('arm'); b.textContent = 'Remove'; }, 5000); }); return b; }
 
   // ---------------------------------------------------------------- reading rules (the database holds the real ones; the sample applies the same)
   // The owner reads everything. Staff read titles, tasks, readers and rights, never money. An author reads their own titles, those titles'
@@ -250,7 +264,15 @@
       list.forEach(function (s) { $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === s[0] || (S.view === 'title' && s[0] === 'titles') ? 'page' : null, onclick: function () { go(s[0]); } }, s[1])); });
     });
   }
-  function go(v, tid) { S.view = v; if (tid) S.titleId = tid; S.msg = null; try { history.replaceState(null, '', '#' + v); } catch (e) {} render(); try { $main.focus({ preventScroll: true }); } catch (e) { $main.focus(); } window.scrollTo(0, 0); }
+  // Where you are is kept in the address (#view or #title/<id>), so Back, a reload and a shared link all return to the same place.
+  // The last place in each house is also kept in this browser, so opening Dash Publishing again resumes where you left off.
+  function placeHash() { return '#' + S.view + (S.view === 'title' && S.titleId ? '/' + S.titleId : ''); }
+  function savePlace() { try { if (S.house && !S.store.sample) localStorage.setItem('dash-publishing-place', JSON.stringify({ house: S.house.id, view: S.view, title: S.titleId || null })); } catch (e) {} }
+  function readPlace(str) { var m = /^#?([a-z]+)(?:\/([A-Za-z0-9-]{1,64}))?$/.exec(String(str || '')); return m ? { view: m[1], title: m[2] || null } : null; }
+  function storedPlace(hid) { try { var v = JSON.parse(localStorage.getItem('dash-publishing-place') || 'null'); if (v && typeof v === 'object' && v.house === hid && typeof v.view === 'string') return readPlace(v.view + (v.title ? '/' + v.title : '')); } catch (e) {} return null; }
+  function go(v, tid) { S.view = v; if (tid) S.titleId = tid; S.msg = null; try { if (location.hash !== placeHash()) history.pushState(null, '', placeHash()); } catch (e) {} savePlace(); render(); try { $main.focus({ preventScroll: true }); } catch (e) { $main.focus(); } window.scrollTo(0, 0); }
+  window.addEventListener('popstate', function () { if (!S.house || !S.me) return; var pl = readPlace(location.hash) || { view: 'home' }; S.view = pl.view; S.titleId = pl.title || S.titleId; S.msg = null; render(); });
+  function reload() { if (!S.house) return; S.msg = null; refresh().then(function () { render(); SH.toast('Up to date as of ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.'); }).catch(function (e) { S.msg = { text: e.message, bad: true }; render(); }); }
   function titleLink(id) { var t = byId()[id]; if (!t || t.kind !== 'title') return h('span', null, titleName(id)); return h('button', { type: 'button', 'class': 'person', onclick: function () { go('title', id); } }, t.data.title); }
   function screenTitle(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; }
 
@@ -271,11 +293,12 @@
       var roleName = S.me ? ({ owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role]) : '';
       $who.appendChild(h('div', { 'class': 'me' }, h('div', null, h('b', null, S.me ? S.me.name : (S.house ? S.house.name : 'Dash Publishing')), h('span', null, S.house ? S.house.name + (roleName ? ' \u00b7 ' + roleName : '') : ''), h('div', { 'class': 'small' }, S.store.sample ? 'Sample house \u00b7 nothing is saved' : 'Signed in as ' + S.store.email()))));
       var btns = h('div', { 'class': 'row', style: 'gap:6px;flex-wrap:nowrap' });
-      if (S.houses.length > 1 || S.operator) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.house = null; render(); } }, 'Switch house'));
+      if (S.houses.length > 1) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.house = null; render(); } }, 'Switch house'));
       btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out'));
       $who.appendChild(btns);
     }
     if (S.store && S.house && S.me) {
+      $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', title: 'Read the latest records again and stay on this screen', onclick: reload }, 'Refresh'));
       $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', 'aria-keyshortcuts': 'Control+K', onclick: function () { SH.openPalette(); } }, 'Jump to'));
       SH.palette(paletteItems);
       $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: function () { SH.print('Dash Publishing - ' + ($title.textContent || '')); } }, 'Print'));
@@ -297,6 +320,7 @@
     if (!S.store) return;
     if (!S.house) { clear($nav); screenTitle('Dash Publishing', 'Every title, every royalty, every launch.'); return housePicker(); }
     if (!S.me) { clear($nav); clear($main); screenTitle(S.house.name, ''); add($main, card(S.house.name, h('p', null, 'You are not one of this house’s people, so there is nothing to show.'), h('p', { 'class': 'muted' }, 'The owner adds you with this email.'))); return; }
+    if (S.view === 'title' && !(byId()[S.titleId] && byId()[S.titleId].kind === 'title')) S.view = 'titles';
     nav(); clear($main);
     var sc = SCREENS.filter(function (x) { return x[0] === S.view; })[0]; screenTitle(S.view === 'title' && byId()[S.titleId] ? byId()[S.titleId].data.title : sc ? sc[1] : 'Today', S.house.name);
     if (S.msg) $main.appendChild(note(S.msg.text, S.msg.bad));
@@ -309,6 +333,7 @@
   function section(title, sub) { var s = h('div'); s.appendChild(h('h2', { 'class': 'sr' }, title)); if (sub) s.appendChild(h('p', { 'class': 'lead' }, sub)); $main.appendChild(s); return s; }
   function tile(label, value, sub, state) { return h('div', { 'class': 'c tile', 'data-tile': label }, h('div', { 'class': 'small muted' }, label), h('div', { 'class': 'stat' }, value), sub ? h('div', { 'class': 'small muted' }, sub) : null, state ? h('div', { 'class': 'small' }, pill(state, state === 'Blind' ? 'warn' : state === 'Overdue' ? 'bad' : state === 'Empty' ? '' : 'ok')) : null); }
   function table(head, rows, label) { var t = h('table', { 'aria-label': label }); t.appendChild(h('thead', null, h('tr', null, head.map(function (x) { return h('th', { scope: 'col' }, x); })))); var b = h('tbody'); rows.forEach(function (r) { b.appendChild(h('tr', null, r.map(function (x) { return h('td', null, x); }))); }); t.appendChild(b); return h('div', { 'class': 'tw' }, t); }
+  function byPub(a, c) { return String(a.data.pub_date || '9999').localeCompare(String(c.data.pub_date || '9999')) || (num(a.data.series_no) || 0) - (num(c.data.series_no) || 0) || String(a.data.title).localeCompare(String(c.data.title)); }
   function titleOptions(filter) { return kind('title').filter(filter || function () { return true; }).map(function (t) { return [t.id, t.data.title]; }); }
 
   // Today
@@ -331,11 +356,13 @@
       var blind = shares.some(function (v) { return v == null; });
       g.appendChild(tile('My royalties to date', !sales.length ? 'Empty' : blind ? 'Blind' : money(shares.reduce(function (a, v) { return a + v; }, 0)), blind ? 'A title has no author share on file' : 'Your share of the lines on your titles', !sales.length ? 'Empty' : blind ? 'Blind' : 'Measured'));
     }
+    var next = T.filter(function (t) { var d = days(t.data.pub_date); return d != null && d >= 0 && t.data.status !== 'Live' && t.data.status !== 'Retired'; }).sort(byPub)[0];
+    if (next) g.appendChild(h('button', { type: 'button', 'class': 'c tile', style: 'text-align:left;cursor:pointer;color:inherit;font:inherit', onclick: function () { go('title', next.id); } }, h('div', { 'class': 'small muted' }, 'Next publication'), h('div', { 'class': 'stat', style: 'font-size:20px;font-weight:600;margin:4px 0' }, fmtDate(next.data.pub_date)), h('div', { 'class': 'small' }, next.data.title), h('div', { 'class': 'small muted' }, until(next.data.pub_date))));
     var soon = tasks.filter(function (t) { var d = days(t.data.due); return !t.data.done && d != null && d <= 14; });
     var late = soon.filter(function (t) { return days(t.data.due) < 0; });
     g.appendChild(tile('Launch tasks due in 14 days', String(soon.length), late.length + ' overdue', tasks.length ? (late.length ? 'Overdue' : 'Measured') : 'Empty'));
     s.appendChild(g);
-    if (soon.length) s.appendChild(card('Due soon', table(['Title', 'Task', 'Due', ''], soon.sort(function (a, c) { return String(a.data.due).localeCompare(String(c.data.due)); }).map(function (t) { return [titleName(t.title_id), t.data.task, fmtDate(t.data.due), days(t.data.due) < 0 ? pill('Overdue', 'bad') : pill('Due', 'warn')]; }), 'Launch tasks due soon')));
+    if (soon.length) s.appendChild(card('Due soon', table(['Title', 'Task', 'Due', ''], soon.sort(function (a, c) { return String(a.data.due).localeCompare(String(c.data.due)); }).map(function (t) { return [titleLink(t.title_id), t.data.task, fmtDate(t.data.due), days(t.data.due) < 0 ? pill('Overdue', 'bad') : pill('Due', 'warn')]; }), 'Launch tasks due soon')));
     if (isOwner() && sales.length) s.appendChild(card('Royalties, last six months', chart(monthsBack(6).map(function (m) { var L = sales.filter(function (x) { return x.data.period === m; }); return { l: fmtMonth(m), v: L.length ? royalties(L) : null }; }), function (v) { return '$' + Math.round(v).toLocaleString(); }, 'Royalties by month')));
     if (!T.length && isOwner()) s.appendChild(card('Start here', h('ol', null, h('li', null, 'Add your first title under Titles, with its author and the author’s share.'), h('li', null, 'Enter each month’s royalty statement under Royalties, one line per channel.'), h('li', null, 'Log every cost under Costs & profit, so each title shows its real profit.'))));
   }
@@ -362,12 +389,34 @@
   // A page for each title
   function titlePage() {
     var b = byId(), t = b[S.titleId]; if (!t || t.kind !== 'title') return titles();
-    var d = t.data, s = section(d.title, (d.series ? d.series + (d.series_no ? ', Book ' + d.series_no : '') + ' \u00b7 ' : '') + 'by ' + personName(t.author_id));
-    var mayEdit = isOwner() || role() === 'staff';
-    s.appendChild(card('About this title', table(['Status', 'Published', 'Author’s share', 'Print', 'Ebook'], [[mayEdit ? statusChanger(t) : (d.status || 'Not set'), d.pub_date ? fmtDate(d.pub_date) : 'Not set', num(d.split) == null ? pill('Blind', 'warn') : num(d.split) + '%', [d.list_print != null ? money(num(d.list_print)) : '', d.isbn_print ? ' \u00b7 ISBN ' + d.isbn_print : ''].join(''), [d.list_ebook != null ? money(num(d.list_ebook)) : '', d.isbn_ebook ? ' \u00b7 ISBN ' + d.isbn_ebook : ''].join('')]], 'About this title')));
+    var d = t.data, mayEdit = isOwner() || role() === 'staff';
+    var byline = (d.series ? d.series + (num(d.series_no) ? ', Book ' + num(d.series_no) : '') + ' · ' : '') + 'by ' + personName(t.author_id) + (d.author_pen_name ? ', writing as ' + d.author_pen_name : '');
+    var s = section(d.title, byline);
+    var when = d.pub_date ? (days(d.pub_date) >= 0 ? 'Publishes ' + fmtDate(d.pub_date) + ', ' + until(d.pub_date) : 'Published ' + fmtDate(d.pub_date)) : 'No publication date yet';
+    s.appendChild(h('div', { 'class': 'backbar' }, h('button', { type: 'button', 'class': 'linkbtn', onclick: function () { go('titles'); } }, '‹ All titles'), pill(d.status || 'Not set', d.status === 'Live' ? 'ok' : d.status === 'Launching' ? 'warn' : ''), h('span', { 'class': 'small muted' }, when)));
+    var links = [extLink(d.store_url, 'Store page'), extLink(d.sample_url, 'Free sample')].filter(Boolean);
+    s.appendChild(card('About this title', table(['Status', 'Publication date', 'Author’s share', 'Print', 'Ebook', 'Pages'], [[mayEdit ? statusChanger(t) : (d.status || 'Not set'), d.pub_date ? fmtDate(d.pub_date) : 'Not set', num(d.split) == null ? 'Not set' : num(d.split) + '%', [d.list_print != null ? money(num(d.list_print)) : '', d.isbn_print ? ' · ISBN ' + d.isbn_print : ''].join('') || 'Not set', [d.list_ebook != null ? money(num(d.list_ebook)) : '', d.isbn_ebook ? ' · ISBN ' + d.isbn_ebook : ''].join('') || 'Not set', num(d.pages) != null ? String(num(d.pages)) : '']], 'About this title'),
+      d.notes ? h('p', { 'class': 'notes small', style: 'margin-top:12px' }, d.notes) : null,
+      links.length ? h('p', { 'class': 'ext small', style: 'margin-top:8px' }, links.reduce(function (a, l, i) { if (i) a.push(' · '); a.push(l); return a; }, [])) : null));
+    if (mayEdit) {
+      var f = { title: inp({ value: d.title || '' }), series: inp({ value: d.series || '' }), series_no: inp({ inputmode: 'numeric', value: num(d.series_no) == null ? '' : String(num(d.series_no)) }), pub_date: inp({ type: 'date', value: d.pub_date || '' }), pen: inp({ value: d.author_pen_name || '' }), pages: inp({ inputmode: 'numeric', value: num(d.pages) == null ? '' : String(num(d.pages)) }),
+        list_print: inp({ inputmode: 'decimal', value: d.list_print == null ? '' : String(d.list_print) }), list_ebook: inp({ inputmode: 'decimal', value: d.list_ebook == null ? '' : String(d.list_ebook) }), isbn_print: inp({ value: d.isbn_print || '' }), isbn_ebook: inp({ value: d.isbn_ebook || '' }),
+        store_url: inp({ type: 'url', placeholder: 'https://', value: d.store_url || '' }), sample_url: inp({ type: 'url', placeholder: 'https://', value: d.sample_url || '' }), notes: h('textarea', { rows: '3' }) };
+      f.notes.value = d.notes || '';
+      var ed = h('details', { 'class': 'c edit', open: S.editOpen === t.id ? 'open' : null }, h('summary', null, 'Edit the details'));
+      ed.addEventListener('toggle', function () { S.editOpen = ed.open ? t.id : null; });
+      s.appendChild(ed); add(ed, h('div', null, h('div', { 'class': 'row' }, field('Title', f.title), field('Series', f.series), field('Number in series', f.series_no)), h('div', { 'class': 'row' }, field('Publication date', f.pub_date), field('Pen name', f.pen), field('Pages', f.pages)), h('div', { 'class': 'row' }, field('Print list price', f.list_print), field('Ebook list price', f.list_ebook), field('Print ISBN', f.isbn_print), field('Ebook ISBN', f.isbn_ebook)), h('div', { 'class': 'row' }, field('Store page link', f.store_url), field('Free sample link', f.sample_url)), field('Notes', f.notes),
+        h('button', { type: 'button', 'class': 'btn', onclick: function () {
+          if (!f.title.value.trim()) { S.msg = { text: 'A title needs its name.', bad: true }; return render(); }
+          var bad = ['store_url', 'sample_url'].filter(function (k) { return f[k].value.trim() && !safeUrl(f[k].value); });
+          if (bad.length) { S.msg = { text: 'A link must start with https://', bad: true }; return render(); }
+          var nd = Object.assign({}, d, { title: f.title.value.trim(), series: f.series.value.trim() || null, series_no: num(f.series_no.value), pub_date: f.pub_date.value || null, author_pen_name: f.pen.value.trim() || null, pages: num(f.pages.value), list_print: num(f.list_print.value), list_ebook: num(f.list_ebook.value), isbn_print: f.isbn_print.value.trim() || null, isbn_ebook: f.isbn_ebook.value.trim() || null, store_url: f.store_url.value.trim() || null, sample_url: f.sample_url.value.trim() || null, notes: f.notes.value.trim() || null });
+          act(S.store.updateItem(t.id, nd, t.version), 'Details saved.');
+        } }, 'Save the details')));
+    }
     if (isOwner()) {
       var sp = inp({ inputmode: 'decimal', value: num(d.split) == null ? '' : String(num(d.split)) }), au = sel([['', 'Not set']].concat(S.people.filter(function (p) { return p.active; }).map(function (p) { return [p.id, p.name]; })), t.author_id || '');
-      s.appendChild(card('The author and their share', h('div', { 'class': 'row' }, field('Author', au), field('Author’s share, %', sp)), h('button', { type: 'button', 'class': 'btn', onclick: function () {
+      s.appendChild(card('The author and their share', h('div', { 'class': 'row' }, field('Author', au), field('Author’s share, %', sp)), h('p', { 'class': 'small muted' }, 'The share is a percent of the royalty the house receives. Leave it empty when the author is paid another way, such as owning the house.'), h('button', { type: 'button', 'class': 'btn', onclick: function () {
         var v = sp.value.trim() === '' ? null : num(sp.value); if (sp.value.trim() !== '' && (v == null || v < 0 || v > 100)) { S.msg = { text: 'The author’s share is a percent from 0 to 100.', bad: true }; return render(); }
         act(S.store.updateItem(t.id, Object.assign({}, d, { split: v }), t.version, au.value || null), 'Saved.');
       } }, 'Save the author and share')));
@@ -381,11 +430,22 @@
       var C = kind('cost').filter(function (x) { return x.title_id === t.id; }), r = royalties(L), c = C.reduce(function (a, x) { return a + (num(x.data.amount) || 0); }, 0);
       s.appendChild(card('Profit', table(['Royalties', 'Costs', 'Profit', ''], [[L.length ? money(r) : 'Empty', C.length ? money(c) : 'Empty', (L.length || C.length) ? money(r - c) : 'Empty', !C.length ? 'No cost on file' : r - c >= 0 ? pill('Earned out', 'ok') : pill(money(c - r) + ' to earn out', 'warn')]], 'Profit for this title')));
     }
-    var K = kind('task').filter(function (x) { return x.title_id === t.id; });
-    s.appendChild(card('Launch tasks', K.length ? table(['Task', 'Due', 'Done'], K.map(function (k) { return [k.data.task, k.data.due ? fmtDate(k.data.due) : 'No due date', k.data.done ? 'Yes' : (days(k.data.due) < 0 ? pill('Overdue', 'bad') : 'No')]; }), 'Launch tasks for this title') : h('p', { 'class': 'muted' }, 'Empty: no launch task on file.')));
+    var K = kind('task').filter(function (x) { return x.title_id === t.id; }).sort(function (a, c) { return String(a.data.due || '9999').localeCompare(String(c.data.due || '9999')); });
+    var tc = card('Launch tasks · ' + K.filter(function (k) { return k.data.done; }).length + ' of ' + K.length + ' done');
+    if (K.length) K.forEach(function (k) { tc.appendChild(taskRow(k)); }); else tc.appendChild(h('p', { 'class': 'muted' }, 'Empty: no launch task on file.'));
+    if (canWrite(role(), S.me.id, 'task', t)) { var tk = inp({ placeholder: 'Add a task for this title', 'aria-label': 'New task for ' + d.title }), du = inp({ type: 'date', 'aria-label': 'Due date' }); tc.appendChild(h('div', { 'class': 'row', style: 'margin-top:10px' }, tk, du, h('button', { type: 'button', 'class': 'btn small', onclick: function () { if (!tk.value.trim()) { S.msg = { text: 'A task needs its words.', bad: true }; return render(); } act(S.store.addItem(S.house.id, 'task', t.id, null, { task: tk.value.trim(), due: du.value || null, done: false }), 'Task added.'); } }, 'Add'))); }
+    s.appendChild(tc);
     var G = kind('right').filter(function (x) { return x.title_id === t.id; });
-    s.appendChild(card('Rights', G.length ? table(['Right', 'Territory', 'Status', 'Licensee'], G.map(function (g) { return [g.data.right, g.data.territory || '', g.data.status || '', g.data.licensee || '']; }), 'Rights for this title') : h('p', { 'class': 'muted' }, 'Empty: no right on file.')));
+    s.appendChild(card('Rights', G.length ? table(['Right', 'Territory', 'Status', 'Licensee', 'Term ends'], G.map(function (g) { return [g.data.right, g.data.territory || '', g.data.status || '', g.data.licensee || '', g.data.term_end ? fmtDate(g.data.term_end) : '']; }), 'Rights for this title') : h('p', { 'class': 'muted' }, 'Empty: no right on file. Record rights under Rights.')));
     if (isOwner() || role() === 'staff') { var R = kind('reader').filter(function (x) { return x.title_id === t.id; }); s.appendChild(card('Readers', R.length ? table(['Name', 'Kind', 'Status'], R.map(function (x) { return [x.data.name, x.data.type || '', x.data.status || '']; }), 'Readers for this title') : h('p', { 'class': 'muted' }, 'Empty: no reader on file for this title.'))); }
+    if (isOwner()) s.appendChild(card('Remove this title', h('p', { 'class': 'small muted' }, 'Removing a title also removes its royalty lines, launch tasks and rights. The trail keeps a record that it happened.'), removeBtn(d.title, function () { S.store.removeItem(t.id).then(function () { S.msg = { text: 'Title removed.' }; S.view = 'titles'; return refresh(); }).catch(function (e) { S.msg = { text: e.message, bad: true }; }).then(function () { go('titles'); }); })));
+  }
+  // One launch task: tick it done, see when it is due, remove it
+  function taskRow(k) {
+    var d = days(k.data.due), may = role() === 'owner' || role() === 'staff' || (role() === 'author' && k.entered_by === S.me.id);
+    return h('div', { 'class': 'check' }, h('button', { type: 'button', 'class': 'dot' + (k.data.done ? ' done' : ''), 'aria-label': (k.data.done ? 'Mark not done: ' : 'Mark done: ') + k.data.task, disabled: may ? null : 'disabled', onclick: function () { act(S.store.updateItem(k.id, Object.assign({}, k.data, { done: !k.data.done }), k.version)); } }, k.data.done ? '✓' : ''),
+      h('div', null, h('div', { style: k.data.done ? 'text-decoration:line-through;opacity:.7' : null }, k.data.task), h('div', { 'class': 'small muted' }, k.data.due ? 'Due ' + fmtDate(k.data.due) + (k.data.done ? '' : ', ' + until(k.data.due)) : 'No due date', !k.data.done && d != null && d < 0 ? [' · ', pill('Overdue', 'bad')] : null)),
+      may && role() !== 'author' ? removeBtn(k.data.task, function () { act(S.store.removeItem(k.id), 'Task removed.'); }) : null);
   }
 
   // Data & privacy, and Download my records
@@ -396,6 +456,7 @@
     g.appendChild(card('Who reads what', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'The owner: everything.'), h('li', null, 'Staff: titles, launch tasks, readers and rights. Never a royalty or a cost.'), h('li', null, 'An author: their own titles, those titles’ tasks and rights, and their royalty lines with their share. Never another author’s, never a cost, never the reader list.'), h('li', null, 'The database decides this on every request, not this page.'))));
     g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Nothing is shared with DashRite Advisory’s books or its Dash CRM.'), h('li', null, 'Your sign-in link is sent by email. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
     s.appendChild(g);
+    s.appendChild(card('You', table(['Name', 'Email', 'Role', 'House'], [[S.me.name, S.me.email, { owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role], S.house.name]], 'Your profile'), h('p', { 'class': 'small muted' }, 'The owner keeps names and roles under People. You sign in with this email by an emailed link; there is no password.')));
     s.appendChild(card('Download my records', h('p', { 'class': 'muted' }, 'Every record you can read here, as one spreadsheet file.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () {
       var b = byId(), rows = [['Kind', 'Title', 'Detail', 'Month or date', 'Units', 'Amount', 'Your share']];
       S.items.forEach(function (x) { var d = x.data || {}; rows.push([x.kind, x.kind === 'title' ? d.title : titleName(x.title_id), d.task || d.what || d.channel || d.right || d.name || d.status || '', d.period || d.due || d.date || d.pub_date || '', d.units != null ? d.units : '', d.amount != null ? d.amount : '', x.kind === 'sale' && role() === 'author' ? authorShare(x, b) : '']); });
@@ -411,7 +472,9 @@
     if (mayAdd) {
       var ti = inp({ placeholder: 'e.g. How to Do It from the Couch' }), se = inp(), sn = inp({ inputmode: 'numeric' }), st = sel(STATUSES, 'Writing'), au = sel([['', 'Not set']].concat(authors), ''), sp = inp({ inputmode: 'decimal', placeholder: '50' }), pd = inp({ type: 'date' });
       var lp = inp({ inputmode: 'decimal' }), le = inp({ inputmode: 'decimal' }), ip = inp(), ie = inp();
-      s.appendChild(card('Add a title', h('div', { 'class': 'row' }, field('Title', ti), field('Series', se), field('Number in series', sn)), h('div', { 'class': 'row' }, field('Status', st), field('Author', au), field('Author’s share, %', sp), field('Publication date', pd)), h('div', { 'class': 'row' }, field('Print list price', lp), field('Ebook list price', le), field('Print ISBN', ip), field('Ebook ISBN', ie)),
+      var addBox = h('details', { 'class': 'c edit', open: (!T.length || S.addOpen) ? 'open' : null }, h('summary', null, 'Add a title'));
+      addBox.addEventListener('toggle', function () { S.addOpen = addBox.open; });
+      s.appendChild(addBox); add(addBox, h('div', null, h('div', { 'class': 'row' }, field('Title', ti), field('Series', se), field('Number in series', sn)), h('div', { 'class': 'row' }, field('Status', st), field('Author', au), field('Author’s share, %', sp), field('Publication date', pd)), h('div', { 'class': 'row' }, field('Print list price', lp), field('Ebook list price', le), field('Print ISBN', ip), field('Ebook ISBN', ie)),
         h('button', { type: 'button', 'class': 'btn', onclick: function () {
           if (!ti.value.trim()) { S.msg = { text: 'A title needs its name.', bad: true }; return render(); }
           var spv = sp.value.trim() === '' ? null : num(sp.value); if (sp.value.trim() !== '' && (spv == null || spv < 0 || spv > 100)) { S.msg = { text: 'The author’s share is a percent from 0 to 100.', bad: true }; return render(); }
@@ -421,9 +484,9 @@
     }
     if (!T.length) { s.appendChild(card(null, h('p', { 'class': 'muted' }, 'Empty: no title on file yet.'))); return; }
     var b = byId(), sales = kind('sale');
-    s.appendChild(card('On file', table(['Title', 'Author', 'Status', 'Published', 'Author’s share', isOwner() || role() === 'author' ? 'Royalties to date' : null, ''].filter(function (x) { return x !== null; }), T.slice().sort(function (a, c) { return String(a.data.series || a.data.title).localeCompare(String(c.data.series || c.data.title)) || (num(a.data.series_no) || 0) - (num(c.data.series_no) || 0); }).map(function (t) {
+    s.appendChild(card('On file', table(['Title', 'Author', 'Status', 'Publication date', 'Author’s share', isOwner() || role() === 'author' ? 'Royalties to date' : null, ''].filter(function (x) { return x !== null; }), T.slice().sort(byPub).map(function (t) {
       var L = sales.filter(function (x) { return x.title_id === t.id; });
-      var row = [h('div', null, titleLink(t.id), t.data.series ? h('div', { 'class': 'small muted' }, t.data.series + (t.data.series_no ? ' · Book ' + t.data.series_no : '')) : null), personName(t.author_id), t.data.status || 'Not set', t.data.pub_date ? fmtDate(t.data.pub_date) : 'Not set', num(t.data.split) == null ? pill('Blind', 'warn') : num(t.data.split) + '%'];
+      var row = [h('div', null, titleLink(t.id), t.data.series ? h('div', { 'class': 'small muted' }, t.data.series + (t.data.series_no ? ' · Book ' + t.data.series_no : '')) : null), personName(t.author_id), t.data.status || 'Not set', t.data.pub_date ? h('div', null, fmtDate(t.data.pub_date), days(t.data.pub_date) >= 0 ? h('div', { 'class': 'small muted' }, until(t.data.pub_date)) : null) : 'Not set', num(t.data.split) == null ? (L.length ? pill('Blind', 'warn') : 'Not set') : num(t.data.split) + '%'];
       if (isOwner() || role() === 'author') row.push(L.length ? money(royalties(L)) : 'Empty');
       row.push(mayAdd ? statusChanger(t) : '');
       return row;
@@ -486,7 +549,7 @@
     rows.push([h('em', null, 'House costs'), '', money(houseCost), money(-houseCost), '']);
     rows.push([h('strong', null, 'The house'), h('strong', null, money(allR)), h('strong', null, money(allC)), h('strong', null, money(allR - allC)), '']);
     s.appendChild(card('Profit by title', table(['Title', 'Royalties', 'Costs', 'Profit', 'Earned out'], rows, 'Profit by title')));
-    if (C.length) s.appendChild(card('Costs on file', table(['Date', 'For', 'What', 'Paid to', 'Amount'], C.slice().sort(function (a, c) { return String(c.data.date).localeCompare(String(a.data.date)); }).map(function (x) { return [fmtDate(x.data.date), titleName(x.title_id), x.data.what, x.data.vendor || '', money(num(x.data.amount))]; }), 'Costs')));
+    if (C.length) s.appendChild(card('Costs on file', table(['Date', 'For', 'What', 'Paid to', 'Amount', ''], C.slice().sort(function (a, c) { return String(c.data.date).localeCompare(String(a.data.date)); }).map(function (x) { return [fmtDate(x.data.date), titleName(x.title_id), x.data.what, x.data.vendor || '', money(num(x.data.amount)), removeBtn(x.data.what + ' cost', function () { act(S.store.removeItem(x.id), 'Cost removed.'); })]; }), 'Costs')));
   }
 
   // Launches
@@ -501,14 +564,16 @@
     }
     if (!K.length) { s.appendChild(card(null, h('p', { 'class': 'muted' }, 'Empty: no launch task on file yet.'))); return; }
     var groups = {}; K.forEach(function (k) { (groups[k.title_id] = groups[k.title_id] || []).push(k); });
-    Object.keys(groups).forEach(function (tid) {
+    var doneAll = K.filter(function (k) { return k.data.done; }).length;
+    s.appendChild(h('div', { 'class': 'backbar' }, h('span', { 'class': 'small muted' }, doneAll + ' of ' + K.length + ' tasks done'), doneAll ? h('button', { type: 'button', 'class': 'linkbtn', onclick: function () { S.hideDone = !S.hideDone; render(); } }, S.hideDone ? 'Show done tasks' : 'Hide done tasks') : null));
+    var order = kind('title').slice().sort(byPub).map(function (t) { return t.id; }).filter(function (id) { return groups[id]; });
+    Object.keys(groups).forEach(function (id) { if (order.indexOf(id) === -1) order.push(id); });
+    order.forEach(function (tid) {
       var L = groups[tid].sort(function (a, c) { return String(a.data.due || '9999').localeCompare(String(c.data.due || '9999')); });
       var done = L.filter(function (k) { return k.data.done; }).length;
-      s.appendChild(card(titleName(tid) + ' · ' + done + ' of ' + L.length + ' done', L.map(function (k) {
-        var d = days(k.data.due), may = role() === 'owner' || role() === 'staff' || (role() === 'author' && k.entered_by === S.me.id);
-        return h('div', { 'class': 'check' }, h('button', { type: 'button', 'class': 'dot' + (k.data.done ? ' done' : ''), 'aria-label': (k.data.done ? 'Mark not done: ' : 'Mark done: ') + k.data.task, disabled: may ? null : 'disabled', onclick: function () { act(S.store.updateItem(k.id, Object.assign({}, k.data, { done: !k.data.done }), k.version)); } }, k.data.done ? '✓' : ''),
-          h('div', null, h('div', null, k.data.task), h('div', { 'class': 'small muted' }, k.data.due ? 'Due ' + fmtDate(k.data.due) : 'No due date', !k.data.done && d != null && d < 0 ? [' · ', pill('Overdue', 'bad')] : null)));
-      })));
+      var c = card(null, h('h3', null, titleLink(tid), h('span', { 'class': 'small muted', style: 'font-weight:400' }, ' \u00b7 ' + done + ' of ' + L.length + ' done')));
+      L.filter(function (k) { return !(S.hideDone && k.data.done); }).forEach(function (k) { c.appendChild(taskRow(k)); });
+      s.appendChild(c);
     });
   }
 
@@ -522,7 +587,10 @@
     if (!R.length) { s.appendChild(card(null, h('p', { 'class': 'muted' }, 'Empty: no reader on file yet.'))); return; }
     var rev = R.filter(function (r) { return r.data.status === 'Reviewed'; }).length, inv = R.filter(function (r) { return r.data.status !== 'Declined'; }).length;
     s.appendChild(h('div', { 'class': 'g4' }, tile('Readers', String(R.length), R.filter(function (r) { return r.data.type === 'Advance reader'; }).length + ' advance readers', 'Measured'), tile('Reviews in', String(rev), inv ? Math.round(100 * rev / inv) + '% of readers not declined' : '', 'Measured')));
-    s.appendChild(card('On file', table(['Name', 'Kind', 'For', 'Status'], R.map(function (r) { return [r.data.name, r.data.type || '', r.title_id ? titleName(r.title_id) : 'Any title', r.data.status || '']; }), 'Readers')));
+    s.appendChild(card('On file', table(['Name', 'Kind', 'For', 'Status', ''], R.map(function (r) {
+      var st = sel(['Invited', 'Reading', 'Reviewed', 'Declined'], r.data.status || 'Invited', { 'aria-label': 'Status of ' + r.data.name });
+      st.addEventListener('change', function () { act(S.store.updateItem(r.id, Object.assign({}, r.data, { status: st.value }), r.version), 'Reader updated.'); });
+      return [r.data.name + (r.data.email ? ' \u00b7 ' + r.data.email : ''), r.data.type || '', r.title_id ? titleName(r.title_id) : 'Any title', st, removeBtn(r.data.name, function () { act(S.store.removeItem(r.id), 'Reader removed.'); })]; }), 'Readers')));
   }
 
   // Rights
@@ -537,7 +605,10 @@
     if (!G.length) { s.appendChild(card(null, h('p', { 'class': 'muted' }, 'Empty: no right on file yet.'))); return; }
     var soon = G.filter(function (g) { var d = days(g.data.term_end); return g.data.status === 'Licensed' && d != null && d <= 90; });
     if (soon.length) s.appendChild(note(soon.length + ' licence term(s) end within 90 days: ' + soon.map(function (g) { return titleName(g.title_id) + ' (' + g.data.right + ')'; }).join(', ') + '.', true));
-    s.appendChild(card('On file', table(['Title', 'Right', 'Territory', 'Status', 'Licensee', 'Term ends'], G.map(function (g) { return [titleName(g.title_id), g.data.right, g.data.territory || '', g.data.status || '', g.data.licensee || '', g.data.term_end ? fmtDate(g.data.term_end) : '']; }), 'Rights')));
+    s.appendChild(card('On file', table(['Title', 'Right', 'Territory', 'Status', 'Licensee', 'Term ends', ''], G.map(function (g) {
+      var st = may ? sel(['Held', 'Licensed', 'Available', 'Reverted'], g.data.status || 'Held', { 'aria-label': 'Status of ' + g.data.right + ' on ' + titleName(g.title_id) }) : (g.data.status || '');
+      if (may) st.addEventListener('change', function () { act(S.store.updateItem(g.id, Object.assign({}, g.data, { status: st.value }), g.version), 'Right updated.'); });
+      return [titleLink(g.title_id), g.data.right, g.data.territory || '', st, g.data.licensee || '', g.data.term_end ? fmtDate(g.data.term_end) : '', may ? removeBtn(g.data.right + ' right', function () { act(S.store.removeItem(g.id), 'Right removed.'); }) : '']; }), 'Rights')));
   }
 
   // People (owner)
@@ -549,7 +620,8 @@
     s.appendChild(card('In the house', table(['Name', 'Email', 'Role', 'Signed in', ''], S.people.map(function (p) {
       var r = sel([['owner', 'Owner'], ['staff', 'Staff'], ['author', 'Author']], p.role, { 'aria-label': 'Role of ' + p.name });
       r.addEventListener('change', function () { act(S.store.updatePerson(p.id, { role: r.value }), 'Role changed.'); });
-      return [p.name, p.email, r, S.store.sample ? 'Sample' : (p.user_id ? 'Yes' : 'Not yet'), p.active ? '' : 'Removed'];
+      var self = S.me && p.id === S.me.id;
+      return [p.name + (self ? ' (you)' : ''), p.email, r, S.store.sample ? 'Sample' : (p.user_id ? 'Yes' : 'Not yet'), self ? '' : p.active ? removeBtn(p.name, function () { act(S.store.updatePerson(p.id, { active: false }), p.name + ' can no longer open the house.'); }) : h('button', { type: 'button', 'class': 'linkbtn', onclick: function () { act(S.store.updatePerson(p.id, { active: true }), p.name + ' is back in the house.'); } }, 'Restore')];
     }), 'People')));
   }
 
@@ -559,6 +631,10 @@
     var nm = inp({ value: S.house.name }), im = inp({ value: S.house.imprint || '' }), stt = inp({ value: S.house.state || '' }), ein = sel([['false', 'Not yet'], ['true', 'On file']], String(!!S.house.ein_on_file));
     s.appendChild(card('Details', h('div', { 'class': 'row' }, field('Legal name', nm), field('Imprint', im), field('State of formation', stt), field('EIN on file', ein)), h('p', { 'class': 'small muted' }, 'Only whether the EIN is on file is kept here, never the number itself.'),
       h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.updateHouse(S.house.id, { name: nm.value.trim() || S.house.name, imprint: im.value.trim() || null, state: stt.value.trim() || null, ein_on_file: ein.value === 'true' }).then(function () { S.house = Object.assign({}, S.house, { name: nm.value.trim() || S.house.name, imprint: im.value.trim() || null, state: stt.value.trim() || null, ein_on_file: ein.value === 'true' }); }), 'Saved.'); } }, 'Save')));
+    var me = S.me, mn = inp({ value: me.name });
+    s.appendChild(card('Your profile', h('div', { 'class': 'row' }, field('Your name', mn), h('div', null, h('div', { 'class': 'small muted' }, 'Email'), h('div', null, me.email)), h('div', null, h('div', { 'class': 'small muted' }, 'Role'), h('div', null, { owner: 'Owner', staff: 'Staff', author: 'Author' }[me.role]))), h('p', { 'class': 'small muted' }, 'You sign in with this email by an emailed link; there is no password to keep. To change the email, add the new one under People, sign in with it, then remove the old one.'),
+      h('button', { type: 'button', 'class': 'btn', onclick: function () { if (!mn.value.trim()) { S.msg = { text: 'Your name cannot be empty.', bad: true }; return render(); } act(S.store.updatePerson(me.id, { name: mn.value.trim() }), 'Your name is saved.'); } }, 'Save your name')));
+    if (S.operator) s.appendChild(card('Another publishing house', h('p', { 'class': 'small muted' }, 'Set up a second house only for a separate company. This house stays as it is.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { S.house = null; S.showSetup = true; render(); } }, 'Set up another publishing house')));
     s.appendChild(card('Export everything', h('p', { 'class': 'muted' }, 'Every record of the house as spreadsheet files you can open in Excel: titles, royalties, costs, launch tasks, readers and rights.'),
       h('button', { type: 'button', 'class': 'btn ghost', onclick: exportAll }, 'Download the six files')));
     if (!S.store.sample) {
@@ -605,7 +681,7 @@
         h('button', { type: 'button', 'class': 'btn', onclick: function () { if (!nm.value.trim() || !on.value.trim() || !oe.value.trim()) { S.msg = { text: 'A house needs its name and its owner.', bad: true }; return render(); } S.store.createHouse(nm.value.trim(), im.value.trim() || null, oe.value.trim(), on.value.trim()).then(function () { return loadHouses(); }).then(function () { S.msg = { text: 'House set up.' }; render(); }).catch(function (e) { S.msg = { text: e.message, bad: true }; render(); }); } }, 'Set up the house')));
     }
   }
-  function open(c) { S.house = c; S.view = (location.hash || '').replace('#', '') || 'home'; refresh().then(render).catch(function (e) { S.msg = { text: e.message, bad: true }; render(); }); }
+  function open(c) { S.house = c; var pl = readPlace(location.hash) || storedPlace(c.id) || { view: 'home' }; S.view = pl.view; S.titleId = pl.title; try { history.replaceState(null, '', placeHash()); } catch (e) {} refresh().then(render).catch(function (e) { S.msg = { text: e.message, bad: true }; render(); }); }
   function loadHouses() { return S.store.houses().then(function (H) { S.houses = H || []; }); }
   function signInScreen(cfg, client, why) {
     clear($nav); clear($who); clear($main);
@@ -646,6 +722,7 @@
       }).catch(function (e) { signInScreen(cfg, null, e.message); });
     });
   }
+  try { document.querySelector('a.sr').addEventListener('click', function (ev) { ev.preventDefault(); $main.focus(); }); } catch (e) {}
   window.__pubCanRead = canRead;   // read by the sweep's known answers
   boot();
 })();
