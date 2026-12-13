@@ -95,6 +95,12 @@
   var UPWARD = [['expect', 'Sets clear expectations and priorities'], ['feedback', 'Gives me useful, timely feedback'], ['growth', 'Helps me grow'], ['respect', 'Treats people with respect and keeps their word']];
   var WORKER = { employee: 'Employee (W-2)', contractor: 'Contractor (1099)', fractional: 'Fractional operator' };
   function workLine(p) { return [WORKER[p.worker_type || 'employee'], p.schedule ? p.schedule.charAt(0).toUpperCase() + p.schedule.slice(1) : null, p.work_mode ? p.work_mode.charAt(0).toUpperCase() + p.work_mode.slice(1) : null, p.start_date ? 'starts ' + fmtDate(p.start_date) : null].filter(Boolean).join(' \u00b7 '); }
+  // Item 580 · review eligibility: someone who joined under 60 days before the cycle closes is settling in, not reviewed this cycle
+  function cycleEnd() { var c = cycleSet(); if (c && c.due) return Date.parse(c.due + 'T00:00:00'); var d = new Date(); return Date.parse(d.getFullYear() + (d.getMonth() < 6 ? '-06-30' : '-12-31') + 'T00:00:00'); }
+  function settling(p) { if (!p || !p.start_date) return false; return (cycleEnd() - Date.parse(p.start_date + 'T00:00:00')) / 86400000 < 60; }
+  function activeCount() { return (S.people || []).filter(function (p) { return p.active; }).length; }
+  function dot(t) { return String(t == null ? '' : t).replace(/\.+$/, '') + '.'; }
+  function guideKey() { return 'dash.ascend.guide.' + (S.me ? S.me.id : ''); }
   function isNew(p) { if (!p || !p.start_date) return false; var d = (Date.now() - Date.parse(p.start_date + 'T00:00:00')) / 86400000; return d >= -60 && d <= 30; }
   function half(d) { d = d || new Date(); return d.getFullYear() + '-H' + (d.getMonth() < 6 ? 1 : 2); }
   function prevHalf() { var d = new Date(); d.setMonth(d.getMonth() - 6); return half(d); }
@@ -341,10 +347,11 @@
     if (has('pulse') && direct.length) { var nh = direct.filter(function (p) { return !heldFor(p.id, wk); }); if (nh.length) out.push(['Hold your one-on-ones', nh.length + ' of ' + direct.length + ' not held this week', 'pulse', true]); }
     direct.filter(isNew).forEach(function (p) { if (!S.items.some(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one' && i.person_id === p.id; })) out.push(['Welcome ' + p.name + ': hold a first one-on-one', 'New starter' + (p.start_date ? ', started ' + fmtDate(p.start_date) : '') + '. Agree goals in the first 30 days.', 'pulse', true]); });
     if (has('momentum')) { var risk = S.items.filter(function (i) { return i.kind === 'goal' && i.author_id === S.me.id && (i.data.status === 'At risk' || i.data.status === 'Off track'); }); if (risk.length) out.push(['Update ' + risk.length + ' goal' + (risk.length > 1 ? 's' : '') + ' at risk or off track', 'Say what changes next', 'goals', true]); }
-    if (has('pulse') && !S.done.survey) out.push(['Answer this month\u2019s team survey', 'Anonymous. Results show at five answers.', 'survey', false]);
-    if (has('full') && !S.items.some(function (i) { return i.kind === 'review' && i.data.type === 'self' && i.person_id === S.me.id && i.data.cycle === cyc; })) out.push(['Write your self review for ' + cyc, 'Rated on RITE, with evidence' + (cycleSet() ? '. Due ' + fmtDate(cycleSet().due) + '.' : ''), 'reviews', !!(cycleSet() && Date.parse(cycleSet().due) - Date.now() < 8 * 86400000)]);
-    if (has('full') && direct.length) { var nr = direct.filter(function (p) { return !S.items.some(function (i) { return i.kind === 'review' && i.data.type === 'manager' && i.person_id === p.id && i.data.cycle === cyc; }); }); if (nr.length) out.push(['Write manager reviews for ' + cyc, nr.length + ' of ' + direct.length + ' to write', 'reviews', false]); }
-    if (has('full') && S.me.manager_id && !S.done.upward) out.push(['Review your manager for ' + halfLabel(half()), 'Anonymous. Held until three people answer.', 'upward', false]);
+    if (has('pulse') && !S.done.survey && activeCount() >= 5) out.push(['Answer this month\u2019s team survey', 'Anonymous. Results show at five answers.', 'survey', false]);
+    if (has('full') && !settling(S.me) && !S.items.some(function (i) { return i.kind === 'review' && i.data.type === 'self' && i.person_id === S.me.id && i.data.cycle === cyc; })) out.push(['Write your self review for ' + cyc, 'Rated on RITE, with evidence' + (cycleSet() ? '. Due ' + fmtDate(cycleSet().due) + '.' : ''), 'reviews', !!(cycleSet() && Date.parse(cycleSet().due) - Date.now() < 8 * 86400000)]);
+    var due = direct.filter(function (p) { return !settling(p); });
+    if (has('full') && due.length) { var nr = due.filter(function (p) { return !S.items.some(function (i) { return i.kind === 'review' && i.data.type === 'manager' && i.person_id === p.id && i.data.cycle === cyc; }); }); if (nr.length) out.push(['Write manager reviews for ' + cyc, nr.length + ' of ' + due.length + ' to write' + (due.length < direct.length ? ' (' + (direct.length - due.length) + ' settling in)' : ''), 'reviews', false]); }
+    if (has('full') && S.me.manager_id && !S.done.upward && !settling(S.me) && reportsOf(S.me.manager_id, false).length >= 3) out.push(['Review your manager for ' + halfLabel(half()), 'Anonymous. Held until three people answer.', 'upward', false]);
     var asks = S.items.filter(function (i) { return i.kind === 'feedback' && i.data.type === 'request' && i.person_id === S.me.id && !S.items.some(function (g) { return g.kind === 'feedback' && g.author_id === S.me.id && g.data.answers === i.id; }); });
     if (asks.length) out.push([asks.length + (asks.length > 1 ? ' people have' : ' person has') + ' asked for your feedback', 'A few honest lines help them most', 'feedback', true]);
     if (isAdmin()) { var nv = S.people.filter(function (p) { return p.active && !p.user_id; }); if (nv.length) out.push([nv.length + (nv.length > 1 ? ' people have' : ' person has') + ' not signed in yet', 'Send them the link to this page', 'people', false]); }
@@ -446,7 +453,7 @@
       ['Write your first check-in', mine('checkin').length > 0, 'pulse'],
       ['Agree your first goals with ' + (me.manager_id ? nameOf(me.manager_id) : 'your manager'), mine('goal').length > 0, 'goals'],
       ['Hold your first one-on-one', S.items.some(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one' && i.person_id === me.id; }), 'pulse'],
-      ['Read how Dash Ascend works', false, 'guide']
+      ['Read how Dash Ascend works', (function () { try { return localStorage.getItem(guideKey()) === '1'; } catch (e) { return false; } })(), 'guide']
     ];
     var done = steps.filter(function (x) { return x[1]; }).length;
     return card('Your first 30 days \u00b7 ' + done + ' of ' + steps.length, h('p', { 'class': 'small muted' }, 'Welcome' + (me.start_date ? ', starting ' + fmtDate(me.start_date) : '') + '. These steps set up your rhythm with ' + (me.manager_id ? nameOf(me.manager_id) : 'your manager') + '.'), h('div', null, steps.map(function (x, i) { return h('div', { 'class': 'check' }, h('span', { 'class': 'dot' + (x[1] ? ' done' : '') }, x[1] ? '\u2713' : String(i + 1)), h('div', { style: 'flex:1' }, x[0]), x[1] ? null : h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { go(x[2]); } }, 'Open')); })));
@@ -537,6 +544,7 @@
     var ex = (((S.company.settings || {}).survey_extra) || []).filter(function (k) { return BANK[k]; }).map(function (k) { return [k, five(BANK[k])]; });
     s.appendChild(card('This month’s questions', field('How likely are you to recommend working here to a friend? (0 to 10)', q), field('I know what is expected of me', cl), field('My workload is manageable', wl), field('My manager supports me', su), ex.map(function (e) { return field(BANK[e[0]], e[1]); }),
       h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () { var more = {}; ex.forEach(function (e) { more[e[0]] = +e[1].value; }); act(S.store.answerSurvey(S.company.id, rnd, { enps: +q.value, clarity: +cl.value, workload: +wl.value, support: +su.value, more: more }), 'Thank you. Your answer is in, without your name.'); } }, 'Send my answers'))));
+    if (activeCount() < 5) s.appendChild(note(S.company.name + ' has ' + activeCount() + ' ' + (activeCount() === 1 ? 'person' : 'people') + ', so results stay held until five people answer. Answers still count toward that, and no one can be singled out.'));
     var box = h('div', { 'class': 'g' }); s.appendChild(box);
     function show(title, teamOf) {
       var c = card(title, h('p', { 'class': 'muted' }, 'Reading…')); box.appendChild(c);
@@ -624,6 +632,7 @@
     var cycle = inp({ value: cycleNow() });
     var ratings = {}; RITE.forEach(function (v) { ratings[v] = sel([['', 'Not rated'], ['5', '5'], ['4', '4'], ['3', '3'], ['2', '2'], ['1', '1']], ''); });
     var ev = h('textarea');
+    if (settling(S.me)) s.appendChild(note('You joined ' + (S.me.start_date ? 'on ' + fmtDate(S.me.start_date) + ', ' : '') + 'so ' + cycleNow() + ' is your settling-in cycle: no self review is due. You can still write one if you would like. Your first full review is next cycle.'));
     s.appendChild(h('details', null, h('summary', null, 'What each rating means on RITE (1 to 5)'), h('div', { 'class': 'tw' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Value'), [1, 2, 3, 4, 5].map(function (n) { return h('th', null, String(n)); }))), h('tbody', null, RITE.map(function (v) { return h('tr', null, h('td', null, h('b', null, v)), ANCHORS[v].map(function (a) { return h('td', { 'class': 'small' }, a); })); }))))));
     s.appendChild(card('My self review', field('Cycle', cycle), h('div', { 'class': 'row' }, RITE.map(function (v) { return field(v, ratings[v]); })), field('Evidence: what I did, with results', ev), h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
       var r = {}; RITE.forEach(function (v) { if (ratings[v].value) r[v] = +ratings[v].value; });
@@ -631,7 +640,7 @@
     } }, 'Save self review'))));
     var team = reportsOf(S.me.id, true);
     if (team.length) {
-      var who = sel(team.map(function (p) { return [p.id, p.name]; }), team[0].id), rating = sel([['', 'Not rated'], ['5', '5 · Exceptional'], ['4', '4 · Strong'], ['3', '3 · Solid'], ['2', '2 · Building'], ['1', '1 · Not yet']], ''), evid = h('textarea'), str = inp(), grow = inp(), cyc2 = inp({ value: cycle.value });
+      var who = sel(team.map(function (p) { return [p.id, p.name + (settling(p) ? ' (settling in: no review due)' : '')]; }), team[0].id), rating = sel([['', 'Not rated'], ['5', '5 · Exceptional'], ['4', '4 · Strong'], ['3', '3 · Solid'], ['2', '2 · Building'], ['1', '1 · Not yet']], ''), evid = h('textarea'), str = inp(), grow = inp(), cyc2 = inp({ value: cycle.value });
       var assisted = false; who.addEventListener('change', function () { assisted = false; });
       s.appendChild(card('Write a manager review', h('div', { 'class': 'row' }, field('Person', who), field('Cycle', cyc2), field('Overall rating', rating)), field('Evidence', evid), assistButton('Draft evidence with Assist', 'review', function () { return who.value; }, evid, function () { assisted = true; }), h('div', { 'class': 'row' }, field('Strength to build', str), field('Area to grow', grow)), h('p', { 'class': 'small muted' }, 'Saved as a draft. Share it from the list below when you are ready.'),
         h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.addItem(S.company.id, 'review', who.value, { type: 'manager', cycle: cyc2.value.trim(), rating: rating.value ? +rating.value : null, evidence: evid.value.trim(), strengths: str.value.trim(), growth: grow.value.trim(), shared: false, assisted: assisted ? { by: S.me.id, on: today() } : null }), 'Manager review saved as a draft.'); } }, 'Save manager review')));
@@ -788,10 +797,12 @@
     function chSave(kind, el, label) { return h('button', { type: 'button', 'class': 'btn small', onclick: function () { act(S.store.setChannel(S.company.id, kind, el.value), el.value.trim() ? label + ' connected. A post goes out each Friday.' : label + ' disconnected.'); } }, 'Save ' + label); }
     s.appendChild(card('Team channel', h('p', { 'class': 'small muted' }, 'Each Friday, Dash Ascend posts one line to your team channel: how many check-ins are in and how many one-on-ones were held. Counts only: never anyone\u2019s words, and never who missed. In Teams, create a workflow "Post to a channel when a webhook request is received" and paste its address. The address is kept where only DashRite\u2019s server can read it.'), chState, field('Microsoft Teams', chT), chSave('teams', chT, 'Teams'), field('Slack', chS), chSave('slack', chS, 'Slack'), h('p', { 'class': 'small muted' }, 'Save an empty box to disconnect.')));
     s.appendChild(card('Export to Excel', h('p', { 'class': 'small muted' }, 'CSV files that open in Excel, holding only what you can read here.'), h('div', { 'class': 'row', style: 'gap:8px' },
-      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - People.csv', [['Name', 'Email', 'Title', 'Location', 'Reports to', 'Access', 'Signed in', 'Active']].concat(S.people.map(function (p) { return [p.name, p.email, p.title, p.location, p.manager_id ? nameOf(p.manager_id) : '', p.access, p.user_id ? 'Yes' : 'No', p.active ? 'Yes' : 'No']; }))); } }, 'Export people'),
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - People.csv', [['Name', 'Email', 'Title', 'Location', 'Reports to', 'Access', 'Worker type', 'Schedule', 'Work mode', 'Start date', 'Signed in', 'Active']].concat(S.people.map(function (p) { return [p.name, p.email, p.title, p.location, p.manager_id ? nameOf(p.manager_id) : '', p.access, WORKER[p.worker_type || 'employee'], p.schedule || '', p.work_mode || '', p.start_date || '', p.user_id ? 'Yes' : 'No', p.active ? 'Yes' : 'No']; }))); } }, 'Export people'),
       h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Check-ins.csv', [['Week', 'Person', 'Wins', 'Priorities', 'Roadblocks', 'Feedback', 'Feeling (of 5)', 'One-on-one held']].concat(S.items.filter(function (i) { return i.kind === 'checkin'; }).map(function (i) { return [i.data.week, nameOf(i.person_id), i.data.wins, i.data.priorities, i.data.roadblocks, i.data.feedback, i.data.mood, heldFor(i.person_id, i.data.week) ? 'Yes' : 'No']; }))); } }, 'Export check-ins'),
       h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Goals.csv', [['Level', 'Goal', 'Measure', 'Owner', 'Due', 'Progress %', 'Status']].concat(S.items.filter(function (i) { return i.kind === 'goal'; }).map(function (i) { return [i.data.level, i.data.title, i.data.measure, i.person_id ? nameOf(i.person_id) : 'Company', i.data.due, i.data.progress, i.data.status || 'On track']; }))); } }, 'Export goals'),
-      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Reviews and plans.csv', [['About', 'Type', 'Cycle', 'Rating', 'Evidence', 'Shared', 'Written by']].concat(S.items.filter(function (i) { return i.kind === 'review' || i.kind === 'plan'; }).map(function (i) { return [nameOf(i.person_id), i.kind === 'plan' ? 'Development plan' : i.data.type, i.data.cycle, i.data.rating || (i.data.rite ? JSON.stringify(i.data.rite) : ''), i.data.evidence || i.data.note || '', i.data.shared ? 'Yes' : 'No', nameOf(i.author_id)]; }))); } }, 'Export reviews and plans'))));
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Reviews and plans.csv', [['About', 'Type', 'Cycle', 'Rating', 'Evidence', 'Shared', 'Written by']].concat(S.items.filter(function (i) { return i.kind === 'review' || i.kind === 'plan'; }).map(function (i) { return [nameOf(i.person_id), i.kind === 'plan' ? 'Development plan' : i.data.type, i.data.cycle, i.data.rating || (i.data.rite ? JSON.stringify(i.data.rite) : ''), i.data.evidence || i.data.note || '', i.data.shared ? 'Yes' : 'No', nameOf(i.author_id)]; }))); } }, 'Export reviews and plans'),
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - One-on-ones.csv', [['Week', 'Person', 'Held on', 'Notes', 'Actions', 'Written by']].concat(S.items.filter(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one'; }).map(function (i) { var d = i.data; return [d.week || '', nameOf(i.person_id), d.held_on || '', d.notes || '', d.actions || '', nameOf(i.author_id)]; }))); } }, 'Export one-on-ones'),
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Recognition and feedback.csv', [['Date', 'Kind', 'About', 'RITE value or request', 'Text', 'From']].concat(S.items.filter(function (i) { return i.kind === 'praise' || i.kind === 'feedback'; }).map(function (i) { var d = i.data; return [String(i.created_at || '').slice(0, 10), i.kind === 'praise' ? 'Recognition' : d.type === 'request' ? 'Feedback request' : 'Feedback', nameOf(i.person_id), i.kind === 'praise' ? d.value : (d.about || ''), d.note || '', nameOf(i.author_id)]; }))); } }, 'Export recognition and feedback'))));
     var sup = h('input', { type: 'checkbox', checked: S.company.support_access, 'aria-label': 'DashRite support access' }); sup.style.width = 'auto';
     sup.addEventListener('change', function () { S.company.support_access = sup.checked; act(S.store.setSupport(S.company.id, sup.checked), sup.checked ? 'DashRite support access is on.' : 'DashRite support access is off.'); });
     s.appendChild(card('DashRite support access', h('label', { style: 'display:flex;gap:10px;align-items:center;color:var(--ink)' }, sup, 'Let DashRite Advisory read our check-ins, goals, reviews and plans so it can coach our managers and run the scorecard reads.'), h('p', { 'class': 'small muted' }, 'Off by default. DashRite always sees the company name and the people list it set up. Survey answers stay anonymous either way.')));
@@ -859,7 +870,7 @@
 
   // My profile
   function profile() {
-    var s = section('My profile', 'How you appear to everyone in ' + S.company.name + '.');
+    var s = section('My profile', 'How you appear to everyone in ' + dot(S.company.name));
     var nm = inp({ value: S.me.name }), ti = inp({ value: S.me.title || '' }), lo = inp({ value: S.me.location || '' });
     s.appendChild(card(null, h('div', { style: 'display:flex;gap:14px;align-items:center;margin-bottom:8px' }, avatar(S.me.name), h('div', null, h('b', null, S.me.name), h('div', { 'class': 'small muted' }, S.me.email))),
       h('div', { 'class': 'row' }, field('Your name', nm), field('Your title', ti)), field('Your location', lo),
@@ -885,6 +896,7 @@
 
   // How it works
   function guide() {
+    try { localStorage.setItem(guideKey(), '1'); } catch (e) {}
     var s = section('How Dash Ascend works', 'Three engines, one rhythm, built on RITE: Respect, Integrity, Teamwork and Excellence.');
     var g = h('div', { 'class': 'g' });
     g.appendChild(card('Pulse · every week', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Each person writes a five-minute check-in: wins, priorities, roadblocks, feedback and how the week felt.'), h('li', null, 'The manager reads it, holds a 15-minute one-on-one and records the notes and actions.'), h('li', null, 'Recognition is posted against a RITE value for the whole company to see.'), h('li', null, 'Once a month, four anonymous questions. Results show at five answers.'))));
@@ -935,6 +947,7 @@
   // Upward review: each person reviews their manager twice a year; the answer keeps no name and results are held under three.
   function upward() {
     var rnd = half(), s = section('Upward review \u00b7 ' + halfLabel(rnd), 'Twice a year, tell your manager how they lead. Your answer is stored without your name, and nothing shows until three people have answered.');
+    if (S.me.manager_id && reportsOf(S.me.manager_id, false).length < 3) s.appendChild(note(nameOf(S.me.manager_id) + ' has ' + reportsOf(S.me.manager_id, false).length + ' ' + (reportsOf(S.me.manager_id, false).length === 1 ? 'person' : 'people') + ' reporting to them, so results stay held until three answer. Your answer is still stored without your name.'));
     if (S.me.manager_id) {
       if (S.done.upward) s.appendChild(card('Your review of ' + nameOf(S.me.manager_id), h('p', { 'class': 'ok', style: 'margin:0' }, 'Done for ' + halfLabel(rnd) + '. Thank you.')));
       else {
@@ -963,7 +976,7 @@
 
   // Org chart: everyone, from the top of each reporting line down. Each name opens that person's page.
   function org() {
-    var s = section('Org chart', 'Who reports to whom in ' + S.company.name + '. Select a name to open their page.');
+    var s = section('Org chart', 'Who reports to whom in ' + dot(S.company.name) + ' Select a name to open their page.');
     var act0 = S.people.filter(function (p) { return p.active; }), ids = {}; act0.forEach(function (p) { ids[p.id] = 1; });
     var roots = act0.filter(function (p) { return !p.manager_id || !ids[p.manager_id]; });
     function branch(list, depth) { if (!list.length || depth > 25) return null; return h('ul', null, list.map(function (p) { var kids = act0.filter(function (x) { return x.manager_id === p.id; }); return h('li', null, h('div', { 'class': 'node' }, avatar(p.name), h('div', null, h('button', { type: 'button', 'class': 'person', onclick: function () { go('person', p.id); } }, p.name), h('small', null, (p.title || 'No title') + (p.location ? ' \u00b7 ' + p.location : '') + (kids.length ? ' \u00b7 ' + kids.length + ' direct' : '')))), branch(kids, depth + 1)); })); }
@@ -1003,7 +1016,7 @@
     g.appendChild(card('Who reads what', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'You: everything about you, and a manager review once it is shared.'), h('li', null, 'Your manager and anyone above them: your check-ins, goals, one-on-ones, reviews and plans.'), h('li', null, 'Your admin: the whole company.'), h('li', null, 'Everyone in the company: the people list, the org chart, recognition, and company and team goals.'), h('li', null, 'Feedback is read by the person it is about, their managers, the admin and its writer.'), h('li', null, 'Readiness calls are never shown to the person they are about.'))));
     g.appendChild(card('Anonymous by design', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Team survey results show only at five answers or more.'), h('li', null, 'Upward review results show only at three answers or more.'), h('li', null, 'No one, including your admin and DashRite, can read who gave which answer.'))));
     g.appendChild(card('DashRite Advisory', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'DashRite set up your company and sees its name and people list.'), h('li', null, 'DashRite reads performance records only while your admin has support access on. It is ' + (S.company.support_access ? 'on' : 'off') + ' now.'), h('li', null, 'DashRite never reads survey or upward-review answers.'))));
-    g.appendChild(card('Ascend Assist', h('p', { 'class': 'small', style: 'margin:0' }, assistOn() ? 'On in ' + S.company.name + '. When a manager asks for a draft, the notes it is drafted from go, with names taken out, to Anthropic\u2019s Claude through DashRite\u2019s server. Drafts only; a person decides what is saved.' : 'Off in ' + S.company.name + '. Nothing is sent to any AI service.')));
+    g.appendChild(card('Ascend Assist', h('p', { 'class': 'small', style: 'margin:0' }, assistOn() ? 'On in ' + dot(S.company.name) + ' When a manager asks for a draft, the notes it is drafted from go, with names taken out, to Anthropic\u2019s Claude through DashRite\u2019s server. Drafts only; a person decides what is saved.' : 'Off in ' + dot(S.company.name) + ' Nothing is sent to any AI service.')));
     g.appendChild(card('Signing in and leaving', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'No password is kept. Each sign-in is a link sent to your work email, and only emails your company listed can sign up.'), h('li', null, 'Download your own records from My profile at any time.'), h('li', null, 'When someone leaves, the admin deactivates them: they lose access at once, and their records stay with the company.'), h('li', null, 'Reminder emails come only if your admin switches them on, and you can turn yours off under My profile.'), h('li', null, 'Questions: TEdick@dashriteadvisory.com.'))));
     s.appendChild(g);
   }
@@ -1040,6 +1053,7 @@
   function signInScreen(cfg, client, why) {
     clear($nav); clear($who); clear($main);
     var s = h('div', { 'class': 'g', style: 'margin-top:16px' }); $main.appendChild(s);
+    title('Sign in', 'Dash Ascend \u00b7 Built RITE!');
     var left = card('Sign in to Dash Ascend');
     if (why) left.appendChild(note(why, true));
     if (client) {

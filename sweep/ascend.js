@@ -20,7 +20,7 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
  try{
   // 1 · accounts off: the page says so and offers the sample
   let p=await page(OFF);
-  if(!(await main(p)).includes('Sign-in is not switched on yet'))bad('with accounts off the page does not say sign-in is off');
+  if(!(await main(p)).includes('Sign-in is not switched on yet'))bad('with accounts off the page does not say sign-in is off');if((await p.textContent('#pageTitle')).trim()!=='Sign in')bad('the sign-in page is not titled Sign in');
   await p.click('text=Open the sample company');await p.waitForTimeout(250);
   // 2 · who reads the unshared manager review of employee B (sample p4): the admin yes, employee B no, employee A no
   for(const [id,who,want] of [['p1','the admin',true],['p4','employee B',false],['p3','employee A',false]]){await as(p,id);await nav(p,'Reviews & plans');
@@ -105,6 +105,19 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   await nav(p,'My team');if(!/Edward Sample[\s\S]*New starter|New starter[\s\S]*Edward Sample/.test(await main(p))||!(await main(p)).includes('Contractor (1099)'))bad('My team does not mark the new contractor');
   await nav(p,'Org chart');await p.click('.org button.person:text-is("Edward Sample")');await p.waitForTimeout(150);if(!(await main(p)).includes('Contractor (1099)')||!(await main(p)).includes('Remote'))bad('the person page does not show the work details');
   await p.selectOption('select[aria-label="View the sample as"]',{label:'Edward Sample (employee)'});await p.waitForTimeout(150);if(!(await main(p)).includes('Your first 30 days'))bad('a new starter has no first-30-days checklist');
+  // Item 580 · a new starter is settling in: no review asked this cycle; the guide step ticks once read.
+  // The cycle set above closes 30 Jun 2027, months after a start today, so first close it 30 days out: then today's starter is settling in.
+  {const d30=new Date(Date.now()+30*86400000);const due=d30.getFullYear()+'-'+String(d30.getMonth()+1).padStart(2,'0')+'-'+String(d30.getDate()).padStart(2,'0');
+   await as(p,'p1');await nav(p,'People & settings');await p.fill('input[aria-label="Review cycle due date"]',due);await p.click('button:has-text("Save settings")');await p.waitForTimeout(150);
+   await p.selectOption('select[aria-label="View the sample as"]',{label:'Edward Sample (employee)'});await p.waitForTimeout(150);}
+  {const mw=await main(p);if(mw.includes('Write your self review'))bad('a new starter is asked for a self review in their settling-in cycle');if(mw.includes('Review your manager'))bad('a new starter is asked to review their manager in their settling-in cycle');
+   const n0=+((mw.match(/Your first 30 days · (\d) of 6/)||[])[1]||-1);await nav(p,'How it works');await nav(p,'My week');const n1=+(((await main(p)).match(/Your first 30 days · (\d) of 6/)||[])[1]||-1);if(n1!==n0+1)bad('reading How it works does not tick the first-30-days step ('+n0+' then '+n1+')');}
+  await nav(p,'Reviews & plans');if(!(await main(p)).includes('settling-in cycle'))bad('the reviews screen does not tell a new starter no review is due');
+  await as(p,'p1');await nav(p,'My week');if(!/Write manager reviews[^\n]*\n?[^\n]*1 settling in/.test(await main(p)))bad('the manager review count does not set the settling-in starter aside');
+  await nav(p,'Reviews & plans');if(!(await p.$$eval('select[aria-label="Person"] option',o=>o.map(x=>x.textContent))).some(t=>t.includes('Edward Sample (settling in: no review due)')))bad('the manager review picker does not mark the settling-in starter');
+  await nav(p,'Org chart');if((await main(p)).includes('Co..'))bad('a company name ending in a full stop prints two');
+  await nav(p,'People & settings');{const [d]=await Promise.all([p.waitForEvent('download'),p.click('button:has-text("Export people")')]);const txt=require('fs').readFileSync(await d.path(),'utf8');if(!txt.includes('Worker type')||!txt.includes('Contractor (1099)'))bad('the people export does not carry the work details');}
+  for(const lab of ['Export one-on-ones','Export recognition and feedback']){const d=await Promise.all([p.waitForEvent('download',{timeout:3000}).catch(()=>null),p.click('button:has-text("'+lab+'")')]).then(r=>r[0]);if(!d)bad('"'+lab+'" downloads nothing')}
   await as(p,'p1');await nav(p,'People & settings');await p.fill('input[aria-label="Teams workflow address"]','https://evil.example/hook');await p.click('button:has-text("Save Teams")');await p.waitForTimeout(150);if(!(await main(p)).includes('not a Teams workflow'))bad('a channel address that is not Teams is accepted');
   await p.fill('input[aria-label="Teams workflow address"]','https://prod-1.westus.logic.azure.com/workflows/abc');await p.click('button:has-text("Save Teams")');await p.waitForTimeout(150);if(!(await main(p)).includes('Teams connected'))bad('a Teams channel does not connect');
   if(!(await p.content()).includes("provider: 'azure'"))bad('the sign-in screen has no Microsoft sign-in');
@@ -115,6 +128,8 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   p=await page(ON);const t=await p.innerText('body');
   if(!t.includes('Signed in as admin@acme.test'))bad('signed in: the header does not name the signed-in email');
   if(!t.includes('People & settings'))bad('signed in: the admin has no People & settings');
+  if(t.includes('Answer this month’s team survey'))bad('a company under five people is asked for a survey whose results can never show');
+  await nav(p,'Team survey');if(!(await main(p)).includes('results stay held until five people answer'))bad('the survey does not say results are held in a company under five');
   await nav(p,'Pulse check-ins');await p.fill('textarea[aria-label="Wins this week"]','x');await p.click('button:has-text("Save check-in")');await p.waitForTimeout(250);
   const [inv]=await Promise.all([p.waitForRequest(r=>r.url().includes('/api/notify')&&r.method()==='POST').catch(()=>null),nav(p,'People & settings').then(()=>p.click('button:has-text("Email invite to Eve")'))]);if(!inv||!(inv.postData()||'').includes('ascend-invite')||!/^Bearer/.test(inv.headers()['authorization']||''))bad('signed in: the admin\'s invite does not reach the Dash server with the sign-in');
   const calls=await p.evaluate('window.__calls');if(!calls.some(c=>c[0]==='rpc'&&c[1]==='ascend_claim'))bad('signed in: the sign-in is never linked (ascend_claim not called)');

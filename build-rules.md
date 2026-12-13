@@ -224,3 +224,12 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Sign-in email: Resend from dash@mail.dashriteadvisory.com through Supabase custom SMTP; the Magic link and Confirm sign up templates carry the Dash band and the subject "Your Dash sign-in link". Microsoft 365 quarantined the first one; it was released with an allow entry.
 - Opening screen (13 Dec 2026): everyone, DashRite included, opens straight into their company: the one they last used on that device, or their only one. The company list and DashRite's "Set up a client company" form sit under Switch company, the form behind its own button. Known answer: cloud.py checks the operator lands in the company, a reload reopens it, and the form appears only when asked.
 - One way home (13 Dec 2026): the Dash Ascend brand at the top left of the rail goes to My week from any screen (keyboard too), and the company list carries "Back to <company>". Known answer: cloud.py clicks the brand from Goals and from the company list, and the Back button.
+
+## Item 580 · Dash Ascend, the pre-launch audit and second Founders 72 review (13 Dec 2026)
+- Audit: a click crawl of every screen as the admin, a manager and three employees (190 buttons, 67 screens), a second pass over Needs you, Jump to, the theme, every select, keyboard focus and person pages, and a read-only pass over the live site signed in as the Chair (16 screens) and signed out (desktop and 390 px). No script error, no dead button, no sideways scroll; security headers on the address.
+- Settling in: someone who joined under 60 days before the review cycle closes is not asked for a self, manager or upward review that cycle (they may still write one). Needs you, the manager's review count ("1 settling in") and the review picker all follow it; the reviews screen tells the person.
+- Honest anonymity: a company under five people is not asked for the monthly survey, and the survey screen says results stay held until five answer; an upward review is not asked for, and is explained, while the manager has under three reports.
+- First 30 days: "Read how Dash Ascend works" ticks once the person opens How it works.
+- Exports: the people file carries worker type, schedule, work mode and start date; one-on-ones, and recognition and feedback, export too, so the company can take everything it can read.
+- Polish: no double full stop after a company name ending in one; the sign-in page is titled Sign in.
+- Known answers: sweep/ascend.js adds ten checks; against the version before this item all ten fail.
