@@ -10,7 +10,7 @@ const FAKE=`window.__calls=[];window.supabase={createClient:function(){var DB={a
 function q(t){var rows=DB[t]||[],op='select';var b={select:function(){return b},eq:function(){return b},order:function(){return b},limit:function(){return b},insert:function(x){op='insert';window.__calls.push(['insert',t,x]);return b},update:function(x){op='update';window.__calls.push(['update',t,x]);return b},then:function(r,j){return Promise.resolve({data:op==='select'?rows:(op==='update'?[{id:'x'}]:null),error:null}).then(r,j)}};return b}
 return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:{id:'u1',email:'admin@acme.test'}}}})},signOut:function(){return Promise.resolve()},signInWithOtp:function(){return Promise.resolve({})}},from:q,rpc:function(n,a){window.__calls.push(['rpc',n,a]);return Promise.resolve({data:n==='ascend_claim'?0:n==='ascend_survey_results'?[{answers:2,invited:2,held:true}]:true,error:null})}}}};`;
 (async()=>{const b=await chromium.launch();
- async function page(cfg){const ctx=await b.newContext({viewport:{width:1200,height:900}});
+ async function page(cfg){const ctx=await b.newContext({viewport:{width:1200,height:900},acceptDownloads:true});
   await ctx.route('https://dash-api-steel.vercel.app/**',r=>r.fulfill({status:200,json:cfg,headers:{'access-control-allow-origin':'*'}}));
   await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({status:200,body:FAKE,contentType:'application/javascript'}));
   const p=await ctx.newPage();p.__errs=[];p.on('pageerror',e=>p.__errs.push(e.message));p.on('dialog',d=>d.dismiss().catch(()=>{}));
@@ -55,6 +55,30 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   const im=await main(p);if(!im.includes('1 added')||!im.includes('lines 2 skipped'))bad('adding many people did not report 1 added and line 2 skipped');
   await nav(p,'My team');if(!/Pat Lee[\s\S]*Sample manager/.test(await main(p)))bad('an imported person did not take the manager named on their line');
   await nav(p,'Scorecard');const sc=await main(p);if(!sc.includes('By location')||!sc.includes('Tampa'))bad('the scorecard has no location view');if(!/Manager Effectiveness Score[\s\S]*Blind/.test(sc))bad('the Manager Effectiveness Score does not read Blind without its four inputs');
+  // Item 576 · the model standalone: the kit, the Manager Effectiveness Score by known answer (Item 567: 1 of 2 held, eNPS +50, 1 leaver on 10, upward 4 reads 71), retention, Jump to, org chart, person pages, upward reviews, the survey bank, Assist, Needs you, the calendar
+  if(await p.evaluate('window.DashShell&&window.DashShell.version')!=='576')bad('the DashRite kit (dash-shell.js) is not loaded');
+  const m71=await p.evaluate('window.DashAscend.mes({oneOnOnes:{held:1,of:2},enps:50,retention:{leavers:1,headcount:10},upward:4})');if(m71.score!==71)bad('the Manager Effectiveness Score does not read 71 on the Item 567 known answer ('+m71.score+')');
+  const mb=await p.evaluate('window.DashAscend.mes({oneOnOnes:{held:1,of:2},enps:null,retention:{leavers:1,headcount:10},upward:4})');if(mb.score!==null||!mb.missing.join().includes('team eNPS'))bad('the score is not Blind, naming team eNPS, when the survey is held');
+  if(!/Sample manager[\s\S]*\(1 left of \d\)/.test(await main(p)))bad('the scorecard does not read the sample manager\'s leaver into retention');
+  await p.click('#dkTheme');if(await p.evaluate('document.documentElement.dataset.theme')!=='dark')bad('the theme switch does not turn on dark mode');await p.click('#dkTheme');
+  await p.keyboard.press('Control+k');await p.waitForTimeout(100);await p.fill('.dk-pal input','Org chart');await p.keyboard.press('Enter');await p.waitForTimeout(150);
+  if((await p.innerText('#pageTitle'))!=='Org chart')bad('Jump to does not open the org chart');
+  if(await p.locator('.org ul ul').count()<1)bad('the org chart does not nest reports under their manager');
+  await p.click('.org button.person:text-is("Sample manager")');await p.waitForTimeout(150);if((await p.innerText('#pageTitle'))!=='Sample manager'||!(await main(p)).includes('Direct reports'))bad('a name on the org chart does not open that person\'s page');
+  await as(p,'p3');await nav(p,'Upward review');await p.click('button:has-text("Send my upward review")');await p.waitForTimeout(150);if(!(await main(p)).includes('without your name'))bad('an upward review did not save');
+  await as(p,'p2');await nav(p,'Upward review');if(!(await main(p)).includes('Held: fewer than three'))bad('one upward answer is not held');
+  await nav(p,'Reviews & plans');if(await p.locator('button:has-text("Draft evidence with Assist")').count())bad('Assist shows before the admin switches it on');
+  await as(p,'p1');await nav(p,'People & settings');await p.check('input[aria-label="Survey question: I see a path to grow here"]');await p.check('input[aria-label="Ascend Assist"]');await p.click('button:has-text("Save survey questions and Assist")');await p.waitForTimeout(200);
+  if(!(await main(p)).includes('Survey questions and Assist saved.'))bad('the survey bank and Assist switch did not save');
+  await as(p,'p4');await nav(p,'Team survey');if(!(await main(p)).includes('I see a path to grow here'))bad('a bank question chosen by the admin is not on the survey');
+  await as(p,'p2');await nav(p,'Pulse check-ins');await p.selectOption('select[aria-label="With"]','p3');await p.fill('textarea[aria-label="Notes"]','Paired with Sample employee B on the Miami order');await p.click('button:has-text("Save one-on-one")');await p.waitForTimeout(150);
+  await nav(p,'Reviews & plans');await p.selectOption('select[aria-label="Person"] >> nth=0','p3');await p.click('button:has-text("Draft evidence with Assist")');await p.waitForTimeout(200);
+  const ev=await p.inputValue('textarea[aria-label="Evidence"]');if(!ev.includes('Sample draft'))bad('Assist did not fill the evidence with a draft');if(/Sample (employee|manager|admin)/.test(ev))bad('Assist notes carry a person\'s name');
+  await p.click('button:has-text("Save manager review")');await p.waitForTimeout(150);if(!(await main(p)).includes('Drafted with Assist, reviewed by Sample manager'))bad('a review drafted with Assist does not say so and who reviewed it');
+  await as(p,'p4');if(!(await main(p)).includes('Write this week’s check-in'))bad('Needs you does not list a missing check-in');
+  await nav(p,'Data & privacy');if(!(await main(p)).includes('Upward review results show only at three answers'))bad('Data & privacy does not state the upward-review hold');
+  await nav(p,'My week');const [dl]=await Promise.all([p.waitForEvent('download'),p.click('button:has-text("Add the rhythm to my calendar")')]);const ics=require('fs').readFileSync(await dl.path(),'utf8');if(!ics.includes('RRULE:FREQ=WEEKLY;BYDAY=FR')||!ics.includes('BEGIN:VCALENDAR'))bad('the rhythm calendar file is not a weekly calendar');
+  if(!(await p.content()).includes("data: { app: 'ascend' }"))bad('a sign-up from this page is not marked for the invite-only hook');
   await p.setViewportSize({width:390,height:800});await p.waitForTimeout(150);const sw=await p.evaluate('document.documentElement.scrollWidth');if(sw>392)bad('scrolls sideways at 390 px ('+sw+')');
   const unl=await p.evaluate(`[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.getAttribute('aria-label')&&!(e.id&&document.querySelector('label[for="'+e.id+'"]'))).length`);if(unl)bad(unl+' controls carry no label');
   if(p.__errs.length)bad('page errors on the sample: '+p.__errs.slice(0,3).join(' | '));

@@ -1,64 +1,42 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Dash Ascend — DashRite Advisory LLC · Dash CRM · A World-Class ERP Software Program</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Ascend — DashRite Advisory LLC · Dash CRM · A World-Class ERP Software Program</title>
 <link rel="manifest" href="app-ascend.webmanifest">
-<meta name="theme-color" content="#0f1424">
+<meta name="theme-color" content="#0D1625">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dash-mono-192.png">
 <link rel="apple-touch-icon" href="icons/dash-mono-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Dash Ascend by DashRite Advisory: weekly check-ins, recognition, anonymous surveys, goals, reviews and development plans for every person in a company, each with their own sign-in.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="dash-theme.css?v=576">
+<script src="dash-shell.js?v=576"></script>
 <style>
-:root{--ground:#0f1424;--card:#1a2033;--card2:#141a2b;--line:#2b3552;--ink:#e9e9ed;--soft:#aab1c5;--link:#82A9FF;--royal:#3051A2;--cyan:#24C5EB;--red:#e0304a;--amber:#E8A317;--green:#3fb37f}
-*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
-a{color:var(--link)}a:hover{color:#bfe3ff}button,input,select,textarea{font:inherit}
-.w{max-width:1040px;margin:0 auto;padding:24px 20px 40px}
-.band{background:linear-gradient(120deg,#1b3a8a,#2f5bd3);border-radius:12px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#bfe3ff}
-h1{margin:4px 0 2px;font-size:28px;font-weight:650}h2{font-size:19px;font-weight:650;margin:22px 0 10px;color:#bfe3ff}h3{font-size:16px;margin:0 0 8px}
-.tag{color:#dfe9ff;font-style:italic}
-.who{font-size:13px;color:#dfe9ff;text-align:right}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
-nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
-nav button[aria-current="page"]{background:var(--royal);border-color:var(--royal)}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.c.soft{background:var(--card2)}
-.btn{display:inline-block;background:#fff;color:#1b3a8a;border:0;padding:9px 16px;border-radius:8px;font-weight:650;cursor:pointer;min-height:36px;text-decoration:none}
-.btn:hover{background:#e6eeff}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.small{padding:5px 10px;min-height:32px;font-size:14px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
-input,select,textarea{width:100%;background:#0c1120;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
-textarea{min-height:70px;resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>*{flex:1 1 180px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:600}
-.muted{color:var(--soft)}.small{font-size:13px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--soft)}
-.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
-.stat{font-size:30px;font-weight:700}.note{margin-top:10px;padding:10px 12px;border-radius:8px;background:#122046;border:1px solid #23408f;font-size:14px}
-.err{background:#3a1220;border-color:#7a2238}
-.bar{height:8px;background:#0c1120;border-radius:999px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--cyan)}
-.demo{background:#3b2f0b;border:1px solid #7a5d12;color:#ffe8a8;border-radius:8px;padding:8px 12px;margin-top:12px;font-size:14px}
-.f{margin-top:32px;font-size:13px;color:var(--soft);text-align:center}
-.sr{position:absolute;left:-9999px}.tw{overflow-x:auto}td select{min-width:120px}main{scroll-margin-top:80px}
-.brand{display:flex;gap:14px;align-items:center}.brand img{width:52px;height:52px;border-radius:12px;background:#0f1424;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.me{display:flex;gap:10px;align-items:center;justify-content:flex-end}.av{width:38px;height:38px;border-radius:50%;background:#0f1424;color:#bfe3ff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.35);flex:0 0 auto}
-.av.sm{width:28px;height:28px;font-size:11px;border-width:1px;margin-right:8px;vertical-align:middle}
-nav{position:sticky;top:0;z-index:5;background:var(--ground);padding:8px 0}
-nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.c{overflow-x:auto}.c h3{display:flex;align-items:center;gap:8px}
-.pill.ok{color:var(--green);border-color:#2a6b4f}.pill.warn{color:var(--amber);border-color:#6b5420}.pill.bad{color:var(--red);border-color:#6b2433}.pill.info{color:var(--cyan);border-color:#1d5a6b}
-.chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:8px}.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.chart .b{width:100%;max-width:44px;background:linear-gradient(180deg,var(--cyan),var(--royal));border-radius:6px 6px 2px 2px;min-height:2px}.chart .l{font-size:11px;color:var(--soft);white-space:nowrap}.chart .v{font-size:11px;color:var(--ink)}
-.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.check:last-child{border-bottom:0}.check .dot{width:20px;height:20px;border-radius:50%;flex:0 0 auto;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px}.check .dot.done{background:var(--green);border-color:var(--green);color:#0f1424}
-details{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px}summary{cursor:pointer;color:#bfe3ff}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid3 .cell{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:64px;font-size:12px}.grid3 .cell b{display:block;font-size:11px;color:var(--soft);margin-bottom:4px}
-@media (max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav button{flex:0 0 auto}.brand img{width:40px;height:40px}.me{justify-content:flex-start}}
-@media (max-width:600px){h1{font-size:23px}.who{text-align:left}.stat{font-size:24px}}
-</style></head><body>
-<div class="w">
- <header class="band"><div class="brand"><img src="icons/dash-mono-192.png" alt="Dash monogram" width="52" height="52"><div><div class="k">DashRite Advisory LLC · Dash Ascend</div><h1>Dash Ascend</h1><div class="tag">Image First. Pulsing Momentum.</div></div></div><div class="who" id="who" aria-live="polite"></div></header>
- <div id="demoNote"></div>
- <nav id="nav" aria-label="Dash Ascend sections"></nav>
- <main id="main" tabindex="-1"><div class="c" style="margin-top:16px">Loading Dash Ascend…</div></main>
- <div class="f">Performance management installed by DashRite Advisory. People rate people; Dash Ascend counts, compares and flags.<br>TEdick@dashriteadvisory.com · Built RITE!</div>
- <p class="dash-product" style="text-align:center;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.8;margin:18px 0 0">Dash CRM · A World-Class ERP Software Program</p>
+/* Dash Ascend's own pieces on top of the kit (dash-theme.css) */
+.sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
+.tw{overflow-x:auto}td select{min-width:120px}
+.who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--dk-soft)}
+.who .me{display:flex;gap:10px;align-items:center;text-align:right}.who .me b{color:var(--dk-ink);display:block;font-weight:600}
+.lead{color:var(--dk-soft);margin:0 0 16px;max-width:72ch}
+.needs{display:flex;flex-direction:column}.needs button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--dk-line);cursor:pointer}
+.needs button:last-child{border-bottom:0}.needs button:hover .t{color:var(--dk-link)}.needs button:focus-visible{outline:2px solid var(--dk-focus);outline-offset:2px;border-radius:6px}
+.needs .mark{width:8px;height:8px;border-radius:50%;background:var(--dk-red);flex:0 0 auto}.needs .mark.soft{background:var(--dk-amber)}.needs .t{flex:1 1 auto;font-weight:500}.needs .go{color:var(--dk-soft);font-size:13px}
+.hero{display:flex;gap:18px;align-items:center;margin-bottom:18px}.hero h2{margin:0}
+.mes td,.mes th{white-space:nowrap}
+@media (max-width:860px){.who .me>div{display:none}.who{flex-wrap:wrap}.dk-top .dk-tools{order:3;width:100%}}
+</style></head><body class="dk">
+<a class="sr" href="#main">Skip to content</a>
+<div class="dk-app">
+ <aside class="dk-rail">
+  <div class="dk-brand"><img src="icons/dash-mono-192.png" alt="Dash monogram" width="40" height="40"><div><b>Dash Ascend</b><span id="railCo">Image First. Pulsing Momentum.</span></div></div>
+  <nav id="nav" aria-label="Dash Ascend sections"></nav>
+  <div class="dk-railfoot"><b>Built RITE!</b><br>Performance management installed by DashRite Advisory.</div>
+ </aside>
+ <div class="dk-body">
+  <header class="dk-top"><div class="dk-title"><h1 id="pageTitle">Dash Ascend</h1><small id="pageSub">Image First. Pulsing Momentum.</small></div><div class="dk-tools" id="tools"></div><div class="who" id="who" aria-live="polite"></div></header>
+  <div id="demoNote"></div>
+  <main id="main" class="dk-content" tabindex="-1"><div class="c">Loading Dash Ascend…</div></main>
+  <footer class="dk-foot">People rate people; Dash Ascend counts, compares and flags. TEdick@dashriteadvisory.com · Built RITE!
+   <p class="dash-product" style="margin:8px 0 0">Dash CRM · A World-Class ERP Software Program</p></footer>
+ </div>
 </div>
 <script>
 /* Dash Ascend · Item 574 (13 Dec 2026). Its own sign-in (emailed link, Supabase Auth) and its own data (dash-api supabase/004_ascend.sql).
@@ -69,7 +47,8 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
   var RITE = ['Respect', 'Integrity', 'Teamwork', 'Excellence'];
-  var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote');
+  var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
+  var SH = window.DashShell || { csv: function () {}, ics: function () {}, print: function () { window.print(); }, toast: function () {}, updates: function () {}, palette: function () { return null; }, themeButton: function () { return null; } };
 
   // ---------------------------------------------------------------- small helpers
   function h(tag, attrs) {
@@ -94,12 +73,13 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
   function fmtDate(s) { if (!s) return ''; var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(s); return isNaN(d) ? String(s) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
   function pct(n, d) { return d > 0 ? Math.round(100 * n / d) : null; }
   function initials(n) { var w = String(n || '?').replace(/[^A-Za-z .'-]/g, '').trim().split(/\s+/); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
-  function avatar(n, small) { return h('span', { 'class': 'av' + (small ? ' sm' : ''), 'aria-hidden': 'true' }, initials(n)); }
+  var AVC = ['#18599A', '#0094C5', '#9C023B', '#0A6E99', '#7E0033', '#124A82', '#C6001A'];
+  function avatar(n, small, large) { var x = 0; String(n || '').split('').forEach(function (c) { x = (x * 31 + c.charCodeAt(0)) % 997; }); return h('span', { 'class': 'av' + (small ? ' sm' : '') + (large ? ' lg' : ''), 'aria-hidden': 'true', style: 'background:' + AVC[x % AVC.length] }, initials(n)); }
   function weeksBack(n) { var out = [], d = new Date(); for (var i = n - 1; i >= 0; i--) { var x = new Date(d); x.setDate(d.getDate() - 7 * i); out.push(isoWeek(x)); } return out; }
   function roundsBack(n) { var out = [], d = new Date(); for (var i = n - 1; i >= 0; i--) { var x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0')); } return out; }
   function chart(points, fmt, label) { var max = Math.max.apply(null, points.map(function (p) { return p.v == null ? 0 : p.v; }).concat([1])); return h('div', { 'class': 'chart', role: 'img', 'aria-label': label + ': ' + points.map(function (p) { return p.l + ' ' + (p.v == null ? 'none' : fmt(p.v)); }).join(', ') }, points.map(function (p) { return h('div', { 'class': 'col' }, h('div', { 'class': 'v' }, p.v == null ? '—' : fmt(p.v)), h('div', { 'class': 'b', style: 'height:' + (p.v == null ? 2 : Math.max(2, Math.round(90 * p.v / max))) + 'px' }), h('div', { 'class': 'l' }, p.l)); })); }
   function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-  function download(name, rows) { var text = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n'); var a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+  function download(name, rows) { if (window.DashShell) return window.DashShell.csv(name, rows); var text = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n'); var a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
   function statusPill(st) { var m = { 'On track': 'ok', 'At risk': 'warn', 'Off track': 'bad', 'Done': 'info' }; return st ? h('span', { 'class': 'pill ' + (m[st] || '') }, st) : null; }
   var ANCHORS = {
     Respect: ['Dismissive of others, or works around people', 'Courteous, but listens unevenly', 'Listens, includes others and disagrees without heat', 'Draws out quiet voices; others seek them out to talk things through', 'Sets the tone for how a whole team treats people, under pressure too'],
@@ -107,19 +87,38 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     Teamwork: ['Works alone and keeps information back', 'Helps when asked', 'Shares information and covers for teammates without being asked', 'Lifts others\u2019 results as well as their own', 'Builds teams that win without them in the room'],
     Excellence: ['Below the role\u2019s standard on results or quality', 'Meets part of the standard', 'Meets the role\u2019s standard every week', 'Beats the standard and improves the way the work is done', 'Sets a new standard others are measured against']
   };
+  // Item 576 · the survey bank (dash-api 006: ascend_bank()), the half-year round of upward reviews, and the Manager Effectiveness Score.
+  var BANK = { tools: 'I have the tools and information I need to do my job well', recognised: 'I am recognized when I do good work', growth: 'I see a path to grow here', trust: 'I trust the decisions of our leaders', teamwork: 'My team works well together', purpose: 'I know how my work connects to company goals', feedback: 'I get useful feedback on my work', stay: 'I see myself working here two years from now', wellbeing: 'I can do my job without burning out', inclusion: 'I feel I belong on this team' };
+  var UPWARD = [['expect', 'Sets clear expectations and priorities'], ['feedback', 'Gives me useful, timely feedback'], ['growth', 'Helps me grow'], ['respect', 'Treats people with respect and keeps their word']];
+  function half(d) { d = d || new Date(); return d.getFullYear() + '-H' + (d.getMonth() < 6 ? 1 : 2); }
+  function prevHalf() { var d = new Date(); d.setMonth(d.getMonth() - 6); return half(d); }
+  function halfLabel(r) { return r.replace(/^(\d{4})-H(\d)$/, 'H$2 $1'); }
+  // Item 567 weights: 30 one-on-ones held, 30 team survey ((eNPS + 100) / 2), 20 retention (100 less leavers over headcount),
+  // 20 upward reviews ((average - 1) / 4 x 100). Blind until all four exist, and the missing inputs are named.
+  function mes(x) {
+    var miss = [], parts = {};
+    if (x.oneOnOnes && x.oneOnOnes.of > 0) parts.one = 100 * x.oneOnOnes.held / x.oneOnOnes.of; else miss.push('one-on-ones (no direct reports)');
+    if (x.enps != null) parts.survey = (x.enps + 100) / 2; else miss.push('team eNPS (held under five answers)');
+    if (x.retention && x.retention.headcount > 0) parts.retention = 100 - 100 * x.retention.leavers / x.retention.headcount; else miss.push('retention (no headcount)');
+    if (x.upward != null) parts.upward = (x.upward - 1) / 4 * 100; else miss.push('upward reviews (held under three answers)');
+    var score = miss.length ? null : Math.round(0.3 * parts.one + 0.3 * parts.survey + 0.2 * parts.retention + 0.2 * parts.upward);
+    return { score: score, parts: parts, missing: miss };
+  }
+  window.DashAscend = { mes: mes, version: '576' };
   function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'x' + Date.now() + Math.random().toString(16).slice(2); }
 
   // ---------------------------------------------------------------- the two stores
   // Both answer the same calls. The cloud store asks the database, which enforces the rules. The sample store keeps a made-up company in
   // memory and applies the same reading rules, so the sample shows what each role really sees.
   function SampleStore() {
-    var C = { id: 'sample', name: 'Sample Staffing Co.', package: 'full', active: true, support_access: false };
+    var C = { id: 'sample', name: 'Sample Staffing Co.', package: 'full', active: true, support_access: false, settings: { survey_extra: [], assist: false } };
     var P = [
       { id: 'p1', company_id: 'sample', email: 'admin@sample.test', name: 'Sample admin', title: 'Chief Operating Officer', location: 'Fort Lauderdale', manager_id: null, access: 'admin', active: true },
       { id: 'p2', company_id: 'sample', email: 'manager@sample.test', name: 'Sample manager', title: 'Branch Manager', location: 'Fort Lauderdale', manager_id: 'p1', access: 'manager', active: true },
       { id: 'p3', company_id: 'sample', email: 'emp.a@sample.test', name: 'Sample employee A', title: 'Recruiter', location: 'Fort Lauderdale', manager_id: 'p2', access: 'employee', active: true },
       { id: 'p4', company_id: 'sample', email: 'emp.b@sample.test', name: 'Sample employee B', title: 'Account Executive', location: 'Miami', manager_id: 'p2', access: 'employee', active: true },
-      { id: 'p5', company_id: 'sample', email: 'emp.c@sample.test', name: 'Sample employee C', title: 'Payroll Specialist', location: 'Miami', manager_id: 'p1', access: 'employee', active: true }
+      { id: 'p5', company_id: 'sample', email: 'emp.c@sample.test', name: 'Sample employee C', title: 'Payroll Specialist', location: 'Miami', manager_id: 'p1', access: 'employee', active: true },
+      { id: 'p6', company_id: 'sample', email: 'former@sample.test', name: 'Former recruiter', title: 'Recruiter', location: 'Fort Lauderdale', manager_id: 'p2', access: 'employee', active: false, left_at: new Date(Date.now() - 60 * 86400000).toISOString() }
     ];
     var wk = isoWeek();
     var I = [
@@ -132,7 +131,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
       { id: 'i5', company_id: 'sample', kind: 'praise', person_id: 'p3', author_id: 'p5', version: 1, created_at: new Date().toISOString(), data: { value: 'Teamwork', note: 'Covered my payroll calls on Friday without being asked.' } },
       { id: 'i6', company_id: 'sample', kind: 'review', person_id: 'p4', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'manager', cycle: 'H1 2027', rating: 3, evidence: 'Met the account target in two of three months.', strengths: 'Client relationships', growth: 'Pipeline follow-up', shared: false } }
     ];
-    var me = 'p1', taken = {}, answers = [];
+    var me = 'p1', taken = {}, answers = [], upTaken = {}, upAns = [];
     function person(id) { return P.filter(function (p) { return p.id === id; })[0]; }
     function manages(target) { var p = person(target), n = 0; while (p && p.manager_id && n < 25) { if (p.manager_id === me) return true; p = person(p.manager_id); n++; } return false; }
     function isAdmin() { var p = person(me); return !!(p && p.access === 'admin'); }
@@ -171,12 +170,32 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
         var p = person(id); var next = Object.assign({}, p, patch);
         if (next.manager_id) { var cur = next.manager_id, n = 0; while (cur && n < 50) { if (cur === id) return Promise.reject(new Error('That manager would make the reporting line loop.')); cur = (person(cur) || {}).manager_id; n++; } }
         if (p.access === 'admin' && p.active && (next.access !== 'admin' || !next.active) && P.filter(function (x) { return x.access === 'admin' && x.active && x.id !== id; }).length === 0) return Promise.reject(new Error('A company keeps at least one admin.'));
+        if ('active' in patch && patch.active !== p.active) patch = Object.assign({}, patch, { left_at: patch.active ? null : new Date().toISOString() });
         Object.assign(p, patch); return Promise.resolve();
       },
       setSupport: function (cid, on) { if (!isAdmin()) return Promise.reject(new Error('Only the admin decides this.')); C.support_access = !!on; return Promise.resolve(); },
-      updateCompany: function (cid, patch) { if (!isAdmin()) return Promise.reject(new Error('Only the admin changes company settings.')); if ('package' in patch || 'active' in patch) return Promise.reject(new Error('The package and pause are set by DashRite.')); if (patch.name != null && !String(patch.name).trim()) return Promise.reject(new Error('The company needs a name.')); Object.assign(C, patch); return Promise.resolve(); },
+      updateCompany: function (cid, patch) { if (!isAdmin()) return Promise.reject(new Error('Only the admin changes company settings.')); if ('package' in patch || 'active' in patch) return Promise.reject(new Error('The package and pause are set by DashRite.')); if (patch.name != null && !String(patch.name).trim()) return Promise.reject(new Error('The company needs a name.')); if (patch.settings) { var se = patch.settings.survey_extra || []; if (se.length > 3) return Promise.reject(new Error('At most three bank questions a survey.')); if (se.some(function (k) { return !BANK[k]; })) return Promise.reject(new Error('That question is not in the bank.')); if ('assist' in patch.settings && typeof patch.settings.assist !== 'boolean') return Promise.reject(new Error('Assist is on or off.')); } Object.assign(C, patch); return Promise.resolve(); },
       updateProfile: function (cid, name, title, loc) { var p = person(me); if (!String(name || '').trim()) return Promise.reject(new Error('Your name is needed.')); p.name = String(name).trim(); p.title = (title || '').trim() || null; p.location = (loc || '').trim() || null; return Promise.resolve(); },
       answerSurvey: function (cid, rnd, a) { var k = rnd + me; if (taken[k]) return Promise.reject(new Error('You have already answered this round.')); taken[k] = 1; answers.push(Object.assign({ round: rnd, team_of: (person(me) || {}).manager_id }, a)); return Promise.resolve(); },
+      surveyMore: function (cid, rnd, teamOf) {
+        var A = answers.filter(function (a) { return a.round === rnd && (!teamOf || a.team_of === teamOf); }); if (A.length < 5) return Promise.resolve(null);
+        var out = {}; A.forEach(function (a) { Object.keys(a.more || {}).forEach(function (k) { (out[k] = out[k] || []).push(a.more[k]); }); });
+        Object.keys(out).forEach(function (k) { out[k] = Math.round(10 * out[k].reduce(function (x, y) { return x + y; }, 0) / out[k].length) / 10; }); return Promise.resolve(out);
+      },
+      answerUpward: function (cid, rnd, a) {
+        var m = (person(me) || {}).manager_id; if (!m) return Promise.reject(new Error('You have no manager to review.'));
+        if (upTaken[rnd + me]) return Promise.reject(new Error('You have already reviewed your manager this round.')); upTaken[rnd + me] = 1;
+        upAns.push(Object.assign({ round: rnd, manager_id: m }, a)); return Promise.resolve();
+      },
+      upwardResults: function (cid, rnd, mgr) {
+        if (!(isAdmin() || mgr === me || manages(mgr))) return Promise.reject(new Error('Upward results are for that manager and the people above them.'));
+        var A = upAns.filter(function (a) { return a.round === rnd && a.manager_id === mgr; }), inv = P.filter(function (p) { return p.active && p.manager_id === mgr; }).length;
+        if (A.length < 3) return Promise.resolve({ answers: A.length, invited: inv, held: true });
+        function av(k) { return Math.round(10 * A.reduce(function (x, a) { return x + a[k]; }, 0) / A.length) / 10; }
+        return Promise.resolve({ answers: A.length, invited: inv, held: false, average: Math.round(100 * A.reduce(function (x, a) { return x + (a.expect + a.feedback + a.growth + a.respect) / 4; }, 0) / A.length) / 100, expect: av('expect'), feedback: av('feedback'), growth: av('growth'), respect: av('respect'), comments: A.map(function (a) { return a.comment; }).filter(Boolean) });
+      },
+      done: function (cid, rnd, hf) { return Promise.resolve({ survey: !!taken[rnd + me], upward: !!upTaken[hf + me] }); },
+      assist: function (purpose, notes) { return Promise.resolve('Sample draft, made in this browser; nothing was sent.\n' + (purpose === 'agenda' ? 'Agenda for 15 minutes:\n1. Wins since last week\n2. Priorities for next week\n3. What is in the way\n4. One piece of feedback each way\n5. Actions, owner and date\n\nFrom the notes:\n' : 'Evidence from the notes:\n') + String(notes).split('\n').filter(Boolean).slice(0, 6).map(function (l) { return '- ' + l; }).join('\n')); },
       surveyResults: function (cid, rnd, teamOf) {
         if (!teamOf && !isAdmin()) return Promise.reject(new Error('Company results are for the admin.'));
         if (teamOf && !(isAdmin() || teamOf === me || manages(teamOf))) return Promise.reject(new Error('Team results are for that team’s manager.'));
@@ -215,7 +234,17 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
       updateCompany: function (cid, patch) { return client.from('ascend_companies').update(patch).eq('id', cid).then(ok); },
       updateProfile: function (cid, name, title, loc) { return client.rpc('ascend_update_profile', { p_company: cid, p_name: name, p_title: title || null, p_location: loc || null }).then(ok); },
       signOutAll: function () { return client.auth.signOut({ scope: 'global' }).then(function () { location.hash = ''; location.reload(); }); },
-      answerSurvey: function (cid, rnd, a) { return client.rpc('ascend_answer_survey', { p_company: cid, p_round: rnd, p_enps: a.enps, p_clarity: a.clarity, p_workload: a.workload, p_support: a.support }).then(ok); },
+      answerSurvey: function (cid, rnd, a) { return client.rpc('ascend_answer_survey2', { p_company: cid, p_round: rnd, p_enps: a.enps, p_clarity: a.clarity, p_workload: a.workload, p_support: a.support, p_more: a.more || {} }).then(ok); },
+      surveyMore: function (cid, rnd, teamOf) { return client.rpc('ascend_survey_more', { p_company: cid, p_round: rnd, p_team_of: teamOf || null }).then(function (r) { var d = ok(r); return d && typeof d === 'object' ? d : null; }); },
+      answerUpward: function (cid, rnd, a) { return client.rpc('ascend_answer_upward', { p_company: cid, p_round: rnd, p_expect: a.expect, p_feedback: a.feedback, p_growth: a.growth, p_respect: a.respect, p_comment: a.comment || null }).then(ok); },
+      upwardResults: function (cid, rnd, mgr) { return client.rpc('ascend_upward_results', { p_company: cid, p_round: rnd, p_manager: mgr }).then(function (r) { var d = ok(r); return (Array.isArray(d) && d[0]) || { answers: 0, held: true }; }); },
+      done: function (cid, rnd, hf) { return client.rpc('ascend_done', { p_company: cid, p_round: rnd, p_half: hf }).then(function (r) { var d = ok(r); return d && typeof d === 'object' ? d : { survey: false, upward: false }; }); },
+      assist: function (purpose, notes) {
+        return fetch(API + '/api/intent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'ascend', purpose: purpose, notes: notes }) }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+          if (j && j.ok && j.text) return j.text;
+          throw new Error(j && j.error === 'not_configured' ? 'Assist is not set up on the Dash server yet.' : 'Assist did not answer just now. Write it yourself or try again.');
+        });
+      },
       surveyResults: function (cid, rnd, teamOf) { return client.rpc('ascend_survey_results', { p_company: cid, p_round: rnd, p_team_of: teamOf || null }).then(function (r) { var d = ok(r); return (d && d[0]) || { answers: 0, held: true }; }); },
       log: function (cid) { return client.from('ascend_log').select('*').eq('company_id', cid).order('at', { ascending: false }).limit(100).then(ok); },
       signOut: function () { return client.auth.signOut().then(function () { location.hash = ''; location.reload(); }); }
@@ -224,7 +253,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
   }
 
   // ---------------------------------------------------------------- state
-  var S = { store: null, operator: false, companies: [], company: null, people: [], items: [], me: null, view: 'home', msg: null };
+  var S = { store: null, operator: false, companies: [], company: null, people: [], items: [], me: null, view: 'home', msg: null, personId: null, done: { survey: false, upward: false } };
   function personById(id) { return S.people.filter(function (p) { return p.id === id; })[0]; }
   function nameOf(id) { var p = personById(id); return p ? p.name : 'Former member'; }
   function reportsOf(id, deep) { var out = [], seen = {}; (function walk(m) { S.people.forEach(function (p) { if (p.manager_id === m && p.active && !seen[p.id]) { seen[p.id] = 1; out.push(p); if (deep) walk(p.id); } }); })(id); return out; }
@@ -241,6 +270,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
       var email = S.store.email().toLowerCase();
       S.me = S.store.sample ? personById(S.store.meId()) : S.people.filter(function (p) { return p.active && p.user_id && p.user_id === S.store.userId(); })[0] || null;
       if (S.store) S.store.me = S.me && S.me.id;
+      return S.me && S.store.done ? S.store.done(cid, round(), half()).then(function (d) { S.done = d || S.done; }).catch(function () {}) : null;
     });
   }
   function act(promise, okMsg) {
@@ -249,62 +279,116 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
 
   // ---------------------------------------------------------------- screens
   var SCREENS = [
-    ['home', 'My week', function () { return true; }],
-    ['pulse', 'Pulse check-ins', function () { return has('pulse'); }],
-    ['praise', 'Recognition', function () { return has('pulse'); }],
-    ['survey', 'Team survey', function () { return has('pulse'); }],
-    ['goals', 'Goals', function () { return has('momentum'); }],
-    ['reviews', 'Reviews & plans', function () { return has('full'); }],
-    ['team', 'My team', function () { return isManager(); }],
-    ['scorecard', 'Scorecard', function () { return isManager() && has('momentum'); }],
-    ['talent', 'Talent & readiness', function () { return isManager() && has('full'); }],
-    ['people', 'People & settings', function () { return isAdmin(); }],
-    ['profile', 'My profile', function () { return true; }],
-    ['guide', 'How it works', function () { return true; }]
+    ['home', 'My week', function () { return true; }, ''],
+    ['pulse', 'Pulse check-ins', function () { return has('pulse'); }, 'Performance'],
+    ['praise', 'Recognition', function () { return has('pulse'); }, 'Performance'],
+    ['goals', 'Goals', function () { return has('momentum'); }, 'Performance'],
+    ['reviews', 'Reviews & plans', function () { return has('full'); }, 'Performance'],
+    ['upward', 'Upward review', function () { return has('full') && (!!S.me.manager_id || isManager()); }, 'Performance'],
+    ['survey', 'Team survey', function () { return has('pulse'); }, 'Engagement'],
+    ['team', 'My team', function () { return isManager(); }, 'Manage'],
+    ['org', 'Org chart', function () { return true; }, 'Manage'],
+    ['talent', 'Talent & readiness', function () { return isManager() && has('full'); }, 'Manage'],
+    ['scorecard', 'Scorecard', function () { return isManager() && has('momentum'); }, 'Manage'],
+    ['people', 'People & settings', function () { return isAdmin(); }, 'Company'],
+    ['profile', 'My profile', function () { return true; }, 'You'],
+    ['privacy', 'Data & privacy', function () { return true; }, 'You'],
+    ['guide', 'How it works', function () { return true; }, 'You'],
+    ['person', 'Person', function () { return !!personById(S.personId); }, '', true]
   ];
+  var GROUPS = ['', 'Performance', 'Engagement', 'Manage', 'Company', 'You'];
   function nav() {
     clear($nav);
-    SCREENS.forEach(function (s) {
-      if (!s[2]()) return;
-      $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === s[0] ? 'page' : null, onclick: function () { go(s[0]); } }, s[1]));
+    GROUPS.forEach(function (g) {
+      var list = SCREENS.filter(function (s) { return s[3] === g && !s[4] && s[2](); }); if (!list.length) return;
+      if (g) $nav.appendChild(h('div', { 'class': 'dk-group' }, g));
+      list.forEach(function (s) { $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === s[0] ? 'page' : null, onclick: function () { go(s[0]); } }, s[1])); });
     });
   }
-  function go(v) { S.view = v; S.msg = null; try { history.replaceState(null, '', '#' + v); } catch (e) {} render(); try { $main.focus({ preventScroll: true }); } catch (e) { $main.focus(); } var top = $nav.getBoundingClientRect().top + window.scrollY - 8; if (window.scrollY > top) window.scrollTo(0, top); }
+  function go(v, pid) { S.view = v; if (pid) S.personId = pid; S.msg = null; try { history.replaceState(null, '', '#' + v); } catch (e) {} render(); try { $main.focus({ preventScroll: true }); } catch (e) { $main.focus(); } window.scrollTo(0, 0); }
+  function personLink(id) { var p = personById(id); if (!p) return h('span', null, nameOf(id)); return h('button', { type: 'button', 'class': 'person', onclick: function () { go('person', id); } }, avatar(p.name, true), p.name); }
+
+  // What needs this person now, in the order it matters this week. Each line opens the screen that clears it.
+  function cycleNow() { return (new Date().getMonth() < 6 ? 'H1 ' : 'H2 ') + new Date().getFullYear(); }
+  function needs() {
+    if (!S.me) return [];
+    var out = [], wk = isoWeek(), cyc = cycleNow(), direct = reportsOf(S.me.id, false);
+    if (has('pulse') && !mine('checkin').some(function (i) { return i.data.week === wk; })) out.push(['Write this week\u2019s check-in', 'About five minutes. Your manager reads it before your one-on-one.', 'pulse', true]);
+    if (has('pulse') && direct.length) { var nh = direct.filter(function (p) { return !heldFor(p.id, wk); }); if (nh.length) out.push(['Hold your one-on-ones', nh.length + ' of ' + direct.length + ' not held this week', 'pulse', true]); }
+    if (has('momentum')) { var risk = S.items.filter(function (i) { return i.kind === 'goal' && i.author_id === S.me.id && (i.data.status === 'At risk' || i.data.status === 'Off track'); }); if (risk.length) out.push(['Update ' + risk.length + ' goal' + (risk.length > 1 ? 's' : '') + ' at risk or off track', 'Say what changes next', 'goals', true]); }
+    if (has('pulse') && !S.done.survey) out.push(['Answer this month\u2019s team survey', 'Anonymous. Results show at five answers.', 'survey', false]);
+    if (has('full') && !S.items.some(function (i) { return i.kind === 'review' && i.data.type === 'self' && i.person_id === S.me.id && i.data.cycle === cyc; })) out.push(['Write your self review for ' + cyc, 'Rated on RITE, with evidence', 'reviews', false]);
+    if (has('full') && direct.length) { var nr = direct.filter(function (p) { return !S.items.some(function (i) { return i.kind === 'review' && i.data.type === 'manager' && i.person_id === p.id && i.data.cycle === cyc; }); }); if (nr.length) out.push(['Write manager reviews for ' + cyc, nr.length + ' of ' + direct.length + ' to write', 'reviews', false]); }
+    if (has('full') && S.me.manager_id && !S.done.upward) out.push(['Review your manager for ' + halfLabel(half()), 'Anonymous. Held until three people answer.', 'upward', false]);
+    if (isAdmin()) { var nv = S.people.filter(function (p) { return p.active && !p.user_id; }); if (nv.length) out.push([nv.length + (nv.length > 1 ? ' people have' : ' person has') + ' not signed in yet', 'Send them the link to this page', 'people', false]); }
+    return out;
+  }
+  function paletteItems() {
+    var out = SCREENS.filter(function (s) { return !s[4] && s[2](); }).map(function (s) { return { label: s[1], hint: 'Screen', run: function () { go(s[0]); } }; });
+    S.people.filter(function (p) { return p.active; }).forEach(function (p) { out.push({ label: p.name, hint: (p.title || 'Person') + (p.location ? ', ' + p.location : ''), run: function () { go('person', p.id); } }); });
+    out.push({ label: 'Add the rhythm to my calendar', hint: 'Action', run: rhythmCalendar }, { label: 'Print this page', hint: 'Action', run: function () { SH.print('Dash Ascend - ' + ($title.textContent || '')); } });
+    return out;
+  }
+  function rhythmCalendar() {
+    var d = new Date(), next = function (dow) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + ((dow - d.getDay() + 7) % 7 || 7)); return x; };
+    var fri = next(5); fri.setHours(9, 0, 0, 0); var mon = next(1); mon.setHours(10, 0, 0, 0);
+    var m1 = new Date(d.getFullYear(), d.getMonth() + 1, 1); while (m1.getDay() !== 1) m1.setDate(m1.getDate() + 1); m1.setHours(9, 0, 0, 0);
+    var q = new Date(d.getFullYear(), Math.floor(d.getMonth() / 3) * 3 + 3, 1, 9, 0, 0); while (q.getDay() === 0 || q.getDay() === 6) q.setDate(q.getDate() + 1);
+    var hy = new Date(d.getFullYear(), d.getMonth() < 6 ? 5 : 11, 15, 9, 0, 0); if (hy < d) hy = new Date(d.getFullYear() + (d.getMonth() >= 6 ? 1 : 0), d.getMonth() >= 6 ? 5 : 11, 15, 9, 0, 0);
+    var link = location.origin + location.pathname;
+    SH.ics('Dash Ascend rhythm.ics', [
+      { title: 'Dash Ascend: weekly check-in', start: fri, minutes: 15, rrule: 'FREQ=WEEKLY;BYDAY=FR', description: 'Wins, priorities, roadblocks, feedback and how the week felt. ' + link },
+      { title: 'Dash Ascend: one-on-one', start: mon, minutes: 15, rrule: 'FREQ=WEEKLY;BYDAY=MO', description: 'Fifteen minutes with your manager or each direct report. ' + link },
+      { title: 'Dash Ascend: monthly team survey and goal read', start: m1, minutes: 15, rrule: 'FREQ=MONTHLY;BYDAY=1MO', description: 'Answer the anonymous survey and update goal progress. ' + link },
+      { title: 'Dash Ascend: quarterly Momentum review', start: q, minutes: 60, rrule: 'FREQ=MONTHLY;INTERVAL=3', description: 'What moved, what stalled, what changes next. ' + link },
+      { title: 'Dash Ascend: review season opens', start: hy, minutes: 30, rrule: 'FREQ=MONTHLY;INTERVAL=6', description: 'Self and manager reviews, upward reviews, readiness and development plans. ' + link }
+    ], 'Dash Ascend');
+    SH.toast('Calendar file downloaded. Open it to add the rhythm to your calendar.');
+  }
 
   function header() {
-    clear($who);
-    var lines = [];
-    if (S.store) lines.push(h('div', null, S.store.sample ? 'Sample company · nothing is saved' : 'Signed in as ' + S.store.email()));
-    if (S.company) lines.push(h('div', { 'class': 'me' }, S.me ? avatar(S.me.name) : null, h('div', null, h('div', null, S.me ? S.me.name : S.company.name), h('div', { 'class': 'small' }, S.me ? S.company.name + ' · ' + (S.me.access === 'admin' ? 'Admin' : isManager() ? 'Manager' : 'Employee') : 'DashRite view'))));
-    var btns = h('div', { 'class': 'row', style: 'justify-content:flex-end;margin-top:6px;gap:6px' });
-    if (S.companies.length > 1 || S.operator) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.company = null; render(); } }, 'Switch company'));
-    if (S.store) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out'));
-    lines.push(btns); add($who, lines);
+    clear($who); clear($tools);
+    if (S.store) {
+      var role = S.me ? (S.me.access === 'admin' ? 'Admin' : isManager() ? 'Manager' : 'Employee') : (S.company ? 'DashRite view' : '');
+      $who.appendChild(h('div', { 'class': 'me' }, h('div', null, h('b', null, S.me ? S.me.name : (S.company ? S.company.name : 'Dash Ascend')), h('span', null, (S.company ? S.company.name + (role ? ' \u00b7 ' + role : '') : '')), h('div', { 'class': 'small' }, S.store.sample ? 'Sample company \u00b7 nothing is saved' : 'Signed in as ' + S.store.email())), S.me ? avatar(S.me.name) : null));
+      var btns = h('div', { 'class': 'row', style: 'gap:6px;flex-wrap:nowrap' });
+      if (S.companies.length > 1 || S.operator) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.company = null; render(); } }, 'Switch company'));
+      btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out'));
+      $who.appendChild(btns);
+    }
+    if (S.company && S.me) {
+      var n = needs().length;
+      $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: function () { go('home'); } }, 'Needs you ', h('span', { 'class': 'pill ' + (n ? 'bad' : 'ok') }, String(n))));
+      var jb = SH.palette(paletteItems); if (jb) $tools.appendChild(jb);
+    }
+    var tb = SH.themeButton(); if (tb) $tools.appendChild(tb);
+    $railCo.textContent = S.company ? S.company.name : 'Image First. Pulsing Momentum.';
     clear($demo);
     if (S.store && S.store.sample) {
-      var who = sel(S.people.map(function (p) { return [p.id, p.name + ' (' + p.access + ')']; }), S.me && S.me.id, { 'aria-label': 'View the sample as' });
+      var who = sel(S.people.map(function (p) { return [p.id, p.name + ' (' + (p.active ? p.access : 'left') + ')']; }), S.me && S.me.id, { 'aria-label': 'View the sample as' });
       who.style.maxWidth = '320px';
       who.addEventListener('change', function () { S.store.setMe(who.value); refresh().then(function () { S.view = 'home'; render(); }); });
       add($demo, h('div', { 'class': 'demo' }, h('div', { 'class': 'row' }, h('span', null, 'Sample company in this browser. View it as each person to see exactly what an admin, a manager and an employee can read.'), who)));
     }
   }
+  function title(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; document.title = t + ' \u00b7 Dash Ascend \u2014 DashRite Advisory LLC \u00b7 Dash CRM \u00b7 A World-Class ERP Software Program'; }
 
   function render() {
     header();
     if (!S.store) return;
-    if (!S.company) { clear($nav); return companyPicker(); }
-    if (!S.me) { clear($nav); clear($main); add($main, h('div', { 'class': 'c', style: 'margin-top:16px' }, h('h2', null, S.company.name), h('p', null, 'You can see this company as DashRite, but you are not one of its people, so there is no week to show.'), S.operator ? h('p', { 'class': 'muted' }, 'To work inside it, have the company admin add your email as a person. Performance records show here only while the admin has DashRite support access switched on.') : null)); return; }
-    nav();
-    clear($main);
-    if (S.msg) { $main.appendChild(note(S.msg.text, S.msg.bad)); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
-    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide }[S.view];
+    if (!S.company) { clear($nav); title('Dash Ascend', 'Image First. Pulsing Momentum.'); return companyPicker(); }
+    if (!S.me) { clear($nav); clear($main); title(S.company.name, 'DashRite view'); add($main, h('div', { 'class': 'c' }, h('h3', null, S.company.name), h('p', null, 'You can see this company as DashRite, but you are not one of its people, so there is no week to show.'), S.operator ? h('p', { 'class': 'muted' }, 'To work inside it, have the company admin add your email as a person. Performance records show here only while the admin has DashRite support access switched on.') : null)); return; }
+    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
+    nav();
+    clear($main);
+    if (S.msg) { $main.appendChild(note(S.msg.text, S.msg.bad)); if (!S.msg.bad) SH.toast(S.msg.text); }
     fn();
   }
 
   function card(title) { var c = h('section', { 'class': 'c' }); if (title) c.appendChild(h('h3', null, title)); for (var i = 1; i < arguments.length; i++) add(c, arguments[i]); return c; }
-  function section(title, sub) { var s = h('div'); s.appendChild(h('h2', null, title)); if (sub) s.appendChild(h('p', { 'class': 'muted', style: 'margin-top:-4px' }, sub)); $main.appendChild(s); return s; }
+  function section(t, sub) { title(t, ''); var s = h('div'); if (sub) s.appendChild(h('p', { 'class': 'lead' }, sub)); $main.appendChild(s); return s; }
 
   // My week
   function home() {
@@ -313,6 +397,9 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     var praiseMe = S.items.filter(function (i) { return i.kind === 'praise' && i.person_id === S.me.id; });
     var company = S.items.filter(function (i) { return i.kind === 'goal' && i.data.level === 'company'; });
     var s = section('My week', 'Week ' + wk.split('-W')[1] + ' · ' + S.me.name + (S.me.title ? ', ' + S.me.title : ''));
+    var nd = needs();
+    s.appendChild(card('Needs you' + (nd.length ? ' \u00b7 ' + nd.length : ''), nd.length ? h('div', { 'class': 'needs' }, nd.map(function (x) { return h('button', { type: 'button', onclick: function () { go(x[2]); } }, h('span', { 'class': 'mark' + (x[3] ? '' : ' soft'), 'aria-hidden': 'true' }), h('span', { 'class': 't' }, x[0], h('div', { 'class': 'small muted', style: 'font-weight:400' }, x[1])), h('span', { 'class': 'go' }, 'Open')); })) : h('p', { 'class': 'ok', style: 'margin:0' }, 'You are clear for this week. Nothing needs you right now.')));
+    s.appendChild(h('div', { style: 'height:14px' }));
     var g = h('div', { 'class': 'g' });
     if (has('pulse')) g.appendChild(card('This week’s check-in', h('p', { 'class': myCheck ? 'ok' : 'warn' }, myCheck ? 'Done. Your manager can read it.' : 'Not done yet. It takes about five minutes.'), h('button', { type: 'button', 'class': 'btn', onclick: function () { go('pulse'); } }, myCheck ? 'Open my check-ins' : 'Do my check-in')));
     if (has('momentum')) g.appendChild(card('My goals', myGoals.length ? h('div', null, myGoals.slice(0, 4).map(goalLine)) : h('p', { 'class': 'muted' }, 'Empty: no goals set for you yet.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { go('goals'); } }, 'Open goals')));
@@ -320,7 +407,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     if (has('momentum')) g.appendChild(card('Company goals', company.length ? h('div', null, company.slice(0, 4).map(goalLine)) : h('p', { 'class': 'muted' }, 'Empty: the admin has not set company goals yet.')));
     var acts = S.items.filter(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one' && i.person_id === S.me.id && i.data.actions; });
     if (acts.length) g.appendChild(card('From my last one-on-one', h('p', { 'class': 'small' }, acts[0].data.actions), h('p', { 'class': 'small muted' }, 'With ' + nameOf(acts[0].author_id) + ' · ' + acts[0].data.week)));
-    g.appendChild(card('The rhythm', h('div', { 'class': 'small' }, h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'W'), h('div', null, h('b', null, 'Weekly · Pulse'), h('div', { 'class': 'muted' }, 'Check-in, then a 15-minute one-on-one.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'M'), h('div', null, h('b', null, 'Monthly · Survey and goal read'), h('div', { 'class': 'muted' }, 'Four questions, anonymous. Goal progress updated.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'Q'), h('div', null, h('b', null, 'Quarterly · Momentum review'), h('div', { 'class': 'muted' }, 'What moved, what stalled, what changes next.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, '2x'), h('div', null, h('b', null, 'Twice a year · Ascend'), h('div', { 'class': 'muted' }, 'Self and manager reviews, readiness and a development plan.')))), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { go('guide'); } }, 'How Dash Ascend works')));
+    g.appendChild(card('The rhythm', h('div', { 'class': 'small' }, h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'W'), h('div', null, h('b', null, 'Weekly · Pulse'), h('div', { 'class': 'muted' }, 'Check-in, then a 15-minute one-on-one.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'M'), h('div', null, h('b', null, 'Monthly · Survey and goal read'), h('div', { 'class': 'muted' }, 'Four questions, anonymous. Goal progress updated.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'Q'), h('div', null, h('b', null, 'Quarterly · Momentum review'), h('div', { 'class': 'muted' }, 'What moved, what stalled, what changes next.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, '2x'), h('div', null, h('b', null, 'Twice a year · Ascend'), h('div', { 'class': 'muted' }, 'Self and manager reviews, readiness and a development plan.')))), h('div', { 'class': 'row', style: 'gap:8px;margin-top:10px' }, h('button', { type: 'button', 'class': 'btn ghost small', onclick: rhythmCalendar }, 'Add the rhythm to my calendar'), h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { go('guide'); } }, 'How Dash Ascend works'))));
     s.appendChild(g);
     if (isAdmin()) s.appendChild(gettingStarted());
   }
@@ -337,7 +424,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     return card('Getting started · ' + done + ' of ' + (steps.length - 1) + ' done', h('div', null, steps.map(function (x, i) { var last = i === steps.length - 1; return h('div', { 'class': 'check' }, h('span', { 'class': 'dot' + (x[1] ? ' done' : '') }, x[1] ? '\u2713' : String(i + 1)), h('div', { style: 'flex:1' }, x[0], last ? h('div', { 'class': 'small muted' }, 'Ask everyone to answer this month\u2019s four questions. Results show at five answers.') : null), x[1] ? null : h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { go(x[2]); } }, 'Go to ' + x[0].toLowerCase())); })));
   }
   function goalLine(i) { var p = Math.max(0, Math.min(100, +i.data.progress || 0)); return h('div', { style: 'margin:8px 0' }, h('div', { 'class': 'small' }, i.data.title || 'Untitled goal', h('span', { 'class': 'muted' }, ' · ' + p + '%' + (i.data.due ? ' · due ' + fmtDate(i.data.due) : ''))), h('div', { 'class': 'bar', role: 'img', 'aria-label': (i.data.title || 'Goal') + ' ' + p + ' percent' }, h('span', { style: 'width:' + p + '%' }))); }
-  function praiseLine(i) { return h('p', { 'class': 'small', style: 'margin:6px 0' }, h('b', null, nameOf(i.author_id)), ' → ', h('b', null, nameOf(i.person_id)), i.data.value ? h('span', { 'class': 'pill', style: 'margin-left:6px' }, i.data.value) : null, h('br'), i.data.note || ''); }
+  function praiseLine(i) { return h('p', { 'class': 'small', style: 'margin:8px 0' }, personLink(i.author_id), ' recognized ', personLink(i.person_id), i.data.value ? h('span', { 'class': 'pill', style: 'margin-left:6px' }, i.data.value) : null, h('br'), i.data.note || ''); }
 
   // Pulse check-ins
   function pulse() {
@@ -366,7 +453,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
       s.appendChild(card('My direct reports this week', team.length ? t : h('p', { 'class': 'muted' }, 'Empty: no one reports to you directly.')));
       if (team.length) {
         var who = sel(team.map(function (p) { return [p.id, p.name]; }), team[0].id), nt = h('textarea'), ac = h('textarea');
-        s.appendChild(card('Record a one-on-one', h('p', { 'class': 'small muted' }, 'The agenda: their wins, their priorities, what is in the way, one piece of feedback each way, then the actions. Your notes and the actions are read by that person.'), field('With', who), field('Notes', nt), field('Actions, owner and date', ac),
+        s.appendChild(card('Record a one-on-one', h('p', { 'class': 'small muted' }, 'The agenda: their wins, their priorities, what is in the way, one piece of feedback each way, then the actions. Your notes and the actions are read by that person.'), field('With', who), field('Notes', nt), assistButton('Draft an agenda with Assist', 'agenda', function () { return who.value; }, nt, function () {}), field('Actions, owner and date', ac),
           h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
             if (!nt.value.trim() && !ac.value.trim()) { S.msg = { text: 'Add notes or at least one action.', bad: true }; return render(); }
             act(S.store.addItem(S.company.id, 'update', who.value, { type: 'one-on-one', week: wk, held: true, held_on: today(), notes: nt.value.trim(), actions: ac.value.trim() }), 'One-on-one recorded with ' + nameOf(who.value) + '.');
@@ -407,8 +494,9 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     var q = h('select', { 'aria-label': 'How likely are you to recommend working here' }); for (var n = 10; n >= 0; n--) q.appendChild(h('option', { value: String(n), text: String(n) }));
     function five(l) { return sel([['5', '5 · Strongly agree'], ['4', '4 · Agree'], ['3', '3 · Neutral'], ['2', '2 · Disagree'], ['1', '1 · Strongly disagree']], '3', { 'aria-label': l }); }
     var cl = five('I know what is expected of me'), wl = five('My workload is manageable'), su = five('My manager supports me');
-    s.appendChild(card('This month’s questions', field('How likely are you to recommend working here to a friend? (0 to 10)', q), field('I know what is expected of me', cl), field('My workload is manageable', wl), field('My manager supports me', su),
-      h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.answerSurvey(S.company.id, rnd, { enps: +q.value, clarity: +cl.value, workload: +wl.value, support: +su.value }), 'Thank you. Your answer is in, without your name.'); } }, 'Send my answers'))));
+    var ex = (((S.company.settings || {}).survey_extra) || []).filter(function (k) { return BANK[k]; }).map(function (k) { return [k, five(BANK[k])]; });
+    s.appendChild(card('This month’s questions', field('How likely are you to recommend working here to a friend? (0 to 10)', q), field('I know what is expected of me', cl), field('My workload is manageable', wl), field('My manager supports me', su), ex.map(function (e) { return field(BANK[e[0]], e[1]); }),
+      h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () { var more = {}; ex.forEach(function (e) { more[e[0]] = +e[1].value; }); act(S.store.answerSurvey(S.company.id, rnd, { enps: +q.value, clarity: +cl.value, workload: +wl.value, support: +su.value, more: more }), 'Thank you. Your answer is in, without your name.'); } }, 'Send my answers'))));
     var box = h('div', { 'class': 'g' }); s.appendChild(box);
     function show(title, teamOf) {
       var c = card(title, h('p', { 'class': 'muted' }, 'Reading…')); box.appendChild(c);
@@ -416,7 +504,8 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
         clear(c); c.appendChild(h('h3', null, title));
         c.appendChild(h('p', { 'class': 'small muted' }, r.answers + ' of ' + (r.invited != null ? r.invited : '?') + ' answered'));
         if (r.held) c.appendChild(h('p', { 'class': 'warn' }, 'Held: fewer than five answers, so no score is shown and no one can be singled out.'));
-        else c.appendChild(h('div', null, h('div', { 'class': 'stat' }, (r.enps > 0 ? '+' : '') + r.enps), h('div', { 'class': 'small muted' }, 'eNPS'), h('p', { 'class': 'small' }, 'Clear expectations ' + r.clarity + ' · Manageable workload ' + r.workload + ' · Manager support ' + r.support + ' (of 5)')));
+        else { c.appendChild(h('div', null, h('div', { 'class': 'stat' }, (r.enps > 0 ? '+' : '') + r.enps), h('div', { 'class': 'small muted' }, 'eNPS'), h('p', { 'class': 'small' }, 'Clear expectations ' + r.clarity + ' · Manageable workload ' + r.workload + ' · Manager support ' + r.support + ' (of 5)')));
+          if (S.store.surveyMore) S.store.surveyMore(S.company.id, rnd, teamOf).then(function (m) { if (m && Object.keys(m).length) c.appendChild(h('p', { 'class': 'small' }, Object.keys(m).map(function (k) { return (BANK[k] || k) + ' ' + m[k]; }).join(' · ') + ' (of 5)')); }).catch(function () {}); }
       }).catch(function (e) { clear(c); c.appendChild(h('h3', null, title)); c.appendChild(h('p', { 'class': 'muted' }, e.message)); });
     }
     if (isAdmin()) show('Whole company', null);
@@ -462,6 +551,32 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     });
   }
 
+  // Ascend Assist (Item 567 rules): off until the admin switches it on; drafts only; names are taken out before anything is sent;
+  // a person reads and edits every draft, and a saved record says it was drafted with Assist and who reviewed it.
+  function assistOn() { return !!((S.company.settings || {}).assist); }
+  function assistNotes(pid) {
+    var names = S.people.map(function (p) { return p.name; }).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
+    function scrub(t) { t = String(t || ''); names.forEach(function (n) { t = t.split(n).join(n === nameOf(pid) ? 'the person' : 'a colleague'); }); return t.replace(/[^\s@]+@[^\s@]+/g, '[email]'); }
+    var L = [];
+    S.items.filter(function (i) { return i.person_id === pid; }).slice(0, 40).forEach(function (i) {
+      var d = i.data || {};
+      if (i.kind === 'checkin') L.push('Check-in ' + (d.week || '') + ': wins ' + (d.wins || 'none') + '; priorities ' + (d.priorities || 'none') + '; roadblocks ' + (d.roadblocks || 'none') + '.');
+      else if (i.kind === 'goal') L.push('Goal: ' + (d.title || '') + ', ' + (+d.progress || 0) + '% done, ' + (d.status || 'On track') + '.');
+      else if (i.kind === 'praise') L.push('Recognized for ' + (d.value || '') + ': ' + (d.note || ''));
+      else if (i.kind === 'update' && d.type === 'one-on-one') L.push('One-on-one ' + (d.week || '') + ': ' + (d.notes || '') + (d.actions ? ' Actions: ' + d.actions : ''));
+    });
+    return scrub(L.join('\n'));
+  }
+  function assistButton(label, purpose, pidFn, target, onUse) {
+    if (!assistOn()) return null;
+    var b = h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () {
+      var notes = assistNotes(pidFn()); if (!notes.trim()) { SH.toast('Nothing on file to draft from yet.'); return; }
+      b.disabled = true; b.textContent = 'Drafting\u2026';
+      S.store.assist(purpose, notes).then(function (t) { target.value = t; onUse(); SH.toast('Draft ready. Read it, change what is wrong, then save.'); }).catch(function (e) { SH.toast(e.message); }).then(function () { b.disabled = false; b.textContent = label; });
+    } }, label);
+    return h('div', { style: 'margin-top:8px' }, b, h('span', { 'class': 'small muted', style: 'margin-left:8px' }, 'Drafts only, with names taken out. You decide what is saved.'));
+  }
+
   // Reviews and development plans
   function reviews() {
     var s = section('Reviews & development plans', 'Twice a year: a self review and a manager review, rated against RITE and the role, each with evidence. A rating with no evidence reads Blind. A manager review reaches the employee only when the manager shares it.');
@@ -476,8 +591,9 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     var team = reportsOf(S.me.id, true);
     if (team.length) {
       var who = sel(team.map(function (p) { return [p.id, p.name]; }), team[0].id), rating = sel([['', 'Not rated'], ['5', '5 · Exceptional'], ['4', '4 · Strong'], ['3', '3 · Solid'], ['2', '2 · Building'], ['1', '1 · Not yet']], ''), evid = h('textarea'), str = inp(), grow = inp(), cyc2 = inp({ value: cycle.value });
-      s.appendChild(card('Write a manager review', h('div', { 'class': 'row' }, field('Person', who), field('Cycle', cyc2), field('Overall rating', rating)), field('Evidence', evid), h('div', { 'class': 'row' }, field('Strength to build', str), field('Area to grow', grow)), h('p', { 'class': 'small muted' }, 'Saved as a draft. Share it from the list below when you are ready.'),
-        h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.addItem(S.company.id, 'review', who.value, { type: 'manager', cycle: cyc2.value.trim(), rating: rating.value ? +rating.value : null, evidence: evid.value.trim(), strengths: str.value.trim(), growth: grow.value.trim(), shared: false }), 'Manager review saved as a draft.'); } }, 'Save manager review')));
+      var assisted = false; who.addEventListener('change', function () { assisted = false; });
+      s.appendChild(card('Write a manager review', h('div', { 'class': 'row' }, field('Person', who), field('Cycle', cyc2), field('Overall rating', rating)), field('Evidence', evid), assistButton('Draft evidence with Assist', 'review', function () { return who.value; }, evid, function () { assisted = true; }), h('div', { 'class': 'row' }, field('Strength to build', str), field('Area to grow', grow)), h('p', { 'class': 'small muted' }, 'Saved as a draft. Share it from the list below when you are ready.'),
+        h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.addItem(S.company.id, 'review', who.value, { type: 'manager', cycle: cyc2.value.trim(), rating: rating.value ? +rating.value : null, evidence: evid.value.trim(), strengths: str.value.trim(), growth: grow.value.trim(), shared: false, assisted: assisted ? { by: S.me.id, on: today() } : null }), 'Manager review saved as a draft.'); } }, 'Save manager review')));
       var pw = sel(team.map(function (p) { return [p.id, p.name]; }), team[0].id), ps = inp(), pg = inp(), psup = inp(), pd = inp({ type: 'date' });
       s.appendChild(card('Development plan', h('p', { 'class': 'small muted' }, 'One strength to build, one gap to close, the support behind it and a check-in date. For a fractional operator, use the operator’s statement of work instead of an improvement plan.'), field('Person', pw), h('div', { 'class': 'row' }, field('Strength to build', ps), field('Gap to close', pg)), h('div', { 'class': 'row' }, field('Support', psup), field('Check-in date', pd)),
         h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.addItem(S.company.id, 'plan', pw.value, { strength: ps.value.trim(), gap: pg.value.trim(), support: psup.value.trim(), check: pd.value }), 'Development plan saved.'); } }, 'Save development plan'))));
@@ -490,7 +606,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
       var reading;
       if (i.kind === 'plan') reading = 'Build: ' + (d.strength || '—') + ' · Close: ' + (d.gap || '—') + (d.check ? ' · check ' + fmtDate(d.check) : '');
       else if (d.type === 'self') { var k = Object.keys(d.rite || {}); reading = k.length ? k.map(function (x) { return x + ' ' + d.rite[x]; }).join(', ') : 'Not rated'; if (!d.evidence) reading += ' · Blind: no evidence'; }
-      else reading = (d.rating ? 'Rated ' + d.rating + ' of 5' : 'Not rated') + (d.evidence ? '' : ' · Blind: no evidence, left out of calibration');
+      else reading = (d.rating ? 'Rated ' + d.rating + ' of 5' : 'Not rated') + (d.evidence ? '' : ' · Blind: no evidence, left out of calibration') + (d.assisted ? ' · Drafted with Assist, reviewed by ' + nameOf(d.assisted.by) : '');
       var status = i.kind === 'review' && d.type === 'manager' ? (d.shared ? h('span', { 'class': 'ok' }, 'Shared') : (i.author_id === S.me.id ? h('button', { type: 'button', 'class': 'btn small', onclick: function () { act(S.store.updateItem(i.id, Object.assign({}, d, { shared: true, shared_on: today() }), i.version), 'Review shared with ' + nameOf(i.person_id) + '.'); } }, 'Share with ' + nameOf(i.person_id)) : h('span', { 'class': 'muted' }, 'Draft'))) : h('span', { 'class': 'muted' }, d.cycle || fmtDate(i.created_at));
       tb.appendChild(h('tr', null, h('td', null, nameOf(i.person_id)), h('td', null, kind + (d.cycle ? ' · ' + d.cycle : '')), h('td', null, reading), h('td', null, status)));
     });
@@ -509,13 +625,25 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
       var gl = S.items.filter(function (i) { return i.kind === 'goal' && i.person_id === p.id && (i.data.level || 'person') === 'person'; });
       var on = gl.filter(function (g) { return (+g.data.progress || 0) >= 50; }).length;
       var rv = S.items.filter(function (i) { return i.kind === 'review' && i.person_id === p.id && i.data.type === 'manager'; })[0];
-      tb.appendChild(h('tr', null, h('td', null, p.name, h('div', { 'class': 'small muted' }, (p.title || '') + (p.location ? ' · ' + p.location : ''))), h('td', null, p.manager_id ? nameOf(p.manager_id) : '—'),
+      tb.appendChild(h('tr', null, h('td', null, personLink(p.id), h('div', { 'class': 'small muted' }, (p.title || '') + (p.location ? ' · ' + p.location : ''))), h('td', null, p.manager_id ? nameOf(p.manager_id) : '—'),
         h('td', null, ck ? h('span', { 'class': 'ok' }, heldFor(p.id, wk) ? 'In · held' : 'In') : h('span', { 'class': 'warn' }, heldFor(p.id, wk) ? 'Held · no check-in' : 'Not in')),
         h('td', null, gl.length ? on + ' of ' + gl.length : h('span', { 'class': 'muted' }, 'Empty')),
         h('td', null, rv ? (rv.data.cycle || '') + (rv.data.shared ? ' · shared' : ' · draft') : h('span', { 'class': 'muted' }, 'None'))));
     });
     t.appendChild(tb);
     s.appendChild(card(null, list.length ? t : h('p', { 'class': 'muted' }, 'Empty: no one reports to you yet.')));
+  }
+
+  // The four inputs of one manager's score, from what this reader may see. Survey and upward results come from the database, which holds them back under five and three answers.
+  function firstOk(fns, test) { return fns.reduce(function (pr, f) { return pr.then(function (found) { return found || f().then(function (x) { return test(x) ? x : null; }).catch(function () { return null; }); }); }, Promise.resolve(null)); }
+  function mesInputs(m) {
+    var direct = reportsOf(m.id, false), wks = weeksBack(4), held = 0;
+    direct.forEach(function (p) { wks.forEach(function (w) { if (heldFor(p.id, w)) held++; }); });
+    var since = Date.now() - 365 * 86400000, leavers = S.people.filter(function (p) { return !p.active && p.manager_id === m.id && p.left_at && new Date(p.left_at).getTime() >= since; }).length;
+    var x = { oneOnOnes: { held: held, of: direct.length * 4 }, retention: { leavers: leavers, headcount: direct.length + leavers }, enps: null, upward: null };
+    return firstOk(roundsBack(3).reverse().map(function (r) { return function () { return S.store.surveyResults(S.company.id, r, m.id); }; }), function (r) { return r && !r.held && r.enps != null; })
+      .then(function (sv) { if (sv) x.enps = +sv.enps; return S.store.upwardResults ? firstOk([half(), prevHalf()].map(function (r) { return function () { return S.store.upwardResults(S.company.id, r, m.id); }; }), function (r) { return r && !r.held && r.average != null; }) : null; })
+      .then(function (up) { if (up) x.upward = Math.round(100 * up.average) / 100; return x; });
   }
 
   // Scorecard
@@ -528,6 +656,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     var gl = S.items.filter(function (i) { return i.kind === 'goal' && i.person_id && ids[i.person_id]; }), on = gl.filter(onTrack).length;
     var mr = S.items.filter(function (i) { return i.kind === 'review' && i.data.type === 'manager' && ids[i.person_id]; }), shared = mr.filter(function (i) { return i.data.shared; }).length;
     var s = section('Scorecard', (isAdmin() ? 'The whole company' : 'Your team') + ', week ' + wk.split('-W')[1] + '. Empty means nothing is on file; Blind means it cannot be worked out yet, with the reason.');
+    s.appendChild(h('div', { 'class': 'row dk-noprint', style: 'margin:-6px 0 14px;gap:8px' }, h('button', { type: 'button', 'class': 'btn ghost small', style: 'flex:0 0 auto', onclick: function () { SH.print('Dash Ascend scorecard - ' + S.company.name + ' - week ' + wk); } }, 'Print this report')));
     function tile(label, val, sub) { return card(label, h('div', { 'class': 'stat' }, val), h('div', { 'class': 'small muted' }, sub)); }
     var g = h('div', { 'class': 'g' });
     var cp = pct(checks.length, scope.length), hp = pct(held, scope.length), gp = pct(on, gl.length), rp = pct(shared, mr.length);
@@ -537,7 +666,9 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     g.appendChild(tile('Manager reviews shared', rp == null ? 'Empty' : rp + '%', shared + ' of ' + mr.length + ' reviews'));
     var sv = card('Team survey eNPS', h('div', { 'class': 'stat' }, '…'), h('div', { 'class': 'small muted' }, 'Reading…'));
     g.appendChild(sv);
-    g.appendChild(card('Manager Effectiveness Score', h('div', { 'class': 'stat' }, 'Blind'), h('div', { 'class': 'small muted' }, 'Needs all four inputs: one-on-ones held, team eNPS, retention and upward reviews. Retention and upward reviews are read in the Dash CRM’s Dash Ascend header.')));
+    var mt = card('Manager Effectiveness Score', h('div', { 'class': 'stat' }, '\u2026'), h('div', { 'class': 'small muted' }, 'Reading\u2026')); g.appendChild(mt);
+    if (reportsOf(S.me.id, false).length) mesInputs(S.me).then(function (x) { var r = mes(x); clear(mt); add(mt, [h('h3', null, 'Manager Effectiveness Score'), h('div', { 'class': 'stat' }, r.score == null ? 'Blind' : r.score + ' of 100'), h('div', { 'class': 'small muted' }, r.score == null ? 'Needs: ' + r.missing.join(', ') + '.' : 'One-on-ones, team eNPS, retention and upward reviews, weighted 30, 30, 20, 20.')]); });
+    else { clear(mt); add(mt, [h('h3', null, 'Manager Effectiveness Score'), h('div', { 'class': 'stat' }, 'Blind'), h('div', { 'class': 'small muted' }, 'You have no direct reports. Each manager\u2019s score is in the table below.')]); }
     s.appendChild(g);
     var wks = weeksBack(6);
     var g2 = h('div', { 'class': 'g', style: 'margin-top:12px' });
@@ -548,6 +679,16 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     var lt = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Location'), h('th', null, 'People'), h('th', null, 'Check-ins this week'), h('th', null, 'One-on-ones held'), h('th', null, 'Goals on track')))), lb = h('tbody');
     Object.keys(locs).sort().forEach(function (k) { var P = locs[k], pid = {}; P.forEach(function (p) { pid[p.id] = 1; }); var c = S.items.filter(function (i) { return i.kind === 'checkin' && pid[i.person_id] && i.data.week === wk; }).length; var hd = P.filter(function (p) { return heldFor(p.id, wk); }).length; var G = S.items.filter(function (i) { return i.kind === 'goal' && pid[i.person_id]; }); lb.appendChild(h('tr', null, h('td', null, k), h('td', null, String(P.length)), h('td', null, c + ' of ' + P.length), h('td', null, hd + ' of ' + P.length), h('td', null, G.length ? G.filter(onTrack).length + ' of ' + G.length : 'Empty'))); });
     lt.appendChild(lb); s.appendChild(card('By location', lt));
+    var mgrs = S.people.filter(function (p) { return p.active && reportsOf(p.id, false).length && (isAdmin() || p.id === S.me.id || ids[p.id]); });
+    var mc = card('Manager Effectiveness Score by manager', h('p', { 'class': 'muted' }, 'Reading\u2026')); s.appendChild(mc);
+    Promise.all(mgrs.map(function (m) { return mesInputs(m).then(function (x) { return { m: m, x: x, r: mes(x) }; }); })).then(function (rows) {
+      clear(mc); mc.appendChild(h('h3', null, 'Manager Effectiveness Score by manager'));
+      if (!rows.length) { mc.appendChild(h('p', { 'class': 'muted' }, 'Empty: no one has direct reports yet.')); return; }
+      var t = h('table', { 'class': 'mes' }, h('thead', null, h('tr', null, h('th', null, 'Manager'), h('th', null, 'One-on-ones held, 4 weeks'), h('th', null, 'Team eNPS'), h('th', null, 'Retention, 12 months'), h('th', null, 'Upward reviews'), h('th', null, 'Score')))), b = h('tbody');
+      rows.forEach(function (o) { var x = o.x; b.appendChild(h('tr', null, h('td', null, personLink(o.m.id)), h('td', null, x.oneOnOnes.held + ' of ' + x.oneOnOnes.of), h('td', null, x.enps == null ? h('span', { 'class': 'muted' }, 'Held') : (x.enps > 0 ? '+' : '') + x.enps), h('td', null, x.retention.headcount ? Math.round(100 - 100 * x.retention.leavers / x.retention.headcount) + '% (' + x.retention.leavers + ' left of ' + x.retention.headcount + ')' : h('span', { 'class': 'muted' }, 'Empty')), h('td', null, x.upward == null ? h('span', { 'class': 'muted' }, 'Held') : x.upward + ' of 5'), h('td', null, o.r.score == null ? h('span', { 'class': 'pill warn', title: 'Needs: ' + o.r.missing.join(', ') }, 'Blind') : h('b', null, String(o.r.score))))); });
+      t.appendChild(b); mc.appendChild(h('div', { 'class': 'tw' }, t));
+      mc.appendChild(h('p', { 'class': 'small muted' }, 'Weights: one-on-ones held 30, team survey 30, retention 20, upward reviews 20. Blind until all four exist. Team eNPS shows at five answers and upward reviews at three, so no one can be singled out.'));
+    });
     S.store.surveyResults(S.company.id, round(), isAdmin() ? null : S.me.id).then(function (r) {
       clear(sv); sv.appendChild(h('h3', null, 'Team survey eNPS · ' + round()));
       sv.appendChild(h('div', { 'class': 'stat' }, r.held ? 'Held' : (r.enps > 0 ? '+' : '') + r.enps));
@@ -582,6 +723,19 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     s.appendChild(card('Add many people at once', h('p', { 'class': 'small muted' }, 'One person a line: name, work email, title, location, their manager\u2019s email, access (employee, manager or admin). Only name and email are needed. Managers can be people on the same list.'), field('People to add', imp), h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () { importPeople(imp.value); } }, 'Add these people'))));
     var cn = inp({ value: S.company.name });
     s.appendChild(card('Company', field('Company name', cn), h('p', { 'class': 'small muted' }, 'Package: ' + ({ pulse: 'Ascend Pulse', momentum: 'Ascend Momentum', full: 'Ascend Full' }[S.company.package] || S.company.package) + '. DashRite sets the package.'), h('button', { type: 'button', 'class': 'btn small', onclick: function () { if (!cn.value.trim()) { S.msg = { text: 'The company needs a name.', bad: true }; return render(); } S.company.name = cn.value.trim(); act(S.store.updateCompany(S.company.id, { name: cn.value.trim() }), 'Company name saved.'); } }, 'Save company name')));
+    var st = S.company.settings || {}, chosen = (st.survey_extra || []).slice();
+    var boxes = Object.keys(BANK).map(function (k) { var b = h('input', { type: 'checkbox', checked: chosen.indexOf(k) !== -1, 'aria-label': 'Survey question: ' + BANK[k] }); return [k, b]; });
+    var asst = h('input', { type: 'checkbox', checked: !!st.assist, 'aria-label': 'Ascend Assist' });
+    s.appendChild(card('Survey questions and Ascend Assist',
+      h('p', { 'class': 'small muted' }, 'Every monthly survey asks the four core questions. Add up to three more from the bank. Answers stay anonymous and are held under five.'),
+      h('div', { style: 'columns:2 260px;column-gap:24px' }, boxes.map(function (x) { return h('label', { style: 'display:flex;gap:10px;align-items:flex-start;color:var(--dk-ink);margin:6px 0;break-inside:avoid' }, x[1], BANK[x[0]]); })),
+      h('label', { style: 'display:flex;gap:10px;align-items:flex-start;color:var(--dk-ink);margin-top:16px' }, asst, h('span', null, h('b', null, 'Ascend Assist'), h('span', { 'class': 'small muted', style: 'display:block' }, 'Off until you switch it on. Managers get a "Draft with Assist" button for review evidence and one-on-one agendas. Notes go, with names taken out, to Anthropic\u2019s Claude through DashRite\u2019s server. Drafts only: Assist never rates, ranks or decides, and nothing is saved until a person saves it.'))),
+      h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
+        var pick = boxes.filter(function (x) { return x[1].checked; }).map(function (x) { return x[0]; });
+        if (pick.length > 3) { S.msg = { text: 'Choose at most three bank questions.', bad: true }; return render(); }
+        var next = Object.assign({}, st, { survey_extra: pick, assist: !!asst.checked });
+        act(S.store.updateCompany(S.company.id, { settings: next }).then(function () { S.company.settings = next; }), 'Survey questions and Assist saved.');
+      } }, 'Save survey questions and Assist'))));
     s.appendChild(card('Export to Excel', h('p', { 'class': 'small muted' }, 'CSV files that open in Excel, holding only what you can read here.'), h('div', { 'class': 'row', style: 'gap:8px' },
       h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - People.csv', [['Name', 'Email', 'Title', 'Location', 'Reports to', 'Access', 'Signed in', 'Active']].concat(S.people.map(function (p) { return [p.name, p.email, p.title, p.location, p.manager_id ? nameOf(p.manager_id) : '', p.access, p.user_id ? 'Yes' : 'No', p.active ? 'Yes' : 'No']; }))); } }, 'Export people'),
       h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Check-ins.csv', [['Week', 'Person', 'Wins', 'Priorities', 'Roadblocks', 'Feedback', 'Feeling (of 5)', 'One-on-one held']].concat(S.items.filter(function (i) { return i.kind === 'checkin'; }).map(function (i) { return [i.data.week, nameOf(i.person_id), i.data.wins, i.data.priorities, i.data.roadblocks, i.data.feedback, i.data.mood, heldFor(i.person_id, i.data.week) ? 'Yes' : 'No']; }))); } }, 'Export check-ins'),
@@ -691,6 +845,77 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     s.appendChild(h('details', null, h('summary', null, 'What each RITE rating means (1 to 5)'), h('div', { 'class': 'tw' }, h('table', null, h('tbody', null, RITE.map(function (v) { return h('tr', null, h('td', null, h('b', null, v)), ANCHORS[v].map(function (a, n) { return h('td', { 'class': 'small' }, (n + 1) + ' · ' + a); })); }))))));
   }
 
+  // Upward review: each person reviews their manager twice a year; the answer keeps no name and results are held under three.
+  function upward() {
+    var rnd = half(), s = section('Upward review \u00b7 ' + halfLabel(rnd), 'Twice a year, tell your manager how they lead. Your answer is stored without your name, and nothing shows until three people have answered.');
+    if (S.me.manager_id) {
+      if (S.done.upward) s.appendChild(card('Your review of ' + nameOf(S.me.manager_id), h('p', { 'class': 'ok', style: 'margin:0' }, 'Done for ' + halfLabel(rnd) + '. Thank you.')));
+      else {
+        var sels = UPWARD.map(function (u) { return [u[0], sel([['5', '5 \u00b7 Always'], ['4', '4 \u00b7 Usually'], ['3', '3 \u00b7 Sometimes'], ['2', '2 \u00b7 Rarely'], ['1', '1 \u00b7 Never']], '4', { 'aria-label': u[1] }), u[1]]; });
+        var cm = h('textarea', { 'aria-label': 'One thing they should keep or change', maxlength: '1000' });
+        s.appendChild(card('Your review of ' + nameOf(S.me.manager_id), sels.map(function (x) { return field(x[2], x[1]); }), field('One thing they should keep or change (optional)', cm),
+          h('p', { 'class': 'small muted' }, 'Write it so it could not identify you. Comments show to your manager, word for word, once three people have answered.'),
+          h('button', { type: 'button', 'class': 'btn', onclick: function () { var a = { comment: cm.value.trim() }; sels.forEach(function (x) { a[x[0]] = +x[1].value; }); act(S.store.answerUpward(S.company.id, rnd, a).then(function () { S.done.upward = true; }), 'Thank you. Your upward review is in, without your name.'); } }, 'Send my upward review')));
+      }
+    }
+    var mgrs = isAdmin() ? S.people.filter(function (p) { return p.active && reportsOf(p.id, false).length; }) : (isManager() ? [S.me].concat(reportsOf(S.me.id, true).filter(function (p) { return reportsOf(p.id, false).length; })) : []);
+    if (!mgrs.length) return;
+    var box = h('div', { 'class': 'g' }); s.appendChild(h('h2', null, 'Results for ' + halfLabel(rnd))); s.appendChild(box);
+    mgrs.forEach(function (m) {
+      var c = card(m.id === S.me.id ? 'About me' : m.name, h('p', { 'class': 'muted' }, 'Reading\u2026')); box.appendChild(c);
+      S.store.upwardResults(S.company.id, rnd, m.id).then(function (r) {
+        clear(c); c.appendChild(h('h3', null, m.id === S.me.id ? 'About me' : m.name));
+        c.appendChild(h('p', { 'class': 'small muted' }, r.answers + ' of ' + (r.invited != null ? r.invited : '?') + ' answered'));
+        if (r.held) { c.appendChild(h('p', { 'class': 'warn' }, 'Held: fewer than three answers, so nothing is shown and no one can be singled out.')); return; }
+        c.appendChild(h('div', { 'class': 'stat' }, r.average + ' of 5'));
+        c.appendChild(h('table', null, h('tbody', null, UPWARD.map(function (u) { return h('tr', null, h('td', { 'class': 'small' }, u[1]), h('td', null, String(r[u[0]]))); }))));
+        if (r.comments && r.comments.length) c.appendChild(h('details', null, h('summary', null, r.comments.length + ' comment' + (r.comments.length > 1 ? 's' : '')), r.comments.map(function (t) { return h('p', { 'class': 'small' }, '\u201c' + t + '\u201d'); })));
+      }).catch(function (e) { clear(c); c.appendChild(h('h3', null, m.name)); c.appendChild(h('p', { 'class': 'muted' }, e.message)); });
+    });
+  }
+
+  // Org chart: everyone, from the top of each reporting line down. Each name opens that person's page.
+  function org() {
+    var s = section('Org chart', 'Who reports to whom in ' + S.company.name + '. Select a name to open their page.');
+    var act0 = S.people.filter(function (p) { return p.active; }), ids = {}; act0.forEach(function (p) { ids[p.id] = 1; });
+    var roots = act0.filter(function (p) { return !p.manager_id || !ids[p.manager_id]; });
+    function branch(list, depth) { if (!list.length || depth > 25) return null; return h('ul', null, list.map(function (p) { var kids = act0.filter(function (x) { return x.manager_id === p.id; }); return h('li', null, h('div', { 'class': 'node' }, avatar(p.name), h('div', null, h('button', { type: 'button', 'class': 'person', onclick: function () { go('person', p.id); } }, p.name), h('small', null, (p.title || 'No title') + (p.location ? ' \u00b7 ' + p.location : '') + (kids.length ? ' \u00b7 ' + kids.length + ' direct' : '')))), branch(kids, depth + 1)); })); }
+    s.appendChild(card(null, h('div', { 'class': 'org' }, branch(roots, 0) || h('p', { 'class': 'muted' }, 'Empty.'))));
+  }
+
+  // A person's page: who they are, where they sit, and the records about them that this reader may read (the database decides).
+  function personPage() {
+    var p = personById(S.personId); if (!p) return home();
+    var s = section(p.name, '');
+    var mgr = p.manager_id ? personById(p.manager_id) : null, kids = reportsOf(p.id, false);
+    s.appendChild(card(null, h('div', { 'class': 'hero' }, avatar(p.name, false, true), h('div', null, h('h2', null, p.name), h('div', { 'class': 'muted' }, (p.title || 'No title') + (p.location ? ' \u00b7 ' + p.location : '')), h('div', { 'class': 'small muted' }, p.email + (p.active ? '' : ' \u00b7 left ' + fmtDate((p.left_at || '').slice(0, 10)))))),
+      h('div', { 'class': 'row', style: 'align-items:flex-start' }, h('div', null, h('div', { 'class': 'small muted' }, 'Reports to'), mgr ? personLink(mgr.id) : h('span', null, 'No one')), h('div', null, h('div', { 'class': 'small muted' }, 'Direct reports'), kids.length ? h('div', null, kids.map(function (k) { return h('div', null, personLink(k.id)); })) : h('span', null, 'None')))));
+    var mineI = S.items.filter(function (i) { return i.person_id === p.id; });
+    var g = h('div', { 'class': 'g', style: 'margin-top:14px' });
+    var gl = mineI.filter(function (i) { return i.kind === 'goal'; });
+    if (has('momentum')) g.appendChild(card('Goals', gl.length ? h('div', null, gl.map(function (i) { return h('div', null, goalLine(i), statusPill(i.data.status)); })) : h('p', { 'class': 'muted' }, 'Empty, or not yours to read.')));
+    var pr = mineI.filter(function (i) { return i.kind === 'praise'; });
+    if (has('pulse')) g.appendChild(card('Recognition received', pr.length ? h('div', null, pr.slice(0, 6).map(praiseLine)) : h('p', { 'class': 'muted' }, 'Empty.'), p.id !== S.me.id ? h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { go('praise'); } }, 'Recognize ' + p.name) : null));
+    var ck = mineI.filter(function (i) { return i.kind === 'checkin'; });
+    if (has('pulse') && ck.length) g.appendChild(card('Recent check-ins', checkTable(ck.slice(0, 6), false)));
+    var rv = mineI.filter(function (i) { return (i.kind === 'review' && i.data.type !== 'readiness') || i.kind === 'plan'; });
+    if (has('full') && rv.length) g.appendChild(card('Reviews and plans', h('div', { 'class': 'small' }, rv.map(function (i) { var d = i.data; return h('p', null, h('b', null, i.kind === 'plan' ? 'Development plan' : d.type === 'self' ? 'Self review' : 'Manager review'), (d.cycle ? ' \u00b7 ' + d.cycle : '') + (d.rating ? ' \u00b7 rated ' + d.rating + ' of 5' : '') + (i.kind === 'plan' ? ' \u00b7 build ' + (d.strength || '\u2014') : '')); }))));
+    s.appendChild(g);
+  }
+
+  // Data and privacy: what is kept, who reads it, and what leaves the company. Read by everyone.
+  function privacy() {
+    var s = section('Data & privacy', 'What Dash Ascend keeps about you, who can read it, and what ever leaves your company.');
+    var g = h('div', { 'class': 'g' });
+    g.appendChild(card('What is kept', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Your name, work email, title, location, manager and access.'), h('li', null, 'What you and your managers write: check-ins, one-on-ones, goals, recognition, reviews and plans.'), h('li', null, 'Survey and upward-review answers, stored with no name, plus a record that you answered so no one answers twice.'), h('li', null, 'A trail of who added or changed what, read by your admin.'))));
+    g.appendChild(card('Who reads what', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'You: everything about you, and a manager review once it is shared.'), h('li', null, 'Your manager and anyone above them: your check-ins, goals, one-on-ones, reviews and plans.'), h('li', null, 'Your admin: the whole company.'), h('li', null, 'Everyone in the company: the people list, the org chart, recognition, and company and team goals.'), h('li', null, 'Readiness calls are never shown to the person they are about.'))));
+    g.appendChild(card('Anonymous by design', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Team survey results show only at five answers or more.'), h('li', null, 'Upward review results show only at three answers or more.'), h('li', null, 'No one, including your admin and DashRite, can read who gave which answer.'))));
+    g.appendChild(card('DashRite Advisory', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'DashRite set up your company and sees its name and people list.'), h('li', null, 'DashRite reads performance records only while your admin has support access on. It is ' + (S.company.support_access ? 'on' : 'off') + ' now.'), h('li', null, 'DashRite never reads survey or upward-review answers.'))));
+    g.appendChild(card('Ascend Assist', h('p', { 'class': 'small', style: 'margin:0' }, assistOn() ? 'On in ' + S.company.name + '. When a manager asks for a draft, the notes it is drafted from go, with names taken out, to Anthropic\u2019s Claude through DashRite\u2019s server. Drafts only; a person decides what is saved.' : 'Off in ' + S.company.name + '. Nothing is sent to any AI service.')));
+    g.appendChild(card('Signing in and leaving', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'No password is kept. Each sign-in is a link sent to your work email, and only emails your company listed can sign up.'), h('li', null, 'Download your own records from My profile at any time.'), h('li', null, 'When someone leaves, the admin deactivates them: they lose access at once, and their records stay with the company.'), h('li', null, 'Questions: TEdick@dashriteadvisory.com.'))));
+    s.appendChild(g);
+  }
+
   // Company picker and DashRite set-up
   function companyPicker() {
     clear($main);
@@ -727,7 +952,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
       var b = h('button', { type: 'button', 'class': 'btn', onclick: function () {
         var e = em.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { clear(msg); msg.appendChild(note('Enter your work email.', true)); return; }
         b.disabled = true; clear(msg); msg.appendChild(note('Sending your sign-in link…'));
-        client.auth.signInWithOtp({ email: e, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } }).then(function (r) {
+        client.auth.signInWithOtp({ email: e, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { app: 'ascend' } } }).then(function (r) {
           b.disabled = false; clear(msg); msg.appendChild(r && r.error ? note('Could not send the link: ' + r.error.message, true) : note('Check your email for the sign-in link. It opens Dash Ascend signed in. No password is needed.'));
         });
       } }, 'Email me a sign-in link');
@@ -754,7 +979,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
 
   function boot() {
     try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
-    try { if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', function (ev) { if (!ev.data || ev.data.type !== 'dash-updated' || document.getElementById('asc-upd')) return; var bar = document.createElement('div'); bar.id = 'asc-upd'; bar.setAttribute('role', 'status'); bar.className = 'note'; bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:12px;align-items:center;max-width:92vw'; bar.appendChild(document.createTextNode('A newer Dash Ascend is ready.')); var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Reload'; b.onclick = function () { location.reload(); }; bar.appendChild(b); document.body.appendChild(bar); }); navigator.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage({ type: 'dash-ask' }); }).catch(function () {}); } } catch (e) {}
+    SH.updates('Dash Ascend');
     fetch(API + '/api/public-config', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return { unreachable: true }; }).then(function (cfg) {
       if (!cfg || !cfg.accounts || !cfg.accounts.enabled) return signInScreen(cfg, null);
       return loadScript(SB_JS).then(function () {
