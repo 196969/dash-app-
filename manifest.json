@@ -1,16 +1,48 @@
 {
   "branch": "branch",
   "files": {
+    "app-publishing.html": {
+      "sha256": "cc8f1ff7bedd38a766cf58947b094c6790564f993f5a6b5312f44ef612ae3d8b",
+      "size": 66739
+    },
+    "app-publishing.webmanifest": {
+      "sha256": "a2382791dbc9affdb697b93394059f255e82d6bcbd676a3af02588456c278fef",
+      "size": 577
+    },
+    "apps.html": {
+      "sha256": "7e8792a79229db34ab35f664644ea11f31c1d38187ae8df1254d3bafc3803c48",
+      "size": 4958
+    },
     "build-rules.md": {
-      "sha256": "fc84063439cde15e164c4ffd66b728bd2d3c849cb177c1b3417eb8d8c2d7a298",
-      "size": 24518
+      "sha256": "06228bdb262c8a111a34da7a598fe522d26464e82192f674141e28c5cc94f594",
+      "size": 32446
+    },
+    "icons/pub-180.png": {
+      "sha256": "64202fc654631a0e6fe75406a25234d0e45be96625647bc208c7b5f372bd6107",
+      "size": 2455
+    },
+    "icons/pub-192.png": {
+      "sha256": "721b6ae6f159442ee1d1cc0abd3aa7a071e282b89594b8323501832f2997e84d",
+      "size": 2594
+    },
+    "icons/pub-512.png": {
+      "sha256": "9054555ce238d4c1fda4fccfa96a09eef7a9cfb8f84b7a5ac226d55cc5acb581",
+      "size": 7090
+    },
+    "icons/pub-logo.png": {
+      "sha256": "44a15583e7e762ad0a3b10d17f6b3ff47546a3e1b01b987997a682b7fb35c061",
+      "size": 20256
+    },
+    "sweep/publishing.js": {
+      "sha256": "39cacad16e96759403f3d088424f7bb261bd72d28fc552f95f0766bfb0d6bf99",
+      "size": 9883
     },
     "sweep/sweep.py": {
-      "sha256": "a71c7df6965119659441972bdd7f779f89a3e71037c6ad00a7e83ac0e0b9f877",
-      "size": 155724
+      "sha256": "b69e2112fb7af51d5ea2c2ed917d3510588d038ae575b1d4132b79b4e40cdb4a",
+      "size": 157144
     }
   },
-  "pass": "Item 573c \u00b7 plant 149 re-laid so the customer Ask control loses every open path (on Item 574)",
+  "pass": "Item 576 \u00b7 Dash Publishing standalone, its own sign-in and brand, outside the Dash CRM; step publishing, plant 169",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 13:25:50 UTC"
+  "written": "2026-12-13 14:43:10 UTC"
 }
