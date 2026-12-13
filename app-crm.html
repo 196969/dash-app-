@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Dash CRM · Dash</title>
+<meta name="description" content="Dash CRM: companies, contacts, a visual pipeline and forecast, quotes from one price list, renewals, tasks and activities, quality checks and the owner's dashboard, each person with their own sign-in. Part of the Dash family by DashRite Advisory.">
+<link rel="manifest" href="app-crm.webmanifest"><meta name="theme-color" content="#0D1625">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/dash-mono-192.png"><link rel="apple-touch-icon" href="icons/dash-mono-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="dash-theme.css?v=586"><link rel="stylesheet" href="dash-product.css?v=586">
+<script src="dash-shell.js?v=586"></script><script src="dash-product.js?v=586"></script>
+</head><body class="dk"><div id="dashApp"><div class="c">Loading Dash CRM…</div></div>
+<script>
+/* Dash CRM · Item 586 (13 Dec 2026) · the customer CRM of the Dash family (Master Standalone Build Brief, Revision 2). Not Dash House:
+   the Chair's private system is Dash House; this is the product companies sign into. Records: dash-api 014_dash_items.sql (product crm).
+   Absorbs the retired Dash Command (owner dashboard, quarterly priorities, decision log, company rollup), Dash Growth (pipeline, quotes,
+   renewals, deliverability) and the quality checks of Dash Operations. Founders 72: applied as principles and balloted. */
+(function () {
+  var STAGES = ['Lead', 'Qualified', 'Proposal', 'Negotiation', 'Won', 'Lost'];
+  var OPEN = ['Lead', 'Qualified', 'Proposal', 'Negotiation'];
+  function dealValue(d, a) { return a.num(d.value); }
+  function open(a) { return a.rows('deal').filter(function (d) { return OPEN.indexOf(d.stage) >= 0; }); }
+  var F = {
+    company: [{ k: 'name', label: 'Company', type: 'text', req: true }, { k: 'industry', label: 'Industry', type: 'text' }, { k: 'city', label: 'City', type: 'text' }, { k: 'state', label: 'State', type: 'text' }, { k: 'website', label: 'Website', type: 'url' }, { k: 'owner', label: 'Account owner', type: 'text' }, { k: 'notes', label: 'Notes', type: 'text', long: true }],
+    contact: [{ k: 'name', label: 'Name', type: 'text', req: true }, { k: 'company', label: 'Company', type: 'ref', to: 'company' }, { k: 'title', label: 'Title', type: 'text' }, { k: 'email', label: 'Email', type: 'email' }, { k: 'phone', label: 'Phone', type: 'text' }, { k: 'source', label: 'Source', type: 'select', opts: ['Referral', 'Website form', 'Event', 'Outreach', 'Partner', 'Other'] }, { k: 'consent', label: 'Agreed to email', type: 'check' }, { k: 'notes', label: 'Notes', type: 'text', long: true }],
+    deal: [{ k: 'name', label: 'Deal', type: 'text', req: true }, { k: 'company', label: 'Company', type: 'ref', to: 'company' }, { k: 'contact', label: 'Main contact', type: 'ref', to: 'contact' }, { k: 'stage', label: 'Stage', type: 'select', opts: STAGES, req: true, def: function () { return 'Lead'; } }, { k: 'value', label: 'Value ($)', type: 'money' }, { k: 'chance', label: 'Win chance (%)', type: 'num' }, { k: 'close', label: 'Expected close', type: 'date' }, { k: 'next', label: 'Next step', type: 'text' }, { k: 'nextDate', label: 'Next step date', type: 'date' }, { k: 'owner', label: 'Owner', type: 'text' }, { k: 'lostWhy', label: 'Why lost', type: 'text' }],
+    quote: [{ k: 'name', label: 'Quote', type: 'text', req: true }, { k: 'deal', label: 'Deal', type: 'ref', to: 'deal' }, { k: 'product', label: 'Product or service', type: 'ref', to: 'product' }, { k: 'qty', label: 'Quantity', type: 'num', def: function () { return '1'; } }, { k: 'price', label: 'Unit price ($)', type: 'money' }, { k: 'discount', label: 'Discount (%)', type: 'num' }, { k: 'sent', label: 'Sent', type: 'date' }, { k: 'valid', label: 'Valid until', type: 'date' }, { k: 'status', label: 'Status', type: 'select', opts: ['Draft', 'Sent', 'Accepted', 'Declined', 'Expired'], def: function () { return 'Draft'; } }],
+    product: [{ k: 'name', label: 'Product or service', type: 'text', req: true }, { k: 'code', label: 'Code', type: 'text' }, { k: 'price', label: 'List price ($)', type: 'money' }, { k: 'unit', label: 'Billed', type: 'select', opts: ['One time', 'Monthly', 'Yearly', 'Per hour', 'Per unit'] }, { k: 'active', label: 'On sale', type: 'check' }],
+    renewal: [{ k: 'name', label: 'Renewal', type: 'text', req: true }, { k: 'company', label: 'Company', type: 'ref', to: 'company' }, { k: 'value', label: 'Yearly value ($)', type: 'money' }, { k: 'due', label: 'Renews on', type: 'date', req: true }, { k: 'notice', label: 'Notice days', type: 'num' }, { k: 'status', label: 'Status', type: 'select', opts: ['Upcoming', 'Talking', 'Renewed', 'Lost'], def: function () { return 'Upcoming'; } }, { k: 'uplift', label: 'Price change (%)', type: 'num' }],
+    task: [{ k: 'title', label: 'Task', type: 'text', req: true }, { k: 'due', label: 'Due', type: 'date' }, { k: 'who', label: 'Who', type: 'text' }, { k: 'deal', label: 'Deal', type: 'ref', to: 'deal' }, { k: 'company', label: 'Company', type: 'ref', to: 'company' }, { k: 'done', label: 'Done', type: 'check' }],
+    activity: [{ k: 'what', label: 'What happened', type: 'text', req: true }, { k: 'type', label: 'Type', type: 'select', opts: ['Call', 'Meeting', 'Email', 'Note', 'Demo', 'Site visit'], req: true }, { k: 'date', label: 'Date', type: 'date', req: true, def: function (a) { return a.today(); } }, { k: 'contact', label: 'Contact', type: 'ref', to: 'contact' }, { k: 'deal', label: 'Deal', type: 'ref', to: 'deal' }, { k: 'company', label: 'Company', type: 'ref', to: 'company' }, { k: 'outcome', label: 'Outcome', type: 'text', long: true }],
+    quality: [{ k: 'job', label: 'Job or delivery', type: 'text', req: true }, { k: 'date', label: 'Checked', type: 'date', req: true }, { k: 'check', label: 'Check', type: 'text' }, { k: 'result', label: 'Result', type: 'select', opts: ['Pass', 'Rework', 'Fail'], req: true }, { k: 'company', label: 'Customer', type: 'ref', to: 'company' }, { k: 'follow', label: 'Follow-up by', type: 'date' }, { k: 'closed', label: 'Closed', type: 'check' }],
+    priority: [{ k: 'name', label: 'Quarterly priority', type: 'text', req: true }, { k: 'quarter', label: 'Quarter', type: 'text', req: true }, { k: 'owner', label: 'Owner', type: 'text' }, { k: 'measure', label: 'How we know it is done', type: 'text' }, { k: 'status', label: 'Status', type: 'select', opts: ['On track', 'At risk', 'Off track', 'Done', 'Dropped'], def: function () { return 'On track'; } }, { k: 'due', label: 'Due', type: 'date' }],
+    decision: [{ k: 'what', label: 'Decision', type: 'text', req: true }, { k: 'date', label: 'Date', type: 'date', req: true, def: function (a) { return a.today(); } }, { k: 'who', label: 'Decided by', type: 'text' }, { k: 'why', label: 'Why', type: 'text', long: true }, { k: 'reversible', label: 'Can be undone', type: 'select', opts: ['Yes', 'No'] }, { k: 'review', label: 'Review on', type: 'date' }, { k: 'predict', label: 'What we expect to see', type: 'text' }],
+    form: [{ k: 'name', label: 'Form', type: 'text', req: true }, { k: 'asks', label: 'Fields it asks for', type: 'text', long: true }, { k: 'stage', label: 'New deals start at', type: 'select', opts: OPEN }, { k: 'owner', label: 'Who gets the lead', type: 'text' }, { k: 'live', label: 'On the website', type: 'check' }]
+  };
+  function K(label, plural, fields, list, extra) { return Object.assign({ label: label, plural: plural, fields: fields, list: list }, extra || {}); }
+  var cfg = {
+    app: 'crm', name: 'Dash CRM', tagline: 'Win and keep customers.', sampleCompany: 'Harbor Light Services (sample)',
+    about: 'Dash CRM keeps every company, contact and deal in one place, turns the pipeline into a forecast, builds quotes from one price list, watches renewals and gives the owner one dashboard: quarterly priorities, the decision log and the company rollup.',
+    privacy: 'The companies, contacts, deals, quotes, renewals, tasks, activities, quality checks, priorities, decisions and forms your team enters. A contact’s email is kept with whether they agreed to be emailed.',
+    plans: ['Starter: pipeline, contacts, companies, tasks and activities.', 'Growth: everything in Starter plus quotes from the price list, renewals, the forecast and the owner’s dashboard.', 'Pro: everything in Growth plus quality checks, the decision log and lead-capture forms.'],
+    roleNames: { owner: 'Everything, including people, the plan and support access.', admin: 'Everything except making another owner; keeps the price list, priorities and decisions.', manager: 'All selling records, removes records, reads the decision log, runs quality checks.', member: 'The rep: adds and works companies, contacts, deals, quotes, renewals, tasks and activities.', guest: 'No CRM records.' },
+    kinds: {
+      company: K('Company', 'Companies', F.company, ['name', 'industry', 'city', 'owner'], { title: function (r) { return r.name; } }),
+      contact: K('Contact', 'Contacts', F.contact, ['name', 'company', 'title', 'email', 'source']),
+      deal: K('Deal', 'Deals', F.deal, ['name', 'company', 'stage', 'value', 'close'], { date: 'close', sort: function (a, b) { return String(a.close || '9').localeCompare(String(b.close || '9')); },
+        page: function (m, r, a) { var q = a.rows('quote').filter(function (x) { return x.deal === r.id; }); m.appendChild(a.el('div', { cls: 'c' }, [a.el('div', { cls: 'muted', text: 'Weighted value' }), a.el('div', { cls: 'stat', text: a.has(r.chance) && a.has(r.value) ? a.money(a.num(r.value) * a.num(r.chance) / 100) : 'Blind' }), a.el('div', { cls: 'muted', text: a.has(r.chance) ? q.length + ' quote' + (q.length === 1 ? '' : 's') + ' on this deal' : 'Blind: set the win chance to weigh this deal' })])); } }),
+      quote: K('Quote', 'Quotes', F.quote, ['name', 'deal', 'status', 'valid'], { date: 'valid', title: function (r) { return r.name; },
+        page: function (m, r, a) { var t = a.num(r.qty || 1) * a.num(r.price) * (1 - a.num(r.discount) / 100); m.appendChild(a.el('div', { cls: 'c' }, [a.el('div', { cls: 'muted', text: 'Quote total' }), a.el('div', { cls: 'stat', text: a.has(r.price) ? a.money(t) : 'Blind' }), a.el('div', { cls: 'muted', text: a.has(r.price) ? 'Quantity × unit price, less the discount.' : 'Blind: the unit price is not set.' })])); } }),
+      product: K('Product', 'Price list', F.product, ['name', 'code', 'price', 'unit', 'active']),
+      renewal: K('Renewal', 'Renewals', F.renewal, ['name', 'company', 'value', 'due', 'status'], { date: 'due', sort: function (a, b) { return String(a.due).localeCompare(String(b.due)); } }),
+      task: K('Task', 'Tasks', F.task, ['title', 'due', 'who', 'deal', 'done'], { date: 'due', title: function (r) { return r.title; }, sort: function (a, b) { return (a.done === true) - (b.done === true) || String(a.due || '9').localeCompare(String(b.due || '9')); } }),
+      activity: K('Activity', 'Activities', F.activity, ['what', 'type', 'date', 'contact', 'deal'], { title: function (r) { return r.what; }, sort: function (a, b) { return String(b.date).localeCompare(String(a.date)); } }),
+      quality: K('Quality check', 'Quality checks', F.quality, ['job', 'date', 'result', 'follow', 'closed'], { date: 'follow', title: function (r) { return r.job + ' · ' + (r.result || ''); } }),
+      priority: K('Priority', 'Quarterly priorities', F.priority, ['name', 'quarter', 'owner', 'status', 'due'], { date: 'due' }),
+      decision: K('Decision', 'Decision log', F.decision, ['what', 'date', 'who', 'reversible', 'review'], { date: 'review', title: function (r) { return r.what; }, sort: function (a, b) { return String(b.date).localeCompare(String(a.date)); } }),
+      form: K('Form', 'Lead-capture forms', F.form, ['name', 'stage', 'owner', 'live'])
+    },
+    rules: {
+      company: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']], contact: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']],
+      deal: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']], quote: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']],
+      product: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin'], ['owner', 'admin']], renewal: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']],
+      task: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member']], activity: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin']],
+      quality: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager'], ['owner', 'admin']], priority: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin'], ['owner', 'admin']],
+      decision: [['owner', 'admin', 'manager'], ['owner', 'admin'], ['owner', 'admin']], form: [['owner', 'admin', 'manager'], ['owner', 'admin'], ['owner', 'admin']]
+    },
+    screens: {
+      owner: { title: 'Owner dashboard', roles: ['owner', 'admin', 'manager', 'member'],  sub: 'The quarter, the decisions and the whole company on one page.', view: function (m, s, a) {
+        var pr = a.rows('priority'), dec = a.rows('decision'), el = a.el;
+        var at = pr.filter(function (p) { return p.status === 'At risk' || p.status === 'Off track'; });
+        m.appendChild(el('div', { cls: 'g4' }, [
+          tile(a, 'Quarterly priorities', pr.length ? pr.filter(function (p) { return p.status === 'Done'; }).length + ' of ' + pr.length + ' done' : null, 'Empty: no priority set for the quarter', 'priorities'),
+          tile(a, 'At risk or off track', pr.length ? String(at.length) : null, 'Empty: no priority set', 'priorities'),
+          tile(a, 'Open pipeline', open(a).length ? a.money(open(a).reduce(function (t, d) { return t + dealValue(d, a); }, 0)) : null, 'Empty: no open deal', 'deals'),
+          tile(a, 'Decisions to review', a.can('decision') ? String(dec.filter(function (d) { return a.has(d.review) && d.review <= a.today(); }).length) : null, a.can('decision') ? 'Empty' : 'Held: the decision log is for owners, admins and managers', a.can('decision') ? 'decisions' : null)]));
+        m.appendChild(el('h2', { text: 'Company rollup' }));
+        var kinds = [['company', 'Companies'], ['contact', 'Contacts'], ['deal', 'Deals'], ['quote', 'Quotes'], ['renewal', 'Renewals'], ['task', 'Open tasks'], ['activity', 'Activities this month'], ['quality', 'Open quality items']];
+        m.appendChild(el('div', { cls: 'tw' }, el('table', null, [el('thead', null, el('tr', null, [el('th', { text: 'Record' }), el('th', { text: 'On file' })])), el('tbody', null, kinds.map(function (k) {
+          var n = k[0] === 'task' ? a.rows('task').filter(function (t) { return t.done !== true; }).length : k[0] === 'activity' ? a.rows('activity').filter(function (x) { return String(x.date).slice(0, 7) === a.today().slice(0, 7); }).length : k[0] === 'quality' ? a.rows('quality').filter(function (q) { return q.closed !== true && q.result !== 'Pass'; }).length : a.rows(k[0]).length;
+          return el('tr', null, [el('td', { text: k[1] }), el('td', { text: String(n) })]); }))])));
+        m.appendChild(el('h2', { text: 'This quarter’s priorities' }));
+        m.appendChild(el('div', { cls: 'c list' }, pr.length ? pr.map(function (p) { return el('div', null, [el('button', { cls: 'linkbtn', type: 'button', text: p.name, onclick: function () { a.go({ kind: 'priority', id: p.id }); } }), ' · ' + (p.status || '') + (p.owner ? ' · ' + p.owner : '')]); }) : [el('div', { cls: 'muted', text: 'Empty: set three to five priorities for the quarter.' })]));
+      } },
+      deals: { title: 'Deals', sub: 'Every deal, its stage, value and next step.', kind: 'deal', lead: 'A deal with no next step is on Needs you. Win chance weighs the forecast; a deal without one makes the forecast Blind.' },
+      board: { title: 'Pipeline board', roles: ['owner', 'admin', 'manager', 'member'],  sub: 'Open deals by stage.', view: function (m, s, a) {
+        var el = a.el; m.appendChild(el('div', { cls: 'board' }, STAGES.map(function (st) {
+          var ds = a.rows('deal').filter(function (d) { return d.stage === st; });
+          return el('div', { cls: 'col' }, [el('h3', { text: st + ' (' + ds.length + ')' }), el('div', { cls: 'muted', text: ds.length ? a.money(ds.reduce(function (t, d) { return t + a.num(d.value); }, 0)) : 'Empty' })].concat(ds.map(function (d) { return el('div', { cls: 'card' }, [el('button', { cls: 'linkbtn', type: 'button', text: d.name, onclick: function () { a.go({ kind: 'deal', id: d.id }); } }), el('small', { text: (a.has(d.value) ? a.money(d.value) : 'No value') + (d.close ? ' · closes ' + d.close : '') })]); })));
+        })));
+      } },
+      forecast: { title: 'Forecast', roles: ['owner', 'admin', 'manager', 'member'],  sub: 'Weighted pipeline by month of expected close.', view: function (m, s, a) {
+        var el = a.el, ds = open(a), blind = ds.filter(function (d) { return !a.has(d.chance) || !a.has(d.close) || !a.has(d.value); });
+        if (!ds.length) { m.appendChild(el('div', { cls: 'c muted', text: 'Empty: no open deal to forecast.' })); return; }
+        if (blind.length) m.appendChild(el('div', { cls: 'note', text: 'Blind for ' + blind.length + ' deal' + (blind.length === 1 ? '' : 's') + ': each needs a value, a win chance and an expected close date to count. Listed below.' }));
+        var by = {}; ds.filter(function (d) { return blind.indexOf(d) < 0; }).forEach(function (d) { var k = String(d.close).slice(0, 7); by[k] = by[k] || [0, 0, 0]; by[k][0] += a.num(d.value); by[k][1] += a.num(d.value) * a.num(d.chance) / 100; by[k][2]++; });
+        var keys = Object.keys(by).sort();
+        m.appendChild(el('div', { cls: 'tw' }, el('table', null, [el('thead', null, el('tr', null, ['Month', 'Deals', 'Full value', 'Weighted'].map(function (h) { return el('th', { text: h }); }))), el('tbody', null, keys.map(function (k) { return el('tr', null, [el('td', { text: k }), el('td', { text: String(by[k][2]) }), el('td', { text: a.money(by[k][0]) }), el('td', { text: a.money(by[k][1]) })]); }))])));
+        if (blind.length) m.appendChild(el('div', { cls: 'c list' }, blind.map(function (d) { return el('div', null, el('button', { cls: 'linkbtn', type: 'button', text: d.name, onclick: function () { a.go({ kind: 'deal', id: d.id }); } })); })));
+      } },
+      companies: { title: 'Companies', sub: 'Every customer and prospect company.', kind: 'company' },
+      contacts: { title: 'Contacts', sub: 'The people at those companies, and whether they agreed to be emailed.', kind: 'contact' },
+      quotes: { title: 'Quotes', sub: 'Quotes built from the price list, with their totals.', kind: 'quote' },
+      products: { title: 'Price list', sub: 'Your products and services, one price each, so every quote agrees.', kind: 'product' },
+      renewals: { title: 'Renewals', sub: 'What renews in the next 90 days, and its value.', kind: 'renewal' },
+      tasks: { title: 'Tasks', sub: 'What is due, and who owns it.', kind: 'task' },
+      activities: { title: 'Activities', sub: 'Calls, meetings, emails and notes, newest first.', kind: 'activity' },
+      quality: { title: 'Quality checks', sub: 'Each check on a delivery, and the rework still open.', kind: 'quality' },
+      priorities: { title: 'Quarterly priorities', sub: 'Three to five for the quarter, each with an owner and a measure.', kind: 'priority' },
+      decisions: { title: 'Decision log', sub: 'What was decided, why, and when to look again.', kind: 'decision' },
+      deliver: { title: 'Deliverability check', roles: ['owner', 'admin', 'manager', 'member'],  sub: 'Before outreach: will your email arrive?', view: function (m, s, a) {
+        var el = a.el, c = a.rows('contact'), cons = c.filter(function (x) { return x.consent === true || x.consent === 'true'; }).length;
+        m.appendChild(el('p', { cls: 'lead', text: 'Check these on your sending domain before any outreach. Each opens a free public checker in a new tab.' }));
+        var items = [['SPF record names every service that sends for you', 'https://mxtoolbox.com/spf.aspx'], ['DKIM signing is on for your mail service', 'https://mxtoolbox.com/dkim.aspx'], ['DMARC policy is published (start at p=none, then quarantine)', 'https://mxtoolbox.com/dmarc.aspx'], ['The domain is on no blocklist', 'https://mxtoolbox.com/blacklists.aspx']];
+        m.appendChild(el('div', { cls: 'c list' }, items.map(function (i) { return el('div', null, [i[0] + ' · ', el('a', { href: i[1], target: '_blank', rel: 'noopener noreferrer', text: 'Check' })]); })));
+        m.appendChild(el('div', { cls: 'g4' }, [tile(a, 'Contacts who agreed to email', c.length ? cons + ' of ' + c.length : null, 'Empty: no contact on file', 'contacts'), tile(a, 'Without agreement', c.length ? String(c.length - cons) : null, 'Empty: no contact on file', 'contacts')]));
+        m.appendChild(el('div', { cls: 'muted', text: 'Email only people who agreed, keep an unsubscribe link in every message, and honor it within ten days (CAN-SPAM).' }));
+      } },
+      forms: { title: 'Lead-capture forms', sub: 'The forms on your website, the fields they ask and who gets each lead.', kind: 'form', lead: 'Design each form here. The embed code that posts leads straight into Dash CRM opens when the intake address goes live; until then a form’s leads are entered as contacts with source "Website form".' }
+    },
+    rail: [['Today', ['today', 'owner']], ['Pipeline', ['deals', 'board', 'forecast']], ['Records', ['companies', 'contacts']], ['Selling', ['quotes', 'products', 'renewals']], ['Work', ['tasks', 'activities', 'quality']], ['Owner', ['priorities', 'decisions']], ['Reach', ['deliver', 'forms']]],
+    needs: function (a) {
+      var t = a.today(), out = [];
+      open(a).forEach(function (d) { if (!a.has(d.next)) out.push({ t: d.name + ' has no next step', go: 'rec/deal/' + d.id }); else if (a.has(d.nextDate) && d.nextDate < t) out.push({ t: d.name + ': next step was due ' + d.nextDate, go: 'rec/deal/' + d.id }); });
+      a.rows('task').forEach(function (x) { if (x.done !== true && a.has(x.due) && x.due < t) out.push({ t: 'Overdue task: ' + x.title, go: 'rec/task/' + x.id }); });
+      a.rows('renewal').forEach(function (r) { if (['Upcoming', 'Talking'].indexOf(r.status) >= 0 && a.has(r.due) && a.daysBetween(t, r.due) <= 90) out.push({ t: r.name + ' renews ' + r.due + (a.has(r.value) ? ' (' + a.money(r.value) + ')' : ''), go: 'rec/renewal/' + r.id, soft: a.daysBetween(t, r.due) > 30 }); });
+      a.rows('quote').forEach(function (q) { if (q.status === 'Sent' && a.has(q.valid) && q.valid < t) out.push({ t: 'Quote past its date with no answer: ' + q.name, go: 'rec/quote/' + q.id, soft: true }); });
+      a.rows('quality').forEach(function (q) { if (q.closed !== true && q.result !== 'Pass') out.push({ t: 'Quality: ' + q.job + ' needs ' + (q.result || 'a result').toLowerCase(), go: 'rec/quality/' + q.id, soft: true }); });
+      var seen = {}; a.rows('contact').forEach(function (c) { var k = String(c.email || '').toLowerCase(); if (!k) return; if (seen[k]) out.push({ t: 'Possible duplicate contact: ' + c.name + ' and ' + seen[k].name, go: 'rec/contact/' + c.id, soft: true }); else seen[k] = c; });
+      return out;
+    },
+    figures: function (a) {
+      var o = open(a), closed = a.rows('deal').filter(function (d) { return d.stage === 'Won' || d.stage === 'Lost'; }), won = closed.filter(function (d) { return d.stage === 'Won'; });
+      var blind = o.filter(function (d) { return !a.has(d.chance) || !a.has(d.value); });
+      var t = a.today(), ren = a.rows('renewal').filter(function (r) { return ['Upcoming', 'Talking'].indexOf(r.status) >= 0 && a.has(r.due) && a.daysBetween(t, r.due) >= 0 && a.daysBetween(t, r.due) <= 90; });
+      return [
+        !o.length ? { label: 'Weighted pipeline', state: 'Empty', why: 'No open deal on file.', go: 'deals' } : blind.length ? { label: 'Weighted pipeline', state: 'Blind', why: blind.length + ' open deal' + (blind.length === 1 ? '' : 's') + ' without a value or win chance.', go: 'forecast' } : { label: 'Weighted pipeline', value: a.money(o.reduce(function (s, d) { return s + a.num(d.value) * a.num(d.chance) / 100; }, 0)), note: o.length + ' open deals', go: 'forecast' },
+        closed.length < 5 ? { label: 'Win rate', state: closed.length ? 'Blind' : 'Empty', why: closed.length ? 'Needs five closed deals; ' + closed.length + ' so far.' : 'No deal has closed yet.' } : { label: 'Win rate', value: Math.round(won.length / closed.length * 100) + '%', note: won.length + ' won of ' + closed.length + ' closed' },
+        ren.length ? { label: 'Renewals in 90 days', value: a.money(ren.reduce(function (s, r) { return s + a.num(r.value); }, 0)), note: ren.length + ' renewal' + (ren.length === 1 ? '' : 's'), go: 'renewals' } : { label: 'Renewals in 90 days', state: 'Empty', why: 'Nothing renews in the next 90 days.', go: 'renewals' },
+        { label: 'Open tasks', value: String(a.rows('task').filter(function (x) { return x.done !== true; }).length), go: 'tasks' }
+      ];
+    },
+    start: [
+      { t: 'Add your price list', go: 'products', done: function (a) { return a.rows('product').length > 0; } },
+      { t: 'Add your first company and contact', go: 'companies', done: function (a) { return a.rows('company').length > 0 && a.rows('contact').length > 0; } },
+      { t: 'Put a deal in the pipeline with a next step', go: 'deals', done: function (a) { return a.rows('deal').some(function (d) { return a.has(d.next); }); } },
+      { t: 'Set the quarter’s priorities', go: 'priorities', done: function (a) { return a.rows('priority').length > 0; } },
+      { t: 'Invite your team', go: 'people', done: function () { return false; } }
+    ],
+    sampleMembers: [{ name: 'You (sample)', email: 'you@sample.test', role: 'owner', active: true }, { name: 'Rae Ortiz', email: 'rae@harborlight.test', role: 'manager', active: true }, { name: 'Sam Lee', email: 'sam@harborlight.test', role: 'member', active: true }],
+    sample: function (a) {
+      var t = a.today(), d = function (n) { return a.addDays(t, n); };
+      return {
+        company: [{ id: '00000000-0000-4000-8000-000000000c01', name: 'Bayside Dental Group', industry: 'Healthcare', city: 'Tampa', state: 'FL', owner: 'Sam Lee' }, { id: '00000000-0000-4000-8000-000000000c02', name: 'Coastal Freight Co', industry: 'Logistics', city: 'Savannah', state: 'GA', owner: 'Rae Ortiz' }],
+        contact: [{ id: '00000000-0000-4000-8000-0000000000a1', name: 'Dana Park', company: '00000000-0000-4000-8000-000000000c01', title: 'Practice manager', email: 'dana@bayside.test', source: 'Referral', consent: true }, { id: '00000000-0000-4000-8000-0000000000a2', name: 'Lee Grant', company: '00000000-0000-4000-8000-000000000c02', title: 'COO', email: 'lee@coastal.test', source: 'Event', consent: false }],
+        product: [{ id: '00000000-0000-4000-8000-0000000000b1', name: 'Quarterly service plan', code: 'QSP', price: '1200', unit: 'Monthly', active: true }, { id: '00000000-0000-4000-8000-0000000000b2', name: 'Setup', code: 'SET', price: '2500', unit: 'One time', active: true }],
+        deal: [{ id: '00000000-0000-4000-8000-0000000000d1', name: 'Bayside: service plan', company: '00000000-0000-4000-8000-000000000c01', contact: '00000000-0000-4000-8000-0000000000a1', stage: 'Proposal', value: '14400', chance: '60', close: d(25), next: 'Review the quote with Dana', nextDate: d(3), owner: 'Sam Lee' },
+          { id: '00000000-0000-4000-8000-0000000000d2', name: 'Coastal: fleet pilot', company: '00000000-0000-4000-8000-000000000c02', contact: '00000000-0000-4000-8000-0000000000a2', stage: 'Qualified', value: '8000', chance: '', close: d(50), next: '', owner: 'Rae Ortiz' }],
+        quote: [{ id: '00000000-0000-4000-8000-0000000000e1', name: 'Q-1001 Bayside', deal: '00000000-0000-4000-8000-0000000000d1', product: '00000000-0000-4000-8000-0000000000b1', qty: '12', price: '1200', discount: '0', sent: d(-5), valid: d(25), status: 'Sent' }],
+        renewal: [{ id: '00000000-0000-4000-8000-0000000000f1', name: 'Harbor annual support', company: '00000000-0000-4000-8000-000000000c02', value: '6000', due: d(40), notice: '30', status: 'Upcoming' }],
+        task: [{ id: '00000000-0000-4000-8000-000000000a11', title: 'Send the case study to Lee', due: d(-2), who: 'Rae Ortiz', deal: '00000000-0000-4000-8000-0000000000d2', done: false }],
+        activity: [{ id: '00000000-0000-4000-8000-000000000a21', what: 'Discovery call', type: 'Call', date: d(-6), contact: '00000000-0000-4000-8000-0000000000a1', deal: '00000000-0000-4000-8000-0000000000d1', outcome: 'Wants quarterly visits; budget approved.' }],
+        quality: [{ id: '00000000-0000-4000-8000-000000000a31', job: 'Bayside onboarding visit', date: d(-3), check: 'Checklist complete', result: 'Rework', company: '00000000-0000-4000-8000-000000000c01', follow: d(4), closed: false }],
+        priority: [{ id: '00000000-0000-4000-8000-000000000a41', name: 'Win three new service plans', quarter: 'Q1', owner: 'You', measure: 'Three signed plans', status: 'On track', due: d(70) }],
+        decision: [{ id: '00000000-0000-4000-8000-000000000a51', what: 'Quote annual plans with no setup fee', date: d(-10), who: 'Owner', why: 'Setup was the main objection.', reversible: 'Yes', review: d(20), predict: 'Close rate on proposals rises.' }],
+        form: [{ id: '00000000-0000-4000-8000-000000000a61', name: 'Website contact form', asks: 'Name, email, company, what you need', stage: 'Lead', owner: 'Sam Lee', live: false }]
+      };
+    }
+  };
+  function tile(a, label, value, emptyWhy, go) { return a.el('div', { cls: 'c tile' }, [a.el('div', { cls: 'muted', text: label }), a.el('div', { cls: 'stat', text: value == null ? (/^Held/.test(emptyWhy) ? 'Held' : 'Empty') : value }), value == null ? a.el('div', { cls: 'muted', text: emptyWhy }) : null, go ? a.el('button', { cls: 'linkbtn', type: 'button', text: 'Open', onclick: function () { a.go(go); } }) : null]); }
+  DashProduct.start(cfg);
+})();
+</script>
+</body></html>

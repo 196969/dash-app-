@@ -1,0 +1,23 @@
+/* dash-product.css · Item 586 · the shared pieces every Dash customer product adds on top of the kit (dash-theme.css), taken from
+   Dash Publishing and Dash Ascend so the family reads as one. */
+.sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
+.tw{overflow-x:auto;max-width:100%}td select{min-width:120px}
+.who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--dk-soft);flex-wrap:wrap}
+.who .me{display:flex;gap:10px;align-items:center;text-align:right}.who .me b{color:var(--dk-ink);display:block;font-weight:600}.who .me b,.who .me span{white-space:nowrap}
+.lead{color:var(--dk-soft);margin:0 0 16px;max-width:72ch}
+.needs{display:flex;flex-direction:column}.needs button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--dk-line);cursor:pointer}
+.needs button:last-child{border-bottom:0}.needs button:hover .t{color:var(--dk-link)}.needs button:focus-visible{outline:2px solid var(--dk-focus);outline-offset:2px;border-radius:6px}
+.needs .mark{width:8px;height:8px;border-radius:50%;background:var(--dk-red);flex:0 0 auto}.needs .mark.soft{background:var(--dk-amber)}.needs .t{flex:1 1 auto;font-weight:500}.needs .go{color:var(--dk-soft);font-size:13px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0}.tile{margin-top:0}.tile .stat{margin:2px 0}
+.dk-tools{flex-wrap:wrap}.dk-tools button{white-space:nowrap}#main:focus{outline:none}
+.backbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px}
+.linkbtn{all:unset;cursor:pointer;color:var(--dk-link);font-weight:500}.linkbtn:hover{text-decoration:underline}.linkbtn:focus-visible{outline:2px solid var(--dk-focus);outline-offset:2px;border-radius:4px}
+.rm{all:unset;cursor:pointer;color:var(--dk-soft);font-size:12px;padding:2px 6px;border-radius:6px}.rm:hover{color:var(--dk-red)}.rm.arm{color:#fff;background:var(--dk-red)}.rm:focus-visible{outline:2px solid var(--dk-focus);outline-offset:2px}
+.notes{white-space:pre-wrap;margin:0}
+details.edit{margin:10px 0}details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-style:none}details.edit>summary::-webkit-details-marker{display:none}details.edit>summary::before{content:'\25B8  '}details.edit[open]>summary::before{content:'\25BE  '}
+.fld{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}.fld label{font-weight:500}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}.board .col{background:var(--dk-card,transparent);border:1px solid var(--dk-line);border-radius:12px;padding:10px}
+.board .col h3{margin:0 0 8px;font-size:14px}.board .card{border:1px solid var(--dk-line);border-radius:10px;padding:8px;margin:0 0 8px}.board .card small{display:block;color:var(--dk-soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+@media (max-width:860px){.who .me>div{display:none}.dk-top .dk-tools{order:3;width:100%}}
+@media (max-width:420px){.dk-content{padding-left:10px;padding-right:10px}table{font-size:13px}}
