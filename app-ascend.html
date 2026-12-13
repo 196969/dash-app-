@@ -48,8 +48,8 @@
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
   var RITE = ['Respect', 'Integrity', 'Teamwork', 'Excellence'];
   (function () { var b = document.querySelector('.dk-brand'); if (!b) return; b.setAttribute('role', 'link'); b.setAttribute('tabindex', '0'); b.setAttribute('aria-label', 'Dash Ascend home: My week'); b.title = 'Home: My week'; b.style.cursor = 'pointer';
-    b.addEventListener('click', function () { if (typeof home === 'function' && S.store) home(); });
-    b.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && S.store) { e.preventDefault(); home(); } }); })();
+    b.addEventListener('click', function () { if (S.store) goHome(); });
+    b.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && S.store) { e.preventDefault(); goHome(); } }); })();
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, ics: function () {}, print: function () { window.print(); }, toast: function () {}, updates: function () {}, palette: function () { return null; }, themeButton: function () { return null; } };
 
@@ -327,7 +327,7 @@
     });
   }
   function lastCo() { var last = null; try { last = localStorage.getItem(lastKey()); } catch (e) {} return (S.companies || []).filter(function (c) { return c.id === last; })[0] || ((S.companies || []).length === 1 ? S.companies[0] : null); }
-  function home() { if (S.company) return go('home'); var c = lastCo(); if (c) { try { history.replaceState(null, '', '#home'); } catch (e) {} open(c); } else render(); }   /* Item 579: one way home from anywhere */
+  function goHome() { if (S.company) return go('home'); var c = lastCo(); if (c) { try { history.replaceState(null, '', '#home'); } catch (e) {} open(c); } else render(); }   /* Item 579: one way home from anywhere */
   function go(v, pid) { S.view = v; if (pid) S.personId = pid; S.msg = null; try { history.replaceState(null, '', '#' + v); } catch (e) {} render(); try { $main.focus({ preventScroll: true }); } catch (e) { $main.focus(); } window.scrollTo(0, 0); }
   function personLink(id) { var p = personById(id); if (!p) return h('span', null, nameOf(id)); return h('button', { type: 'button', 'class': 'person', onclick: function () { go('person', id); } }, avatar(p.name, true), p.name); }
 
@@ -1013,7 +1013,7 @@
     clear($main);
     if (S.msg) $main.appendChild(note(S.msg.text, S.msg.bad));
     var s = h('div'); $main.appendChild(s);
-    var back = lastCo(); if (back) s.appendChild(h('button', { type: 'button', 'class': 'btn', style: 'margin:4px 0 14px', onclick: function () { home(); } }, 'Back to ' + back.name));
+    var back = lastCo(); if (back) s.appendChild(h('button', { type: 'button', 'class': 'btn', style: 'margin:4px 0 14px', onclick: function () { goHome(); } }, 'Back to ' + back.name));
     s.appendChild(h('h2', null, S.operator ? 'Client companies' : 'Your companies'));
     if (!S.companies.length) s.appendChild(card(null, h('p', null, 'There is no Dash Ascend company for ' + S.store.email() + ' yet.'), h('p', { 'class': 'muted' }, 'Your company admin adds you with this email. If they used a different address, ask them to change it, then sign in again.')));
     var g = h('div', { 'class': 'g' });
