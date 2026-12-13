@@ -1105,7 +1105,7 @@
       em.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') b.click(); });
       add(left, [h('p', { 'class': 'muted' }, 'Use the work email your company added you with.'), field('Work email', em), h('div', { style: 'margin-top:12px' }, b), msg]);
       // Item 582: the sign-in email also carries a one-time code. Typing it here signs in on this device, which an iPhone Home Screen app needs (a link tapped in Mail opens in Safari).
-      var code = inp({ type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '10', placeholder: '123456', id: 'asc-code' }), cmsg = h('div', { 'aria-live': 'polite' });
+      var code = inp({ type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '10', placeholder: '12345678', id: 'asc-code' }), cmsg = h('div', { 'aria-live': 'polite' });
       var cb = h('button', { type: 'button', 'class': 'btn ghost', onclick: function () {
         var e = em.value.trim(), t = code.value.replace(/\s+/g, '');
         clear(cmsg);
