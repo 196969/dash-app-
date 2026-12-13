@@ -17,8 +17,8 @@
   function theme(set) {
     var root = document.documentElement;
     if (set === 'light' || set === 'dark') { root.setAttribute('data-theme', set); store(KEY, set); }
-    else if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', store(KEY) === 'dark' ? 'dark' : 'light');
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#0B1322' : '#0D1625');
+    else if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', store(KEY) === 'light' ? 'light' : 'dark');   /* DashRite dark by default */
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#0D1526' : '#0D1625');
     return root.getAttribute('data-theme');
   }
   function themeButton() {
@@ -103,5 +103,5 @@
   function print(title) { var t = document.title; if (title) document.title = title; window.print(); setTimeout(function () { document.title = t; }, 500); }
 
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, version: '577' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, version: '578' };
 })();

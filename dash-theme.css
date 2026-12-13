@@ -1,22 +1,23 @@
 /* dash-theme.css · the DashRite standalone design kit (Item 577, 13 Dec 2026). First used by Dash Ascend; built for every app-*.html.
-   Adopt it: <link rel="stylesheet" href="dash-theme.css?v=577"> after the page's own <style>, <script src="dash-shell.js?v=577"></script>,
-   and <body class="dk">. Bump ?v= on every change (now 577): sw.js serves a cached copy of any other file until its address changes.
+   Adopt it: <link rel="stylesheet" href="dash-theme.css?v=578"> after the page's own <style>, <script src="dash-shell.js?v=578"></script>,
+   and <body class="dk">. Bump ?v= on every change (now 578): sw.js serves a cached copy of any other file until its address changes.
    Tokens follow the DashRite palette (Brand Messaging Record): navy #0D1625, steel #18599A, blue #0094C5, cyan #00D2E5, crimson #C6001A.
-   Light is the default; data-theme="dark" on <html> switches. The spectrum is the one bold device: the active marker and progress. */
+   DashRite dark is the default (Chair ruling, 13 Dec 2026, matching Item 494); light is one click away and remembered. The spectrum is the one bold device: the active marker and progress. */
 :root{color-scheme:light;
  --dk-rail:#0D1625;--dk-rail-2:#13203A;--dk-rail-ink:#C7D3E6;--dk-rail-soft:#8796B0;
  --dk-ground:#F2F5F9;--dk-surface:#FFFFFF;--dk-surface-2:#F7F9FC;--dk-line:#DCE3ED;--dk-line-2:#C9D3E1;
  --dk-ink:#0F1B2D;--dk-soft:#55657D;--dk-primary:#18599A;--dk-primary-2:#124A82;--dk-on-primary:#FFFFFF;
- --dk-link:#0A6E99;--dk-focus:#0094C5;--dk-cyan:#00B8D4;--dk-red:#C6001A;--dk-green:#1D8A57;--dk-amber:#A86A12;
+ --dk-link:#0A6E99;--dk-focus:#0094C5;--dk-cyan:#00B8D4;--dk-red:#C6001A;--dk-green:#15693F;--dk-amber:#8A5A00;
  --dk-red-bg:#FDECEE;--dk-green-bg:#E7F5EE;--dk-amber-bg:#FDF3E2;--dk-info-bg:#E6F2FA;
  --dk-spectrum:linear-gradient(90deg,#C6001A 0%,#E20024 14%,#9C023B 30%,#18599A 58%,#0094C5 80%,#00D2E5 100%);
  --dk-shadow:0 1px 2px rgba(13,22,37,.06),0 4px 14px rgba(13,22,37,.05);
  --dk-r:10px;--dk-r-sm:7px;--dk-head:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;--dk-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif}
 [data-theme="dark"]{color-scheme:dark;
- --dk-ground:#0B1322;--dk-surface:#132038;--dk-surface-2:#0F1A2E;--dk-line:#243552;--dk-line-2:#2F4468;
- --dk-ink:#E8EDF5;--dk-soft:#9FADC4;--dk-primary:#2C78C4;--dk-primary-2:#3A88D6;--dk-link:#5CC8EE;--dk-focus:#00D2E5;--dk-cyan:#00D2E5;
- --dk-red:#FF5A6B;--dk-green:#4CC38A;--dk-amber:#F0B44C;--dk-red-bg:#3A1622;--dk-green-bg:#12321F;--dk-amber-bg:#3A2A0E;--dk-info-bg:#11304A;
- --dk-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
+ --dk-rail:#08101F;--dk-rail-2:#14233F;--dk-ground:#0D1526;--dk-surface:#152139;--dk-surface-2:#101A2F;--dk-line:#243554;--dk-line-2:#30476E;
+ --dk-ink:#E9EDF5;--dk-soft:#A3B0C6;--dk-primary:#2368B0;--dk-primary-2:#2C78C4;--dk-link:#6FB4FF;--dk-focus:#00D2E5;--dk-cyan:#00D2E5;
+ --dk-red:#E0304A;--dk-green:#4CC38A;--dk-amber:#F0B44C;--dk-red-bg:#3A1622;--dk-green-bg:#12321F;--dk-amber-bg:#3A2A0E;--dk-info-bg:#122E4D;
+ --dk-shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28)}
+[data-theme="dark"] .dk-rail{border-right:1px solid var(--dk-line)}
 
 /* ---- base */
 body.dk{margin:0;background:var(--dk-ground);color:var(--dk-ink);font:15px/1.55 var(--dk-body);-webkit-font-smoothing:antialiased}

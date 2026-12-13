@@ -56,11 +56,11 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   await nav(p,'My team');if(!/Pat Lee[\s\S]*Sample manager/.test(await main(p)))bad('an imported person did not take the manager named on their line');
   await nav(p,'Scorecard');const sc=await main(p);if(!sc.includes('By location')||!sc.includes('Tampa'))bad('the scorecard has no location view');if(!/Manager Effectiveness Score[\s\S]*Blind/.test(sc))bad('the Manager Effectiveness Score does not read Blind without its four inputs');
   // Item 577 · the model standalone: the kit, the Manager Effectiveness Score by known answer (Item 567: 1 of 2 held, eNPS +50, 1 leaver on 10, upward 4 reads 71), retention, Jump to, org chart, person pages, upward reviews, the survey bank, Assist, Needs you, the calendar
-  if(await p.evaluate('window.DashShell&&window.DashShell.version')!=='577')bad('the DashRite kit (dash-shell.js) is not loaded');
+  if(await p.evaluate('window.DashShell&&window.DashShell.version')!=='578')bad('the DashRite kit (dash-shell.js) is not loaded');
   const m71=await p.evaluate('window.DashAscend.mes({oneOnOnes:{held:1,of:2},enps:50,retention:{leavers:1,headcount:10},upward:4})');if(m71.score!==71)bad('the Manager Effectiveness Score does not read 71 on the Item 567 known answer ('+m71.score+')');
   const mb=await p.evaluate('window.DashAscend.mes({oneOnOnes:{held:1,of:2},enps:null,retention:{leavers:1,headcount:10},upward:4})');if(mb.score!==null||!mb.missing.join().includes('team eNPS'))bad('the score is not Blind, naming team eNPS, when the survey is held');
   if(!/Sample manager[\s\S]*\(1 left of \d\)/.test(await main(p)))bad('the scorecard does not read the sample manager\'s leaver into retention');
-  await p.click('#dkTheme');if(await p.evaluate('document.documentElement.dataset.theme')!=='dark')bad('the theme switch does not turn on dark mode');await p.click('#dkTheme');
+  if(await p.evaluate('document.documentElement.dataset.theme')!=='dark')bad('Dash Ascend does not open in DashRite dark');await p.click('#dkTheme');if(await p.evaluate('document.documentElement.dataset.theme')!=='light')bad('the theme switch does not turn on light mode');await p.click('#dkTheme');
   await p.keyboard.press('Control+k');await p.waitForTimeout(100);await p.fill('.dk-pal input','Org chart');await p.keyboard.press('Enter');await p.waitForTimeout(150);
   if((await p.innerText('#pageTitle'))!=='Org chart')bad('Jump to does not open the org chart');
   if(await p.locator('.org ul ul').count()<1)bad('the org chart does not nest reports under their manager');
@@ -68,8 +68,8 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   await as(p,'p3');await nav(p,'Upward review');await p.click('button:has-text("Send my upward review")');await p.waitForTimeout(150);if(!(await main(p)).includes('without your name'))bad('an upward review did not save');
   await as(p,'p2');await nav(p,'Upward review');if(!(await main(p)).includes('Held: fewer than three'))bad('one upward answer is not held');
   await nav(p,'Reviews & plans');if(await p.locator('button:has-text("Draft evidence with Assist")').count())bad('Assist shows before the admin switches it on');
-  await as(p,'p1');await nav(p,'People & settings');await p.check('input[aria-label="Survey question: I see a path to grow here"]');await p.check('input[aria-label="Ascend Assist"]');await p.click('button:has-text("Save survey questions and Assist")');await p.waitForTimeout(200);
-  if(!(await main(p)).includes('Survey questions and Assist saved.'))bad('the survey bank and Assist switch did not save');
+  await as(p,'p1');await nav(p,'People & settings');await p.check('input[aria-label="Survey question: I see a path to grow here"]');await p.check('input[aria-label="Ascend Assist"]');await p.click('button:has-text("Save settings")');await p.waitForTimeout(200);
+  if(!(await main(p)).includes('Settings saved.'))bad('the survey bank and Assist switch did not save');
   await as(p,'p4');await nav(p,'Team survey');if(!(await main(p)).includes('I see a path to grow here'))bad('a bank question chosen by the admin is not on the survey');
   await as(p,'p2');await nav(p,'Pulse check-ins');await p.selectOption('select[aria-label="With"]','p3');await p.fill('textarea[aria-label="Notes"]','Paired with Sample employee B on the Miami order');await p.click('button:has-text("Save one-on-one")');await p.waitForTimeout(150);
   await nav(p,'Reviews & plans');await p.selectOption('select[aria-label="Person"] >> nth=0','p3');await p.click('button:has-text("Draft evidence with Assist")');await p.waitForTimeout(200);
@@ -79,6 +79,22 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   await nav(p,'Data & privacy');if(!(await main(p)).includes('Upward review results show only at three answers'))bad('Data & privacy does not state the upward-review hold');
   await nav(p,'My week');const [dl]=await Promise.all([p.waitForEvent('download'),p.click('button:has-text("Add the rhythm to my calendar")')]);const ics=require('fs').readFileSync(await dl.path(),'utf8');if(!ics.includes('RRULE:FREQ=WEEKLY;BYDAY=FR')||!ics.includes('BEGIN:VCALENDAR'))bad('the rhythm calendar file is not a weekly calendar');
   if(!(await p.content()).includes("data: { app: 'ascend' }"))bad('a sign-up from this page is not marked for the invite-only hook');
+  // Item 578 · private feedback, requests, the admin's review cycle, the one-on-one agenda, goal notes, reminders
+  await as(p,'p3');await nav(p,'Feedback');await p.selectOption('select[aria-label="Give feedback to"]','p4');await p.fill('textarea[aria-label="Your feedback"]','Great handover notes on the Miami order');await p.click('button:has-text("Send feedback")');await p.waitForTimeout(150);
+  await as(p,'p4');await nav(p,'Feedback');if(!(await main(p)).includes('Great handover notes'))bad('the person cannot read feedback given to them');
+  await as(p,'p5');await nav(p,'Feedback');if((await main(p)).includes('Great handover notes'))bad('a colleague who is not their manager reads private feedback');
+  await as(p,'p2');await nav(p,'Feedback');if(!/Feedback about my team[\s\S]*Great handover notes/.test(await main(p)))bad('the manager does not see feedback about their team');
+  await as(p,'p4');await nav(p,'Feedback');await p.selectOption('select[aria-label="Ask for feedback from"]','p5');await p.fill('input[aria-label="Feedback on what"]','My Tuesday client call');await p.click('button:has-text("Ask for feedback")');await p.waitForTimeout(150);
+  await as(p,'p5');if(!(await main(p)).includes('asked for your feedback'))bad('a feedback request does not reach Needs you');
+  await nav(p,'Feedback');await p.fill('textarea[aria-label="Feedback for Sample employee B"]','Clear agenda, strong close');await p.click('button:has-text("Send to Sample employee B")');await p.waitForTimeout(150);if(!(await main(p)).includes('Answered.'))bad('an answered request is not marked Answered');
+  await as(p,'p1');await nav(p,'People & settings');await p.fill('input[aria-label="Review cycle name"]','H1 2027');await p.fill('input[aria-label="Review cycle due date"]','2027-06-30');await p.check('input[aria-label="Email reminders"]');await p.click('button:has-text("Save settings")');await p.waitForTimeout(200);
+  if(!(await main(p)).includes('Settings saved.'))bad('the review cycle and email switch did not save');
+  await nav(p,'My week');if(!(await main(p)).includes('Write your self review for H1 2027'))bad('Needs you does not follow the admin\'s review cycle');
+  await nav(p,'Reviews & plans');if((await p.inputValue('input >> nth=0'))!=='H1 2027'&&!(await p.content()).includes('value="H1 2027"'))bad('the review form does not start on the admin\'s cycle');
+  await as(p,'p3');await nav(p,'Pulse check-ins');await p.fill('textarea[aria-label="For my next one-on-one"]','Weekend shift plan');await p.click('button:has-text("Save check-in")');await p.waitForTimeout(150);
+  await as(p,'p2');await nav(p,'Pulse check-ins');if(!/For the one-on-one:\s*Weekend shift plan/.test(await main(p)))bad('the manager does not see the one-on-one agenda');
+  await nav(p,'Goals');await p.fill('input[aria-label="What changed for Fort Lauderdale branch: 12 new client accounts"]','Two new accounts signed');await p.click('button:has-text("Save Fort Lauderdale branch: 12 new client accounts")');await p.waitForTimeout(150);if(!(await main(p)).includes('Two new accounts signed'))bad('a goal update note is not kept');
+  await nav(p,'My profile');await p.uncheck('input[aria-label="Email me reminders"]');await p.waitForTimeout(150);if(!(await main(p)).includes('Reminders are off'))bad('a person cannot turn their reminders off');
   await p.setViewportSize({width:390,height:800});await p.waitForTimeout(150);const sw=await p.evaluate('document.documentElement.scrollWidth');if(sw>392)bad('scrolls sideways at 390 px ('+sw+')');
   const unl=await p.evaluate(`[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.getAttribute('aria-label')&&!(e.id&&document.querySelector('label[for="'+e.id+'"]'))).length`);if(unl)bad(unl+' controls carry no label');
   if(p.__errs.length)bad('page errors on the sample: '+p.__errs.slice(0,3).join(' | '));
@@ -87,6 +103,7 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   if(!t.includes('Signed in as admin@acme.test'))bad('signed in: the header does not name the signed-in email');
   if(!t.includes('People & settings'))bad('signed in: the admin has no People & settings');
   await nav(p,'Pulse check-ins');await p.fill('textarea[aria-label="Wins this week"]','x');await p.click('button:has-text("Save check-in")');await p.waitForTimeout(250);
+  const [inv]=await Promise.all([p.waitForRequest(r=>r.url().includes('/api/notify')&&r.method()==='POST').catch(()=>null),nav(p,'People & settings').then(()=>p.click('button:has-text("Email invite to Eve")'))]);if(!inv||!(inv.postData()||'').includes('ascend-invite')||!/^Bearer/.test(inv.headers()['authorization']||''))bad('signed in: the admin\'s invite does not reach the Dash server with the sign-in');
   const calls=await p.evaluate('window.__calls');if(!calls.some(c=>c[0]==='rpc'&&c[1]==='ascend_claim'))bad('signed in: the sign-in is never linked (ascend_claim not called)');
   const ins=calls.filter(c=>c[0]==='insert'&&c[1]==='ascend_items').pop();if(!ins||ins[2].author_id!=='p1'||ins[2].person_id!=='p1')bad('signed in: the check-in is not written as the signed-in person');
   if(p.__errs.length)bad('page errors signed in: '+p.__errs.slice(0,3).join(' | '));
