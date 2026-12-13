@@ -2,23 +2,23 @@
   "branch": "branch",
   "files": {
     "build-rules.md": {
-      "sha256": "c149df038e1a6768646314f5e3fd85fa0cc82c2adfebf082ca42bc6d4dd91eed",
-      "size": 21266
+      "sha256": "9998d24e49d2085d49538ad029c8badc409ee217730e86bd666c9509e4964700",
+      "size": 21673
     },
     "index.html": {
-      "sha256": "f55607537460a6238e3ab1cc108354326de9f53ee1e330c33616026d47296327",
-      "size": 10321566
+      "sha256": "dfe5bb0d7fb033cc196831e145e967448568654399d22dad47ff8816bc5ad9ae",
+      "size": 10321546
     },
     "sweep/staletab.js": {
-      "sha256": "c399752e84f9647549504ec1ce31039db8c402963c3102a21d1a4e01d0e73cb3",
-      "size": 4001
+      "sha256": "b3a380d35c2b49fbba19a65fd004de1f28bdd4c32b63bc3ba9906ad53ae42031",
+      "size": 4800
     },
     "sweep/sweep.py": {
-      "sha256": "d0f00f80f03a9bcc0825e6ae081dc88b61b7a21ce460b5a094fa88b4635e932d",
-      "size": 153640
+      "sha256": "10292fa898c339d011b7665c5ee3715e7151420b06ef52df119b8ad497660af9",
+      "size": 154036
     }
   },
-  "pass": "Item 573 \u00b7 a tab never writes an older book over a newer one; staletab step, plants 165 and 166",
+  "pass": "Item 573b \u00b7 an unstamped save from an older Dash counts as another tab; plant 167",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 06:21:54 UTC"
+  "written": "2026-12-13 06:36:10 UTC"
 }
