@@ -141,6 +141,8 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   await p.context().addInitScript(()=>{try{Object.defineProperty(Notification,'permission',{get:()=>'granted'});Notification.requestPermission=()=>Promise.resolve('granted');}catch(e){}});await p.reload();await p.waitForTimeout(900);await nav(p,'My profile');
   {const on=p.locator('button:has-text("Turn on notifications on this device")');if(await on.count()!==1)bad('signed in: no button to turn on phone notifications');
    else{await on.click();await p.waitForTimeout(1200);if(!/Notifications did not turn on: phone notifications are not switched on at DashRite yet/.test(await main(p)))bad('signed in: turning on notifications with no server key does not say why');}}
+  // Item 582: the sign-in screen accepts the one-time code from the sign-in email (the iPhone Home Screen app needs it)
+  {const a=require('fs').readFileSync(require('path').join(__dirname,'..','app-ascend.html'),'utf8');if(!/verifyOtp\(\{ email: e, token: t, type: 'email' \}\)/.test(a)||!a.includes("'Sign in with the code'")||!a.includes("autocomplete: 'one-time-code'"))bad('the sign-in screen does not accept the code from the sign-in email');}
   {const sw=require('fs').readFileSync(require('path').join(__dirname,'..','sw.js'),'utf8');if(!/addEventListener\('push'[\s\S]*showNotification/.test(sw)||!/addEventListener\('notificationclick'[\s\S]*openWindow/.test(sw))bad('sw.js does not show pushed notifications or open Dash Ascend from one');}
   if(p.__errs.length)bad('page errors signed in: '+p.__errs.slice(0,3).join(' | '));
  }catch(e){bad('the run stopped: '+String(e.message||e).slice(0,200))}

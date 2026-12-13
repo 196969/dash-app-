@@ -1099,11 +1099,27 @@
         var e = em.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { clear(msg); msg.appendChild(note('Enter your work email.', true)); return; }
         b.disabled = true; clear(msg); msg.appendChild(note('Sending your sign-in link…'));
         client.auth.signInWithOtp({ email: e, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { app: 'ascend' } } }).then(function (r) {
-          b.disabled = false; clear(msg); msg.appendChild(r && r.error ? note('Could not send the link: ' + r.error.message, true) : note('Check your email for the sign-in link. It opens Dash Ascend signed in. No password is needed.'));
+          b.disabled = false; clear(msg); msg.appendChild(r && r.error ? note('Could not send the link: ' + r.error.message, true) : note('Check your email. Click the link in it, or type its code below. No password is needed.'));
         });
       } }, 'Email me a sign-in link');
       em.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') b.click(); });
       add(left, [h('p', { 'class': 'muted' }, 'Use the work email your company added you with.'), field('Work email', em), h('div', { style: 'margin-top:12px' }, b), msg]);
+      // Item 582: the sign-in email also carries a one-time code. Typing it here signs in on this device, which an iPhone Home Screen app needs (a link tapped in Mail opens in Safari).
+      var code = inp({ type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '10', placeholder: '123456', id: 'asc-code' }), cmsg = h('div', { 'aria-live': 'polite' });
+      var cb = h('button', { type: 'button', 'class': 'btn ghost', onclick: function () {
+        var e = em.value.trim(), t = code.value.replace(/\s+/g, '');
+        clear(cmsg);
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { cmsg.appendChild(note('Enter your work email above first.', true)); return; }
+        if (!/^\d{6,10}$/.test(t)) { cmsg.appendChild(note('Type the code from the sign-in email: numbers only.', true)); return; }
+        cb.disabled = true; cmsg.appendChild(note('Checking the code…'));
+        client.auth.verifyOtp({ email: e, token: t, type: 'email' }).then(function (r) {
+          cb.disabled = false; clear(cmsg);
+          if (r && r.error) { cmsg.appendChild(note('That code did not work. It works once and expires. Ask for a new sign-in email and use the newest code.', true)); return; }
+          location.replace(location.origin + location.pathname);
+        }).catch(function () { cb.disabled = false; clear(cmsg); cmsg.appendChild(note('The code could not be checked just now. Try again in a minute.', true)); });
+      } }, 'Sign in with the code');
+      code.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') cb.click(); });
+      add(left, [h('p', { 'class': 'small muted', style: 'margin:18px 0 6px' }, 'Have a code from the sign-in email? Type it here instead of clicking the link. Use this in the phone app.'), field('Code from the email', code), h('div', { style: 'margin-top:10px' }, cb), cmsg]);
       if (cfg && cfg.accounts && cfg.accounts.microsoft) add(left, [h('p', { 'class': 'small muted', style: 'margin:14px 0 6px' }, 'Or, if your company uses Microsoft 365:'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { client.auth.signInWithOAuth({ provider: 'azure', options: { scopes: 'email', redirectTo: location.origin + location.pathname } }).then(function (r) { if (r && r.error) { clear(msg); msg.appendChild(note('Microsoft sign-in did not start: ' + r.error.message, true)); } }); } }, 'Sign in with Microsoft')]);
     } else {
       left.appendChild(h('p', null, 'Sign-in is not switched on yet.'));
