@@ -1,0 +1,73 @@
+// Item 576 · Dash Publishing, the standalone with its own sign-in. Known answers on the sample house and on a stand-in for the sign-in
+// library (the real access rules are proved in dash-api supabase/test_006.sh against Postgres).
+//   node sweep/publishing.js <base-url-ending-in-slash>
+// Prints one line per fault, each starting "publishing: ", then "publishing: N fault(s)". Exit 1 on any fault.
+// Sample known answers: royalties on file $412.80 + $326.40 + $98.10 + $60.00 = $897.30; costs $450 + $600 + $295 = $1,345.00, so profit
+// to date reads −$447.70. Book One earned $837.30 against $1,050.00 of its own costs: $212.70 to earn out. Author A's share is 50% of
+// $837.30 = $418.65. Author B's only title has no share on file, so their figure reads Blind, never $0.00.
+const {chromium}=require('playwright');
+const BASE=process.argv[2];const F=[];const bad=s=>F.push('publishing: '+s);
+const OFF={ok:true,accounts:{enabled:false},billing:{enabled:false},products:{}};
+const ON={ok:true,accounts:{enabled:true,supabaseUrl:'https://x.supabase.co',supabaseAnonKey:'anon'},billing:{enabled:false},products:{}};
+const FAKE=`window.__calls=[];window.supabase={createClient:function(){var DB={pub_operators:[],pub_houses:[{id:'h1',name:'Dash Publishing LLC',imprint:'Dash Publishing',active:true,ein_on_file:false}],pub_people:[{id:'p1',house_id:'h1',user_id:'u1',email:'owner@pub.test',name:'Olive Owner',role:'owner',active:true}],pub_items:[{id:'t1',house_id:'h1',kind:'title',title_id:null,author_id:'p1',entered_by:'p1',version:1,data:{title:'Real Book',status:'Live',split:50}}],pub_log:[]};
+function q(t){var rows=DB[t]||[],op='select';var b={select:function(){return b},eq:function(){return b},order:function(){return b},limit:function(){return b},insert:function(x){op='insert';window.__calls.push(['insert',t,x]);return b},update:function(x){op='update';window.__calls.push(['update',t,x]);return b},delete:function(){op='delete';return b},then:function(r,j){return Promise.resolve({data:op==='select'?rows:(op==='update'||op==='delete'?[{id:'x'}]:null),error:null}).then(r,j)}};return b}
+return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:{id:'u1',email:'owner@pub.test'}}}})},signOut:function(){return Promise.resolve()},signInWithOtp:function(){return Promise.resolve({})}},from:q,rpc:function(n,a){window.__calls.push(['rpc',n,a]);return Promise.resolve({data:n==='pub_claim'?0:true,error:null})}}}};`;
+(async()=>{const b=await chromium.launch();
+ async function page(cfg){const ctx=await b.newContext({viewport:{width:1200,height:900}});
+  await ctx.route('https://dash-api-steel.vercel.app/**',r=>r.fulfill({status:200,json:cfg,headers:{'access-control-allow-origin':'*'}}));
+  await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({status:200,body:FAKE,contentType:'application/javascript'}));
+  const p=await ctx.newPage();p.__errs=[];p.on('pageerror',e=>p.__errs.push(e.message));p.on('dialog',d=>d.dismiss().catch(()=>{}));
+  p.on('download',d=>{p.__dl=(p.__dl||0)+1});
+  await p.goto(BASE+'app-publishing.html',{waitUntil:'load'});await p.waitForTimeout(700);return p}
+ const main=p=>p.innerText('main');const nav=async(p,n)=>{await p.click('nav button:text-is("'+n+'")');await p.waitForTimeout(120)};
+ const navs=p=>p.$$eval('nav button',e=>e.map(x=>x.textContent));
+ const as=async(p,id)=>{await p.selectOption('select[aria-label="View the sample as"]',id);await p.waitForTimeout(150)};
+ const tileVal=(p,l)=>p.evaluate(l=>{const t=document.querySelector('[data-tile="'+l+'"] .stat');return t?t.textContent:''},l);
+ try{
+  // 1 · accounts off: the page says so and offers the sample
+  let p=await page(OFF);
+  if(!(await main(p)).includes('Sign-in is not switched on yet'))bad('with accounts off the page does not say sign-in is off');
+  await p.click('button:has-text("Open the sample house")');await p.waitForTimeout(250);
+  // 2 · the owner: profit to date and earn-out, worked from the lines
+  if((await tileVal(p,'Profit to date'))!=='−$447.70')bad('the owner\'s profit to date reads '+(await tileVal(p,'Profit to date'))+', wanted −$447.70 ($897.30 royalties less $1,345.00 costs)');
+  await nav(p,'Costs & profit');if(!(await main(p)).includes('$212.70 to earn out'))bad('Book One does not read $212.70 to earn out ($837.30 against $1,050.00)');
+  // 3 · staff: no money anywhere, readers yes
+  await as(p,'p2');let n=await navs(p);
+  if(n.includes('Royalties')||n.includes('Costs & profit'))bad('staff see a money section: '+n.join(', '));
+  if(!n.includes('Readers'))bad('staff have no Readers section');
+  for(const x of n){await nav(p,x);const t=await main(p);if(/\$\d/.test(t)&&x!=='Titles')bad('staff read a dollar figure on '+x)}
+  await nav(p,'Titles');if(/Royalties to date/.test(await main(p)))bad('staff read royalties on Titles');
+  // 4 · author A: only their own titles and their share; author B: Blind, never $0.00
+  await as(p,'p3');n=await navs(p);
+  if(n.includes('Readers')||n.includes('Costs & profit')||n.includes('People'))bad('an author sees a section that is not theirs: '+n.join(', '));
+  if((await tileVal(p,'My royalties to date'))!=='$418.65')bad('author A\'s royalties read '+(await tileVal(p,'My royalties to date'))+', wanted $418.65 (50% of $837.30)');
+  await nav(p,'Titles');if((await main(p)).includes('A Second Author'))bad('author A reads author B\'s title');
+  await nav(p,'Royalties');if((await main(p)).includes('$60.00'))bad('author A reads author B\'s royalty line');
+  await as(p,'p4');if((await tileVal(p,'My royalties to date'))!=='Blind')bad('author B\'s royalties with no share on file read '+(await tileVal(p,'My royalties to date'))+', wanted Blind');
+  // 5 · the same rules the database applies (dash-api supabase/test_006.sh)
+  const rules=await p.evaluate(()=>{const c=window.__pubCanRead,t={kind:'title',id:'t',author_id:'a1'},m={t:t};return [c('staff','s',{kind:'sale',title_id:'t'},m),c('staff','s',{kind:'cost'},m),c('author','a2',{kind:'sale',title_id:'t'},m),c('author','a1',{kind:'sale',title_id:'t'},m),c('author','a1',{kind:'cost',title_id:'t'},m),c('author','a1',{kind:'reader'},m),c('staff','s',{kind:'reader'},m)]});
+  const want=[false,false,false,true,false,false,true];if(JSON.stringify(rules)!==JSON.stringify(want))bad('the reading rules read '+JSON.stringify(rules)+', wanted '+JSON.stringify(want)+' (staff no royalty, staff no cost, another author no royalty, own royalty yes, author no cost, author no readers, staff readers yes)');
+  // 6 · an author may add a launch task on their own title, never a royalty; the owner's royalty line needs numbers
+  await as(p,'p3');await nav(p,'Launches');await p.fill('input[aria-label="Task"]','Plant launch task');await p.click('button:has-text("Add the task")');await p.waitForTimeout(150);
+  if(!(await main(p)).includes('Plant launch task'))bad('an author cannot add a launch task on their own title');
+  await as(p,'p1');await nav(p,'Royalties');await p.fill('input[aria-label="Units"]','3');await p.fill('input[aria-label="Royalty received ($)"]','lots');await p.click('button:has-text("Add the line")');await p.waitForTimeout(150);
+  if(!(await main(p)).includes('as numbers'))bad('a royalty line with a word for its amount is not refused');
+  await p.fill('input[aria-label="Units"]','10');await p.fill('input[aria-label="Royalty received ($)"]','100');await p.click('button:has-text("Add the line")');await p.waitForTimeout(150);
+  await nav(p,'Today');if((await tileVal(p,'Profit to date'))!=='−$347.70')bad('after a $100.00 line the profit reads '+(await tileVal(p,'Profit to date'))+', wanted −$347.70');
+  // 7 · the owner's guards: the last owner, the export
+  await nav(p,'People');await p.selectOption('select[aria-label="Role of Sample owner"]','staff');await p.waitForTimeout(150);if(!(await main(p)).includes('at least one owner'))bad('the last owner can be demoted');
+  await nav(p,'The house');await p.click('button:has-text("Download the six files")');await p.waitForTimeout(600);if((p.__dl||0)<6)bad('the export gave '+(p.__dl||0)+' files, wanted 6');
+  for(const x of await navs(p)){await nav(p,x)}
+  await p.setViewportSize({width:390,height:800});await p.waitForTimeout(150);const sw=await p.evaluate('document.documentElement.scrollWidth');if(sw>392)bad('scrolls sideways at 390 px ('+sw+')');
+  const unl=await p.evaluate(`[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.getAttribute('aria-label')&&!(e.id&&document.querySelector('label[for="'+e.id+'"]'))).length`);if(unl)bad(unl+' controls carry no label');
+  if(p.__errs.length)bad('page errors on the sample: '+p.__errs.slice(0,3).join(' | '));
+  // 8 · accounts on (stand-in library): the sign-in is linked, the owner's house opens, a title is written as the signed-in person
+  p=await page(ON);const t=await p.innerText('body');
+  if(!t.includes('Signed in as owner@pub.test'))bad('signed in: the header does not name the signed-in email');
+  if(!t.includes('Costs & profit'))bad('signed in: the owner has no Costs & profit');
+  await nav(p,'Titles');await p.fill('input[aria-label="Title"]','Plant title');await p.click('button:has-text("Add the title")');await p.waitForTimeout(250);
+  const calls=await p.evaluate('window.__calls');if(!calls.some(c=>c[0]==='rpc'&&c[1]==='pub_claim'))bad('signed in: the sign-in is never linked (pub_claim not called)');
+  const ins=calls.filter(c=>c[0]==='insert'&&c[1]==='pub_items').pop();if(!ins||ins[2].entered_by!=='p1'||ins[2].kind!=='title'||ins[2].house_id!=='h1')bad('signed in: the title is not written as the signed-in person in their house');
+  if(p.__errs.length)bad('page errors signed in: '+p.__errs.slice(0,3).join(' | '));
+ }catch(e){bad('the run stopped: '+String(e.message||e).slice(0,200))}
+ await b.close();F.forEach(x=>console.log(x));console.log('publishing: '+F.length+' fault(s)');process.exit(F.length?1:0)})();
