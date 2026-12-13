@@ -1,16 +1,36 @@
 {
   "branch": "branch",
   "files": {
-    "app-mentorship.html": {
-      "sha256": "c3b473115adcf605ee322cd9608e6ed2899e1d70d0336290308396bc0dd489e7",
-      "size": 41205
+    ".github/workflows/sweep.yml": {
+      "sha256": "2e42b4c9fe072f550d2522872288a8a2479663727e9e996026ed35b76e61db61",
+      "size": 6380
+    },
+    "build-rules.md": {
+      "sha256": "c820868906e0aba43a54a34696564395703a747b34d176e66c0082eb00869499",
+      "size": 19937
     },
     "index.html": {
-      "sha256": "ca589a0d6b8be5758437049cae6c06936640c1f680bb02831185a40809b61892",
-      "size": 10243857
+      "sha256": "74e49abbe96455920fdbcbf447dc2bb61c3b05b19b8ee8eaeb87c3241a0c769e",
+      "size": 10320087
+    },
+    "links.html": {
+      "sha256": "57be284f7efbb98a60db2ab0c773cc3e0b7968e2ed830152a45c491dbf1a22ac",
+      "size": 20036
+    },
+    "sweep/i560.js": {
+      "sha256": "40b6075e69f599178931e4d1a8575d57e843199309c140df34350fd82b19cc09",
+      "size": 20928
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "141f6e092f175c4727f5603b448999e81babd90ea799b92735aaad67225e6dcb",
+      "size": 11674
+    },
+    "sweep/sweep.py": {
+      "sha256": "90af78c508137f89274ef7da5e0e92c0de49bb0851f83955b96a1b736b050bb4",
+      "size": 152094
     }
   },
-  "pass": "Item 571b",
+  "pass": "Item 572 \u00b7 Master Comprehensive Build Brief: 27 registers (M1\u2013M18), plant 148 re-laid, planted share 130 min (M19), Command Centers",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 00:27:24 UTC"
+  "written": "2026-12-13 03:30:32 UTC"
 }
