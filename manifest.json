@@ -2,47 +2,23 @@
   "branch": "branch",
   "files": {
     "app-publishing.html": {
-      "sha256": "cc8f1ff7bedd38a766cf58947b094c6790564f993f5a6b5312f44ef612ae3d8b",
-      "size": 66739
+      "sha256": "79db3271851debd3ad921d3e2a05b43dabd8b79dc58ac4f324478d7d733d790e",
+      "size": 76264
     },
     "app-publishing.webmanifest": {
-      "sha256": "a2382791dbc9affdb697b93394059f255e82d6bcbd676a3af02588456c278fef",
+      "sha256": "a8c38e034147f43d4b26304b64db64513bf2df60f2c32d1b39d14e52a664a048",
       "size": 577
     },
-    "apps.html": {
-      "sha256": "7e8792a79229db34ab35f664644ea11f31c1d38187ae8df1254d3bafc3803c48",
-      "size": 4958
-    },
     "build-rules.md": {
-      "sha256": "06228bdb262c8a111a34da7a598fe522d26464e82192f674141e28c5cc94f594",
-      "size": 32446
-    },
-    "icons/pub-180.png": {
-      "sha256": "64202fc654631a0e6fe75406a25234d0e45be96625647bc208c7b5f372bd6107",
-      "size": 2455
-    },
-    "icons/pub-192.png": {
-      "sha256": "721b6ae6f159442ee1d1cc0abd3aa7a071e282b89594b8323501832f2997e84d",
-      "size": 2594
-    },
-    "icons/pub-512.png": {
-      "sha256": "9054555ce238d4c1fda4fccfa96a09eef7a9cfb8f84b7a5ac226d55cc5acb581",
-      "size": 7090
-    },
-    "icons/pub-logo.png": {
-      "sha256": "44a15583e7e762ad0a3b10d17f6b3ff47546a3e1b01b987997a682b7fb35c061",
-      "size": 20256
+      "sha256": "a001f8ea6b8e0fcd7961b3c5705a7cd48d139bfaf2b73fd5fbd155db8eef1a5d",
+      "size": 36591
     },
     "sweep/publishing.js": {
-      "sha256": "39cacad16e96759403f3d088424f7bb261bd72d28fc552f95f0766bfb0d6bf99",
-      "size": 9883
-    },
-    "sweep/sweep.py": {
-      "sha256": "b69e2112fb7af51d5ea2c2ed917d3510588d038ae575b1d4132b79b4e40cdb4a",
-      "size": 157144
+      "sha256": "63d120b09297c6712654f3d9980d9d1ba6369a2ab6a6850cbbf1ae4b13b70e01",
+      "size": 12515
     }
   },
-  "pass": "Item 576 \u00b7 Dash Publishing standalone, its own sign-in and brand, outside the Dash CRM; step publishing, plant 169",
+  "pass": "Item 576b: Dash Publishing on the Standalone Standard",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 14:43:10 UTC"
+  "written": "2026-12-13 15:06:51 UTC"
 }

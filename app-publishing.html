@@ -1,66 +1,55 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Dash Publishing — Dash Publishing LLC · Built on Dash</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Publishing — Dash Publishing LLC · Built on Dash</title>
 <link rel="manifest" href="app-publishing.webmanifest">
 <meta name="theme-color" content="#1B2A41">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/pub-192.png">
 <link rel="apple-touch-icon" href="icons/pub-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Dash Publishing: titles, royalties by channel, costs and profit by title, launch calendars, readers and rights for a publishing house, each person with their own sign-in.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
 <style>
-:root{--ground:#0f1424;--card:#1a2033;--card2:#141a2b;--line:#2b3552;--ink:#e9e9ed;--soft:#aab1c5;--link:#82A9FF;--royal:#3051A2;--cyan:#24C5EB;--red:#e0304a;--amber:#E8A317;--green:#3fb37f}
-*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
-a{color:var(--link)}a:hover{color:#bfe3ff}button,input,select,textarea{font:inherit}
-.w{max-width:1040px;margin:0 auto;padding:24px 20px 40px}
-.band{background:linear-gradient(120deg,#1b3a8a,#2f5bd3);border-radius:12px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#bfe3ff}
-h1{margin:4px 0 2px;font-size:28px;font-weight:650}h2{font-size:19px;font-weight:650;margin:22px 0 10px;color:#bfe3ff}h3{font-size:16px;margin:0 0 8px}
-.tag{color:#dfe9ff;font-style:italic}
-.who{font-size:13px;color:#dfe9ff;text-align:right}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
-nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
-nav button[aria-current="page"]{background:var(--royal);border-color:var(--royal)}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.c.soft{background:var(--card2)}
-.btn{display:inline-block;background:#fff;color:#1b3a8a;border:0;padding:9px 16px;border-radius:8px;font-weight:650;cursor:pointer;min-height:36px;text-decoration:none}
-.btn:hover{background:#e6eeff}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.small{padding:5px 10px;min-height:32px;font-size:14px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
-input,select,textarea{width:100%;background:#0c1120;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
-textarea{min-height:70px;resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>*{flex:1 1 180px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:600}
-.muted{color:var(--soft)}.small{font-size:13px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--soft)}
-.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
-.stat{font-size:30px;font-weight:700}.note{margin-top:10px;padding:10px 12px;border-radius:8px;background:#122046;border:1px solid #23408f;font-size:14px}
-.err{background:#3a1220;border-color:#7a2238}
-.bar{height:8px;background:#0c1120;border-radius:999px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--cyan)}
-.demo{background:#3b2f0b;border:1px solid #7a5d12;color:#ffe8a8;border-radius:8px;padding:8px 12px;margin-top:12px;font-size:14px}
-.f{margin-top:32px;font-size:13px;color:var(--soft);text-align:center}
-.sr{position:absolute;left:-9999px}.tw{overflow-x:auto}td select{min-width:120px}main{scroll-margin-top:80px}
-.brand{display:flex;gap:14px;align-items:center}.brand img{width:52px;height:52px;border-radius:12px;background:#0f1424;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.me{display:flex;gap:10px;align-items:center;justify-content:flex-end}.av{width:38px;height:38px;border-radius:50%;background:#0f1424;color:#bfe3ff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.35);flex:0 0 auto}
-.av.sm{width:28px;height:28px;font-size:11px;border-width:1px;margin-right:8px;vertical-align:middle}
-nav{position:sticky;top:0;z-index:5;background:var(--ground);padding:8px 0}
-nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.c{overflow-x:auto}.c h3{display:flex;align-items:center;gap:8px}
-.pill.ok{color:var(--green);border-color:#2a6b4f}.pill.warn{color:var(--amber);border-color:#6b5420}.pill.bad{color:var(--red);border-color:#6b2433}.pill.info{color:var(--cyan);border-color:#1d5a6b}
-.chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:8px}.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.chart .b{width:100%;max-width:44px;background:linear-gradient(180deg,var(--cyan),var(--royal));border-radius:6px 6px 2px 2px;min-height:2px}.chart .l{font-size:11px;color:var(--soft);white-space:nowrap}.chart .v{font-size:11px;color:var(--ink)}
-.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.check:last-child{border-bottom:0}.check .dot{width:20px;height:20px;border-radius:50%;flex:0 0 auto;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px}.check .dot.done{background:var(--green);border-color:var(--green);color:#0f1424}
-details{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px}summary{cursor:pointer;color:#bfe3ff}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid3 .cell{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:64px;font-size:12px}.grid3 .cell b{display:block;font-size:11px;color:var(--soft);margin-bottom:4px}
-@media (max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav button{flex:0 0 auto}.brand img{width:40px;height:40px}.me{justify-content:flex-start}}
-@media (max-width:600px){h1{font-size:23px}.who{text-align:left}.stat{font-size:24px}}
-
-:root{--royal:#1A7F8E;--cyan:#C9711C;--link:#7fd0db;--amber:#C9711C}.band{background:#1B2A41;border:1px solid #2c4166}.band .k{color:#7fd0db}.band .tag{color:#e9dcc8}.brand img.pub-logo{display:block;height:64px;width:174px;border-radius:6px}@media (max-width:600px){.brand img.pub-logo{height:48px;width:131px}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Dash Publishing's own pieces on top of the kit (dash-theme.css), as on Dash Ascend */
+.sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
+.tw{overflow-x:auto}td select{min-width:120px}
+.who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--dk-soft)}
+.who .me{display:flex;gap:10px;align-items:center;text-align:right}.who .me b{color:var(--dk-ink);display:block;font-weight:600}
+.lead{color:var(--dk-soft);margin:0 0 16px;max-width:72ch}
+.needs{display:flex;flex-direction:column}.needs button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--dk-line);cursor:pointer}
+.needs button:last-child{border-bottom:0}.needs button:hover .t{color:var(--dk-link)}.needs button:focus-visible{outline:2px solid var(--dk-focus);outline-offset:2px;border-radius:6px}
+.needs .mark{width:8px;height:8px;border-radius:50%;background:var(--dk-red);flex:0 0 auto}.needs .mark.soft{background:var(--dk-amber)}.needs .t{flex:1 1 auto;font-weight:500}.needs .go{color:var(--dk-soft);font-size:13px}
+.hero{display:flex;gap:18px;align-items:center;margin-bottom:18px}.hero h2{margin:0}
+.mes td,.mes th{white-space:nowrap}
+@media (max-width:860px){.who .me>div{display:none}.who{flex-wrap:wrap}.dk-top .dk-tools{order:3;width:100%}}
 .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0}.tile{margin-top:0}.tile .stat{margin:2px 0}
-</style></head><body>
-<div class="w">
- <header class="band"><div class="brand"><img class="pub-logo" src="icons/pub-logo.png" alt="Dash Publishing" width="174" height="64"><div><h1 class="sr">Dash Publishing</h1><div class="k">Dash Publishing LLC</div><div class="tag">Every title, every royalty, every launch.</div></div></div><div class="who" id="who" aria-live="polite"></div></header>
- <div id="demoNote"></div>
- <nav id="nav" aria-label="Dash Publishing sections"></nav>
- <main id="main" tabindex="-1"><div class="c" style="margin-top:16px">Loading Dash Publishing…</div></main>
- <div class="f">Dash Publishing LLC keeps its own records here, apart from DashRite Advisory’s books.<br>Built on Dash.</div>
+</style>
+<link rel="stylesheet" href="dash-theme.css?v=577">
+<style id="pub-brand">
+/* Dash Publishing LLC is its own company (Rulebook MB19): the kit's structure with Dash Publishing's own colours from its Brand Guide,
+   laid over the kit's tokens. Ink Navy #1B2A41, Dash Amber #C9711C, Signal Teal #1A7F8E, Paper #F6F2EA. */
+:root{--dk-rail:#1B2A41;--dk-rail-2:#22344F;--dk-rail-ink:#D7E0EC;--dk-rail-soft:#93A3BB;--dk-ground:#F6F2EA;--dk-surface-2:#FBF8F3;--dk-line:#E3DCCF;--dk-line-2:#D3CABA;
+ --dk-ink:#1B2A41;--dk-soft:#5A6577;--dk-primary:#1A7F8E;--dk-primary-2:#156C79;--dk-link:#146F7C;--dk-focus:#C9711C;--dk-cyan:#1A7F8E;
+ --dk-spectrum:linear-gradient(90deg,#C9711C 0%,#E39A4F 35%,#1A7F8E 72%,#7FD0DB 100%);
+ --dk-head:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+[data-theme="dark"]{--dk-rail:#121C2C;--dk-rail-2:#1A273B;--dk-ground:#0E1622;--dk-surface:#17233A;--dk-surface-2:#121D30;--dk-line:#26354F;--dk-line-2:#31445F;
+ --dk-ink:#ECEFF4;--dk-soft:#A3AEC0;--dk-primary:#2AA5B8;--dk-primary-2:#3BB6C9;--dk-link:#7FD0DB;--dk-focus:#E39A4F;--dk-cyan:#7FD0DB}
+.dk-brand img{background:#1B2A41}
+.dk-tools{flex-wrap:wrap}.dk-tools button{white-space:nowrap}
+</style>
+<script src="dash-shell.js?v=577"></script>
+</head><body class="dk">
+<a class="sr" href="#main">Skip to content</a>
+<div class="dk-app">
+ <aside class="dk-rail">
+  <div class="dk-brand"><img src="icons/pub-192.png" alt="Dash Publishing" width="40" height="40"><div><b>Dash Publishing</b><span id="railCo">Dash Publishing LLC</span></div></div>
+  <nav id="nav" aria-label="Dash Publishing sections"></nav>
+  <div class="dk-railfoot"><b>Dash Publishing LLC</b><br>Its own company, kept apart from DashRite Advisory’s books.</div>
+ </aside>
+ <div class="dk-body">
+  <header class="dk-top"><div class="dk-title"><h1 id="pageTitle">Dash Publishing</h1><small id="pageSub">Every title, every royalty, every launch.</small></div><div class="dk-tools" id="tools"></div><div class="who" id="who" aria-live="polite"></div></header>
+  <div id="demoNote"></div>
+  <main id="main" class="dk-content" tabindex="-1"><div class="c">Loading Dash Publishing…</div></main>
+  <footer class="dk-foot">Dash Publishing LLC keeps its own records here, apart from DashRite Advisory’s books. Built on Dash.</footer>
+ </div>
 </div>
 <script>
 /* Dash Publishing · Item 576 (13 Dec 2026). Its own sign-in (emailed link, Supabase Auth) and its own records
@@ -75,7 +64,8 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
   var STATUSES = ['Idea', 'Writing', 'Editing', 'Production', 'Launching', 'Live', 'Retired'];
   var COSTS = ['Editing', 'Cover design', 'Formatting', 'ISBNs', 'Proof copies', 'Advertising', 'Audio narration', 'Printing', 'Software', 'Other'];
   var RIGHTS = ['Print', 'Ebook', 'Audio', 'Translation', 'Film and TV', 'Large print', 'Serial'];
-  var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote');
+  var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
+  var SH = window.DashShell || { csv: function () {}, ics: function () {}, print: function () { window.print(); }, toast: function () {}, updates: function () {}, palette: function () { return null; }, themeButton: function () { return null; }, openPalette: function () {} };
 
   // ---------------------------------------------------------------- small helpers
   function h(tag, attrs) {
@@ -103,7 +93,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
   function num(v) { var n = typeof v === 'number' ? v : parseFloat(String(v == null ? '' : v).replace(/[$,\s]/g, '')); return isFinite(n) ? n : null; }
   function days(iso) { if (!iso) return null; var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso)); if (!m) return null; var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(+m[1], +m[2] - 1, +m[3]) - t) / 86400000); }
   function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-  function download(name, rows) { var text = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n'); var a = h('a', { href: URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+  function download(name, rows) { if (window.DashShell) return SH.csv(name, rows); var text = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n'); var a = h('a', { href: URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
   function chart(points, fmt, label) { var max = Math.max.apply(null, points.map(function (p) { return p.v == null ? 0 : Math.abs(p.v); }).concat([1])); return h('div', { 'class': 'chart', role: 'img', 'aria-label': label + ': ' + points.map(function (p) { return p.l + ' ' + (p.v == null ? 'none' : fmt(p.v)); }).join(', ') }, points.map(function (p) { return h('div', { 'class': 'col' }, h('div', { 'class': 'v' }, p.v == null ? '—' : fmt(p.v)), h('div', { 'class': 'b', style: 'height:' + (p.v == null ? 2 : Math.max(2, Math.round(90 * Math.abs(p.v) / max))) + 'px' }), h('div', { 'class': 'l' }, p.l)); })); }
   function pill(t, k) { return h('span', { 'class': 'pill ' + (k || '') }, t); }
   function uid() { return 's' + Math.random().toString(36).slice(2, 10); }
@@ -245,52 +235,86 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
   function ytd(lines) { var y = String(new Date().getFullYear()); return lines.filter(function (s) { return String(s.data.period || '').slice(0, 4) === y; }); }
 
   // ---------------------------------------------------------------- screens
+  var GROUPS = ['', 'Money', 'Books', 'The house', 'Help'];
   var SCREENS = [
-    ['home', 'Today', function () { return true; }],
-    ['titles', 'Titles', function () { return true; }],
-    ['royalties', 'Royalties', function () { return role() === 'owner' || role() === 'author'; }],
-    ['costs', 'Costs & profit', function () { return isOwner(); }],
-    ['launches', 'Launches', function () { return true; }],
-    ['readers', 'Readers', function () { return role() === 'owner' || role() === 'staff'; }],
-    ['rights', 'Rights', function () { return true; }],
-    ['people', 'People', function () { return isOwner(); }],
-    ['house', 'The house', function () { return isOwner(); }],
-    ['guide', 'How it works', function () { return true; }]
+    ['home', 'Today', function () { return true; }, ''],
+    ['royalties', 'Royalties', function () { return role() === 'owner' || role() === 'author'; }, 'Money'],
+    ['costs', 'Costs & profit', function () { return isOwner(); }, 'Money'],
+    ['titles', 'Titles', function () { return true; }, 'Books'],
+    ['launches', 'Launches', function () { return true; }, 'Books'],
+    ['readers', 'Readers', function () { return role() === 'owner' || role() === 'staff'; }, 'Books'],
+    ['rights', 'Rights', function () { return true; }, 'Books'],
+    ['people', 'People', function () { return isOwner(); }, 'The house'],
+    ['house', 'Settings & export', function () { return isOwner(); }, 'The house'],
+    ['privacy', 'Data & privacy', function () { return true; }, 'Help'],
+    ['guide', 'How it works', function () { return true; }, 'Help'],
+    ['title', 'Title', function () { return true; }, '', true]
   ];
-  function nav() { clear($nav); SCREENS.forEach(function (s) { if (!s[2]()) return; $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === s[0] ? 'page' : null, onclick: function () { go(s[0]); } }, s[1])); }); }
-  function go(v) { S.view = v; S.msg = null; try { history.replaceState(null, '', '#' + v); } catch (e) {} render(); try { $main.focus({ preventScroll: true }); } catch (e) { $main.focus(); } }
+  function nav() {
+    clear($nav);
+    GROUPS.forEach(function (g) {
+      var list = SCREENS.filter(function (s) { return s[3] === g && !s[4] && s[2](); }); if (!list.length) return;
+      if (g) $nav.appendChild(h('div', { 'class': 'dk-group' }, g));
+      list.forEach(function (s) { $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === s[0] || (S.view === 'title' && s[0] === 'titles') ? 'page' : null, onclick: function () { go(s[0]); } }, s[1])); });
+    });
+  }
+  function go(v, tid) { S.view = v; if (tid) S.titleId = tid; S.msg = null; try { history.replaceState(null, '', '#' + v); } catch (e) {} render(); try { $main.focus({ preventScroll: true }); } catch (e) { $main.focus(); } window.scrollTo(0, 0); }
+  function titleLink(id) { var t = byId()[id]; if (!t || t.kind !== 'title') return h('span', null, titleName(id)); return h('button', { type: 'button', 'class': 'person', onclick: function () { go('title', id); } }, t.data.title); }
+  function screenTitle(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; }
 
+  function paletteItems() {
+    var out = SCREENS.filter(function (x) { return !x[4] && x[2](); }).map(function (x) { return { label: x[1], hint: x[3] || 'Screen', run: function () { go(x[0]); } }; });
+    kind('title').forEach(function (t) { out.push({ label: t.data.title, hint: 'Title' + (t.author_id ? ' \u00b7 ' + personName(t.author_id) : ''), run: function () { go('title', t.id); } }); });
+    if (isOwner()) S.people.forEach(function (p) { out.push({ label: p.name, hint: 'Person \u00b7 ' + p.role, run: function () { go('people'); } }); });
+    return out;
+  }
+  function launchCalendar() {
+    var T = kind('task').filter(function (k) { return !k.data.done && /^\d{4}-\d{2}-\d{2}$/.test(String(k.data.due || '')); });
+    if (!T.length) { SH.toast('No open launch task has a due date yet.'); return; }
+    SH.ics('Dash Publishing launch calendar.ics', T.map(function (k) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k.data.due); var d = new Date(+m[1], +m[2] - 1, +m[3], 9, 0, 0); return { title: titleName(k.title_id) + ': ' + k.data.task, start: d, minutes: 30, description: 'Dash Publishing launch task. ' + location.origin + location.pathname + '#launches' }; }), '-//Dash Publishing//Launch calendar//EN');
+  }
   function header() {
-    clear($who);
-    var lines = [];
-    if (S.store) lines.push(h('div', null, S.store.sample ? 'Sample house · nothing is saved' : 'Signed in as ' + S.store.email()));
-    if (S.house && S.me) lines.push(h('div', { 'class': 'small' }, S.me.name + ' · ' + S.house.name + ' · ' + ({ owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role])));
-    var btns = h('div', { 'class': 'row', style: 'justify-content:flex-end;margin-top:6px;gap:6px' });
-    if (S.houses.length > 1 || S.operator) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.house = null; render(); } }, 'Switch house'));
-    if (S.store) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out'));
-    lines.push(btns); add($who, lines);
+    clear($who); clear($tools);
+    if (S.store) {
+      var roleName = S.me ? ({ owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role]) : '';
+      $who.appendChild(h('div', { 'class': 'me' }, h('div', null, h('b', null, S.me ? S.me.name : (S.house ? S.house.name : 'Dash Publishing')), h('span', null, S.house ? S.house.name + (roleName ? ' \u00b7 ' + roleName : '') : ''), h('div', { 'class': 'small' }, S.store.sample ? 'Sample house \u00b7 nothing is saved' : 'Signed in as ' + S.store.email()))));
+      var btns = h('div', { 'class': 'row', style: 'gap:6px;flex-wrap:nowrap' });
+      if (S.houses.length > 1 || S.operator) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.house = null; render(); } }, 'Switch house'));
+      btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out'));
+      $who.appendChild(btns);
+    }
+    if (S.store && S.house && S.me) {
+      $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', 'aria-keyshortcuts': 'Control+K', onclick: function () { SH.openPalette(); } }, 'Jump to'));
+      SH.palette(paletteItems);
+      $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: function () { SH.print('Dash Publishing - ' + ($title.textContent || '')); } }, 'Print'));
+      $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: launchCalendar }, 'Launch calendar'));
+    }
+    var tb = SH.themeButton(); if (tb) $tools.appendChild(tb);
+    $railCo.textContent = S.house ? S.house.name : 'Dash Publishing LLC';
     clear($demo);
     if (S.store && S.store.sample) {
       var who = sel(S.people.map(function (p) { return [p.id, p.name + ' (' + p.role + ')']; }), S.me && S.me.id, { 'aria-label': 'View the sample as' });
+      who.style.maxWidth = '320px';
       who.addEventListener('change', function () { S.store.setMe(who.value); refresh().then(function () { S.view = 'home'; render(); }); });
-      add($demo, h('div', { 'class': 'note', role: 'status' }, h('div', { 'class': 'row', style: 'align-items:center' }, h('span', null, 'Sample house: see it as each role. The same reading rules apply as in a real house. Nothing is saved.'), who)));
+      add($demo, h('div', { 'class': 'demo' }, h('div', { 'class': 'row' }, h('span', null, 'Sample house in this browser. See it as each role: the same reading rules apply as in a real house. Nothing is saved.'), who)));
     }
   }
 
   function render() {
     header();
     if (!S.store) return;
-    if (!S.house) { clear($nav); return housePicker(); }
-    if (!S.me) { clear($nav); clear($main); add($main, card(S.house.name, h('p', null, 'You are not one of this house’s people, so there is nothing to show.'), h('p', { 'class': 'muted' }, 'The owner adds you with this email.'))); return; }
+    if (!S.house) { clear($nav); screenTitle('Dash Publishing', 'Every title, every royalty, every launch.'); return housePicker(); }
+    if (!S.me) { clear($nav); clear($main); screenTitle(S.house.name, ''); add($main, card(S.house.name, h('p', null, 'You are not one of this house’s people, so there is nothing to show.'), h('p', { 'class': 'muted' }, 'The owner adds you with this email.'))); return; }
     nav(); clear($main);
+    var sc = SCREENS.filter(function (x) { return x[0] === S.view; })[0]; screenTitle(S.view === 'title' && byId()[S.titleId] ? byId()[S.titleId].data.title : sc ? sc[1] : 'Today', S.house.name);
     if (S.msg) $main.appendChild(note(S.msg.text, S.msg.bad));
-    var fn = { home: home, titles: titles, royalties: royaltiesScreen, costs: costs, launches: launches, readers: readers, rights: rights, people: people, house: house, guide: guide }[S.view];
+    var fn = { home: home, titles: titles, royalties: royaltiesScreen, costs: costs, launches: launches, readers: readers, rights: rights, people: people, house: house, guide: guide, privacy: privacy, title: titlePage }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     fn();
   }
   function card(title) { var c = h('section', { 'class': 'c' }); if (title) c.appendChild(h('h3', null, title)); for (var i = 1; i < arguments.length; i++) add(c, arguments[i]); return c; }
-  function section(title, sub) { var s = h('div'); s.appendChild(h('h2', null, title)); if (sub) s.appendChild(h('p', { 'class': 'muted' }, sub)); $main.appendChild(s); return s; }
+  function section(title, sub) { var s = h('div'); s.appendChild(h('h2', { 'class': 'sr' }, title)); if (sub) s.appendChild(h('p', { 'class': 'lead' }, sub)); $main.appendChild(s); return s; }
   function tile(label, value, sub, state) { return h('div', { 'class': 'c tile', 'data-tile': label }, h('div', { 'class': 'small muted' }, label), h('div', { 'class': 'stat' }, value), sub ? h('div', { 'class': 'small muted' }, sub) : null, state ? h('div', { 'class': 'small' }, pill(state, state === 'Blind' ? 'warn' : state === 'Overdue' ? 'bad' : state === 'Empty' ? '' : 'ok')) : null); }
   function table(head, rows, label) { var t = h('table', { 'aria-label': label }); t.appendChild(h('thead', null, h('tr', null, head.map(function (x) { return h('th', { scope: 'col' }, x); })))); var b = h('tbody'); rows.forEach(function (r) { b.appendChild(h('tr', null, r.map(function (x) { return h('td', null, x); }))); }); t.appendChild(b); return h('div', { 'class': 'tw' }, t); }
   function titleOptions(filter) { return kind('title').filter(filter || function () { return true; }).map(function (t) { return [t.id, t.data.title]; }); }
@@ -299,6 +323,8 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
   function home() {
     var s = section('Today', isOwner() ? 'The house at a glance, read from its records.' : role() === 'author' ? 'Your titles and your royalties, read from the house’s records.' : 'Titles, launches and readers. Royalties and costs stay with the owner.');
     var b = byId(), T = kind('title'), sales = kind('sale'), tasks = kind('task');
+    var nd = needs();
+    s.appendChild(card('Needs you', nd.length ? h('div', { 'class': 'needs' }, nd.map(function (n) { return h('button', { type: 'button', onclick: function () { go(n[2], n[4]); } }, h('span', { 'class': 'mark' + (n[3] ? '' : ' soft') }), h('span', { 'class': 't' }, n[0]), h('span', { 'class': 'go' }, n[1])); })) : h('p', { 'class': 'muted' }, 'Nothing needs you right now.')));
     var live = T.filter(function (t) { return t.data.status === 'Live'; }).length;
     var g = h('div', { 'class': 'g4' });
     g.appendChild(tile('Titles', String(T.length), live + ' live · ' + T.filter(function (t) { return t.data.status === 'Launching'; }).length + ' launching', T.length ? 'Measured' : 'Empty'));
@@ -322,6 +348,69 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     if (!T.length && isOwner()) s.appendChild(card('Start here', h('ol', null, h('li', null, 'Add your first title under Titles, with its author and the author’s share.'), h('li', null, 'Enter each month’s royalty statement under Royalties, one line per channel.'), h('li', null, 'Log every cost under Costs & profit, so each title shows its real profit.'))));
   }
 
+  // Needs you: each line opens the screen that clears it [text, detail, view, urgent, title id]
+  function needs() {
+    var out = [], b = byId(), tasks = kind('task').filter(function (k) { return !k.data.done; });
+    var late = tasks.filter(function (k) { var d = days(k.data.due); return d != null && d < 0; });
+    if (late.length) out.push([late.length + ' launch task' + (late.length > 1 ? 's are' : ' is') + ' overdue', late.map(function (k) { return k.data.task; }).slice(0, 2).join(' \u00b7 '), 'launches', true]);
+    var soon = tasks.filter(function (k) { var d = days(k.data.due); return d != null && d >= 0 && d <= 7; });
+    if (soon.length) out.push([soon.length + ' launch task' + (soon.length > 1 ? 's' : '') + ' due this week', soon.map(function (k) { return titleName(k.title_id); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', '), 'launches', false]);
+    if (isOwner()) {
+      var noSplit = kind('title').filter(function (t) { return num(t.data.split) == null && kind('sale').some(function (x) { return x.title_id === t.id; }); });
+      noSplit.forEach(function (t) { out.push(['Set the author’s share on ' + t.data.title, 'Its author statement reads Blind until the share is on file', 'title', true, t.id]); });
+      var last2 = [month(-1), month(-2)];
+      kind('title').filter(function (t) { return t.data.status === 'Live' && !kind('sale').some(function (x) { return x.title_id === t.id && last2.indexOf(x.data.period) !== -1; }); }).forEach(function (t) { out.push(['Enter last month’s royalties for ' + t.data.title, 'Live, with no royalty line for ' + fmtMonth(month(-1)) + ' or ' + fmtMonth(month(-2)), 'royalties', false, t.id]); });
+    }
+    if (isOwner() || role() === 'staff') {
+      kind('right').filter(function (g) { var d = days(g.data.term_end); return g.data.status === 'Licensed' && d != null && d <= 90; }).forEach(function (g) { out.push(['A licence on ' + titleName(g.title_id) + ' ends ' + fmtDate(g.data.term_end), g.data.right + (g.data.licensee ? ' \u00b7 ' + g.data.licensee : ''), 'rights', days(g.data.term_end) <= 30]); });
+    }
+    return out;
+  }
+
+  // A page for each title
+  function titlePage() {
+    var b = byId(), t = b[S.titleId]; if (!t || t.kind !== 'title') return titles();
+    var d = t.data, s = section(d.title, (d.series ? d.series + (d.series_no ? ', Book ' + d.series_no : '') + ' \u00b7 ' : '') + 'by ' + personName(t.author_id));
+    var mayEdit = isOwner() || role() === 'staff';
+    s.appendChild(card('About this title', table(['Status', 'Published', 'Author’s share', 'Print', 'Ebook'], [[mayEdit ? statusChanger(t) : (d.status || 'Not set'), d.pub_date ? fmtDate(d.pub_date) : 'Not set', num(d.split) == null ? pill('Blind', 'warn') : num(d.split) + '%', [d.list_print != null ? money(num(d.list_print)) : '', d.isbn_print ? ' \u00b7 ISBN ' + d.isbn_print : ''].join(''), [d.list_ebook != null ? money(num(d.list_ebook)) : '', d.isbn_ebook ? ' \u00b7 ISBN ' + d.isbn_ebook : ''].join('')]], 'About this title')));
+    if (isOwner()) {
+      var sp = inp({ inputmode: 'decimal', value: num(d.split) == null ? '' : String(num(d.split)) }), au = sel([['', 'Not set']].concat(S.people.filter(function (p) { return p.active; }).map(function (p) { return [p.id, p.name]; })), t.author_id || '');
+      s.appendChild(card('The author and their share', h('div', { 'class': 'row' }, field('Author', au), field('Author’s share, %', sp)), h('button', { type: 'button', 'class': 'btn', onclick: function () {
+        var v = sp.value.trim() === '' ? null : num(sp.value); if (sp.value.trim() !== '' && (v == null || v < 0 || v > 100)) { S.msg = { text: 'The author’s share is a percent from 0 to 100.', bad: true }; return render(); }
+        act(S.store.updateItem(t.id, Object.assign({}, d, { split: v }), t.version, au.value || null), 'Saved.');
+      } }, 'Save the author and share')));
+    }
+    var L = kind('sale').filter(function (x) { return x.title_id === t.id; });
+    if (isOwner() || role() === 'author') {
+      s.appendChild(card('Royalties, last six months', L.length ? chart(monthsBack(6).map(function (m) { var M = L.filter(function (x) { return x.data.period === m; }); return { l: fmtMonth(m), v: M.length ? royalties(M) : null }; }), function (v) { return '$' + Math.round(v).toLocaleString(); }, 'Royalties by month for ' + d.title) : h('p', { 'class': 'muted' }, 'Empty: no royalty line on file for this title.')));
+      if (L.length) { var byCh = {}; L.forEach(function (x) { byCh[x.data.channel] = (byCh[x.data.channel] || 0) + (num(x.data.amount) || 0); }); s.appendChild(card('By channel, to date', table(['Channel', 'Royalties', role() === 'author' ? 'Your share' : 'Author’s share'], Object.keys(byCh).map(function (k) { var sh = num(d.split) == null ? null : Math.round(byCh[k] * num(d.split)) / 100; return [k, money(byCh[k]), sh == null ? pill('Blind', 'warn') : money(sh)]; }), 'Royalties by channel'))); }
+    }
+    if (isOwner()) {
+      var C = kind('cost').filter(function (x) { return x.title_id === t.id; }), r = royalties(L), c = C.reduce(function (a, x) { return a + (num(x.data.amount) || 0); }, 0);
+      s.appendChild(card('Profit', table(['Royalties', 'Costs', 'Profit', ''], [[L.length ? money(r) : 'Empty', C.length ? money(c) : 'Empty', (L.length || C.length) ? money(r - c) : 'Empty', !C.length ? 'No cost on file' : r - c >= 0 ? pill('Earned out', 'ok') : pill(money(c - r) + ' to earn out', 'warn')]], 'Profit for this title')));
+    }
+    var K = kind('task').filter(function (x) { return x.title_id === t.id; });
+    s.appendChild(card('Launch tasks', K.length ? table(['Task', 'Due', 'Done'], K.map(function (k) { return [k.data.task, k.data.due ? fmtDate(k.data.due) : 'No due date', k.data.done ? 'Yes' : (days(k.data.due) < 0 ? pill('Overdue', 'bad') : 'No')]; }), 'Launch tasks for this title') : h('p', { 'class': 'muted' }, 'Empty: no launch task on file.')));
+    var G = kind('right').filter(function (x) { return x.title_id === t.id; });
+    s.appendChild(card('Rights', G.length ? table(['Right', 'Territory', 'Status', 'Licensee'], G.map(function (g) { return [g.data.right, g.data.territory || '', g.data.status || '', g.data.licensee || '']; }), 'Rights for this title') : h('p', { 'class': 'muted' }, 'Empty: no right on file.')));
+    if (isOwner() || role() === 'staff') { var R = kind('reader').filter(function (x) { return x.title_id === t.id; }); s.appendChild(card('Readers', R.length ? table(['Name', 'Kind', 'Status'], R.map(function (x) { return [x.data.name, x.data.type || '', x.data.status || '']; }), 'Readers for this title') : h('p', { 'class': 'muted' }, 'Empty: no reader on file for this title.'))); }
+  }
+
+  // Data & privacy, and Download my records
+  function privacy() {
+    var s = section('Data & privacy', 'What Dash Publishing keeps, who reads it, and what ever leaves the house.');
+    var g = h('div', { 'class': 'g' });
+    g.appendChild(card('What is kept', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Each person’s name, email and role in the house.'), h('li', null, 'Titles, royalty lines, costs, launch tasks, readers and rights, each with who entered it.'), h('li', null, 'A trail of who added or changed what, read by the owner.'), h('li', null, 'Whether the EIN is on file. Never the number, and never a bank or card number.'))));
+    g.appendChild(card('Who reads what', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'The owner: everything.'), h('li', null, 'Staff: titles, launch tasks, readers and rights. Never a royalty or a cost.'), h('li', null, 'An author: their own titles, those titles’ tasks and rights, and their royalty lines with their share. Never another author’s, never a cost, never the reader list.'), h('li', null, 'The database decides this on every request, not this page.'))));
+    g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Nothing is shared with DashRite Advisory’s books or its Dash CRM.'), h('li', null, 'Your sign-in link is sent by email. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
+    s.appendChild(g);
+    s.appendChild(card('Download my records', h('p', { 'class': 'muted' }, 'Every record you can read here, as one spreadsheet file.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () {
+      var b = byId(), rows = [['Kind', 'Title', 'Detail', 'Month or date', 'Units', 'Amount', 'Your share']];
+      S.items.forEach(function (x) { var d = x.data || {}; rows.push([x.kind, x.kind === 'title' ? d.title : titleName(x.title_id), d.task || d.what || d.channel || d.right || d.name || d.status || '', d.period || d.due || d.date || d.pub_date || '', d.units != null ? d.units : '', d.amount != null ? d.amount : '', x.kind === 'sale' && role() === 'author' ? authorShare(x, b) : '']); });
+      download('My Dash Publishing records ' + today() + '.csv', rows); SH.toast('Your records were downloaded.');
+    } }, 'Download my records')));
+  }
+
   // Titles
   function titles() {
     var s = section('Titles', 'Every book the house publishes. The author’s share is a percent of the royalty the house receives.');
@@ -342,7 +431,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     var b = byId(), sales = kind('sale');
     s.appendChild(card('On file', table(['Title', 'Author', 'Status', 'Published', 'Author’s share', isOwner() || role() === 'author' ? 'Royalties to date' : null, ''].filter(function (x) { return x !== null; }), T.slice().sort(function (a, c) { return String(a.data.series || a.data.title).localeCompare(String(c.data.series || c.data.title)) || (num(a.data.series_no) || 0) - (num(c.data.series_no) || 0); }).map(function (t) {
       var L = sales.filter(function (x) { return x.title_id === t.id; });
-      var row = [h('div', null, h('strong', null, t.data.title), t.data.series ? h('div', { 'class': 'small muted' }, t.data.series + (t.data.series_no ? ' · Book ' + t.data.series_no : '')) : null), personName(t.author_id), t.data.status || 'Not set', t.data.pub_date ? fmtDate(t.data.pub_date) : 'Not set', num(t.data.split) == null ? pill('Blind', 'warn') : num(t.data.split) + '%'];
+      var row = [h('div', null, titleLink(t.id), t.data.series ? h('div', { 'class': 'small muted' }, t.data.series + (t.data.series_no ? ' · Book ' + t.data.series_no : '')) : null), personName(t.author_id), t.data.status || 'Not set', t.data.pub_date ? fmtDate(t.data.pub_date) : 'Not set', num(t.data.split) == null ? pill('Blind', 'warn') : num(t.data.split) + '%'];
       if (isOwner() || role() === 'author') row.push(L.length ? money(royalties(L)) : 'Empty');
       row.push(mayAdd ? statusChanger(t) : '');
       return row;
@@ -494,7 +583,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
     download('Launch tasks ' + stamp + '.csv', [['Title', 'Task', 'Due', 'Done']].concat(kind('task').map(function (x) { return [titleName(x.title_id), x.data.task, x.data.due, x.data.done ? 'Yes' : 'No']; })));
     download('Readers ' + stamp + '.csv', [['Name', 'Email', 'Kind', 'For', 'Status']].concat(kind('reader').map(function (x) { return [x.data.name, x.data.email, x.data.type, x.title_id ? titleName(x.title_id) : 'Any title', x.data.status]; })));
     download('Rights ' + stamp + '.csv', [['Title', 'Right', 'Territory', 'Status', 'Licensee', 'Term ends']].concat(kind('right').map(function (x) { return [titleName(x.title_id), x.data.right, x.data.territory, x.data.status, x.data.licensee, x.data.term_end]; })));
-    S.msg = { text: 'Six files downloaded.' }; render();
+    SH.toast('Six files downloaded.');
   }
 
   // How it works
@@ -535,7 +624,7 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
       var b = h('button', { type: 'button', 'class': 'btn', onclick: function () {
         var e = em.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { clear(msg); msg.appendChild(note('Enter your email.', true)); return; }
         b.disabled = true; clear(msg); msg.appendChild(note('Sending your sign-in link…'));
-        client.auth.signInWithOtp({ email: e, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } }).then(function (r) { b.disabled = false; clear(msg); msg.appendChild(r && r.error ? note('Could not send the link: ' + r.error.message, true) : note('Check your email for the sign-in link. It opens Dash Publishing signed in. No password is needed.')); });
+        client.auth.signInWithOtp({ email: e, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { app: 'publishing' } } }).then(function (r) { b.disabled = false; clear(msg); msg.appendChild(r && r.error ? note('Could not send the link: ' + r.error.message, true) : note('Check your email for the sign-in link. It opens Dash Publishing signed in. No password is needed.')); });
       } }, 'Email me a sign-in link');
       em.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') b.click(); });
       add(left, [h('p', { 'class': 'muted' }, 'Use the email the house owner added you with.'), field('Email', em), b, msg]);
@@ -550,11 +639,11 @@ details{background:var(--card2);border:1px solid var(--line);border-radius:8px;p
   function loadScript(src) { return new Promise(function (res, rej) { if (window.supabase) return res(); var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('The sign-in library did not load.')); }; document.head.appendChild(s); }); }
   function boot() {
     try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
-    try { if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', function (ev) { if (!ev.data || ev.data.type !== 'dash-updated' || document.getElementById('pub-upd')) return; var bar = document.createElement('div'); bar.id = 'pub-upd'; bar.setAttribute('role', 'status'); bar.className = 'note'; bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:12px;align-items:center;max-width:92vw'; bar.appendChild(document.createTextNode('A newer Dash Publishing is ready.')); var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Reload'; b.onclick = function () { location.reload(); }; bar.appendChild(b); document.body.appendChild(bar); }); navigator.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage({ type: 'dash-ask' }); }).catch(function () {}); } } catch (e) {}
+    SH.updates('Dash Publishing');
     fetch(API + '/api/public-config', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return { unreachable: true }; }).then(function (cfg) {
       if (!cfg || !cfg.accounts || !cfg.accounts.enabled) return signInScreen(cfg, null);
       return loadScript(SB_JS).then(function () {
-        var client = window.supabase.createClient(cfg.accounts.supabaseUrl, cfg.accounts.supabaseAnonKey);
+        var client = window.supabase.createClient(cfg.accounts.supabaseUrl, cfg.accounts.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } });
         return client.auth.getSession().then(function (r) {
           var session = r && r.data && r.data.session;
           if (!session) return signInScreen(cfg, client);
