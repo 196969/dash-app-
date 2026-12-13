@@ -144,3 +144,12 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Prices and invoices stay in the Dash CRM (Item 568, account 4050); the page shows none.
 - The sample company runs in the browser only, saves nothing, and applies the same reading rules, so each role can be seen as it really is.
 - Known answers: dash-api supabase/test_004.sh (53 checks on Postgres 16, including a stranger, a peer, a teammate, the five-answer hold and the trail); sweep/ascend.js, step `ascend` in the full and navonly sweeps. Plant 168 `ascendshare`: an employee reads a manager review before it is shared.
+
+## Item 575 · Dash Ascend, the world-class pass (13 Dec 2026)
+- Every person edits their own name, title and location on My profile, downloads their own records, and can sign out here or on every device. Access, manager and email stay with the company admin.
+- Managers record one-on-ones (notes and actions), read by that person; the next My week shows "From my last one-on-one".
+- Talent & readiness (Ascend Full, managers and admin): readiness and potential with evidence, a three-by-three grid, and per-cycle calibration counts. Readiness is never read by the person it is about.
+- Goals carry a status (On track, At risk, Off track, Done) and the goal they support; the scorecard reads goals on track or done, six weeks of check-ins and mood, and a By location table.
+- Admins add many people at once from pasted lines, rename the company, and export people, check-ins, goals, reviews and plans to Excel. Only DashRite changes a package or pauses a company (dash-api supabase/005_ascend_v2.sql, company guard).
+- How it works explains Pulse, Momentum, Ascend, who reads what, Empty, Blind and Held, and the RITE anchors used in reviews.
+- Known answers: test_004.sh now 59 checks; sweep/ascend.js adds readiness privacy, profile save, goal status, CSV import and By location.

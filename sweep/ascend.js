@@ -44,7 +44,17 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   if(!(await main(p)).includes('loop'))bad('a reporting line that loops is not refused');
   await p.selectOption('select[aria-label="Access for Sample admin"]','employee');await p.waitForTimeout(150);
   if(!(await main(p)).includes('at least one admin'))bad('the last admin can be demoted');
-  await nav(p,'Scorecard');const sc=await main(p);if(!/Manager Effectiveness Score[\s\S]*Blind/.test(sc))bad('the Manager Effectiveness Score does not read Blind without its four inputs');
+  // Item 575 · readiness stays between managers and the admin; profile, goal status, many people at once, the company name guard
+  await as(p,'p3');for(const n of await p.$$eval('nav button',e=>e.map(x=>x.textContent))){await nav(p,n);if((await main(p)).includes('Could lead the weekend desk'))bad('employee A reads the readiness call about them on '+n)}
+  await as(p,'p2');await nav(p,'Talent & readiness');if(!(await main(p)).includes('Ready soon'))bad('the manager cannot read the readiness they set');
+  await nav(p,'My profile');await p.fill('input[aria-label="Your title"]','Branch Director');await p.click('button:has-text("Save my profile")');await p.waitForTimeout(150);
+  if(!(await p.innerText('header')).includes('Sample manager')||!(await main(p)).includes('Profile saved.'))bad('a profile edit did not save');
+  await nav(p,'Goals');await p.selectOption('select[aria-label="Status for Fort Lauderdale branch: 12 new client accounts"]','Off track');await p.click('button:has-text("Save Fort Lauderdale branch: 12 new client accounts")');await p.waitForTimeout(150);
+  if(!(await main(p)).includes('Off track'))bad('a goal status did not save');
+  await as(p,'p1');await nav(p,'People & settings');await p.fill('textarea[aria-label="People to add"]','Pat Lee, pat@sample.test, Recruiter, Tampa, manager@sample.test, employee\nnot a person');await p.click('button:has-text("Add these people")');await p.waitForTimeout(400);
+  const im=await main(p);if(!im.includes('1 added')||!im.includes('lines 2 skipped'))bad('adding many people did not report 1 added and line 2 skipped');
+  await nav(p,'My team');if(!/Pat Lee[\s\S]*Sample manager/.test(await main(p)))bad('an imported person did not take the manager named on their line');
+  await nav(p,'Scorecard');const sc=await main(p);if(!sc.includes('By location')||!sc.includes('Tampa'))bad('the scorecard has no location view');if(!/Manager Effectiveness Score[\s\S]*Blind/.test(sc))bad('the Manager Effectiveness Score does not read Blind without its four inputs');
   await p.setViewportSize({width:390,height:800});await p.waitForTimeout(150);const sw=await p.evaluate('document.documentElement.scrollWidth');if(sw>392)bad('scrolls sideways at 390 px ('+sw+')');
   const unl=await p.evaluate(`[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.getAttribute('aria-label')&&!(e.id&&document.querySelector('label[for="'+e.id+'"]'))).length`);if(unl)bad(unl+' controls carry no label');
   if(p.__errs.length)bad('page errors on the sample: '+p.__errs.slice(0,3).join(' | '));

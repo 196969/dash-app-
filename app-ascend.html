@@ -37,11 +37,23 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .bar{height:8px;background:#0c1120;border-radius:999px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--cyan)}
 .demo{background:#3b2f0b;border:1px solid #7a5d12;color:#ffe8a8;border-radius:8px;padding:8px 12px;margin-top:12px;font-size:14px}
 .f{margin-top:32px;font-size:13px;color:var(--soft);text-align:center}
-.sr{position:absolute;left:-9999px}
+.sr{position:absolute;left:-9999px}.tw{overflow-x:auto}td select{min-width:120px}main{scroll-margin-top:80px}
+.brand{display:flex;gap:14px;align-items:center}.brand img{width:52px;height:52px;border-radius:12px;background:#0f1424;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.me{display:flex;gap:10px;align-items:center;justify-content:flex-end}.av{width:38px;height:38px;border-radius:50%;background:#0f1424;color:#bfe3ff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.35);flex:0 0 auto}
+.av.sm{width:28px;height:28px;font-size:11px;border-width:1px;margin-right:8px;vertical-align:middle}
+nav{position:sticky;top:0;z-index:5;background:var(--ground);padding:8px 0}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.c{overflow-x:auto}.c h3{display:flex;align-items:center;gap:8px}
+.pill.ok{color:var(--green);border-color:#2a6b4f}.pill.warn{color:var(--amber);border-color:#6b5420}.pill.bad{color:var(--red);border-color:#6b2433}.pill.info{color:var(--cyan);border-color:#1d5a6b}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:8px}.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.chart .b{width:100%;max-width:44px;background:linear-gradient(180deg,var(--cyan),var(--royal));border-radius:6px 6px 2px 2px;min-height:2px}.chart .l{font-size:11px;color:var(--soft);white-space:nowrap}.chart .v{font-size:11px;color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.check:last-child{border-bottom:0}.check .dot{width:20px;height:20px;border-radius:50%;flex:0 0 auto;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px}.check .dot.done{background:var(--green);border-color:var(--green);color:#0f1424}
+details{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px}summary{cursor:pointer;color:#bfe3ff}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid3 .cell{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:64px;font-size:12px}.grid3 .cell b{display:block;font-size:11px;color:var(--soft);margin-bottom:4px}
+@media (max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav button{flex:0 0 auto}.brand img{width:40px;height:40px}.me{justify-content:flex-start}}
 @media (max-width:600px){h1{font-size:23px}.who{text-align:left}.stat{font-size:24px}}
 </style></head><body>
 <div class="w">
- <header class="band"><div><div class="k">DashRite Advisory LLC · Dash Ascend</div><h1>Dash Ascend</h1><div class="tag">Image First. Pulsing Momentum.</div></div><div class="who" id="who" aria-live="polite"></div></header>
+ <header class="band"><div class="brand"><img src="icons/dash-mono-192.png" alt="Dash monogram" width="52" height="52"><div><div class="k">DashRite Advisory LLC · Dash Ascend</div><h1>Dash Ascend</h1><div class="tag">Image First. Pulsing Momentum.</div></div></div><div class="who" id="who" aria-live="polite"></div></header>
  <div id="demoNote"></div>
  <nav id="nav" aria-label="Dash Ascend sections"></nav>
  <main id="main" tabindex="-1"><div class="c" style="margin-top:16px">Loading Dash Ascend…</div></main>
@@ -81,6 +93,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   function round() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
   function fmtDate(s) { if (!s) return ''; var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(s); return isNaN(d) ? String(s) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
   function pct(n, d) { return d > 0 ? Math.round(100 * n / d) : null; }
+  function initials(n) { var w = String(n || '?').replace(/[^A-Za-z .'-]/g, '').trim().split(/\s+/); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
+  function avatar(n, small) { return h('span', { 'class': 'av' + (small ? ' sm' : ''), 'aria-hidden': 'true' }, initials(n)); }
+  function weeksBack(n) { var out = [], d = new Date(); for (var i = n - 1; i >= 0; i--) { var x = new Date(d); x.setDate(d.getDate() - 7 * i); out.push(isoWeek(x)); } return out; }
+  function roundsBack(n) { var out = [], d = new Date(); for (var i = n - 1; i >= 0; i--) { var x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0')); } return out; }
+  function chart(points, fmt, label) { var max = Math.max.apply(null, points.map(function (p) { return p.v == null ? 0 : p.v; }).concat([1])); return h('div', { 'class': 'chart', role: 'img', 'aria-label': label + ': ' + points.map(function (p) { return p.l + ' ' + (p.v == null ? 'none' : fmt(p.v)); }).join(', ') }, points.map(function (p) { return h('div', { 'class': 'col' }, h('div', { 'class': 'v' }, p.v == null ? '—' : fmt(p.v)), h('div', { 'class': 'b', style: 'height:' + (p.v == null ? 2 : Math.max(2, Math.round(90 * p.v / max))) + 'px' }), h('div', { 'class': 'l' }, p.l)); })); }
+  function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function download(name, rows) { var text = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n'); var a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+  function statusPill(st) { var m = { 'On track': 'ok', 'At risk': 'warn', 'Off track': 'bad', 'Done': 'info' }; return st ? h('span', { 'class': 'pill ' + (m[st] || '') }, st) : null; }
+  var ANCHORS = {
+    Respect: ['Dismissive of others, or works around people', 'Courteous, but listens unevenly', 'Listens, includes others and disagrees without heat', 'Draws out quiet voices; others seek them out to talk things through', 'Sets the tone for how a whole team treats people, under pressure too'],
+    Integrity: ['Misses commitments without saying so', 'Keeps most commitments; raises problems late', 'Does what they say, owns mistakes and raises problems early', 'Holds the line on standards when it costs them', 'Trusted with anything; others copy how they handle hard calls'],
+    Teamwork: ['Works alone and keeps information back', 'Helps when asked', 'Shares information and covers for teammates without being asked', 'Lifts others\u2019 results as well as their own', 'Builds teams that win without them in the room'],
+    Excellence: ['Below the role\u2019s standard on results or quality', 'Meets part of the standard', 'Meets the role\u2019s standard every week', 'Beats the standard and improves the way the work is done', 'Sets a new standard others are measured against']
+  };
   function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'x' + Date.now() + Math.random().toString(16).slice(2); }
 
   // ---------------------------------------------------------------- the two stores
@@ -97,10 +123,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     ];
     var wk = isoWeek();
     var I = [
-      { id: 'i1', company_id: 'sample', kind: 'goal', person_id: null, author_id: 'p1', version: 1, created_at: new Date().toISOString(), data: { level: 'company', title: 'Fill rate at 96% or better', measure: 'Orders filled ÷ orders received', due: '2027-03-31', progress: 40 } },
-      { id: 'i2', company_id: 'sample', kind: 'goal', person_id: 'p2', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { level: 'team', title: 'Fort Lauderdale branch: 12 new client accounts', measure: 'Accounts signed', due: '2027-03-31', progress: 25 } },
+      { id: 'i1', company_id: 'sample', kind: 'goal', person_id: null, author_id: 'p1', version: 1, created_at: new Date().toISOString(), data: { level: 'company', title: 'Fill rate at 96% or better', measure: 'Orders filled ÷ orders received', due: '2027-03-31', progress: 40, status: 'On track' } },
+      { id: 'i2', company_id: 'sample', kind: 'goal', person_id: 'p2', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { level: 'team', title: 'Fort Lauderdale branch: 12 new client accounts', measure: 'Accounts signed', due: '2027-03-31', progress: 25, status: 'At risk', parent: 'i1' } },
       { id: 'i3', company_id: 'sample', kind: 'goal', person_id: 'p3', author_id: 'p3', version: 1, created_at: new Date().toISOString(), data: { level: 'person', title: 'Submit 30 qualified candidates a week', measure: 'Weekly submittals', due: '2027-01-31', progress: 70 } },
       { id: 'i4', company_id: 'sample', kind: 'checkin', person_id: 'p3', author_id: 'p3', version: 1, created_at: new Date().toISOString(), data: { week: wk, wins: 'Filled the warehouse order two days early.', priorities: 'Weekend shift coverage.', roadblocks: 'Two candidates waiting on background checks.', feedback: 'More notice on rush orders would help.', mood: 4 } },
+      { id: 'i7', company_id: 'sample', kind: 'update', person_id: 'p4', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'one-on-one', week: wk, held: true, notes: 'Walked through the Miami pipeline.', actions: 'Book two site visits by Friday · Sample employee B' } },
+      { id: 'i8', company_id: 'sample', kind: 'review', person_id: 'p3', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'readiness', readiness: 'Ready soon', potential: 'High', note: 'Could lead the weekend desk within six months.', shared: false } },
       { id: 'i5', company_id: 'sample', kind: 'praise', person_id: 'p3', author_id: 'p5', version: 1, created_at: new Date().toISOString(), data: { value: 'Teamwork', note: 'Covered my payroll calls on Friday without being asked.' } },
       { id: 'i6', company_id: 'sample', kind: 'review', person_id: 'p4', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'manager', cycle: 'H1 2027', rating: 3, evidence: 'Met the account target in two of three months.', strengths: 'Client relationships', growth: 'Pipeline follow-up', shared: false } }
     ];
@@ -146,6 +174,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
         Object.assign(p, patch); return Promise.resolve();
       },
       setSupport: function (cid, on) { if (!isAdmin()) return Promise.reject(new Error('Only the admin decides this.')); C.support_access = !!on; return Promise.resolve(); },
+      updateCompany: function (cid, patch) { if (!isAdmin()) return Promise.reject(new Error('Only the admin changes company settings.')); if ('package' in patch || 'active' in patch) return Promise.reject(new Error('The package and pause are set by DashRite.')); if (patch.name != null && !String(patch.name).trim()) return Promise.reject(new Error('The company needs a name.')); Object.assign(C, patch); return Promise.resolve(); },
+      updateProfile: function (cid, name, title, loc) { var p = person(me); if (!String(name || '').trim()) return Promise.reject(new Error('Your name is needed.')); p.name = String(name).trim(); p.title = (title || '').trim() || null; p.location = (loc || '').trim() || null; return Promise.resolve(); },
       answerSurvey: function (cid, rnd, a) { var k = rnd + me; if (taken[k]) return Promise.reject(new Error('You have already answered this round.')); taken[k] = 1; answers.push(Object.assign({ round: rnd, team_of: (person(me) || {}).manager_id }, a)); return Promise.resolve(); },
       surveyResults: function (cid, rnd, teamOf) {
         if (!teamOf && !isAdmin()) return Promise.reject(new Error('Company results are for the admin.'));
@@ -182,6 +212,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
       addPerson: function (cid, p) { return client.from('ascend_people').insert(Object.assign({ company_id: cid }, p)).then(ok); },
       updatePerson: function (id, patch) { return client.from('ascend_people').update(patch).eq('id', id).then(ok); },
       setSupport: function (cid, on) { return client.from('ascend_companies').update({ support_access: !!on }).eq('id', cid).then(ok); },
+      updateCompany: function (cid, patch) { return client.from('ascend_companies').update(patch).eq('id', cid).then(ok); },
+      updateProfile: function (cid, name, title, loc) { return client.rpc('ascend_update_profile', { p_company: cid, p_name: name, p_title: title || null, p_location: loc || null }).then(ok); },
+      signOutAll: function () { return client.auth.signOut({ scope: 'global' }).then(function () { location.hash = ''; location.reload(); }); },
       answerSurvey: function (cid, rnd, a) { return client.rpc('ascend_answer_survey', { p_company: cid, p_round: rnd, p_enps: a.enps, p_clarity: a.clarity, p_workload: a.workload, p_support: a.support }).then(ok); },
       surveyResults: function (cid, rnd, teamOf) { return client.rpc('ascend_survey_results', { p_company: cid, p_round: rnd, p_team_of: teamOf || null }).then(function (r) { var d = ok(r); return (d && d[0]) || { answers: 0, held: true }; }); },
       log: function (cid) { return client.from('ascend_log').select('*').eq('company_id', cid).order('at', { ascending: false }).limit(100).then(ok); },
@@ -224,7 +257,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     ['reviews', 'Reviews & plans', function () { return has('full'); }],
     ['team', 'My team', function () { return isManager(); }],
     ['scorecard', 'Scorecard', function () { return isManager() && has('momentum'); }],
-    ['people', 'People & settings', function () { return isAdmin(); }]
+    ['talent', 'Talent & readiness', function () { return isManager() && has('full'); }],
+    ['people', 'People & settings', function () { return isAdmin(); }],
+    ['profile', 'My profile', function () { return true; }],
+    ['guide', 'How it works', function () { return true; }]
   ];
   function nav() {
     clear($nav);
@@ -233,13 +269,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
       $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === s[0] ? 'page' : null, onclick: function () { go(s[0]); } }, s[1]));
     });
   }
-  function go(v) { S.view = v; S.msg = null; try { history.replaceState(null, '', '#' + v); } catch (e) {} render(); $main.focus(); }
+  function go(v) { S.view = v; S.msg = null; try { history.replaceState(null, '', '#' + v); } catch (e) {} render(); try { $main.focus({ preventScroll: true }); } catch (e) { $main.focus(); } var top = $nav.getBoundingClientRect().top + window.scrollY - 8; if (window.scrollY > top) window.scrollTo(0, top); }
 
   function header() {
     clear($who);
     var lines = [];
     if (S.store) lines.push(h('div', null, S.store.sample ? 'Sample company · nothing is saved' : 'Signed in as ' + S.store.email()));
-    if (S.company) lines.push(h('div', null, S.company.name + (S.me ? ' · ' + (S.me.access === 'admin' ? 'Admin' : isManager() ? 'Manager' : 'Employee') : '')));
+    if (S.company) lines.push(h('div', { 'class': 'me' }, S.me ? avatar(S.me.name) : null, h('div', null, h('div', null, S.me ? S.me.name : S.company.name), h('div', { 'class': 'small' }, S.me ? S.company.name + ' · ' + (S.me.access === 'admin' ? 'Admin' : isManager() ? 'Manager' : 'Employee') : 'DashRite view'))));
     var btns = h('div', { 'class': 'row', style: 'justify-content:flex-end;margin-top:6px;gap:6px' });
     if (S.companies.length > 1 || S.operator) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.company = null; render(); } }, 'Switch company'));
     if (S.store) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out'));
@@ -260,8 +296,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     if (!S.me) { clear($nav); clear($main); add($main, h('div', { 'class': 'c', style: 'margin-top:16px' }, h('h2', null, S.company.name), h('p', null, 'You can see this company as DashRite, but you are not one of its people, so there is no week to show.'), S.operator ? h('p', { 'class': 'muted' }, 'To work inside it, have the company admin add your email as a person. Performance records show here only while the admin has DashRite support access switched on.') : null)); return; }
     nav();
     clear($main);
-    if (S.msg) $main.appendChild(note(S.msg.text, S.msg.bad));
-    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people }[S.view];
+    if (S.msg) { $main.appendChild(note(S.msg.text, S.msg.bad)); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     fn();
@@ -282,7 +318,23 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     if (has('momentum')) g.appendChild(card('My goals', myGoals.length ? h('div', null, myGoals.slice(0, 4).map(goalLine)) : h('p', { 'class': 'muted' }, 'Empty: no goals set for you yet.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { go('goals'); } }, 'Open goals')));
     if (has('pulse')) g.appendChild(card('Recognition for me', praiseMe.length ? h('div', null, praiseMe.slice(0, 3).map(praiseLine)) : h('p', { 'class': 'muted' }, 'Empty: nothing yet.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { go('praise'); } }, 'Recognize someone')));
     if (has('momentum')) g.appendChild(card('Company goals', company.length ? h('div', null, company.slice(0, 4).map(goalLine)) : h('p', { 'class': 'muted' }, 'Empty: the admin has not set company goals yet.')));
+    var acts = S.items.filter(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one' && i.person_id === S.me.id && i.data.actions; });
+    if (acts.length) g.appendChild(card('From my last one-on-one', h('p', { 'class': 'small' }, acts[0].data.actions), h('p', { 'class': 'small muted' }, 'With ' + nameOf(acts[0].author_id) + ' · ' + acts[0].data.week)));
+    g.appendChild(card('The rhythm', h('div', { 'class': 'small' }, h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'W'), h('div', null, h('b', null, 'Weekly · Pulse'), h('div', { 'class': 'muted' }, 'Check-in, then a 15-minute one-on-one.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'M'), h('div', null, h('b', null, 'Monthly · Survey and goal read'), h('div', { 'class': 'muted' }, 'Four questions, anonymous. Goal progress updated.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, 'Q'), h('div', null, h('b', null, 'Quarterly · Momentum review'), h('div', { 'class': 'muted' }, 'What moved, what stalled, what changes next.'))), h('div', { 'class': 'check' }, h('span', { 'class': 'dot' }, '2x'), h('div', null, h('b', null, 'Twice a year · Ascend'), h('div', { 'class': 'muted' }, 'Self and manager reviews, readiness and a development plan.')))), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { go('guide'); } }, 'How Dash Ascend works')));
     s.appendChild(g);
+    if (isAdmin()) s.appendChild(gettingStarted());
+  }
+  function gettingStarted() {
+    var steps = [
+      ['Set at least one company goal', S.items.some(function (i) { return i.kind === 'goal' && i.data.level === 'company'; }), 'goals'],
+      ['Add your people with their work emails', S.people.filter(function (p) { return p.active; }).length > 1, 'people'],
+      ['Give every person a manager', S.people.filter(function (p) { return p.active && p.access !== 'admin'; }).length > 0 && S.people.every(function (p) { return !p.active || p.access === 'admin' || p.manager_id; }), 'people'],
+      ['Everyone signs in once', S.people.length > 1 && S.people.every(function (p) { return !p.active || p.user_id; }), 'people'],
+      ['First weekly check-ins are in', S.items.some(function (i) { return i.kind === 'checkin' && i.person_id !== S.me.id; }), 'pulse'],
+      ['Open the first monthly survey', false, 'survey']
+    ];
+    var done = steps.filter(function (x) { return x[1]; }).length;
+    return card('Getting started · ' + done + ' of ' + (steps.length - 1) + ' done', h('div', null, steps.map(function (x, i) { var last = i === steps.length - 1; return h('div', { 'class': 'check' }, h('span', { 'class': 'dot' + (x[1] ? ' done' : '') }, x[1] ? '\u2713' : String(i + 1)), h('div', { style: 'flex:1' }, x[0], last ? h('div', { 'class': 'small muted' }, 'Ask everyone to answer this month\u2019s four questions. Results show at five answers.') : null), x[1] ? null : h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { go(x[2]); } }, 'Go to ' + x[0].toLowerCase())); })));
   }
   function goalLine(i) { var p = Math.max(0, Math.min(100, +i.data.progress || 0)); return h('div', { style: 'margin:8px 0' }, h('div', { 'class': 'small' }, i.data.title || 'Untitled goal', h('span', { 'class': 'muted' }, ' · ' + p + '%' + (i.data.due ? ' · due ' + fmtDate(i.data.due) : ''))), h('div', { 'class': 'bar', role: 'img', 'aria-label': (i.data.title || 'Goal') + ' ' + p + ' percent' }, h('span', { style: 'width:' + p + '%' }))); }
   function praiseLine(i) { return h('p', { 'class': 'small', style: 'margin:6px 0' }, h('b', null, nameOf(i.author_id)), ' → ', h('b', null, nameOf(i.person_id)), i.data.value ? h('span', { 'class': 'pill', style: 'margin-left:6px' }, i.data.value) : null, h('br'), i.data.note || ''); }
@@ -312,6 +364,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
           h('td', null, heldFor(r.p.id, wk) ? h('span', { 'class': 'ok' }, 'Held') : h('button', { type: 'button', 'class': 'btn small', onclick: function () { act(S.store.addItem(S.company.id, 'update', r.p.id, { type: 'one-on-one', week: wk, held: true, held_on: today() }), 'Marked as held.'); } }, 'Mark held with ' + r.p.name))));
       }); t.appendChild(tb);
       s.appendChild(card('My direct reports this week', team.length ? t : h('p', { 'class': 'muted' }, 'Empty: no one reports to you directly.')));
+      if (team.length) {
+        var who = sel(team.map(function (p) { return [p.id, p.name]; }), team[0].id), nt = h('textarea'), ac = h('textarea');
+        s.appendChild(card('Record a one-on-one', h('p', { 'class': 'small muted' }, 'The agenda: their wins, their priorities, what is in the way, one piece of feedback each way, then the actions. Your notes and the actions are read by that person.'), field('With', who), field('Notes', nt), field('Actions, owner and date', ac),
+          h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
+            if (!nt.value.trim() && !ac.value.trim()) { S.msg = { text: 'Add notes or at least one action.', bad: true }; return render(); }
+            act(S.store.addItem(S.company.id, 'update', who.value, { type: 'one-on-one', week: wk, held: true, held_on: today(), notes: nt.value.trim(), actions: ac.value.trim() }), 'One-on-one recorded with ' + nameOf(who.value) + '.');
+          } }, 'Save one-on-one'))));
+      }
+    }
+    var ones = S.items.filter(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one' && i.person_id === S.me.id; });
+    if (ones.length) {
+      var ot = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Week'), h('th', null, 'With'), h('th', null, 'Notes'), h('th', null, 'Actions')))), ob = h('tbody');
+      ones.forEach(function (i) { ob.appendChild(h('tr', null, h('td', null, i.data.week || ''), h('td', null, nameOf(i.author_id)), h('td', null, i.data.notes || '—'), h('td', null, i.data.actions || '—'))); });
+      ot.appendChild(ob); s.appendChild(card('My one-on-ones', ot));
     }
   }
   function checkTable(list, showWho) {
@@ -330,6 +396,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
       act(S.store.addItem(S.company.id, 'praise', to.value, { value: val.value, note: txt.value.trim() }), 'Recognition posted.');
     } }, 'Post recognition'))));
     var feed = S.items.filter(function (i) { return i.kind === 'praise'; });
+    var counts = RITE.map(function (v) { return { l: v, v: feed.filter(function (i) { return i.data.value === v; }).length }; });
+    if (feed.length) s.appendChild(card('Recognition by RITE value', chart(counts, String, 'Recognition by value'), h('p', { 'class': 'small muted' }, 'A value nobody is recognized for is worth a conversation.')));
     s.appendChild(card('Recent recognition', feed.length ? h('div', null, feed.slice(0, 30).map(praiseLine)) : h('p', { 'class': 'muted' }, 'Empty: no recognition posted yet.')));
   }
 
@@ -353,6 +421,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     }
     if (isAdmin()) show('Whole company', null);
     if (isManager()) show('My team', S.me.id);
+    if (isAdmin() || isManager()) {
+      var tc = card('eNPS over the last six months', h('p', { 'class': 'muted' }, 'Reading…')); s.appendChild(tc);
+      var rs = roundsBack(6);
+      Promise.all(rs.map(function (r) { return S.store.surveyResults(S.company.id, r, isAdmin() ? null : S.me.id).catch(function () { return { held: true }; }); })).then(function (res) {
+        clear(tc); tc.appendChild(h('h3', null, 'eNPS over the last six months'));
+        tc.appendChild(chart(rs.map(function (r, i) { return { l: r.slice(2), v: res[i].held ? null : res[i].enps + 100 }; }), function (v) { var e = v - 100; return (e > 0 ? '+' : '') + e; }, 'eNPS by month'));
+        tc.appendChild(h('p', { 'class': 'small muted' }, 'A dash is a month that was held (fewer than five answers) or not run.'));
+      });
+    }
   }
 
   // Goals
@@ -360,19 +437,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     var s = section('Goals', 'One ladder: company goals set by the admin, team goals set by managers, personal goals set by each person. Each has a measure, an owner and a date.');
     var lvlOpts = [['person', 'My goal']]; if (isManager()) lvlOpts.push(['team', 'My team’s goal']); if (isAdmin()) lvlOpts.push(['company', 'Company goal']);
     var lvl = sel(lvlOpts, 'person'), title = inp(), measure = inp(), due = inp({ type: 'date' });
-    s.appendChild(card('Add a goal', h('div', { 'class': 'row' }, field('Level', lvl), field('Due', due)), field('Goal', title), field('How it is measured', measure), h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
+    var parents = S.items.filter(function (i) { return i.kind === 'goal' && (i.data.level === 'company' || i.data.level === 'team'); });
+    var par = sel([['', 'Not linked']].concat(parents.map(function (i) { return [i.id, (i.data.level === 'company' ? 'Company: ' : 'Team: ') + (i.data.title || '')]; })), '');
+    s.appendChild(card('Add a goal', h('div', { 'class': 'row' }, field('Level', lvl), field('Due', due)), field('Goal', title), field('How it is measured', measure), field('Supports which goal', par), h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
       if (!title.value.trim()) { S.msg = { text: 'Name the goal.', bad: true }; return render(); }
-      act(S.store.addItem(S.company.id, 'goal', lvl.value === 'company' ? null : S.me.id, { level: lvl.value, title: title.value.trim(), measure: measure.value.trim(), due: due.value, progress: 0 }), 'Goal added.');
+      act(S.store.addItem(S.company.id, 'goal', lvl.value === 'company' ? null : S.me.id, { level: lvl.value, title: title.value.trim(), measure: measure.value.trim(), due: due.value, progress: 0, status: 'On track', parent: par.value || null }), 'Goal added.');
     } }, 'Add goal'))));
+    var all = S.items.filter(function (i) { return i.kind === 'goal'; });
+    if (all.length) { var stc = ['On track', 'At risk', 'Off track', 'Done'].map(function (x) { return { l: x, v: all.filter(function (i) { return (i.data.status || 'On track') === x; }).length }; }); s.appendChild(card('Goal status', chart(stc, String, 'Goals by status'))); }
     [['company', 'Company goals'], ['team', 'Team goals'], ['person', 'Personal goals']].forEach(function (L) {
       var list = S.items.filter(function (i) { return i.kind === 'goal' && (i.data.level || 'person') === L[0]; });
-      var t = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Goal'), h('th', null, 'Owner'), h('th', null, 'Due'), h('th', null, 'Progress'))));
+      var t = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Goal'), h('th', null, 'Owner'), h('th', null, 'Due'), h('th', null, 'Progress and status'))));
       var tb = h('tbody');
       list.forEach(function (i) {
         var canEdit = i.author_id === S.me.id || isAdmin();
         var prog = inp({ type: 'number', min: '0', max: '100', value: String(+i.data.progress || 0), 'aria-label': 'Progress for ' + (i.data.title || 'goal') }); prog.style.maxWidth = '90px';
-        tb.appendChild(h('tr', null, h('td', null, i.data.title || '', i.data.measure ? h('div', { 'class': 'small muted' }, i.data.measure) : null), h('td', null, i.person_id ? nameOf(i.person_id) : 'Company'), h('td', null, fmtDate(i.data.due)),
-          h('td', null, canEdit ? h('div', { 'class': 'row', style: 'gap:6px' }, prog, h('button', { type: 'button', 'class': 'btn small', onclick: function () { var v = Math.max(0, Math.min(100, Math.round(+prog.value || 0))); act(S.store.updateItem(i.id, Object.assign({}, i.data, { progress: v }), i.version), 'Progress saved.'); } }, 'Save ' + (i.data.title || 'progress'))) : (Math.round(+i.data.progress || 0) + '%'))));
+        var st = sel(['On track', 'At risk', 'Off track', 'Done'], i.data.status || 'On track', { 'aria-label': 'Status for ' + (i.data.title || 'goal') }); st.style.maxWidth = '130px';
+        var parent = i.data.parent ? S.items.filter(function (x) { return x.id === i.data.parent; })[0] : null;
+        tb.appendChild(h('tr', null, h('td', null, i.data.title || '', i.data.measure ? h('div', { 'class': 'small muted' }, i.data.measure) : null, parent ? h('div', { 'class': 'small muted' }, 'Supports: ' + (parent.data.title || '')) : null), h('td', null, i.person_id ? nameOf(i.person_id) : 'Company'), h('td', null, fmtDate(i.data.due)),
+          h('td', null, canEdit ? h('div', { 'class': 'row', style: 'gap:6px' }, prog, st, h('button', { type: 'button', 'class': 'btn small', onclick: function () { var v = Math.max(0, Math.min(100, Math.round(+prog.value || 0))); act(S.store.updateItem(i.id, Object.assign({}, i.data, { progress: v, status: v >= 100 ? 'Done' : st.value }), i.version), 'Progress saved.'); } }, 'Save ' + (i.data.title || 'progress'))) : h('span', null, (Math.round(+i.data.progress || 0) + '% '), statusPill(i.data.status || 'On track')))));
       });
       t.appendChild(tb);
       s.appendChild(card(L[1], list.length ? t : h('p', { 'class': 'muted' }, 'Empty.')));
@@ -385,6 +468,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     var cycle = inp({ value: (new Date().getMonth() < 6 ? 'H1 ' : 'H2 ') + new Date().getFullYear() });
     var ratings = {}; RITE.forEach(function (v) { ratings[v] = sel([['', 'Not rated'], ['5', '5'], ['4', '4'], ['3', '3'], ['2', '2'], ['1', '1']], ''); });
     var ev = h('textarea');
+    s.appendChild(h('details', null, h('summary', null, 'What each rating means on RITE (1 to 5)'), h('div', { 'class': 'tw' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Value'), [1, 2, 3, 4, 5].map(function (n) { return h('th', null, String(n)); }))), h('tbody', null, RITE.map(function (v) { return h('tr', null, h('td', null, h('b', null, v)), ANCHORS[v].map(function (a) { return h('td', { 'class': 'small' }, a); })); }))))));
     s.appendChild(card('My self review', field('Cycle', cycle), h('div', { 'class': 'row' }, RITE.map(function (v) { return field(v, ratings[v]); })), field('Evidence: what I did, with results', ev), h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
       var r = {}; RITE.forEach(function (v) { if (ratings[v].value) r[v] = +ratings[v].value; });
       act(S.store.addItem(S.company.id, 'review', S.me.id, { type: 'self', cycle: cycle.value.trim(), rite: r, evidence: ev.value.trim(), shared: true }), 'Self review saved. Your manager can read it.');
@@ -440,7 +524,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     var ids = {}; scope.forEach(function (p) { ids[p.id] = 1; });
     var checks = S.items.filter(function (i) { return i.kind === 'checkin' && ids[i.person_id] && i.data.week === wk; });
     var held = scope.filter(function (p) { return heldFor(p.id, wk); }).length;
-    var gl = S.items.filter(function (i) { return i.kind === 'goal' && i.person_id && ids[i.person_id]; }), on = gl.filter(function (g) { return (+g.data.progress || 0) >= 50; }).length;
+    var onTrack = function (g) { var st = g.data.status || 'On track'; return st === 'Done' || st === 'On track'; };
+    var gl = S.items.filter(function (i) { return i.kind === 'goal' && i.person_id && ids[i.person_id]; }), on = gl.filter(onTrack).length;
     var mr = S.items.filter(function (i) { return i.kind === 'review' && i.data.type === 'manager' && ids[i.person_id]; }), shared = mr.filter(function (i) { return i.data.shared; }).length;
     var s = section('Scorecard', (isAdmin() ? 'The whole company' : 'Your team') + ', week ' + wk.split('-W')[1] + '. Empty means nothing is on file; Blind means it cannot be worked out yet, with the reason.');
     function tile(label, val, sub) { return card(label, h('div', { 'class': 'stat' }, val), h('div', { 'class': 'small muted' }, sub)); }
@@ -448,12 +533,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     var cp = pct(checks.length, scope.length), hp = pct(held, scope.length), gp = pct(on, gl.length), rp = pct(shared, mr.length);
     g.appendChild(tile('Check-ins in this week', cp == null ? 'Empty' : cp + '%', checks.length + ' of ' + scope.length + ' people'));
     g.appendChild(tile('One-on-ones held', hp == null ? 'Empty' : hp + '%', held + ' of ' + scope.length + ' people'));
-    g.appendChild(tile('Goals on track (50%+)', gp == null ? 'Empty' : gp + '%', on + ' of ' + gl.length + ' goals'));
+    g.appendChild(tile('Goals on track or done', gp == null ? 'Empty' : gp + '%', on + ' of ' + gl.length + ' goals'));
     g.appendChild(tile('Manager reviews shared', rp == null ? 'Empty' : rp + '%', shared + ' of ' + mr.length + ' reviews'));
     var sv = card('Team survey eNPS', h('div', { 'class': 'stat' }, '…'), h('div', { 'class': 'small muted' }, 'Reading…'));
     g.appendChild(sv);
     g.appendChild(card('Manager Effectiveness Score', h('div', { 'class': 'stat' }, 'Blind'), h('div', { 'class': 'small muted' }, 'Needs all four inputs: one-on-ones held, team eNPS, retention and upward reviews. Retention and upward reviews are read in the Dash CRM’s Dash Ascend header.')));
     s.appendChild(g);
+    var wks = weeksBack(6);
+    var g2 = h('div', { 'class': 'g', style: 'margin-top:12px' });
+    g2.appendChild(card('Check-ins, last six weeks', chart(wks.map(function (w) { var n = S.items.filter(function (i) { return i.kind === 'checkin' && ids[i.person_id] && i.data.week === w; }).length; return { l: 'W' + w.split('-W')[1], v: scope.length ? Math.round(100 * n / scope.length) : null }; }), function (v) { return v + '%'; }, 'Check-in completion by week')));
+    g2.appendChild(card('How the week felt, average of 5', chart(wks.map(function (w) { var m = S.items.filter(function (i) { return i.kind === 'checkin' && ids[i.person_id] && i.data.week === w && i.data.mood; }).map(function (i) { return +i.data.mood; }); return { l: 'W' + w.split('-W')[1], v: m.length ? Math.round(10 * m.reduce(function (a, b) { return a + b; }, 0) / m.length) / 10 : null }; }), String, 'Average feeling by week'), h('p', { 'class': 'small muted' }, 'A 1 or 2 in a check-in is a reason to talk this week.')));
+    s.appendChild(g2);
+    var locs = {}; scope.forEach(function (p) { var k = p.location || 'No location'; (locs[k] = locs[k] || []).push(p); });
+    var lt = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Location'), h('th', null, 'People'), h('th', null, 'Check-ins this week'), h('th', null, 'One-on-ones held'), h('th', null, 'Goals on track')))), lb = h('tbody');
+    Object.keys(locs).sort().forEach(function (k) { var P = locs[k], pid = {}; P.forEach(function (p) { pid[p.id] = 1; }); var c = S.items.filter(function (i) { return i.kind === 'checkin' && pid[i.person_id] && i.data.week === wk; }).length; var hd = P.filter(function (p) { return heldFor(p.id, wk); }).length; var G = S.items.filter(function (i) { return i.kind === 'goal' && pid[i.person_id]; }); lb.appendChild(h('tr', null, h('td', null, k), h('td', null, String(P.length)), h('td', null, c + ' of ' + P.length), h('td', null, hd + ' of ' + P.length), h('td', null, G.length ? G.filter(onTrack).length + ' of ' + G.length : 'Empty'))); });
+    lt.appendChild(lb); s.appendChild(card('By location', lt));
     S.store.surveyResults(S.company.id, round(), isAdmin() ? null : S.me.id).then(function (r) {
       clear(sv); sv.appendChild(h('h3', null, 'Team survey eNPS · ' + round()));
       sv.appendChild(h('div', { 'class': 'stat' }, r.held ? 'Held' : (r.enps > 0 ? '+' : '') + r.enps));
@@ -471,17 +565,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
         if (!nm.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { S.msg = { text: 'Add a name and a valid work email.', bad: true }; return render(); }
         act(S.store.addPerson(S.company.id, { name: nm.value.trim(), email: e, title: ti.value.trim() || null, location: lo.value.trim() || null, manager_id: mg.value || null, access: ac.value }), nm.value.trim() + ' added. They sign in at this page with ' + e + '.');
       } }, 'Add person'))));
-    var t = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Person'), h('th', null, 'Reports to'), h('th', null, 'Access'), h('th', null, 'Signed in'), h('th', null, 'Status'))));
+    var t = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Person'), h('th', null, 'Title and location'), h('th', null, 'Reports to'), h('th', null, 'Access'), h('th', null, 'Signed in'), h('th', null, 'Status'))));
     var tb = h('tbody');
     S.people.forEach(function (p) {
       var m = sel([['', 'No manager']].concat(S.people.filter(function (x) { return x.active && x.id !== p.id; }).map(function (x) { return [x.id, x.name]; })), p.manager_id || '', { 'aria-label': 'Manager for ' + p.name });
       m.addEventListener('change', function () { act(S.store.updatePerson(p.id, { manager_id: m.value || null }), p.name + ' now reports to ' + (m.value ? nameOf(m.value) : 'no one') + '.'); });
       var a = sel([['employee', 'Employee'], ['manager', 'Manager'], ['admin', 'Admin']], p.access, { 'aria-label': 'Access for ' + p.name });
       a.addEventListener('change', function () { act(S.store.updatePerson(p.id, { access: a.value }), p.name + ' is now ' + a.value + '.'); });
-      tb.appendChild(h('tr', null, h('td', null, p.name, h('div', { 'class': 'small muted' }, p.email + (p.title ? ' · ' + p.title : ''))), h('td', null, m), h('td', null, a), h('td', null, p.user_id ? 'Yes' : h('span', { 'class': 'muted' }, 'Not yet')),
+      var en = inp({ value: p.name, 'aria-label': 'Name for ' + p.name }), et = inp({ value: p.title || '', 'aria-label': 'Title for ' + p.name, placeholder: 'Title' }), el = inp({ value: p.location || '', 'aria-label': 'Location for ' + p.name, placeholder: 'Location' });
+      var save = h('button', { type: 'button', 'class': 'btn small', onclick: function () { if (!en.value.trim()) { S.msg = { text: 'A person needs a name.', bad: true }; return render(); } act(S.store.updatePerson(p.id, { name: en.value.trim(), title: et.value.trim() || null, location: el.value.trim() || null }), 'Saved ' + en.value.trim() + '.'); } }, 'Save ' + p.name);
+      tb.appendChild(h('tr', null, h('td', null, h('div', { style: 'display:flex;align-items:center' }, avatar(p.name, true), en), h('div', { 'class': 'small muted' }, p.email)), h('td', null, et, h('div', { style: 'height:6px' }), el, h('div', { style: 'height:6px' }), save), h('td', null, m), h('td', null, a), h('td', null, p.user_id ? h('span', { 'class': 'pill ok' }, 'Yes') : h('span', { 'class': 'pill' }, 'Not yet')),
         h('td', null, h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { act(S.store.updatePerson(p.id, { active: !p.active }), p.name + (p.active ? ' deactivated.' : ' reactivated.')); } }, (p.active ? 'Deactivate ' : 'Reactivate ') + p.name))));
     });
     t.appendChild(tb); s.appendChild(card('Everyone in ' + S.company.name, t));
+    var imp = h('textarea', { placeholder: 'Jane Smith, jane@company.com, Recruiter, Miami, manager@company.com, employee' });
+    s.appendChild(card('Add many people at once', h('p', { 'class': 'small muted' }, 'One person a line: name, work email, title, location, their manager\u2019s email, access (employee, manager or admin). Only name and email are needed. Managers can be people on the same list.'), field('People to add', imp), h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () { importPeople(imp.value); } }, 'Add these people'))));
+    var cn = inp({ value: S.company.name });
+    s.appendChild(card('Company', field('Company name', cn), h('p', { 'class': 'small muted' }, 'Package: ' + ({ pulse: 'Ascend Pulse', momentum: 'Ascend Momentum', full: 'Ascend Full' }[S.company.package] || S.company.package) + '. DashRite sets the package.'), h('button', { type: 'button', 'class': 'btn small', onclick: function () { if (!cn.value.trim()) { S.msg = { text: 'The company needs a name.', bad: true }; return render(); } S.company.name = cn.value.trim(); act(S.store.updateCompany(S.company.id, { name: cn.value.trim() }), 'Company name saved.'); } }, 'Save company name')));
+    s.appendChild(card('Export to Excel', h('p', { 'class': 'small muted' }, 'CSV files that open in Excel, holding only what you can read here.'), h('div', { 'class': 'row', style: 'gap:8px' },
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - People.csv', [['Name', 'Email', 'Title', 'Location', 'Reports to', 'Access', 'Signed in', 'Active']].concat(S.people.map(function (p) { return [p.name, p.email, p.title, p.location, p.manager_id ? nameOf(p.manager_id) : '', p.access, p.user_id ? 'Yes' : 'No', p.active ? 'Yes' : 'No']; }))); } }, 'Export people'),
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Check-ins.csv', [['Week', 'Person', 'Wins', 'Priorities', 'Roadblocks', 'Feedback', 'Feeling (of 5)', 'One-on-one held']].concat(S.items.filter(function (i) { return i.kind === 'checkin'; }).map(function (i) { return [i.data.week, nameOf(i.person_id), i.data.wins, i.data.priorities, i.data.roadblocks, i.data.feedback, i.data.mood, heldFor(i.person_id, i.data.week) ? 'Yes' : 'No']; }))); } }, 'Export check-ins'),
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Goals.csv', [['Level', 'Goal', 'Measure', 'Owner', 'Due', 'Progress %', 'Status']].concat(S.items.filter(function (i) { return i.kind === 'goal'; }).map(function (i) { return [i.data.level, i.data.title, i.data.measure, i.person_id ? nameOf(i.person_id) : 'Company', i.data.due, i.data.progress, i.data.status || 'On track']; }))); } }, 'Export goals'),
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Reviews and plans.csv', [['About', 'Type', 'Cycle', 'Rating', 'Evidence', 'Shared', 'Written by']].concat(S.items.filter(function (i) { return i.kind === 'review' || i.kind === 'plan'; }).map(function (i) { return [nameOf(i.person_id), i.kind === 'plan' ? 'Development plan' : i.data.type, i.data.cycle, i.data.rating || (i.data.rite ? JSON.stringify(i.data.rite) : ''), i.data.evidence || i.data.note || '', i.data.shared ? 'Yes' : 'No', nameOf(i.author_id)]; }))); } }, 'Export reviews and plans'))));
     var sup = h('input', { type: 'checkbox', checked: S.company.support_access, 'aria-label': 'DashRite support access' }); sup.style.width = 'auto';
     sup.addEventListener('change', function () { S.company.support_access = sup.checked; act(S.store.setSupport(S.company.id, sup.checked), sup.checked ? 'DashRite support access is on.' : 'DashRite support access is off.'); });
     s.appendChild(card('DashRite support access', h('label', { style: 'display:flex;gap:10px;align-items:center;color:var(--ink)' }, sup, 'Let DashRite Advisory read our check-ins, goals, reviews and plans so it can coach our managers and run the scorecard reads.'), h('p', { 'class': 'small muted' }, 'Off by default. DashRite always sees the company name and the people list it set up. Survey answers stay anonymous either way.')));
@@ -490,9 +595,100 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
       clear(lg); lg.appendChild(h('h3', null, 'Activity trail (latest 100)'));
       if (!rows || !rows.length) { lg.appendChild(h('p', { 'class': 'muted' }, 'Empty.')); return; }
       var tt = h('table', null, h('thead', null, h('tr', null, h('th', null, 'When'), h('th', null, 'What'), h('th', null, 'Detail')))), b = h('tbody');
-      rows.forEach(function (r) { b.appendChild(h('tr', null, h('td', null, new Date(r.at).toLocaleString('en-US')), h('td', null, r.action + ' · ' + String(r.what || '').replace('ascend_', '')), h('td', { 'class': 'small' }, r.detail ? JSON.stringify(r.detail) : ''))); });
+      var verb = { insert: 'Added', update: 'Changed', 'delete': 'Removed' }, noun = { ascend_items: 'record', ascend_people: 'person', ascend_companies: 'company' };
+      rows.forEach(function (r) { var d = r.detail || {}; b.appendChild(h('tr', null, h('td', null, new Date(r.at).toLocaleString('en-US')), h('td', null, (verb[r.action] || r.action) + ' ' + (noun[r.what] || r.what || '')), h('td', { 'class': 'small' }, d.kind ? 'A ' + ({ checkin: 'check-in', update: 'one-on-one', goal: 'goal', review: 'review', praise: 'recognition', plan: 'development plan' }[d.kind] || d.kind) : d.email ? d.email + (d.access ? ' · ' + d.access : '') + (d.active === false ? ' · inactive' : '') : d.name ? d.name + (d.package ? ' · ' + d.package : '') : ''))); });
       tt.appendChild(b); lg.appendChild(tt);
     }).catch(function (e) { clear(lg); lg.appendChild(h('h3', null, 'Activity trail')); lg.appendChild(h('p', { 'class': 'muted' }, e.message)); });
+  }
+
+  function importPeople(text) {
+    var lines = String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean), rows = [], bad = [];
+    lines.forEach(function (l, n) { var c = l.split(',').map(function (x) { return x.trim(); }); var e = (c[1] || '').toLowerCase(); if (!c[0] || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { bad.push(n + 1); return; } rows.push({ name: c[0], email: e, title: c[2] || null, location: c[3] || null, mgr: (c[4] || '').toLowerCase(), access: ['employee', 'manager', 'admin'].indexOf((c[5] || '').toLowerCase()) >= 0 ? c[5].toLowerCase() : 'employee' }); });
+    if (!rows.length) { S.msg = { text: 'No line had a name and a valid email' + (bad.length ? ' (lines ' + bad.join(', ') + ')' : '') + '.', bad: true }; return render(); }
+    var known = {}; S.people.forEach(function (p) { known[p.email] = 1; });
+    var fresh = rows.filter(function (r) { return !known[r.email]; }), skipped = rows.length - fresh.length;
+    fresh.reduce(function (pr, r) { return pr.then(function () { return S.store.addPerson(S.company.id, { name: r.name, email: r.email, title: r.title, location: r.location, access: r.access, manager_id: null }); }); }, Promise.resolve())
+      .then(refresh).then(function () {
+        var byEmail = {}; S.people.forEach(function (p) { byEmail[p.email] = p; });
+        return rows.filter(function (r) { return r.mgr && byEmail[r.mgr] && byEmail[r.email]; }).reduce(function (pr, r) { return pr.then(function () { return S.store.updatePerson(byEmail[r.email].id, { manager_id: byEmail[r.mgr].id }); }); }, Promise.resolve());
+      })
+      .then(function () { S.msg = { text: fresh.length + ' added' + (skipped ? ', ' + skipped + ' already here' : '') + (bad.length ? ', lines ' + bad.join(', ') + ' skipped (no name or email)' : '') + '.' }; return refresh(); })
+      .catch(function (e) { S.msg = { text: 'Stopped: ' + e.message, bad: true }; return refresh(); }).then(render);
+  }
+
+  // Talent and readiness (managers), calibration (admin)
+  function talent() {
+    var s = section('Talent & readiness', 'Twice a year, after reviews. Readiness is a manager’s call, kept between managers and the admin: the person does not see it. Dash Ascend counts and compares; people make every call.');
+    var team = isAdmin() ? S.people.filter(function (p) { return p.active && p.id !== S.me.id; }) : reportsOf(S.me.id, true);
+    var latest = function (pid) { return S.items.filter(function (i) { return i.kind === 'review' && i.data.type === 'readiness' && i.person_id === pid; })[0]; };
+    var t = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Person'), h('th', null, 'Readiness'), h('th', null, 'Potential'), h('th', null, 'Why'), h('th', null, '')))), tb = h('tbody');
+    team.forEach(function (p) {
+      var cur = latest(p.id), d = cur ? cur.data : {};
+      var rd = sel([['', 'Not set'], 'Ready now', 'Ready soon', 'Ready later'], d.readiness || '', { 'aria-label': 'Readiness for ' + p.name }), pt = sel([['', 'Not set'], 'High', 'Medium', 'Developing'], d.potential || '', { 'aria-label': 'Potential for ' + p.name }), nt = inp({ value: d.note || '', 'aria-label': 'Why, for ' + p.name, placeholder: 'Evidence' });
+      tb.appendChild(h('tr', null, h('td', null, h('div', { style: 'display:flex;align-items:center' }, avatar(p.name, true), p.name), h('div', { 'class': 'small muted' }, p.title || '')), h('td', null, rd), h('td', null, pt), h('td', null, nt), h('td', null, h('button', { type: 'button', 'class': 'btn small', onclick: function () {
+        if (!rd.value) { S.msg = { text: 'Choose a readiness for ' + p.name + '.', bad: true }; return render(); }
+        var data = { type: 'readiness', readiness: rd.value, potential: pt.value || null, note: nt.value.trim(), shared: false, set_on: today() };
+        act(cur && cur.author_id === S.me.id ? S.store.updateItem(cur.id, data, cur.version) : S.store.addItem(S.company.id, 'review', p.id, data), 'Readiness saved for ' + p.name + '.');
+      } }, 'Save readiness for ' + p.name))));
+    });
+    t.appendChild(tb);
+    s.appendChild(card('Readiness', team.length ? t : h('p', { 'class': 'muted' }, 'Empty: no one reports to you yet.')));
+    var cols = ['Ready later', 'Ready soon', 'Ready now'], rowsP = ['High', 'Medium', 'Developing'];
+    var grid = h('div', { 'class': 'grid3', role: 'table', 'aria-label': 'Readiness grid' });
+    rowsP.forEach(function (pp) { cols.forEach(function (cc) { var names = team.filter(function (p) { var l = latest(p.id); return l && l.data.readiness === cc && l.data.potential === pp; }).map(function (p) { return p.name; }); grid.appendChild(h('div', { 'class': 'cell', role: 'cell' }, h('b', null, pp + ' potential · ' + cc), names.length ? names.join(', ') : h('span', { 'class': 'muted' }, '—'))); }); });
+    s.appendChild(card('Readiness grid', grid, h('p', { 'class': 'small muted' }, 'Top right: ready now with high potential, the first names for a successor. A person with no readiness set is not on the grid.')));
+    if (isAdmin()) {
+      var mr = S.items.filter(function (i) { return i.kind === 'review' && i.data.type === 'manager'; });
+      var cyc = {}; mr.forEach(function (i) { var c = i.data.cycle || 'No cycle'; (cyc[c] = cyc[c] || []).push(i); });
+      var keys = Object.keys(cyc).sort().reverse();
+      if (!keys.length) s.appendChild(card('Calibration', h('p', { 'class': 'muted' }, 'Empty: no manager reviews yet.')));
+      keys.forEach(function (c) {
+        var L = cyc[c], blind = L.filter(function (i) { return !i.data.evidence || !i.data.rating; }), rated = L.filter(function (i) { return i.data.evidence && i.data.rating; });
+        s.appendChild(card('Calibration · ' + c, chart([1, 2, 3, 4, 5].map(function (n) { return { l: String(n), v: rated.filter(function (i) { return +i.data.rating === n; }).length }; }), String, 'Manager ratings for ' + c), h('p', { 'class': 'small' }, rated.length + ' rated with evidence · ' + blind.length + ' Blind (no rating or no evidence), left out · ' + L.filter(function (i) { return i.data.shared; }).length + ' of ' + L.length + ' shared'), h('p', { 'class': 'small muted' }, 'Ask each manager to walk through the 1s, 2s and 5s with their evidence before anything is shared.')));
+      });
+    }
+  }
+
+  // My profile
+  function profile() {
+    var s = section('My profile', 'How you appear to everyone in ' + S.company.name + '.');
+    var nm = inp({ value: S.me.name }), ti = inp({ value: S.me.title || '' }), lo = inp({ value: S.me.location || '' });
+    s.appendChild(card(null, h('div', { style: 'display:flex;gap:14px;align-items:center;margin-bottom:8px' }, avatar(S.me.name), h('div', null, h('b', null, S.me.name), h('div', { 'class': 'small muted' }, S.me.email))),
+      h('div', { 'class': 'row' }, field('Your name', nm), field('Your title', ti)), field('Your location', lo),
+      h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () { if (!nm.value.trim()) { S.msg = { text: 'Your name is needed.', bad: true }; return render(); } act(S.store.updateProfile(S.company.id, nm.value.trim(), ti.value.trim(), lo.value.trim()), 'Profile saved.'); } }, 'Save my profile'))));
+    var mgr = S.me.manager_id ? nameOf(S.me.manager_id) : 'No one';
+    s.appendChild(card('My place in the company', h('table', null, h('tbody', null,
+      h('tr', null, h('th', null, 'Company'), h('td', null, S.company.name)),
+      h('tr', null, h('th', null, 'Access'), h('td', null, { admin: 'Admin: reads the whole company', manager: 'Manager', employee: 'Employee' }[S.me.access] || S.me.access)),
+      h('tr', null, h('th', null, 'Reports to'), h('td', null, mgr)),
+      h('tr', null, h('th', null, 'People reporting to me'), h('td', null, String(reportsOf(S.me.id, true).length))),
+      h('tr', null, h('th', null, 'Sign-in email'), h('td', null, S.me.email + ' (the admin changes it)')))),
+      h('p', { 'class': 'small muted' }, 'Your manager and the admin read your check-ins, goals and plans. A manager review reaches you once it is shared. Survey answers carry no name.')));
+    s.appendChild(card('My records', h('p', { 'class': 'small muted' }, 'Everything about you that you can read, as a file that opens in Excel.'), h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () {
+      download('Dash Ascend - My records.csv', [['Kind', 'Week or cycle', 'Detail', 'Written by']].concat(S.items.filter(function (i) { return i.person_id === S.me.id; }).map(function (i) { var d = i.data; return [i.kind, d.week || d.cycle || d.due || '', d.wins || d.title || d.notes || d.evidence || d.note || d.strength || '', nameOf(i.author_id)]; })));
+    } }, 'Download my records')));
+    s.appendChild(card('Sign-in', h('div', { 'class': 'row', style: 'gap:8px' }, h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out here'), S.store.signOutAll ? h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { S.store.signOutAll(); } }, 'Sign out on every device') : null), h('p', { 'class': 'small muted' }, 'No password is kept. Each sign-in is a link sent to your work email.')));
+  }
+
+  // How it works
+  function guide() {
+    var s = section('How Dash Ascend works', 'Three engines, one rhythm, built on RITE: Respect, Integrity, Teamwork and Excellence.');
+    var g = h('div', { 'class': 'g' });
+    g.appendChild(card('Pulse · every week', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Each person writes a five-minute check-in: wins, priorities, roadblocks, feedback and how the week felt.'), h('li', null, 'The manager reads it, holds a 15-minute one-on-one and records the notes and actions.'), h('li', null, 'Recognition is posted against a RITE value for the whole company to see.'), h('li', null, 'Once a month, four anonymous questions. Results show at five answers.'))));
+    g.appendChild(card('Momentum · every month and quarter', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Company goals from the admin, team goals from managers, personal goals from each person, each linked to the goal it supports.'), h('li', null, 'Progress and status (On track, At risk, Off track, Done) are updated monthly.'), h('li', null, 'Each quarter: what moved, what stalled, what changes next. The scorecard shows the rhythm by team and location.'))));
+    g.appendChild(card('Ascend · twice a year', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'A self review and a manager review, rated 1 to 5 on RITE with evidence.'), h('li', null, 'The admin calibrates: ratings without evidence read Blind and stay out.'), h('li', null, 'Managers set readiness and potential, then agree a development plan with each person.'))));
+    g.appendChild(card('Who reads what', h('table', null, h('tbody', null,
+      h('tr', null, h('th', null, 'You'), h('td', { 'class': 'small' }, 'Everything about you, and a manager review once it is shared')),
+      h('tr', null, h('th', null, 'Your manager'), h('td', { 'class': 'small' }, 'Your check-ins, goals, one-on-ones, reviews and plans, and everyone below you')),
+      h('tr', null, h('th', null, 'The admin'), h('td', { 'class': 'small' }, 'The whole company')),
+      h('tr', null, h('th', null, 'Everyone'), h('td', { 'class': 'small' }, 'The people list, recognition, and company and team goals')),
+      h('tr', null, h('th', null, 'DashRite'), h('td', { 'class': 'small' }, 'Only while your admin has support access on. Never survey answers.'))))));
+    g.appendChild(card('Words you will see', h('table', null, h('tbody', null,
+      h('tr', null, h('th', null, 'Empty'), h('td', { 'class': 'small' }, 'Nothing is on file yet.')),
+      h('tr', null, h('th', null, 'Blind'), h('td', { 'class': 'small' }, 'It cannot be worked out yet, and the reason is shown, such as a rating with no evidence.')),
+      h('tr', null, h('th', null, 'Held'), h('td', { 'class': 'small' }, 'A survey result kept back until five people answer, so no one can be singled out.'))))));
+    s.appendChild(g);
+    s.appendChild(h('details', null, h('summary', null, 'What each RITE rating means (1 to 5)'), h('div', { 'class': 'tw' }, h('table', null, h('tbody', null, RITE.map(function (v) { return h('tr', null, h('td', null, h('b', null, v)), ANCHORS[v].map(function (a, n) { return h('td', { 'class': 'small' }, (n + 1) + ' · ' + a); })); }))))));
   }
 
   // Company picker and DashRite set-up
