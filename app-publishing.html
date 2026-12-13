@@ -597,7 +597,8 @@
     var g = h('div', { 'class': 'g' });
     S.houses.forEach(function (c) { g.appendChild(h('button', { type: 'button', 'class': 'c', style: 'text-align:left;color:var(--ink);cursor:pointer', onclick: function () { open(c); } }, h('h3', null, c.name), h('div', { 'class': 'small muted' }, c.imprint || ''))); });
     s.appendChild(g);
-    if (S.operator) {
+    if (S.operator && S.houses.length && !S.showSetup) { s.appendChild(h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { S.showSetup = true; render(); } }, 'Set up another publishing house')); }
+    else if (S.operator) {
       var nm = inp({ value: 'Dash Publishing LLC' }), im = inp({ value: 'Dash Publishing' }), oe = inp({ type: 'email', value: S.store.email() }), on = inp();
       s.appendChild(h('h2', null, 'Set up a publishing house'));
       s.appendChild(card(null, h('div', { 'class': 'row' }, field('Legal name', nm), field('Imprint', im)), h('div', { 'class': 'row' }, field('Owner’s name', on), field('Owner’s email', oe)), h('p', { 'class': 'small muted' }, 'When the owner’s email is yours, you are its owner at once.'),
@@ -640,7 +641,7 @@
           var session = r && r.data && r.data.session;
           if (!session) return signInScreen(cfg, client);
           S.store = CloudStore(client, session);
-          return S.store.claim().catch(function () { return 0; }).then(function () { return S.store.isOperator(); }).then(function (op) { S.operator = op; return loadHouses(); }).then(function () { if (S.houses.length === 1 && !S.operator) return open(S.houses[0]); render(); });
+          return S.store.claim().catch(function () { return 0; }).then(function () { return S.store.isOperator(); }).then(function (op) { S.operator = op; return loadHouses(); }).then(function () { if (S.houses.length === 1) return open(S.houses[0]); render(); });
         });
       }).catch(function (e) { signInScreen(cfg, null, e.message); });
     });

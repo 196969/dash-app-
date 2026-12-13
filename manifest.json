@@ -2,19 +2,15 @@
   "branch": "branch",
   "files": {
     "app-publishing.html": {
-      "sha256": "d2a0f10acdc544a92cc416d14979647352f0efef1b9f3d8aee7a5ae00a0750d0",
-      "size": 75398
-    },
-    "app-publishing.webmanifest": {
-      "sha256": "d8eb42dfcdc45239d312d15dec3f89451721b3510450dc4da35f963b7bfbdf00",
-      "size": 577
+      "sha256": "8b54cd157a4add5d1000ac54942fcf50b0396a15404ac0eb119c42b7ee31bee6",
+      "size": 75608
     },
     "build-rules.md": {
-      "sha256": "00cc73823d057c574e7bacce8f9b6d3a825322ed188dededd58403b14f61594f",
-      "size": 38439
+      "sha256": "0a56de91ef7813c4b31d78475204815232d4e08aba5b7bf3d0b42d5ee3368043",
+      "size": 38735
     }
   },
-  "pass": "Item 576c: Dash Publishing on the Dash family palette",
+  "pass": "Item 576d: Dash Publishing opens the house at once",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 15:47:31 UTC"
+  "written": "2026-12-13 16:27:32 UTC"
 }
