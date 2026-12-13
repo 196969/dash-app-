@@ -196,3 +196,14 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Palette: the standard says DashRite's palette, but Dash Publishing LLC is a separate company (MB19). On the Founders 72 containment principle the page keeps the kit's structure and lays Dash Publishing's Brand Guide colours over the kit's tokens (Ink Navy #1B2A41 rail, Signal Teal #1A7F8E primary, Dash Amber #C9711C focus and spectrum). Flagged to the Chair for a ruling.
 - Known answers added to sweep/publishing.js: the kit loads; Needs you lists the overdue task and opens Launches; Jump to opens Book One's page reading $212.70 to earn out; the launch calendar and Download my records each give a file; the sign-in link carries options.data.app = publishing. Plant 169 is still caught.
 - With the Chair: also run 009_publishing_signup.sql after 006 and after 008_ascend_v4.sql in the Supabase SQL editor.
+
+
+## Item 579 · Dash Ascend, the four Chair decisions and the first test person (13 Dec 2026)
+- Chair rulings: the weekly team-channel post, Microsoft sign-in, phone access and Ascend's own address are built now; compensation stays out of Ascend (pay lives in the Dash CRM payroll) and is a later paid add-on only when a client asks.
+- People records carry worker type (employee, contractor (1099), fractional), schedule, work mode and start date. Pay and birth dates are never kept in Ascend; test 103 refuses any such column.
+- New starters (start date within the last 60 days or next 30): a "Your first 30 days" card on their My week, a "New starter" mark on My team, and "Welcome X: hold a first one-on-one" on the manager's Needs you until one is held.
+- Team channel: the admin saves a Teams workflow address or a Slack webhook (checked against the vendor's address patterns; unreadable from any browser). Fridays one post a week: the count of check-ins in, never a name.
+- Microsoft sign-in: provider azure through Supabase; the "Before User Created" hook enforces the company list for Microsoft accounts as it does for email links. The button shows only when MICROSOFT_SIGNIN is on.
+- Phone: Dash Ascend installs from the browser (Add to Home Screen); the My profile card gives the iPhone and Android steps. No App Store app. Phone push waits for a signing key the Chair pastes.
+- Address: ascend.dashriteadvisory.com, a Cloudflare Worker that serves only Ascend's own files from the Dash build; the server allows the address by default.
+- Known answers: test_004.sh 119 checks (010_ascend_v5.sql; 009 is Dash Publishing's sign-up and its gate is kept), test_578.mjs adds the Friday post; sweep/ascend.js adds the contractor, new-starter, work-details, channel and Microsoft checks.
