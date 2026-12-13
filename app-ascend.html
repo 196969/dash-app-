@@ -7,7 +7,7 @@
 <meta name="description" content="Dash Ascend by DashRite Advisory: weekly check-ins, recognition, anonymous surveys, goals, reviews and development plans for every person in a company, each with their own sign-in.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="dash-theme.css?v=576">
+<link rel="stylesheet" href="dash-theme.css?v=576b">
 <script src="dash-shell.js?v=576"></script>
 <style>
 /* Dash Ascend's own pieces on top of the kit (dash-theme.css) */
@@ -371,7 +371,7 @@
       add($demo, h('div', { 'class': 'demo' }, h('div', { 'class': 'row' }, h('span', null, 'Sample company in this browser. View it as each person to see exactly what an admin, a manager and an employee can read.'), who)));
     }
   }
-  function title(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; document.title = t + ' \u00b7 Dash Ascend \u2014 DashRite Advisory LLC \u00b7 Dash CRM \u00b7 A World-Class ERP Software Program'; }
+  function title(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; document.title = (t === 'Dash Ascend' ? '' : t + ' \u00b7 ') + 'Dash Ascend \u2014 DashRite Advisory LLC \u00b7 Dash CRM \u00b7 A World-Class ERP Software Program'; }
 
   function render() {
     header();

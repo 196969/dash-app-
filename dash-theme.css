@@ -1,6 +1,6 @@
 /* dash-theme.css · the DashRite standalone design kit (Item 576, 13 Dec 2026). First used by Dash Ascend; built for every app-*.html.
    Adopt it: <link rel="stylesheet" href="dash-theme.css?v=576"> after the page's own <style>, <script src="dash-shell.js?v=576"></script>,
-   and <body class="dk">. Bump ?v= on every change: sw.js serves a cached copy of any other file until its address changes.
+   and <body class="dk">. Bump ?v= on every change (now 576b): sw.js serves a cached copy of any other file until its address changes.
    Tokens follow the DashRite palette (Brand Messaging Record): navy #0D1625, steel #18599A, blue #0094C5, cyan #00D2E5, crimson #C6001A.
    Light is the default; data-theme="dark" on <html> switches. The spectrum is the one bold device: the active marker and progress. */
 :root{color-scheme:light;
@@ -55,8 +55,8 @@ body.dk{margin:0;background:var(--dk-ground);color:var(--dk-ink);font:15px/1.55 
 .dk-iconbtn{display:inline-flex;align-items:center;gap:6px;background:var(--dk-surface);color:var(--dk-ink);border:1px solid var(--dk-line);border-radius:8px;padding:6px 10px;min-height:34px;cursor:pointer;font-size:13px}
 .dk-iconbtn:hover{border-color:var(--dk-line-2)}
 .dk-iconbtn kbd{font:11px var(--dk-body);color:var(--dk-soft);border:1px solid var(--dk-line);border-radius:4px;padding:0 4px}
-.dk-content{padding:20px 28px 48px;max-width:1180px;width:100%}
-.dk-foot{padding:0 28px 28px;font-size:12px;color:var(--dk-soft);max-width:1180px}
+.dk-content{padding:20px 28px 48px;max-width:1440px;width:100%}
+.dk-foot{padding:0 28px 28px;font-size:12px;color:var(--dk-soft);max-width:1440px}
 
 /* ---- the standalone family's own class names, restyled by tokens (so an existing page adopts the kit with one link) */
 .dk .w{max-width:none;padding:0}
