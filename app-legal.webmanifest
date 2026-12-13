@@ -1,8 +1,8 @@
 {
  "id": "app-legal.html",
- "name": "Dash Legal — DashRite Advisory",
+ "name": "Dash Legal",
  "short_name": "Dash Legal",
- "description": "Dash Legal, a Dash standalone by DashRite Advisory LLC.",
+ "description": "Dash Legal: contracts, approvals, e-signature, renewals, obligations, compliance and Transactions. Not legal advice.",
  "start_url": "app-legal.html",
  "scope": "./",
  "display": "standalone",

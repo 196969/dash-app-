@@ -1,0 +1,4 @@
+{"screens": 13, "needs": ["Unanswered: Question about the March numbers", "Invoice 1042 is past due ($1,500)", "File to review: Signed engagement letter", "To do: Draft the year-end plan"],
+ "figures": {"Active clients": "2", "Invoices open": "$1,500", "Open shared tasks": "2"},
+ "rec": "Bayside Dental Group", "add": {"screen": "clients", "fields": {"name": "Sweep Client Co"}},
+ "memberCannot": ["Deal view"], "guestSees": 12}

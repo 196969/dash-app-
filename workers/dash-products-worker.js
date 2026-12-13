@@ -5,7 +5,7 @@
 // Worker's Settings > Domains & Routes > Add > Custom domain.
 const ORIGIN = 'https://196969.github.io/dash-app-/';
 const PAGES = { crm: 'app-crm.html', books: 'app-books.html', legal: 'app-legal.html', portal: 'app-portal.html', learn: 'app-learn.html', mentor: 'app-mentorship.html' };
-const SHARED = ['dash-theme.css', 'dash-shell.js', 'dash-product.js', 'dash-product.css', 'icons/dash-mono-180.png', 'icons/dash-mono-192.png', 'icons/dash-mono-512.png'];
+const SHARED = ['sw.js', 'dash-theme.css', 'dash-shell.js', 'dash-product.js', 'dash-product.css', 'icons/dash-mono-180.png', 'icons/dash-mono-192.png', 'icons/dash-mono-512.png'];
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://dash-api-steel.vercel.app https://euunkzuepjetjqkjchqz.supabase.co wss://euunkzuepjetjqkjchqz.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 export default {
   async fetch(req) {

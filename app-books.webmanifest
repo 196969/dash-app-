@@ -1,8 +1,8 @@
 {
  "id": "app-books.html",
- "name": "Dash Books — DashRite Advisory",
+ "name": "Dash Books",
  "short_name": "Dash Books",
- "description": "Dash Books, a Dash standalone by DashRite Advisory LLC.",
+ "description": "Dash Books: the books, reports, sales tax, inventory, suppliers, subscriptions and payroll preparation.",
  "start_url": "app-books.html",
  "scope": "./",
  "display": "standalone",

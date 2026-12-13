@@ -1,8 +1,8 @@
 {
  "id": "app-learn.html",
- "name": "Dash Learn — DashRite Advisory",
- "short_name": "Dash Learn",
- "description": "Dash Learn, a Dash standalone by DashRite Advisory LLC.",
+ "name": "Dash Learning and Development",
+ "short_name": "Dash Learning and Development",
+ "description": "Dash Learning and Development: courses, quizzes, learning paths, procedures with read-and-sign, and certificates.",
  "start_url": "app-learn.html",
  "scope": "./",
  "display": "standalone",

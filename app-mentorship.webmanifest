@@ -1,8 +1,8 @@
 {
  "id": "app-mentorship.html",
- "name": "Dash Mentorship — DashRite Advisory",
+ "name": "Dash Mentorship",
  "short_name": "Dash Mentorship",
- "description": "Dash Mentorship, a Dash standalone by DashRite Advisory LLC.",
+ "description": "Dash Mentorship: Mentors Who Build Together. Seats, mentors, members, matches, sessions, gatherings and certificates. By invitation.",
  "start_url": "app-mentorship.html",
  "scope": "./",
  "display": "standalone",

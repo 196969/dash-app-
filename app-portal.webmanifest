@@ -1,8 +1,8 @@
 {
  "id": "app-portal.html",
- "name": "Dash Client Portal — DashRite Advisory",
+ "name": "Dash Client Portal",
  "short_name": "Dash Client Portal",
- "description": "Dash Client Portal, a Dash standalone by DashRite Advisory LLC.",
+ "description": "Dash Client Portal: messages, files, intake, shared tasks, invoices, monthly reports and the deal view for each client.",
  "start_url": "app-portal.html",
  "scope": "./",
  "display": "standalone",

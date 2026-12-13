@@ -1,0 +1,4 @@
+{"screens": 18, "needs": ["Waiting for approval: Approval · Coastal service agreement", "Waiting for signature: Outside counsel", "Notice by", "Overdue: Send the insurance certificate", "Due", "Buyer question to answer"],
+ "figures": {"Value under contract": "$24,000 a year", "Renewals at risk (60 days)": "1"},
+ "rec": "Office lease", "add": {"screen": "templates", "fields": {"name": "Sweep template"}},
+ "memberCannot": ["Transactions", "Data room", "Buyer questions"], "guestSees": 9}

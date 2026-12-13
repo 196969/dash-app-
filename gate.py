@@ -80,6 +80,9 @@ def fresh_clone():
 WORDS = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen', 16: 'Sixteen', 17: 'Seventeen', 18: 'Eighteen', 19: 'Nineteen', 20: 'Twenty'}
 
 
+# Item 593 (13 Dec 2026): Dash Publishing belongs to Dash Publishing LLC, outside the Dash family; its card sits apart on apps.html.
+OUTSIDE = {'publishing'}
+
 def registry_check(index_bytes, apps_bytes):
     """Item 403: the registry (APPS in _liveLinks, inside index.html) governs; apps.html must list exactly its entries, in its order, by name and page, with the count word matching. Returns a list of named problems; empty means they agree."""
     probs = []
@@ -94,7 +97,7 @@ def registry_check(index_bytes, apps_bytes):
     if not reg: return ['registry: no entries parsed from APPS in _liveLinks']
     a = apps_bytes.decode('utf-8')
     cards = re.findall(r'<a class="c t" href="app-([a-z0-9]+)\.html"><b>([^<]+)</b>', a)
-    cards = [(x, y.replace('&amp;', '&')) for x, y in cards]
+    cards = [(x, y.replace('&amp;', '&')) for x, y in cards if x not in OUTSIDE]
     if cards != reg:
         rs, cs = set(reg), set(cards)
         for x in [r for r in reg if r not in cs]: probs.append(f'apps.html: registry entry {x[1]} (app-{x[0]}.html) has no matching card')
@@ -195,7 +198,10 @@ def membership_check(src):
     P, N = [], []
     reg = re.findall(r"\['([a-z0-9]+)', '", src[src.index('const APPS = [[', src.index('_liveLinks()')):].split(']];')[0])
     names = {json.loads('"' + n + '"'): i for i, n in re.findall(r"\['([a-z0-9]+)', '((?:[^'\\]|\\.)*)', '", src[src.index('const APPS = [[', src.index('_liveLinks()')):].split(']];')[0])}
-    R = set(reg)
+    # Item 593: the registry now lists the customer Dash family; the House's own areas (its read bus T) are the set every
+    # keyed region inside the House must match, so the bus, census, dropdown and actions map are read against T.
+    ti = src.find("const T = [{'id': ")
+    R = set(re.findall(r"\{'id': '([a-z0-9]+)', 'name': '", src[ti:src.index('}];', ti)])) if ti >= 0 else set(reg)
     def excl(name):
         i = src.find('const ' + name + ' = {')
         if i < 0: return None
@@ -214,18 +220,19 @@ def membership_check(src):
         if miss and strict: P.extend(f'{region}: omits {k!r} with no declared exclusion' for k in miss)
         elif miss: N.append(f'{region}: content not yet authored for {", ".join(miss)} (not yet shown on screen; option (b) and the authored catalogue entries are pending)')
     bx = excl('BUS_EXCLUDED')
+    R |= set(bx or {}) & set(reg)   # Item 593: an area the bus declares excluded (Mentorship) is still a House area
     if bx is None: P.append('BUS_EXCLUDED: the declared exclusion block for the bus is missing')
     else:
-        i = src.find("const T = [{'id': "); compare('read-bus declaration', re.findall(r"\{'id': '([a-z0-9]+)', 'name': 'Dash ", src[i:src.index('}];', i)]), bx)
+        i = src.find("const T = [{'id': "); compare('read-bus declaration', re.findall(r"\{'id': '([a-z0-9]+)', 'name': '(?:Dash|House) ", src[i:src.index('}];', i)]), bx)
         i = src.find('const WM = {'); compare('bus census (WM)', re.findall(r'(?:\{|\]\},|\},)"([a-z0-9]+)":\{"located"', src[i:src.index('};', i) + 1]), bx)
     if re.search(r"const APPS = \['Dash ", src): P.append('editions list: a literal list of edition names is back; it must be derived from the registry')
     i = src.find('const DD = { ')
     if i < 0: P.append('apps dropdown: the content map DD is missing')
-    else: compare('apps dropdown', re.findall(r"(?:\{|\}, ) ?([a-z0-9]+): \{ name: 'Dash ", src[i:i + 8000]), {})
+    else: compare('apps dropdown', re.findall(r"(?:\{|\}, ) ?([a-z0-9]+): \{ name: '(?:Dash|House) ", src[i:i + 8000]), {})
     cx = excl('CATALOGUE_EXCLUDED')
     i = src.find("[{ key: 'books', name: 'Dash Books',")
     if cx is None: P.append('CATALOGUE_EXCLUDED: the declared exclusion block for the offerings catalogue is missing')
-    elif i >= 0: compare('offerings catalogue', re.findall(r"\{ key: '([a-z0-9]+)', name: 'Dash ", src[i:i + 40000]), cx, strict=False)
+    elif i >= 0: compare('offerings catalogue', re.findall(r"\{ key: '([a-z0-9]+)', name: '(?:Dash|House) ", src[i:i + 40000]), cx, strict=False)
     pp = excl('PB_PENDING')
     if pp is None: P.append('PB_PENDING: the declared list of unwritten action lines is missing')
     else:
@@ -270,7 +277,7 @@ def launcher_check(index_bytes, apps_bytes, links_bytes):
     reg = set(_re.findall(r"\['(\w+)', '", m.group(1)))
     out = []
     for fname, b in (('apps.html', apps_bytes), ('links.html', links_bytes)):
-        got = set(_re.findall(r'href="[^"]*app-([\w-]+)\.html"', b.decode('utf-8', 'replace')))
+        got = set(_re.findall(r'href="[^"]*app-([\w-]+)\.html"', b.decode('utf-8', 'replace'))) - OUTSIDE
         for k in sorted(reg - got): out.append(f'{fname}: registry app {k} is not rendered')
         for k in sorted(got - reg): out.append(f'{fname}: renders app {k}, which the registry does not hold')
     return out

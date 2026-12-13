@@ -1,4 +1,4 @@
-// Item 547 · the eleven standalones install as apps, and Dash Mentorship's matching and calendar read their records.
+// Item 547, revised in Item 593 · the six Dash products install as apps (Mentorship's matching and calendar are now swept by known answer in product.js).
 //   node sweep/install.js <base-url-ending-in-slash> <out.json>
 // Per page: the manifest link, the manifest's own id, start page and display, every icon's real PNG size against its claim,
 // the Apple icon, the service worker in control after a reload, and Chrome's own installability check (Page.getInstallabilityErrors).
@@ -7,7 +7,7 @@
 // the dated records the stored rows hold for its two months. Exit 1 on any fault; each fault is printed on its own line.
 const {chromium}=require('playwright');const fs=require('fs');const os=require('os');const path=require('path');
 const BASE=process.argv[2];const OUT=process.argv[3];
-const PAGES={command:'Dash Command',books:'Dash Books',growth:'Dash Growth',projects:'Dash Operations',people:'Dash People',learn:'Dash Learn',portal:'Dash Client Portal',legal:'Dash Legal',acquisitions:'Dash Deals',connectors:'Dash Systems',mentorship:'Dash Mentorship'};
+const PAGES={crm:'Dash CRM',mentorship:'Dash Mentorship',portal:'Dash Client Portal',books:'Dash Books',legal:'Dash Legal',learn:'Dash Learning and Development'};   // Item 593: the six products on dash-product.js
 const WANT=['Sample member B · Growth, Scaling and Entrepreneurship · unmatched · offer Sample mentor B (0 of 3 places used)',
  'Sample member C · Operations and Process Excellence · unmatched · no mentor holding this seat has a place free',
  'Sample member A · Operations and Process Excellence · matched to Sample mentor A (1 of 1 places used)'];
@@ -46,20 +46,6 @@ const WANT=['Sample member B · Growth, Scaling and Entrepreneurship · unmatche
   if(!r.sw||!/\/sw\.js$/.test(r.sw))f.push(k+' is not controlled by sw.js after a reload');
   if(inst.length)f.push(k+' Chrome installability errors: '+inst.map(e=>e.errorId).join(', '));
   if(errs.length)f.push(k+' page error: '+errs[0].slice(0,120));
-  if(k==='mentorship'){
-   const nb=await p.locator('button:has-text("Load sample")').count();for(let i=0;i<nb;i++){await p.locator('button:has-text("Load sample")').nth(i).click();await p.waitForTimeout(120);}
-   await p.waitForTimeout(600);
-   const v=await p.evaluate(()=>{const cards=[...document.querySelectorAll('.kd-card')];const c=t=>cards.find(x=>(x.querySelector('h4')||{}).textContent===t);const M=c('Mentor matching'),C=c('Session calendar');
-    const D=JSON.parse(localStorage.getItem('dashkit-mentorship')||'{}');const t=new Date();t.setHours(0,0,0,0);const W=[0,1].map(i=>{const m=new Date(t.getFullYear(),t.getMonth()+i,1);return[m.getFullYear(),m.getMonth()]});
-    const inW=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return!!m&&W.some(w=>w[0]===+m[1]&&w[1]===+m[2]-1)};let want=0;   // the records' own count, read from the stored rows
-    (D.sessions||[]).forEach(r=>{if(inW(r.date))want++;if(!r.kept&&inW(r.due))want++});(D.goals||[]).forEach(r=>{if(!r.done&&inW(r.by))want++});(D.hours||[]).forEach(r=>{if(inW(r.date))want++});
-    return{lines:M?[...M.querySelectorAll('.kd-ins li')].map(x=>x.textContent):null,shown:C?[...C.querySelectorAll('[data-cal-n]')].reduce((a,x)=>a+ +x.getAttribute('data-cal-n'),0):null,want,hours:(D.hours||[]).length,mentors:(D.mentors||[]).length}});
-   r.mentorship=v;
-   if(!v.lines)f.push('mentorship matching: the Mentor matching view is missing');
-   else WANT.forEach((w,i)=>{if(v.lines[i]!==w)f.push('mentorship matching: member '+'BCA'[i]+' reads "'+(v.lines[i]||'nothing')+'", wanted "'+w+'"')});
-   if(v.shown===null)f.push('mentorship calendar: the Session calendar is missing');
-   else if(v.shown!==v.want)f.push('mentorship calendar: the calendar lists '+v.shown+' dated items, the records hold '+v.want);
-   if(!(v.want>0&&v.hours>0))f.push('mentorship calendar: the samples put nothing dated in the window, so the calendar check proves nothing');}
   bad.push(...f);n++;await p.close();}
  fs.writeFileSync(OUT,JSON.stringify(rep,null,1));await ctx.close();
  const m=rep.mentorship&&rep.mentorship.mentorship;

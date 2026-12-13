@@ -1,0 +1,4 @@
+{"screens": 19, "needs": ["Match waiting for the Chair: Sample Mentor A with Sample Member Two", "Certificate to confirm: Sample Member One", "Candidate follow-up due: Sample Candidate", "No session logged in three weeks"],
+ "figures": {"Seats with a mentor": "2 of 10", "Active members": "1", "Next gathering": "Virtual Kickoff Summit"},
+ "rec": "Sample Candidate", "add": {"screen": "space", "fields": {"title": "Sweep test post", "body": "Known answer"}},
+ "memberCannot": ["Matches", "Mentor candidates", "Mirror Review", "Program report"], "guestSees": 5}

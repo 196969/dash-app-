@@ -46,7 +46,8 @@
   function live() { return S.mode === 'live'; }
   function canWrite(kind) { if (S.mode === 'lapsed') return false; return rule(kind, 'write'); }
   function canRemove(kind) { if (S.mode === 'lapsed') return false; return rule(kind, 'remove'); }
-  function rows(kind) { if (!rule(kind, 'read')) return []; var all = S.db[kind] || []; if (S.role === 'guest') return all.filter(function (r) { return (r.share || []).indexOf(S.me.email) >= 0; }); return all; }
+  function rows(kind) { if (!rule(kind, 'read')) return []; var all = S.db[kind] || []; if (S.role === 'guest') return all.filter(function (r) { return (r.share || []).indexOf(guestEmail()) >= 0; }); return all; }
+  function guestEmail() { return S.mode === 'sample' ? (cfg.sampleGuest || 'client@sample.test') : S.me.email; }
   function find(kind, id) { return rows(kind).filter(function (r) { return r.id === id; })[0] || null; }
   function title(kind, r) { var k = cfg.kinds[kind]; if (!r) return 'Gone'; var t = k.title ? k.title(r, api) : (r.name || r.title || r.id); return has(t) ? String(t) : 'Untitled ' + k.label.toLowerCase(); }
   function load() {
@@ -60,6 +61,7 @@
   function clean(r) { var o = {}; Object.keys(r).forEach(function (k) { if (k.slice(0, 2) !== '__' && k !== 'id') o[k] = r[k]; }); return o; }
   function add(kind, data) {
     if (!canWrite(kind)) return Promise.reject(new Error('Your role cannot add ' + cfg.kinds[kind].plural.toLowerCase()));
+    if (S.role === 'guest') data = Object.assign({}, data, { share: [guestEmail()] });
     if (!live()) { var r = Object.assign({}, data, { id: uid(), __v: 1, __at: new Date().toISOString(), __by: S.me.email }); (S.db[kind] = S.db[kind] || []).push(r); return Promise.resolve(r); }
     return S.client.from('dash_items').insert({ company: S.company, product: cfg.app, kind: kind, data: clean(data) }).select('id,version').then(function (x) { if (x.error) throw x.error; return load().then(function () { return find(kind, x.data[0].id); }); });
   }
@@ -214,19 +216,22 @@
     else if (f.type === 'ref') inp = el('select', { id: id, name: f.k }, [el('option', { value: '', text: '—' })].concat(rows(f.to).map(function (r) { return el('option', { value: r.id, text: title(f.to, r), selected: r.id === v ? true : null }); })));
     else if (f.type === 'text' && f.long) inp = el('textarea', { id: id, name: f.k, rows: 3, value: v || '' });
     else if (f.type === 'check') inp = el('input', { id: id, name: f.k, type: 'checkbox', checked: v === true || v === 'true' });
+    else if (f.type === 'emails') inp = el('input', { id: id, name: f.k, type: 'text', value: [].concat(v || []).join(', '), maxlength: 2000, placeholder: 'name@company.com, another@company.com' });
     else inp = el('input', { id: id, name: f.k, type: f.type === 'date' ? 'date' : f.type === 'num' || f.type === 'money' ? 'text' : f.type === 'email' ? 'email' : f.type === 'url' ? 'url' : 'text', inputmode: f.type === 'num' || f.type === 'money' ? 'decimal' : null, value: v == null ? '' : v, maxlength: f.long ? 4000 : 300 });
     return el('div', { cls: 'fld' }, [el('label', { for: id, text: f.label + (f.req ? ' (needed)' : '') }), inp]);
   }
   function formData(form, fields) {
     var o = {};
-    fields.forEach(function (f) { var e = form.querySelector('[name="' + f.k + '"]'); if (!e) return; var v = f.type === 'check' ? e.checked : e.value.trim(); if (f.type === 'num' || f.type === 'money') v = has(v) ? String(num(v)) : ''; if (f.type === 'url' && has(v) && !safeUrl(v)) throw new Error(f.label + ' must start with https://'); if (f.req && !has(v)) throw new Error(f.label + ' is needed'); o[f.k] = v; });
+    fields.forEach(function (f) { var e = form.querySelector('[name="' + f.k + '"]'); if (!e) return; var v = f.type === 'check' ? e.checked : e.value.trim(); if (f.type === 'num' || f.type === 'money') v = has(v) ? String(num(v)) : '';
+      if (f.type === 'emails') { v = String(v || '').split(/[,;\s]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean); v.forEach(function (x) { if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)) throw new Error(x + ' is not an email address'); }); } if (f.type === 'url' && has(v) && !safeUrl(v)) throw new Error(f.label + ' must start with https://'); if (f.req && !has(v)) throw new Error(f.label + ' is needed'); o[f.k] = v; });
     return o;
   }
   function display(f, v) {
-    if (!has(v) && v !== true) return '—';
+    if (!has(v) && v !== true && !(Array.isArray(v) && v.length)) return '—';
     if (f.type === 'money') return money(v);
     if (f.type === 'ref') { var r = find(f.to, v); return r ? title(f.to, r) : 'Gone'; }
     if (f.type === 'check') return v === true || v === 'true' ? 'Yes' : 'No';
+    if (f.type === 'emails') return [].concat(v || []).join(', ') || '—';
     return String(v);
   }
   function cellNode(f, v) {
@@ -434,7 +439,7 @@
   function sample() {
     S.mode = 'sample'; S.role = 'owner'; S.company = null; S.me = { email: 'you@sample.test', name: 'You (sample)' };
     S.rules = cfg.rules; S.db = {}; var fresh = typeof cfg.sample === 'function' ? cfg.sample(api) : cfg.sample;
-    kinds().forEach(function (k) { S.db[k] = (fresh[k] || []).map(function (r) { return Object.assign({ id: r.id || uid(), __v: 1 }, r); }); });
+    kinds().forEach(function (k, ki) { S.db[k] = (fresh[k] || []).map(function (r, ri) { return Object.assign({ id: r.id || ('00000000-0000-4000-8000-0000' + ('0' + ki.toString(16)).slice(-2) + '00' + ('000' + ri.toString(16)).slice(-4)), __v: 1 }, r); }); });   /* stable sample ids, so a reload returns to the same record */
     render();
   }
   function openCompany(c) {
@@ -479,6 +484,7 @@
       cfg = config; cfg.rail.forEach(function (g) { g[1].forEach(function (id) { var s = cfg.screens[id]; if (s) s.id = id; }); });
       Object.keys(cfg.kinds).forEach(function (k) { var K = cfg.kinds[k]; K.key = k; if (!K.screen) K.screen = Object.keys(cfg.screens).filter(function (id) { return cfg.screens[id].kind === k; })[0] || 'today'; });
       shell();
+      try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
       window.addEventListener('hashchange', function () { if (S.mode !== 'loading') render(); });
       var forceSample = /[?&]sample=1\b/.test(location.search);
       if (forceSample) { sample(); return; }

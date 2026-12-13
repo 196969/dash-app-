@@ -19,15 +19,17 @@ quickly and keeps typed text; accessibility adds a daily seventh of all screens.
 import re, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, http.server, functools, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-PAGES = ['app-%s.html' % k for k in 'command books growth projects people learn portal legal acquisitions connectors mentorship'.split()]
+PAGES = ['app-%s.html' % k for k in 'crm mentorship portal books legal learn'.split()]   # Item 593: the six customer products on dash-product.js
+# Item 593: the retired standalones and the older forwarding pages, each with the page it now opens (Master Standalone Build Brief, Revision 2)
+RETIRED = {'app-command.html': 'app-crm.html', 'app-growth.html': 'app-crm.html', 'app-people.html': 'app-ascend.html', 'app-acquisitions.html': 'app-legal.html',
+           'app-projects.html': 'apps.html', 'app-connectors.html': 'apps.html', 'app-brain.html': 'app-crm.html', 'app-one.html': 'app-crm.html', 'app-founders.html': 'app-crm.html',
+           'app-offerings.html': 'app-crm.html', 'app-compliance.html': 'app-legal.html', 'app-fractionals.html': 'app-legal.html'}
 
 def links(root):
     refs = set()
-    for f in PAGES + ['standalone-kit.js', 'standalone-extras.js', 'standalone-cloud.js', 'apps.html', 'links.html']:
+    for f in PAGES + list(RETIRED) + ['dash-product.js', 'apps.html', 'links.html']:
         t = open(os.path.join(root, f), encoding='utf-8').read()
         refs |= set(re.findall(r'''(?:href|src)\s*[=:]\s*["']([^"'#?]+\.(?:html|js|xlsx|docx|pdf))''', t))
-    for v in re.findall(r"\w+: '(Dash-[\w-]+)'", open(os.path.join(root, 'standalone-kit.js'), encoding='utf-8').read()):
-        refs.add(v + '-CEO-Workbook.xlsx')
     local = sorted(r for r in refs if not r.startswith('http'))
     missing = [r for r in local if not os.path.exists(os.path.join(root, r))]
     return len(local), missing
@@ -221,49 +223,44 @@ def roster(root):
     return faults
 
 def carries(root):
-    """Item 504: every "What this carries" link on a standalone opens a screen Dash has."""
-    sys.path.insert(0, root); from codec import decode
-    src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]
-    bad = []; n = 0
-    for f in sorted(os.listdir(root)):
-        if not (f.startswith('app-') and f.endswith('.html')): continue
-        t = open(os.path.join(root, f), encoding='utf-8').read()
-        if 'aria-label="What this carries"' not in t and f in ('app-command.html', 'app-books.html', 'app-growth.html', 'app-projects.html', 'app-people.html', 'app-learn.html', 'app-portal.html', 'app-legal.html', 'app-acquisitions.html', 'app-connectors.html', 'app-mentorship.html'):
-            bad.append('carries: ' + f + ' has no What this carries line')
-        for h in re.findall(r'data-carry="([a-z0-9]+)" href="index\.html#([a-z0-9]+)"', t):
-            n += 1
-            if h[0] != h[1] or (('"' + h[0] + '":[') not in src and (' ' + h[0] + ": ['") not in src): bad.append('carries: ' + f + ' links ' + h[1] + ', which is not a Dash screen')
-    print(str(n) + ' carries links on the eleven standalones, all open a Dash screen' if not bad else '; '.join(bad))
+    """Item 504, retired in Item 593: the "What this carries" links lived on the launcher standalones, which are now the six products on
+    dash-product.js or forwarding pages. Each product's own screens are swept by known answer (products)."""
+    print('carries: retired with the launcher standalones (Item 593)')
+    return []
+
+def forwarders(root):
+    """Item 593: every retired standalone and older forwarding page sends its address on to the page that now holds its tools."""
+    bad = []
+    for f, to in sorted(RETIRED.items()):
+        p = os.path.join(root, f)
+        if not os.path.exists(p): bad.append('forwarder: %s is gone, so its old address breaks' % f); continue
+        t = open(p, encoding='utf-8').read()
+        m = re.search(r'http-equiv="refresh" content="0; url=([^"#]+)', t)
+        if not m or m.group(1) != to: bad.append('forwarder: %s opens %s, wanted %s' % (f, m.group(1) if m else 'nothing', to))
+        elif not os.path.exists(os.path.join(root, to)): bad.append('forwarder: %s opens %s, which is missing' % (f, to))
+        if 'standalone-kit.js' in t or 'DashKit' in t: bad.append('forwarder: %s still loads the retired kit' % f)
+    print('forwarders: %d retired pages, each opening its new home' % len(RETIRED) if not bad else '; '.join(bad))
     return bad
 
 def mentorcat(root):
-    """Item 532 Pass 2: the Dash catalog lists Dash Mentorship's three tiers at the prices its page publishes."""
+    """Item 532, revised in Item 593: Dash House's catalog lists Dash Mentorship's three member tiers at the approved prices (1 Dec 2026), and
+    the Dash Mentorship product shows no price at all (Chair ruling, 13 Dec 2026: Mentorship prices live in Dash House only)."""
     sys.path.insert(0, root); from codec import decode
     src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]
     m = re.search(r'\{"name": "Dash Mentorship", .*?"services": (\[\[.*?\]\]), "improves"', src, re.S)
     if not m: print('mentorship catalog: no Dash Mentorship family in the catalog'); return ['mentorship catalog: no Dash Mentorship family in the catalog']
-    cat = [(x[0], x[2]) for x in json.loads(m.group(1))]
-    page = re.findall(r'<strong>([^<]+)</strong><div[^>]*>[^<]*</div><div data-tier-price[^>]*>(\$[\d,]+) a month', open(os.path.join(root, 'app-mentorship.html'), encoding='utf-8').read())
-    cat = [c for c in cat if any(pn in c[0] for pn, _ in page)]   # Item 571: the member tiers only; the mentor rates (Item 562) and the gathering ticket (Item 571) are catalog lines the page does not publish
+    cat = {x[0]: x[2] for x in json.loads(m.group(1))}
+    WANT = [('Community', '$99 monthly'), ('Seat member', '$600 monthly'), ('Mastermind', '$900 monthly')]   # approved 1 Dec 2026, typed here as the known answer
     bad = []
-    if len(cat) != 3 or len(page) != 3: bad.append('mentorship catalog: %d catalog lines and %d page tiers, wanted 3 and 3' % (len(cat), len(page)))
-    else:
-        for (cn, cp), (pn, pp) in zip(cat, page):
-            if pn not in cn or cp != pp + ' monthly': bad.append('mentorship catalog: %s reads %s in the catalog and %s a month on the page' % (pn, cp, pp))
-    # Item 532 Pass 3: the session window is declared once in Dash; the page states the same window and its calendar tests the same days
+    for name, price in WANT:
+        line = [k for k in cat if k.startswith('Dash Mentorship ' + name)]
+        if not line: bad.append('mentorship catalog: no %s line' % name)
+        elif cat[line[0]] != price: bad.append('mentorship catalog: %s reads %s, approved %s' % (name, cat[line[0]], price))
     pg = open(os.path.join(root, 'app-mentorship.html'), encoding='utf-8').read()
-    mw = re.search(r"static MENTOR_WINDOW = Object\.freeze\(\{ days: \[([^\]]*)\], from: (\d+), to: (\d+), zone: '([^']*)' \}\)", src)
-    win = ''
-    if not mw: bad.append('mentorship window: Dash declares no session window')
-    else:
-        days = re.findall(r"'(\w+)'", mw.group(1)); hh = lambda n: '%d %s' % (n % 12 or 12, 'a.m.' if n < 12 else 'p.m.')
-        win = ' and '.join(d + 's' for d in days) + ', ' + hh(int(mw.group(2))) + ' to ' + hh(int(mw.group(3))) + ' ' + mw.group(4)
-        week = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-        wd = 'var WD=[%s];' % ','.join(str(week.index(d)) for d in days if d in week)
-        if pg.count(win) < 2: bad.append('mentorship window: the page does not state the window Dash declares (%s)' % win)
-        if wd not in pg: bad.append('mentorship window: the page calendar does not test the declared days (%s)' % wd)
-        if win in src: bad.append('mentorship window: Dash carries the window as typed text, where it must be derived')
-    print('mentorship catalog: three lines, each at the price its page publishes (%s); session window on the page as Dash declares it (%s)' % (', '.join(pp for _, pp in page), win) if not bad else '; '.join(bad))
+    hit = re.search(r'\$\s?\d[\d,]*', pg)
+    if hit: bad.append('mentorship: the page shows a price (%s); Dash Mentorship prices live in Dash House only' % hit.group(0))
+    if not re.search(r"static MENTOR_WINDOW = Object\.freeze\(\{ days: \[", src): bad.append('mentorship window: Dash declares no session window')
+    print('mentorship catalog: the three member tiers at the approved prices in Dash House; no price on the Dash Mentorship page' if not bad else '; '.join(bad))
     return bad
 
 def statutory(root):
@@ -638,12 +635,9 @@ def crm(root, base, out):
     return bad + ([(r.stdout.strip().splitlines() or ['crm: no output'])[-1][:900]] if r.returncode else [])
 
 def ask(root, base, out):
-    """Item 549: Ask this page on all eleven standalones, against a fixed stand-in for Dash's server. A tile's own name is answered with
-    its own figure read from the page; no digit and no shown figure is sent; no-answer and server-down each read plainly."""
-    r = subprocess.run(['node', os.path.join(HERE, 'ask.js'), base, out + '/ask.json'], capture_output=True, text=True)
-    lines = [l for l in r.stdout.splitlines() if l.startswith('ask:')] or ['ask: no output ' + r.stderr.strip()[-300:]]
-    print('\n'.join(l[:600] for l in lines))
-    return [l[:600] for l in lines[:-1] or lines] if r.returncode else []
+    """Item 549, retired in Item 593: "Ask this page" lived in the launcher kit, which the six products on dash-product.js replace."""
+    print('ask: retired with the launcher kit (Item 593)')
+    return []
 
 def talent(root, base, out):
     """Item 550 Passes 1 and 2: critical roles and regrettable-loss segments, by known answer through the screens' own writers: the risk count,
@@ -877,15 +871,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     srv, base = serve(root)
     try:
         if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + stake(root, base, out) + board559(root, base, out) + i560(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + staletab(root, base, out) + ascend(root, base, out) + publishing(root, base, out) + products(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
-        r = subprocess.run(['node', os.path.join(HERE, 'standalones.js'), base, out + '/st'], capture_output=True, text=True); print(r.stdout.strip())
-        if r.returncode: faults.append('standalone sweep reported issues (see standalones.json)'); print('\n'.join(_standalone_issues(out + '/st/standalones.json')))
-        try:   # Item 532: name a Dash Mentorship price or retail fault on its own line
-            st = json.load(open(out + '/st/standalones.json', encoding='utf-8')); mm = [x for x in st if x.get('page') == 'mentorship']
-            if not mm or 'mentorship' not in mm[0]: faults.append('mentorship retail: the standalone step did not read the Mentorship page')
-            faults += ['mentorship retail: ' + str(i.get('err')) for x in mm for i in x.get('issues', []) if i.get('lb') == 'mentorship retail']
-        except Exception as e: faults.append('mentorship retail: the standalone report could not be read (%s)' % e)
-        bad = opens(glob.glob(out + '/st/*')); faults += ['download will not open: %s %s' % b for b in bad]
-        print('standalone downloads opened: %d, faults %d' % (len(glob.glob(out + '/st/*.xlsx')) - len(bad), len(bad)))
+        faults += forwarders(root)   # Item 593: the launcher standalones are retired; the six products are swept in products()
         if ceo:
             r = subprocess.run(['node', os.path.join(HERE, 'ceo_excel.js'), base + 'index.html', out + '/ceo'] + (['--quick'] if quick else []), capture_output=True, text=True)
             print('\n'.join(l for l in r.stdout.splitlines() if not l.endswith('| ok')) or 'CEO screens: all ok')
@@ -1078,24 +1064,17 @@ def _core(half=None):
     tmp = tempfile.mkdtemp(prefix='sweep-control-'); copy = os.path.join(tmp, 'repo')
     shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns('.git', '__pycache__', 'node_modules'))
     a = os.path.join(copy, 'apps.html'); open(a, 'a', encoding='utf-8').write('<a href="plant-missing-page.html">plant</a>')
-    b = os.path.join(copy, 'app-books.html'); t = open(b, encoding='utf-8').read(); open(b, 'w', encoding='utf-8').write(t.replace('</body>', '<script>throw new Error("sweep control plant")</script></body>'))
-    mp = os.path.join(copy, 'app-mentorship.html'); mt = open(mp, encoding='utf-8').read(); e61 = '>$600 a month for the 90-day term, $1,800 in all<'; assert mt.count(e61) == 1; open(mp, 'w', encoding='utf-8').write(mt.replace(e61, '>$500 a month for the 90-day term, $1,500 in all<'))   # plant 61: a tier price that was never approved; the standalone step must name it
+    b = os.path.join(copy, 'app-books.html'); t = open(b, encoding='utf-8').read(); assert t.count('</body>') == 1; open(b, 'w', encoding='utf-8').write(t.replace('</body>', '<script>throw new Error("sweep control plant")</script></body>'))
+    mp = os.path.join(copy, 'app-mentorship.html'); mt = open(mp, encoding='utf-8').read(); e61 = "sub: 'Every member, their seat, tier and the one figure they will move.'"; assert mt.count(e61) == 1; open(mp, 'w', encoding='utf-8').write(mt.replace(e61, "sub: 'Every member, their seat, tier ($600 a month) and the one figure they will move.'"))   # plant 61 (revised, Item 593): a price shown on the Dash Mentorship page
     # Item 547 plants 81 to 84, laid before the first sweep so the second (with the install step) reads them
-    lp = os.path.join(copy, 'app-learn.html'); lt = open(lp, encoding='utf-8').read(); e81 = '<link rel="manifest" href="app-learn.webmanifest">\n'; assert lt.count(e81) == 1; open(lp, 'w', encoding='utf-8').write(lt.replace(e81, ''))   # plant 81 nomanifest: one page loses its manifest link
+    lp = os.path.join(copy, 'app-learn.html'); lt = open(lp, encoding='utf-8').read(); e81 = '<link rel="manifest" href="app-learn.webmanifest">'; assert lt.count(e81) == 1; open(lp, 'w', encoding='utf-8').write(lt.replace(e81, ''))   # plant 81 nomanifest: one page loses its manifest link
     ap = os.path.join(copy, 'app-ascend.html'); at = open(ap, encoding='utf-8').read(); e168 = "if (i.person_id === me && !(i.kind === 'review' && i.data.shared !== true)) return true;"; assert at.count(e168) == 1; open(ap, 'w', encoding='utf-8').write(at.replace(e168, "if (i.person_id === me) return true;"))   # plant 168 ascendshare (Item 574): an employee reads a manager review before it is shared
     pp = os.path.join(copy, 'app-publishing.html'); pt = open(pp, encoding='utf-8').read(); e169 = "if (role === 'staff') return ['title', 'task', 'reader', 'right'].indexOf(item.kind) !== -1;"; assert pt.count(e169) == 1; pt = pt.replace(e169, "if (role === 'staff') return ['title', 'task', 'reader', 'right', 'sale'].indexOf(item.kind) !== -1;")   # plant 169 pubstaffmoney (Item 576): staff read the royalty lines
     e170 = "if (v && typeof v === 'object' && v.house === hid && typeof v.view === 'string')"; assert pt.count(e170) == 1; pt = pt.replace(e170, "if (false)")   # plant 170 pubresume (Item 576e): opening again forgets where you left off
     open(pp, 'w', encoding='utf-8').write(pt)
     cp = os.path.join(copy, 'app-crm.html'); ct = open(cp, encoding='utf-8').read(); e171 = "if (!a.has(d.next)) out.push({ t: d.name + ' has no next step', go: 'rec/deal/' + d.id }); else "; assert ct.count(e171) == 1; open(cp, 'w', encoding='utf-8').write(ct.replace(e171, ''))   # plant 171 crmnext (Item 586): a deal with no next step left off Needs you
     shutil.copyfile(os.path.join(copy, 'icons', 'dash-mono-192.png'), os.path.join(copy, 'icons', 'dash-mono-512.png'))   # plant 82 iconsize: the 512 px icon swapped for the 192 px file
-    xp = os.path.join(copy, 'standalone-extras.js'); xt = open(xp, encoding='utf-8').read()
-    e83 = "return m.status === 'Active' && holds(m, x.seat) && load(m) < cap(m);"; assert xt.count(e83) == 1; xt = xt.replace(e83, "return m.status === 'Active' && holds(m, x.seat);")   # plant 83 matchcap: matching ignores a full mentor
-    e84 = "(data.hours || []).forEach(function (r) { add(r.date,"; assert xt.count(e84) == 1; xt = xt.replace(e84, "([]).forEach(function (r) { add(r.date,")   # plant 84 calmiss: the calendar drops office hours
-    open(xp, 'w', encoding='utf-8').write(xt)
-    kp = os.path.join(copy, 'standalone-kit.js'); kt = open(kp, encoding='utf-8').read()   # Item 549 plants 92 and 93
-    e92 = "return { id: 'ask:pg' + i, label: 'Answer from this page: ' + a.label };"; assert kt.count(e92) == 1; kt = kt.replace(e92, "return { id: 'ask:pg' + i, label: 'Answer from this page: ' + a.label, value: a.say };")   # plant 92 askfigure: each name goes to the server with its figure beside it
-    e93 = "A[+String(d.action).slice(6)] : null;"; assert kt.count(e93) == 1; kt = kt.replace(e93, "A[(+String(d.action).slice(6) + 1) % A.length] : null;")   # plant 93 askwrong: the answer shown is the next tile's, not the one asked for
-    open(kp, 'w', encoding='utf-8').write(kt)
+    # Item 593: plants 83, 84 (mentor matching and calendar in the launcher kit) and 92, 93 (Ask this page) retired with the kit
     f = sweep(copy, ceo=False) if half in (None, 1) else None
     if half == 1: shutil.rmtree(tmp, ignore_errors=True); return f, None
     n = os.path.join(copy, 'sweep', 'nav-screens.json'); d = json.load(open(n, encoding='utf-8')); d[-1][1][-1][1].append(['plantscreen', 'Sweep control plant'])
@@ -1111,7 +1090,7 @@ def _core(half=None):
     e11 = 'autofocus="" sc-camel-on-change="{{ setQuery }}"'; assert src.count(e11) == 1; src = src.replace(e11, 'autofocus="" value="{{ query }}" sc-camel-on-change="{{ setQuery }}"')   # plant 11: typed text is lost; the speed step must name it
     e12 = "(Array.isArray(s.invoices) ? s.invoices : []).filter(i => i && !i.example).forEach(i => this._receiptRows(i)"; assert src.count(e12) == 1; src = src.replace(e12, "(Array.isArray(s.invoices) ? s.invoices : []).filter(i => i).forEach(i => this._receiptRows(i)")   # plant 12: example rows count toward Q1; the nerve step must name it
     e13 = "v = o === '*' ? v * r : v / r;"; assert src.count(e13) == 1; src = src.replace(e13, "v = o === '*' ? v + r : v / r;")   # plant 13: Bella's calculator adds instead of multiplying; the bella step must name it
-    gw = os.path.join(copy, 'app-growth.html'); gt = open(gw, encoding='utf-8').read(); assert gt.count('data-carry="content" href="index.html#content"') == 1; open(gw, 'w', encoding='utf-8').write(gt.replace('data-carry="content" href="index.html#content"', 'data-carry="nocarry" href="index.html#nocarry"'))   # plant 15: a carries link points at no screen; the carries step must name it
+    # plant 15 (a carries link on a launcher standalone) retired with the launcher standalones in Item 593
     e16 = "k.length >= 2 && k.every(hit)"; assert src.count(e16) == 1; src = src.replace(e16, "k.length >= 2 && k.some(hit)")   # plant 16: the walk-through picks on any word; the memo check must name it
     e17 = "return { comms: [{ id, date: today()"; assert src.count(e17) == 1; src = src.replace(e17, "return { commsPlant: [{ id, date: today()")   # plant 17: Save on a held call note files nothing; the draft check must name it
     e14 = "short: { food: 'Food & Beverage Processing',"; assert src.count(e14) == 1; src = src.replace(e14, "short: { food: 'Manufacturing & Industrial',")   # plant 14: food rows land on the wrong ground; the grounds step must name it
@@ -1153,7 +1132,7 @@ def _core(half=None):
 
 def _verdict(f, g, bp):
     """One verdict from the core's fault lines and every Books plant's reading."""
-    caught_link = any('plant-missing-page.html' in x for x in f); caught_err = any('standalone sweep' in x for x in f); caught_mprice = any('mentorship retail: tier 2 reads' in x for x in f); caught_mcat = any('mentorship catalog: Seat member reads $650 monthly' in x for x in g); caught_stat = any('statutory: tax on $105,700 reads' in x for x in g); caught_rul = any('rulings: the app still names QuickBooks as the system of record' in x for x in g); caught_nav = any('Sweep control plant: not in dropdown' in x for x in g) and any('plantorphan sits in 0 dropdowns' in x for x in g)
+    caught_link = any('plant-missing-page.html' in x for x in f); caught_err = any('app-books.html' in x and 'sweep control plant' in x for x in f); caught_mprice = any('mentorship: the page shows a price ($600)' in x for x in f); caught_mcat = any('mentorship catalog: Seat member reads $650 monthly, approved $600 monthly' in x for x in g); caught_stat = any('statutory: tax on $105,700 reads' in x for x in g); caught_rul = any('rulings: the app still names QuickBooks as the system of record' in x for x in g); caught_nav = any('Sweep control plant: not in dropdown' in x for x in g) and any('plantorphan sits in 0 dropdowns' in x for x in g)
     caught_sig = any('B:bdquiet=Clear' in x for x in g)
     caught_typed = any('typedrows: financial ratios' in x and 'Payout ratio carries the typed status' in x for x in g)   # Item 451, plant 65
     caught_retired = any('retired: the retired figure 500000 stands in the app' in x for x in g)   # Item 451 Pass 2, plant 66
@@ -1190,8 +1169,8 @@ def _verdict(f, g, bp):
     caught_crmnext = any('app-crm.html' in x and 'has no next step' in x for x in g)   # Item 586, plant 171
     caught_store = bp['store']; caught_parity = bp['parity']; caught_match = bp['match']; caught_batch = bp['batch']; caught_fx = bp['fx']; caught_cons = bp['cons']; caught_first = bp['first']; caught_focus = bp['focus']; caught_rpm = bp['rpm']; caught_wins = bp['wins']; caught_model = bp['model']; caught_loyal = bp['loyal']; caught_revtie = bp['revtie']; caught_deppost = bp['deppost']; caught_ident = bp['ident']; caught_bookfile = bp['bookfile']; caught_internal = bp['internal']; caught_homes9 = bp['homes9']; caught_reopen = bp['reopen']; caught_rawsel = bp['rawsel']; caught_firmrec = bp['firmrec']; caught_replabel = bp['replabel']; caught_persist = bp['persist']; caught_fin0 = bp['fin0']; caught_vehicle = bp['vehicle']; caught_planhome = bp['planhome']; caught_guard = bp['guard']; caught_planfig = bp['planfig']; caught_ownerlabel = bp['ownerlabel']; caught_cardname = bp['cardname']
     lost = sorted(k for k, v in bp.items() if not v)   # Item 531 Pass 7: every Books plant decides the verdict, whether or not the line below names it
-    ok = (not lost) and caught_ascend and caught_pub and caught_pubresume and caught_crmnext and caught_askfig and caught_askwrong and caught_noman and caught_icon and caught_mcap and caught_cal and caught_jun and caught_revback and caught_histgone and caught_crm and caught_plug and caught_wise and caught_venmo and caught_bank and caught_suite and caught_hist and caught_card and caught_typed and caught_retired and caught_rul and caught_stat and caught_mcat and caught_mprice and caught_planhome and caught_guard and caught_planfig and caught_ownerlabel and caught_cardname and caught_fin0 and caught_vehicle and caught_persist and caught_replabel and caught_firmrec and caught_rawsel and caught_homes9 and caught_reopen and caught_internal and caught_ident and caught_bookfile and caught_revtie and caught_deppost and caught_loyal and caught_model and caught_wins and caught_rpm and caught_focus and caught_first and caught_chief and caught_store and caught_parity and caught_match and caught_batch and caught_fx and caught_cons and caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_board and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_carries and caught_memo and caught_draft and caught_map and caught_w and caught_left and caught_year and caught_ring and caught_claim and caught_cov and caught_leak and caught_sw and caught_rmem and caught_fl and caught_nf
-    print('CONTROL', 'PASSED' if ok else 'FAILED', '- Dash Ascend unshared review caught:', caught_ascend, '- Dash Publishing staff money caught:', caught_pub, '- Dash Publishing resume forgotten caught:', caught_pubresume, '- Dash CRM deal with no next step left off Needs you caught:', caught_crmnext, '- Ask sends figures caught:', caught_askfig, '- Ask shows another tile caught:', caught_askwrong, '- manifest link dropped caught:', caught_noman, '- icon size swapped caught:', caught_icon, '- full mentor offered caught:', caught_mcap, '- office hours dropped from the calendar caught:', caught_cal, '- 16 June put back caught:', caught_jun, '- test invoice put back caught:', caught_revback, '- real expense dropped caught:', caught_histgone, '- CRM touched caught:', caught_crm, '- typed 3000 caught:', caught_plug, '- Wise as the bank caught:', caught_wise, '- Venmo put back caught:', caught_venmo, '- bank seed caught:', caught_bank, '- suite caught:', caught_suite, '- history caught:', caught_hist, '- company card caught:', caught_card, '- typed status caught:', caught_typed, '- retired figure caught:', caught_retired, '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- Board tie vetoing without the Chief Advisor caught:', caught_board, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- carries link to no screen caught:', caught_carries, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft, '- grey node turned green caught:', caught_map, '- perf: claimed cell not found caught:', caught_claim, '- perf: typed coverage caught:', caught_cov, '- perf: use log sent away caught:', caught_leak, '- perf: stale service-worker read caught:', caught_sw, '- seat weight off the 725 caught:', caught_w, '- leftover Edick seat caught:', caught_left, '- typed year caught:', caught_year, '- council ring colour off the ballot caught:', caught_ring, '- render reading its memory before writing it caught:', caught_rmem, '- raw screen markup laid out on first open caught:', caught_fl, '- remembered number format printing a different number caught:', caught_nf, '- customer book on the firm key caught:', caught_store, '- one-sided Books screens caught:', caught_parity, '- statement lines never matching caught:', caught_match, '- unbalanced batch entry posted caught:', caught_batch, '- currency rate dropped caught:', caught_fx, '- company left out of consolidation caught:', caught_cons, '- Chief Advisor seat out of order caught:', caught_chief, '- decision without a first action caught:', caught_first, '- typed focus target caught:', caught_focus, '- objective complete without a purpose caught:', caught_rpm, '- win counted before it happened caught:', caught_wins, '- model check that cannot fail caught:', caught_model, '- Blind loyalty read as measured caught:', caught_loyal, '- revenue tie with the wrong sign caught:', caught_revtie, '- depreciation posted backwards caught:', caught_deppost, '- DashRite identity in a customer book caught:', caught_ident, '- empty book file caught:', caught_bookfile, '- internal Dash feature in a customer book caught:', caught_internal, '- a Books home renamed in the app only caught:', caught_homes9, '- a reopened book forced to Today caught:', caught_reopen, '- a drop-down emptied in older browsers caught:', caught_rawsel, '- firm records in a customer book caught:', caught_firmrec, '- firm report names in a customer book caught:', caught_replabel, '- a saved book not loaded after a reload caught:', caught_persist, '- the firm plan as a customer default caught:', caught_fin0, '- a personal worked example in a customer book caught:', caught_vehicle, '- a customer book with no Planning home caught:', caught_planhome, '- a customer book that opens a firm screen caught:', caught_guard, '- the firm plan on a customer Financial plan caught:', caught_planfig, '- a Founder label on a customer audit line caught:', caught_ownerlabel, '- the firm card name in a customer chart caught:', caught_cardname, '- an unapproved Mentorship tier price caught:', caught_mprice, '- a Mentorship catalog line at another price caught:', caught_mcat, '- a federal bracket left at the year before caught:', caught_stat, '- a superseded ruling put back caught:', caught_rul)
+    ok = (not lost) and caught_ascend and caught_pub and caught_pubresume and caught_crmnext and caught_noman and caught_icon  and caught_jun and caught_revback and caught_histgone and caught_crm and caught_plug and caught_wise and caught_venmo and caught_bank and caught_suite and caught_hist and caught_card and caught_typed and caught_retired and caught_rul and caught_stat and caught_mcat and caught_mprice and caught_planhome and caught_guard and caught_planfig and caught_ownerlabel and caught_cardname and caught_fin0 and caught_vehicle and caught_persist and caught_replabel and caught_firmrec and caught_rawsel and caught_homes9 and caught_reopen and caught_internal and caught_ident and caught_bookfile and caught_revtie and caught_deppost and caught_loyal and caught_model and caught_wins and caught_rpm and caught_focus and caught_first and caught_chief and caught_store and caught_parity and caught_match and caught_batch and caught_fx and caught_cons and caught_link and caught_err and caught_nav and caught_sig and caught_dead and caught_a11y and caught_names and caught_home and caught_ballot and caught_board and caught_speed and caught_nerve and caught_bella and caught_grounds and caught_memo and caught_draft and caught_map and caught_w and caught_left and caught_year and caught_ring and caught_claim and caught_cov and caught_leak and caught_sw and caught_rmem and caught_fl and caught_nf
+    print('CONTROL', 'PASSED' if ok else 'FAILED', '- Dash Ascend unshared review caught:', caught_ascend, '- Dash Publishing staff money caught:', caught_pub, '- Dash Publishing resume forgotten caught:', caught_pubresume, '- Dash CRM deal with no next step left off Needs you caught:', caught_crmnext, '- manifest link dropped caught:', caught_noman, '- icon size swapped caught:', caught_icon, '- 16 June put back caught:', caught_jun, '- test invoice put back caught:', caught_revback, '- real expense dropped caught:', caught_histgone, '- CRM touched caught:', caught_crm, '- typed 3000 caught:', caught_plug, '- Wise as the bank caught:', caught_wise, '- Venmo put back caught:', caught_venmo, '- bank seed caught:', caught_bank, '- suite caught:', caught_suite, '- history caught:', caught_hist, '- company card caught:', caught_card, '- typed status caught:', caught_typed, '- retired figure caught:', caught_retired, '- missing link caught:', caught_link, '- thrown error caught:', caught_err, '- unswept and orphaned sidebar screens caught:', caught_nav, '- broken Brain signal caught:', caught_sig, '- dead button caught:', caught_dead, '- accessibility fault caught:', caught_a11y, '- shared screen name caught:', caught_names, '- screen without a home caught:', caught_home, '- silenced ballot seat caught:', caught_ballot, '- Board tie vetoing without the Chief Advisor caught:', caught_board, '- palette losing typed text caught:', caught_speed, '- example rows counted toward Q1 caught:', caught_nerve, '- Bella calculator fault caught:', caught_bella, '- food rows on the wrong ground caught:', caught_grounds, '- walk-through picking on any word caught:', caught_memo, '- held call note saving nothing caught:', caught_draft, '- grey node turned green caught:', caught_map, '- perf: claimed cell not found caught:', caught_claim, '- perf: typed coverage caught:', caught_cov, '- perf: use log sent away caught:', caught_leak, '- perf: stale service-worker read caught:', caught_sw, '- seat weight off the 725 caught:', caught_w, '- leftover Edick seat caught:', caught_left, '- typed year caught:', caught_year, '- council ring colour off the ballot caught:', caught_ring, '- render reading its memory before writing it caught:', caught_rmem, '- raw screen markup laid out on first open caught:', caught_fl, '- remembered number format printing a different number caught:', caught_nf, '- customer book on the firm key caught:', caught_store, '- one-sided Books screens caught:', caught_parity, '- statement lines never matching caught:', caught_match, '- unbalanced batch entry posted caught:', caught_batch, '- currency rate dropped caught:', caught_fx, '- company left out of consolidation caught:', caught_cons, '- Chief Advisor seat out of order caught:', caught_chief, '- decision without a first action caught:', caught_first, '- typed focus target caught:', caught_focus, '- objective complete without a purpose caught:', caught_rpm, '- win counted before it happened caught:', caught_wins, '- model check that cannot fail caught:', caught_model, '- Blind loyalty read as measured caught:', caught_loyal, '- revenue tie with the wrong sign caught:', caught_revtie, '- depreciation posted backwards caught:', caught_deppost, '- DashRite identity in a customer book caught:', caught_ident, '- empty book file caught:', caught_bookfile, '- internal Dash feature in a customer book caught:', caught_internal, '- a Books home renamed in the app only caught:', caught_homes9, '- a reopened book forced to Today caught:', caught_reopen, '- a drop-down emptied in older browsers caught:', caught_rawsel, '- firm records in a customer book caught:', caught_firmrec, '- firm report names in a customer book caught:', caught_replabel, '- a saved book not loaded after a reload caught:', caught_persist, '- the firm plan as a customer default caught:', caught_fin0, '- a personal worked example in a customer book caught:', caught_vehicle, '- a customer book with no Planning home caught:', caught_planhome, '- a customer book that opens a firm screen caught:', caught_guard, '- the firm plan on a customer Financial plan caught:', caught_planfig, '- a Founder label on a customer audit line caught:', caught_ownerlabel, '- the firm card name in a customer chart caught:', caught_cardname, '- an unapproved Mentorship tier price caught:', caught_mprice, '- a Mentorship catalog line at another price caught:', caught_mcat, '- a federal bracket left at the year before caught:', caught_stat, '- a superseded ruling put back caught:', caught_rul)
     print('CONTROL Books plants: %d run, %d caught, not caught: %s' % (len(bp), len(bp) - len(lost), ', '.join(lost) or 'none'))
     return ok
 
