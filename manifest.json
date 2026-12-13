@@ -2,23 +2,15 @@
   "branch": "branch",
   "files": {
     "build-rules.md": {
-      "sha256": "9998d24e49d2085d49538ad029c8badc409ee217730e86bd666c9509e4964700",
-      "size": 21673
-    },
-    "index.html": {
-      "sha256": "dfe5bb0d7fb033cc196831e145e967448568654399d22dad47ff8816bc5ad9ae",
-      "size": 10321546
-    },
-    "sweep/staletab.js": {
-      "sha256": "b3a380d35c2b49fbba19a65fd004de1f28bdd4c32b63bc3ba9906ad53ae42031",
-      "size": 4800
+      "sha256": "021dca2ca0aee26f7a9cd02bcebee79ab43ac61898a254640f36d1f841dbd305",
+      "size": 22191
     },
     "sweep/sweep.py": {
-      "sha256": "10292fa898c339d011b7665c5ee3715e7151420b06ef52df119b8ad497660af9",
-      "size": 154036
+      "sha256": "62a78dbffc98c28c850e4641367345c856bf370f1d89335454824397d8822b0f",
+      "size": 154410
     }
   },
-  "pass": "Item 573b \u00b7 an unstamped save from an older Dash counts as another tab; plant 167",
+  "pass": "Item 573c \u00b7 plant 149 re-laid so the customer Ask control loses every open path",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 06:36:10 UTC"
+  "written": "2026-12-13 13:25:28 UTC"
 }
