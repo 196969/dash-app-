@@ -244,6 +244,7 @@ def mentorcat(root):
     if not m: print('mentorship catalog: no Dash Mentorship family in the catalog'); return ['mentorship catalog: no Dash Mentorship family in the catalog']
     cat = [(x[0], x[2]) for x in json.loads(m.group(1))]
     page = re.findall(r'<strong>([^<]+)</strong><div[^>]*>[^<]*</div><div data-tier-price[^>]*>(\$[\d,]+) a month', open(os.path.join(root, 'app-mentorship.html'), encoding='utf-8').read())
+    cat = [c for c in cat if any(pn in c[0] for pn, _ in page)]   # Item 571: the member tiers only; the mentor rates (Item 562) and the gathering ticket (Item 571) are catalog lines the page does not publish
     bad = []
     if len(cat) != 3 or len(page) != 3: bad.append('mentorship catalog: %d catalog lines and %d page tiers, wanted 3 and 3' % (len(cat), len(page)))
     else:

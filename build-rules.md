@@ -112,3 +112,8 @@ Closes section 12 of the Dash Mentorship build-out brief (12 Dec 2026).
 - Standalone: the Events tool carries the eight 2027 gatherings (seeded once per browser via `seed`, a new standalone-kit feature), cost lines to 6045, Net from the total or the lines; the HR seat card reads "held in an advisory form beneath the Chair by the Executive HR Board Advisor".
 - Rulebook seed: Dash Mentorship Addendum 2 (DM2A, DM39A, DM41–DM59) is on the Chair's Desktop, never in the repo.
 - Known answers (sweep/i560.js): 6045 on the chart; matrix "15 across 7 states", "15 · first: Texas memberships"; nexus ≥ 6 states; Classes "18 active".
+- Fixes to the Item 568 Sweep failure (run 49032267039):
+  - The load merge rebuilt the chart from the default accounts and kept only `_ruledAccounts` (6090), so 4040, 4050 and 6045 were dropped on every load and the rulings re-added them with a new audit line each time (roundtrip faults; the live book "losing" 4040). `_ruledAccounts` now carries 4040, 4050 and 6045, each kept in its saved place; the 6045 expense category survives the merge.
+  - The Dash Ascend screen `aswarn` is "Ascend early warning", so no two screens share a name (Bella goes to the right one).
+  - app-mentorship.html: a stray fragment of the removed Technology and IT seat (a topics line and two closing tags) closed the page wrapper before the tools, so Ask this page read no figures. Removed.
+  - sweep.py mentorcat compares only the member-tier lines with the page's tiers; the mentor rates and the gathering ticket are catalog lines the page does not publish.
