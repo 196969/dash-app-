@@ -1,36 +1,24 @@
 {
   "branch": "branch",
   "files": {
-    ".github/workflows/sweep.yml": {
-      "sha256": "2e42b4c9fe072f550d2522872288a8a2479663727e9e996026ed35b76e61db61",
-      "size": 6380
-    },
     "build-rules.md": {
-      "sha256": "c820868906e0aba43a54a34696564395703a747b34d176e66c0082eb00869499",
-      "size": 19937
+      "sha256": "c149df038e1a6768646314f5e3fd85fa0cc82c2adfebf082ca42bc6d4dd91eed",
+      "size": 21266
     },
     "index.html": {
-      "sha256": "74e49abbe96455920fdbcbf447dc2bb61c3b05b19b8ee8eaeb87c3241a0c769e",
-      "size": 10320087
+      "sha256": "f55607537460a6238e3ab1cc108354326de9f53ee1e330c33616026d47296327",
+      "size": 10321566
     },
-    "links.html": {
-      "sha256": "57be284f7efbb98a60db2ab0c773cc3e0b7968e2ed830152a45c491dbf1a22ac",
-      "size": 20036
-    },
-    "sweep/i560.js": {
-      "sha256": "40b6075e69f599178931e4d1a8575d57e843199309c140df34350fd82b19cc09",
-      "size": 20928
-    },
-    "sweep/nav-screens.json": {
-      "sha256": "141f6e092f175c4727f5603b448999e81babd90ea799b92735aaad67225e6dcb",
-      "size": 11674
+    "sweep/staletab.js": {
+      "sha256": "c399752e84f9647549504ec1ce31039db8c402963c3102a21d1a4e01d0e73cb3",
+      "size": 4001
     },
     "sweep/sweep.py": {
-      "sha256": "90af78c508137f89274ef7da5e0e92c0de49bb0851f83955b96a1b736b050bb4",
-      "size": 152094
+      "sha256": "d0f00f80f03a9bcc0825e6ae081dc88b61b7a21ce460b5a094fa88b4635e932d",
+      "size": 153640
     }
   },
-  "pass": "Item 572 \u00b7 Master Comprehensive Build Brief: 27 registers (M1\u2013M18), plant 148 re-laid, planted share 130 min (M19), Command Centers",
+  "pass": "Item 573 \u00b7 a tab never writes an older book over a newer one; staletab step, plants 165 and 166",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 03:30:32 UTC"
+  "written": "2026-12-13 06:21:54 UTC"
 }
