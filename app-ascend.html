@@ -374,7 +374,7 @@
       var role = S.me ? (S.me.access === 'admin' ? 'Admin' : isManager() ? 'Manager' : 'Employee') : (S.company ? 'DashRite view' : '');
       $who.appendChild(h('div', { 'class': 'me' }, h('div', null, h('b', null, S.me ? S.me.name : (S.company ? S.company.name : 'Dash Ascend')), h('span', null, (S.company ? S.company.name + (role ? ' \u00b7 ' + role : '') : '')), h('div', { 'class': 'small' }, S.store.sample ? 'Sample company \u00b7 nothing is saved' : 'Signed in as ' + S.store.email())), S.me ? avatar(S.me.name) : null));
       var btns = h('div', { 'class': 'row', style: 'gap:6px;flex-wrap:nowrap' });
-      if (S.companies.length > 1 || S.operator) btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.company = null; render(); } }, 'Switch company'));
+      if (S.companies.length > 1 || S.operator) { var many = S.companies.length > 1; btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.company = null; S.setupOpen = !many; render(); } }, many ? 'Switch company' : 'Client companies')); }   /* Item 579: one company, no switch; DashRite reaches client set-up here */
       btns.appendChild(h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out'));
       $who.appendChild(btns);
     }
@@ -1008,10 +1008,10 @@
     clear($main);
     if (S.msg) $main.appendChild(note(S.msg.text, S.msg.bad));
     var s = h('div'); $main.appendChild(s);
-    s.appendChild(h('h2', null, 'Your companies'));
+    s.appendChild(h('h2', null, S.operator ? 'Client companies' : 'Your companies'));
     if (!S.companies.length) s.appendChild(card(null, h('p', null, 'There is no Dash Ascend company for ' + S.store.email() + ' yet.'), h('p', { 'class': 'muted' }, 'Your company admin adds you with this email. If they used a different address, ask them to change it, then sign in again.')));
     var g = h('div', { 'class': 'g' });
-    S.companies.forEach(function (c) { g.appendChild(h('button', { type: 'button', 'class': 'c', style: 'text-align:left;color:var(--ink);cursor:pointer', onclick: function () { open(c); } }, h('h3', null, c.name), h('div', { 'class': 'small muted' }, { pulse: 'Ascend Pulse', momentum: 'Ascend Momentum', full: 'Ascend Full' }[c.package] + (c.active ? '' : ' · paused')))); });
+    S.companies.forEach(function (c) { g.appendChild(h('button', { type: 'button', 'class': 'c', style: 'text-align:left;color:var(--ink);cursor:pointer', onclick: function () { open(c); } }, h('h3', null, c.name), h('div', { 'class': 'small muted' }, { pulse: 'Ascend Pulse', momentum: 'Ascend Momentum', full: 'Ascend Full' }[c.package] + (c.active ? '' : ' · paused')), h('div', { 'class': 'small', style: 'margin-top:8px;color:var(--link)' }, 'Open ' + c.name))); });
     s.appendChild(g);
     if (S.operator && !S.setupOpen) { s.appendChild(h('button', { type: 'button', 'class': 'btn ghost', style: 'margin-top:18px', onclick: function () { S.setupOpen = true; companyPicker(); } }, 'Set up a client company')); return; }
     if (S.operator) {
