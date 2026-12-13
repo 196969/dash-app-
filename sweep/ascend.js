@@ -1,0 +1,60 @@
+// Item 574 · Dash Ascend, the standalone with its own sign-in. Known answers on the sample company and on a stand-in for the sign-in
+// library (the real access rules are proved in dash-api supabase/test_004.sh against Postgres).
+//   node sweep/ascend.js <base-url-ending-in-slash>
+// Prints one line per fault, each starting "ascend: ", then "ascend: N fault(s)". Exit 1 on any fault.
+const {chromium}=require('playwright');
+const BASE=process.argv[2];const F=[];const bad=s=>F.push('ascend: '+s);
+const OFF={ok:true,accounts:{enabled:false},billing:{enabled:false},products:{}};
+const ON={ok:true,accounts:{enabled:true,supabaseUrl:'https://x.supabase.co',supabaseAnonKey:'anon'},billing:{enabled:false},products:{}};
+const FAKE=`window.__calls=[];window.supabase={createClient:function(){var DB={ascend_operators:[],ascend_companies:[{id:'c1',name:'Acme Staffing',package:'full',active:true,support_access:false}],ascend_people:[{id:'p1',company_id:'c1',user_id:'u1',email:'admin@acme.test',name:'Ann Admin',access:'admin',active:true,manager_id:null},{id:'p2',company_id:'c1',user_id:null,email:'e@acme.test',name:'Eve',access:'employee',active:true,manager_id:'p1'}],ascend_items:[],ascend_log:[]};
+function q(t){var rows=DB[t]||[],op='select';var b={select:function(){return b},eq:function(){return b},order:function(){return b},limit:function(){return b},insert:function(x){op='insert';window.__calls.push(['insert',t,x]);return b},update:function(x){op='update';window.__calls.push(['update',t,x]);return b},then:function(r,j){return Promise.resolve({data:op==='select'?rows:(op==='update'?[{id:'x'}]:null),error:null}).then(r,j)}};return b}
+return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:{id:'u1',email:'admin@acme.test'}}}})},signOut:function(){return Promise.resolve()},signInWithOtp:function(){return Promise.resolve({})}},from:q,rpc:function(n,a){window.__calls.push(['rpc',n,a]);return Promise.resolve({data:n==='ascend_claim'?0:n==='ascend_survey_results'?[{answers:2,invited:2,held:true}]:true,error:null})}}}};`;
+(async()=>{const b=await chromium.launch();
+ async function page(cfg){const ctx=await b.newContext({viewport:{width:1200,height:900}});
+  await ctx.route('https://dash-api-steel.vercel.app/**',r=>r.fulfill({status:200,json:cfg,headers:{'access-control-allow-origin':'*'}}));
+  await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({status:200,body:FAKE,contentType:'application/javascript'}));
+  const p=await ctx.newPage();p.__errs=[];p.on('pageerror',e=>p.__errs.push(e.message));p.on('dialog',d=>d.dismiss().catch(()=>{}));
+  await p.goto(BASE+'app-ascend.html',{waitUntil:'load'});await p.waitForTimeout(700);return p}
+ const main=p=>p.innerText('main');const nav=async(p,n)=>{await p.click('nav button:text-is("'+n+'")');await p.waitForTimeout(120)};
+ const as=async(p,id)=>{await p.selectOption('select[aria-label="View the sample as"]',id);await p.waitForTimeout(150)};
+ try{
+  // 1 · accounts off: the page says so and offers the sample
+  let p=await page(OFF);
+  if(!(await main(p)).includes('Sign-in is not switched on yet'))bad('with accounts off the page does not say sign-in is off');
+  await p.click('text=Open the sample company');await p.waitForTimeout(250);
+  // 2 · who reads the unshared manager review of employee B (sample p4): the admin yes, employee B no, employee A no
+  for(const [id,who,want] of [['p1','the admin',true],['p4','employee B',false],['p3','employee A',false]]){await as(p,id);await nav(p,'Reviews & plans');
+   const has=(await main(p)).includes('Rated 3 of 5');if(has!==want)bad(who+(want?' cannot read':' reads')+' the unshared manager review of employee B')}
+  // 3 · each role's sections
+  await as(p,'p3');let navs=await p.$$eval('nav button',e=>e.map(x=>x.textContent));if(navs.includes('People & settings'))bad('an employee sees People & settings');
+  await as(p,'p2');navs=await p.$$eval('nav button',e=>e.map(x=>x.textContent));if(!navs.includes('My team'))bad('a manager has no My team');
+  for(const n of navs){await nav(p,n)}
+  // 4 · the manager marks a one-on-one held, writes a review, shares it; employee A then reads it
+  await nav(p,'Pulse check-ins');const mh=p.locator('button:has-text("Mark held with Sample employee A")');
+  if(await mh.count()!==1)bad('the manager has no Mark held button for employee A');else{await mh.click();await p.waitForTimeout(150);if(!(await main(p)).includes('Marked as held.'))bad('Mark held did not save')}
+  await nav(p,'Reviews & plans');await p.selectOption('select[aria-label="Person"] >> nth=0','p3');await p.selectOption('select[aria-label="Overall rating"]','4');
+  await p.fill('textarea[aria-label="Evidence"]','Thirty submittals six weeks running');await p.click('button:has-text("Save manager review")');await p.waitForTimeout(150);
+  await p.click('button:has-text("Share with Sample employee A")');await p.waitForTimeout(150);
+  await as(p,'p3');await nav(p,'Reviews & plans');if(!(await main(p)).includes('Rated 4 of 5'))bad('employee A cannot read the review once shared');
+  // 5 · one survey answer a round; results held under five
+  await nav(p,'Team survey');await p.click('button:has-text("Send my answers")');await p.waitForTimeout(150);await p.click('button:has-text("Send my answers")');await p.waitForTimeout(150);
+  if(!(await main(p)).includes('already answered'))bad('a second survey answer in the same round is not refused');
+  // 6 · admin guards: a loop and the last admin
+  await as(p,'p1');await nav(p,'People & settings');await p.selectOption('select[aria-label="Manager for Sample admin"]','p3');await p.waitForTimeout(150);
+  if(!(await main(p)).includes('loop'))bad('a reporting line that loops is not refused');
+  await p.selectOption('select[aria-label="Access for Sample admin"]','employee');await p.waitForTimeout(150);
+  if(!(await main(p)).includes('at least one admin'))bad('the last admin can be demoted');
+  await nav(p,'Scorecard');const sc=await main(p);if(!/Manager Effectiveness Score[\s\S]*Blind/.test(sc))bad('the Manager Effectiveness Score does not read Blind without its four inputs');
+  await p.setViewportSize({width:390,height:800});await p.waitForTimeout(150);const sw=await p.evaluate('document.documentElement.scrollWidth');if(sw>392)bad('scrolls sideways at 390 px ('+sw+')');
+  const unl=await p.evaluate(`[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.getAttribute('aria-label')&&!(e.id&&document.querySelector('label[for="'+e.id+'"]'))).length`);if(unl)bad(unl+' controls carry no label');
+  if(p.__errs.length)bad('page errors on the sample: '+p.__errs.slice(0,3).join(' | '));
+  // 7 · accounts on (stand-in library): the sign-in is linked, the admin's sections show, a check-in is written as the signed-in person
+  p=await page(ON);const t=await p.innerText('body');
+  if(!t.includes('Signed in as admin@acme.test'))bad('signed in: the header does not name the signed-in email');
+  if(!t.includes('People & settings'))bad('signed in: the admin has no People & settings');
+  await nav(p,'Pulse check-ins');await p.fill('textarea[aria-label="Wins this week"]','x');await p.click('button:has-text("Save check-in")');await p.waitForTimeout(250);
+  const calls=await p.evaluate('window.__calls');if(!calls.some(c=>c[0]==='rpc'&&c[1]==='ascend_claim'))bad('signed in: the sign-in is never linked (ascend_claim not called)');
+  const ins=calls.filter(c=>c[0]==='insert'&&c[1]==='ascend_items').pop();if(!ins||ins[2].author_id!=='p1'||ins[2].person_id!=='p1')bad('signed in: the check-in is not written as the signed-in person');
+  if(p.__errs.length)bad('page errors signed in: '+p.__errs.slice(0,3).join(' | '));
+ }catch(e){bad('the run stopped: '+String(e.message||e).slice(0,200))}
+ await b.close();F.forEach(x=>console.log(x));console.log('ascend: '+F.length+' fault(s)');process.exit(F.length?1:0)})();
