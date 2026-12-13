@@ -124,6 +124,8 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   {const src=await p.content();if(!src.includes("if(location.hostname==='196969.github.io')location.replace('https://ascend.dashriteadvisory.com/'+location.search+location.hash)"))bad('the old GitHub address does not forward to ascend.dashriteadvisory.com with the sign-in token');if(!p.url().startsWith(BASE))bad('the forward fired off the GitHub address');}
   await p.setViewportSize({width:390,height:800});await p.waitForTimeout(150);const sw=await p.evaluate('document.documentElement.scrollWidth');if(sw>392)bad('scrolls sideways at 390 px ('+sw+')');
   const unl=await p.evaluate(`[...document.querySelectorAll('input,select,textarea')].filter(e=>!e.getAttribute('aria-label')&&!(e.id&&document.querySelector('label[for="'+e.id+'"]'))).length`);if(unl)bad(unl+' controls carry no label');
+  // Item 581 · phone notifications: the sample says it sends nothing
+  await as(p,'p3');await nav(p,'My profile');if(!(await main(p)).includes('Phone notifications')||!(await main(p)).includes('The sample company sends nothing'))bad('the sample has no phone-notifications card saying it sends nothing');
   if(p.__errs.length)bad('page errors on the sample: '+p.__errs.slice(0,3).join(' | '));
   // 7 · accounts on (stand-in library): the sign-in is linked, the admin's sections show, a check-in is written as the signed-in person
   p=await page(ON);const t=await p.innerText('body');
@@ -135,6 +137,11 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   const [inv]=await Promise.all([p.waitForRequest(r=>r.url().includes('/api/notify')&&r.method()==='POST').catch(()=>null),nav(p,'People & settings').then(()=>p.click('button:has-text("Email invite to Eve")'))]);if(!inv||!(inv.postData()||'').includes('ascend-invite')||!/^Bearer/.test(inv.headers()['authorization']||''))bad('signed in: the admin\'s invite does not reach the Dash server with the sign-in');
   const calls=await p.evaluate('window.__calls');if(!calls.some(c=>c[0]==='rpc'&&c[1]==='ascend_claim'))bad('signed in: the sign-in is never linked (ascend_claim not called)');
   const ins=calls.filter(c=>c[0]==='insert'&&c[1]==='ascend_items').pop();if(!ins||ins[2].author_id!=='p1'||ins[2].person_id!=='p1')bad('signed in: the check-in is not written as the signed-in person');
+  // Item 581 · signed in: the card offers to turn notifications on; with no key from the server it says so plainly
+  await p.context().addInitScript(()=>{try{Object.defineProperty(Notification,'permission',{get:()=>'granted'});Notification.requestPermission=()=>Promise.resolve('granted');}catch(e){}});await p.reload();await p.waitForTimeout(900);await nav(p,'My profile');
+  {const on=p.locator('button:has-text("Turn on notifications on this device")');if(await on.count()!==1)bad('signed in: no button to turn on phone notifications');
+   else{await on.click();await p.waitForTimeout(1200);if(!/Notifications did not turn on: phone notifications are not switched on at DashRite yet/.test(await main(p)))bad('signed in: turning on notifications with no server key does not say why');}}
+  {const sw=require('fs').readFileSync(require('path').join(__dirname,'..','sw.js'),'utf8');if(!/addEventListener\('push'[\s\S]*showNotification/.test(sw)||!/addEventListener\('notificationclick'[\s\S]*openWindow/.test(sw))bad('sw.js does not show pushed notifications or open Dash Ascend from one');}
   if(p.__errs.length)bad('page errors signed in: '+p.__errs.slice(0,3).join(' | '));
  }catch(e){bad('the run stopped: '+String(e.message||e).slice(0,200))}
  await b.close();F.forEach(x=>console.log(x));console.log('ascend: '+F.length+' fault(s)');process.exit(F.length?1:0)})();

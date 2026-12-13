@@ -59,3 +59,16 @@ self.addEventListener('message', (e) => {   /* Item 495 · a page that loaded be
   if (!e.data || e.data.type !== 'dash-ask' || !e.source) return;
   e.waitUntil(caches.open(CACHE).then((c) => c.match('__dash_updated__').then((m) => { if (m) { c.delete('__dash_updated__'); e.source.postMessage({ type: 'dash-updated' }); } })));
 });
+
+// Item 581 · Dash Ascend phone notifications. The server sends a title, one line and the address to open; never a record.
+self.addEventListener('push', (e) => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Dash Ascend', { body: d.body || 'Something in Dash Ascend is waiting for you.', icon: 'icons/dash-mono-192.png', badge: 'icons/dash-mono-192.png', tag: d.tag || 'ascend', data: { url: d.url || self.registration.scope } }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close(); const url = (e.notification.data && e.notification.data.url) || self.registration.scope;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+    for (const w of wins) { if (w.url.startsWith(self.registration.scope) && 'focus' in w) return w.focus(); }
+    return self.clients.openWindow(url);
+  }));
+});

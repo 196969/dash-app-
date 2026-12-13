@@ -256,6 +256,8 @@
       surveyMore: function (cid, rnd, teamOf) { return client.rpc('ascend_survey_more', { p_company: cid, p_round: rnd, p_team_of: teamOf || null }).then(function (r) { var d = ok(r); return d && typeof d === 'object' ? d : null; }); },
       answerUpward: function (cid, rnd, a) { return client.rpc('ascend_answer_upward', { p_company: cid, p_round: rnd, p_expect: a.expect, p_feedback: a.feedback, p_growth: a.growth, p_respect: a.respect, p_comment: a.comment || null }).then(ok); },
       upwardResults: function (cid, rnd, mgr) { return client.rpc('ascend_upward_results', { p_company: cid, p_round: rnd, p_manager: mgr }).then(function (r) { var d = ok(r); return (Array.isArray(d) && d[0]) || { answers: 0, held: true }; }); },
+      pushKey: function () { return fetch(API + '/api/notify?push=key', { cache: 'no-store' }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) { if (!j || !j.ok || !j.publicKey) throw new Error('phone notifications are not switched on at DashRite yet'); return j.publicKey; }); },
+      push: function (action, extra) { return client.auth.getSession().then(function (r) { var tok = (r && r.data && r.data.session && r.data.session.access_token) || session.access_token || ''; return fetch(API + '/api/notify', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(Object.assign({ channel: 'ascend-push', action: action }, extra || {})) }).then(function (x) { return x.json().catch(function () { return {}; }); }); }); },
       setReminders: function (cid, on) { return client.rpc('ascend_set_reminders', { p_company: cid, p_on: !!on }).then(ok); },
       setChannel: function (cid, kind, url) { return client.rpc('ascend_set_channel', { p_company: cid, p_kind: kind, p_url: url || '' }).then(ok); },
       channelStatus: function (cid) { return client.rpc('ascend_channel_status', { p_company: cid }).then(function (r) { var d = ok(r); return d && typeof d === 'object' ? d : { teams: false, slack: false }; }); },
@@ -891,11 +893,45 @@
     rem.addEventListener('change', function () { act(S.store.setReminders(S.company.id, rem.checked).then(function () { S.me.email_reminders = rem.checked; }), rem.checked ? 'Reminders are on.' : 'Reminders are off. Dash Ascend will not email you reminders.'); });
     var inst = window.__ascInstall ? h('button', { type: 'button', 'class': 'btn small', onclick: function () { var e = window.__ascInstall; window.__ascInstall = null; e.prompt(); } }, 'Install Dash Ascend on this device') : null;
     s.appendChild(card('Dash Ascend on your phone', h('p', { 'class': 'small' }, 'Dash Ascend installs like an app, with its own icon, and opens full screen.'), inst, h('ul', { 'class': 'small', style: 'padding-left:18px;margin:8px 0 0' }, h('li', null, 'iPhone: open this page in Safari, tap Share, then Add to Home Screen.'), h('li', null, 'Android: open this page in Chrome, tap the menu, then Install app.'), h('li', null, 'Sign in once on the phone with the same work email.'))));
+    s.appendChild(pushCard());
     s.appendChild(card('Email reminders', h('label', { style: 'display:flex;gap:10px;align-items:center;color:var(--dk-ink)' }, rem, 'Email me reminders for my check-in, the monthly survey and reviews'), h('p', { 'class': 'small muted' }, ((S.company.settings || {}).emails ? 'Your company has reminders on.' : 'Your company has reminders off for now.') + ' Sign-in links always come by email.')));
     s.appendChild(card('Sign-in', h('div', { 'class': 'row', style: 'gap:8px' }, h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out here'), S.store.signOutAll ? h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { S.store.signOutAll(); } }, 'Sign out on every device') : null), h('p', { 'class': 'small muted' }, 'No password is kept. Each sign-in is a link sent to your work email.')));
   }
 
   // How it works
+  // Item 581 · phone notifications for this device. Reminders arrive here as well as by email; the reminders switch covers both.
+  function pushCard() {
+    var c = card('Phone notifications'), row = h('div', { 'class': 'row', style: 'gap:8px;margin-top:8px' }), msg = h('p', { 'class': 'small muted', 'aria-live': 'polite', style: 'margin:8px 0 0' });
+    c.appendChild(h('p', { 'class': 'small', style: 'margin:0' }, 'Your check-in, survey and review reminders arrive on this device as notifications, as well as by email. Turning reminders off below stops both.'));
+    if (!S.store.push) { c.appendChild(h('p', { 'class': 'small muted' }, 'The sample company sends nothing. Notifications work once you sign in.')); return c; }
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), home = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)) { c.appendChild(h('p', { 'class': 'small muted' }, ios && !home ? 'On iPhone, first add Dash Ascend to your Home Screen (in Safari: Share, then Add to Home Screen), open it from there, then turn notifications on here.' : 'This browser cannot receive notifications. Chrome, Edge and Safari can.')); return c; }
+    c.appendChild(row); c.appendChild(msg);
+    function label() { var u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Browser'; }
+    function key(b) { var p = '='.repeat((4 - b.length % 4) % 4), raw = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')), out = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; }
+    function reg() { return navigator.serviceWorker.getRegistration().then(function (r) { return r || navigator.serviceWorker.register('sw.js'); }).then(function () { return navigator.serviceWorker.ready; }); }
+    function b(text, fn, ghost) { return h('button', { type: 'button', 'class': 'btn small' + (ghost ? ' ghost' : ''), onclick: fn }, text); }
+    function draw(sub) {
+      clear(row);
+      if (Notification.permission === 'denied') { msg.textContent = 'Notifications are blocked for Dash Ascend in this browser. Allow them in the browser\u2019s site settings, then come back here.'; return; }
+      if (sub) { msg.textContent = 'On for this device.'; row.appendChild(b('Send me a test', test)); row.appendChild(b('Turn off on this device', off, true)); }
+      else { msg.textContent = 'Off for this device.'; row.appendChild(b('Turn on notifications on this device', on)); }
+    }
+    function on() {
+      msg.textContent = 'Turning on\u2026';
+      Notification.requestPermission().then(function (perm) {
+        if (perm !== 'granted') { draw(null); if (perm === 'default') msg.textContent = 'Nothing changed: the browser asked, and no answer was given.'; return; }
+        return S.store.pushKey().then(function (k) { return reg().then(function (r) { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key(k) }); }); }).then(function (sub) {
+          return S.store.push('on', { company: S.company.id, subscription: sub.toJSON(), label: label() }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'the server did not accept the device'); draw(sub); SH.toast('Notifications are on for this device.'); });
+        });
+      }).catch(function (e) { draw(null); msg.textContent = 'Notifications did not turn on: ' + e.message + '.'; });
+    }
+    function off() { reg().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) { if (!sub) return draw(null); var ep = sub.endpoint; return sub.unsubscribe().then(function () { return S.store.push('off', { endpoint: ep }); }).then(function () { draw(null); SH.toast('Notifications are off for this device.'); }); }).catch(function (e) { msg.textContent = 'Could not turn off: ' + e.message + '.'; }); }
+    function test() { msg.textContent = 'Sending\u2026'; S.store.push('test', { company: S.company.id }).then(function (j) { msg.textContent = j && j.ok && j.sent ? 'Sent. It should arrive within a few seconds.' : 'Nothing was sent. Turn notifications off and on again on this device.'; }).catch(function (e) { msg.textContent = 'Not sent: ' + e.message + '.'; }); }
+    draw(null);
+    reg().then(function (r) { return r.pushManager.getSubscription(); }).then(draw).catch(function () {});
+    return c;
+  }
   function guide() {
     try { localStorage.setItem(guideKey(), '1'); } catch (e) {}
     var s = section('How Dash Ascend works', 'Three engines, one rhythm, built on RITE: Respect, Integrity, Teamwork and Excellence.');

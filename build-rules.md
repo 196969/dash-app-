@@ -233,3 +233,9 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Exports: the people file carries worker type, schedule, work mode and start date; one-on-ones, and recognition and feedback, export too, so the company can take everything it can read.
 - Polish: no double full stop after a company name ending in one; the sign-in page is titled Sign in.
 - Known answers: sweep/ascend.js adds ten checks; against the version before this item all ten fail.
+
+## Item 581 · Dash Ascend goes live: settings, the old address, phone notifications (13 Dec 2026)
+- Chair rulings: Edward Edick is 1099; email reminders stay on for DashRite Advisory LLC; review cycle H1 2027, due 30 Jun 2027; nothing is held back (only the Chair has access); phone notifications built; the unused Microsoft secret deleted (Entra shows none).
+- The old GitHub address of Dash Ascend forwards to ascend.dashriteadvisory.com, keeping a sign-in link's token; the forward fires only on 196969.github.io, never on the Cloudflare address or a test server.
+- Phone notifications (Web Push): the server makes its own signing key pair on first use and keeps it in ascend_push_keys, which no browser can read (dash-api 012_ascend_push.sql); no one pastes a key. My profile turns notifications on or off per device, sends a test, and says plainly when the browser blocks them or, on iPhone, that Dash Ascend must be on the Home Screen first. Reminders go by email and to each device; a person's reminders switch covers both; a notification carries a title, one line and the address, never a record. sw.js shows the notification and opens Dash Ascend from it.
+- Known answers: dash-api test_581.mjs (the notification decrypts with the phone's key and not another's; non-members and other people's devices refused; gone devices dropped; three plants caught), test_004 125 checks; sweep/ascend.js adds the sample note, the turn-on button, the plain failure and sw.js's handlers.
