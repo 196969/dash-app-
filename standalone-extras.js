@@ -20,14 +20,14 @@
         fn: function (data, h) {
           var rows = KEYS.filter(function (k) { return k !== 'command'; }).map(function (k) {
             var o = h.other(k), n = 0; Object.keys(o).forEach(function (id) { if (id.indexOf('__') === 0) return; if (Array.isArray(o[id])) n += o[id].filter(function (r) { return !r.__sample; }).length; });
-            return { k: k, name: h.retail[k][0], price: h.retail[k][1], n: n };
+            return { k: k, name: h.retail[k][0], n: n };
           });
           var used = rows.filter(function (r) { return r.n; });
           return {
             chip: [used.length + ' of 9 in use', used.length ? 'blue' : 'grey'],
             tiles: [{ label: 'Standalones in use', value: used.length + ' of 9', tone: used.length ? 'blue' : 'grey' }, { label: 'Real records across them', value: String(used.reduce(function (a, r) { return a + r.n; }, 0)), tone: used.length ? 'green' : 'grey' }],
             bars: { labels: rows.map(function (r) { return r.name.replace('Dash ', '').slice(0, 6); }), values: rows.map(function (r) { return r.n; }), tone: 'blue', w: 320 },
-            lines: rows.filter(function (r) { return !r.n; }).slice(0, 4).map(function (r) { return r.name + ' is not in use yet: $' + r.price + ' a month as a retail service.'; }),
+            lines: rows.filter(function (r) { return !r.n; }).slice(0, 4).map(function (r) { return r.name + ' is not in use yet in this browser.'; }),
             empty: used.length ? null : 'Empty: no other standalone holds real records in this browser yet. Sample records are not counted.'
           };
         }

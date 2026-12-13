@@ -9,11 +9,14 @@
   'use strict';
   var C = { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', amber: '#f59e0b', grey: '#6b7280' };
   var PAL = ['#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ef4444', '#06b6d4', '#ec4899', '#84cc16'];
-  /* Retail prices as listed in the Dash catalog family "Dash Retail Services" (catalog of 26 November 2026). */
-  var RETAIL = { command: ['Dash Command', 129], books: ['Dash Books', 149], growth: ['Dash Growth', 149], projects: ['Dash Operations', 79], people: ['Dash People', 79],
-    learn: ['Dash Learn', 89], portal: ['Dash Client Portal', 99], legal: ['Dash Legal', 79], acquisitions: ['Dash Deals', 249], connectors: ['Dash Systems', 49] };
-  var ESSENTIALS = ['books', 'command', 'portal'];
-  var SITE = 'https://dashriteadvisory.com/';
+  /* Item 583 (13 Dec 2026): the Dash family of nine. The products never show DashRite's prices (Chair ruling 3); prices live in Dash House and on Stripe-hosted checkout.
+     Each key gives the product's name and where it now lives; a retired standalone names its new home. */
+  var RETAIL = { command: ['Dash Command', null, 'Dash CRM', 'https://crm.dashriteadvisory.com/'], books: ['Dash Books', null, 'Dash Books', 'https://books.dashriteadvisory.com/'],
+    growth: ['Dash Growth', null, 'Dash CRM', 'https://crm.dashriteadvisory.com/'], projects: ['Dash Operations', null, 'Dash Learning and Development, Dash Books and Dash CRM', 'https://dashriteadvisory.com/dash.html'],
+    people: ['Dash People', null, 'Dash Ascend', 'https://ascend.dashriteadvisory.com/'], learn: ['Dash Learning and Development', null, 'Dash Learning and Development', 'https://learn.dashriteadvisory.com/'],
+    portal: ['Dash Client Portal', null, 'Dash Client Portal', 'https://portal.dashriteadvisory.com/'], legal: ['Dash Legal', null, 'Dash Legal', 'https://legal.dashriteadvisory.com/'],
+    acquisitions: ['Dash Deals', null, 'Dash Legal (Transactions)', 'https://legal.dashriteadvisory.com/'], connectors: ['Dash Systems', null, 'every Dash product (admin built in) and Dash Books (subscriptions)', 'https://dashriteadvisory.com/dash.html'] };
+    var SITE = 'https://dashriteadvisory.com/';
   var CSS = '.kit-tool{background:#1a2033;border:1px solid #2b3552;border-radius:10px;padding:16px;margin:12px 0}' +
     '.kit-tool h3{margin:0 0 4px;font-size:16px;font-weight:600;color:#e9e9ed}.kit-p{color:#aab1c5;font-size:13px;margin:0 0 10px}' +
     '.kit-sum{font-size:13px;color:#bfe3ff;margin:8px 0}.kit-empty{color:#aab1c5;font-size:13px;font-style:italic;margin:6px 0}' +
@@ -552,18 +555,12 @@
       if (cfg.plans && cfg.plans.length && cfg.name) return plansCard();
       var R = RETAIL[cfg.key]; if (!R) return null;
       var box = el('div', { cls: 'kit-tool' }), g = el('div', { cls: 'kd-buy' });
-      var a = el('div'); a.appendChild(el('div', { cls: 'kd-sub' }, R[0] + ' retail service')); a.appendChild(el('div', { cls: 'p' }, '$' + R[1] + ' a month'));
-      a.appendChild(el('div', { cls: 'kit-p' }, 'Set up with your records and run for you. One-time setup $500. Five users included, then $15 a user a month. Your records stay yours and leave in full.'));
-      var b1 = el('a', { cls: 'kit-b pri', href: SITE + 'contact.html', target: '_blank', rel: 'noopener' }, 'Book your free evaluation'); a.appendChild(b1);
-      var b2 = el('a', { cls: 'kit-b', href: SITE + 'dash.html', target: '_blank', rel: 'noopener' }, 'See every standalone'); a.appendChild(b2);
-      g.appendChild(a);
-      var b = el('div'); b.appendChild(el('div', { cls: 'kd-sub' }, 'Bundles save more'));
-      var ul = el('ul', { cls: 'kd-ins' });
-      ul.appendChild(el('li', null, 'Essentials, $249 a month: Dash Books, Dash Command and Dash Client Portal' + (ESSENTIALS.indexOf(cfg.key) >= 0 ? ' (this standalone is in it)' : '') + '.'));
-      ul.appendChild(el('li', null, 'Professional, $449 a month: Essentials plus Growth, People, Operations, Learn, Legal and Systems.'));
-      ul.appendChild(el('li', null, 'RITE Edition, $649 a month: the ten software standalones, Dash Deals included.'));
-      b.appendChild(ul); b.appendChild(el('div', { cls: 'kit-p' }, 'Prices as listed in the Dash catalog of 26 November 2026. Setup for a bundle is $1,500, $2,500 or $3,500.'));
-      g.appendChild(b); box.appendChild(g); return box;
+      var a = el('div'); var moved = R[2] && R[2] !== R[0];
+      a.appendChild(el('div', { cls: 'kd-sub' }, moved ? R[0] + ' is now part of ' + R[2] : R[0] + ' with your own sign-in'));
+      a.appendChild(el('div', { cls: 'kit-p' }, moved ? 'This standalone was merged into the Dash family of nine on 13 December 2026. Export your records here (Excel or JSON) and import them by CSV in its new home.' : 'Your own sign-in, your records saved to the cloud and walled off from every other company, and a 14-day free trial with no card. Your records stay yours and leave in full.'));
+      var b1 = el('a', { cls: 'kit-b pri', href: R[3], target: '_blank', rel: 'noopener' }, moved ? 'Open ' + R[2].split(' (')[0].split(',')[0] : 'Start your 14-day trial'); a.appendChild(b1);
+      var b2 = el('a', { cls: 'kit-b', href: SITE + 'dash.html', target: '_blank', rel: 'noopener' }, 'See the Dash family'); a.appendChild(b2);
+      g.appendChild(a); box.appendChild(g); return box;
     }
 
     /* ---------- layout ---------- */
@@ -593,7 +590,7 @@
     fa.onchange = function () { var f = fa.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { try { var o = JSON.parse(String(rd.result)); if (!o || o.standalone !== cfg.key || typeof o.data !== 'object') throw 0; data = o.data; save(); location.reload(); } catch (e) { alert('That file is not a backup of this standalone.'); } }; rd.readAsText(f); };
     var rmS = el('button', { cls: 'kit-b' }, 'Remove sample records'); rmS.onclick = function () { tools.forEach(function (t) { if (t.type !== 'checklist' && data[t.id]) data[t.id] = data[t.id].filter(function (r) { return !r.__sample; }); }); delete data.__sample; save(); location.reload(); };
     sx.appendChild(exAll); sx.appendChild(exX); sx.appendChild(imAll); sx.appendChild(fa); sx.appendChild(rmS); root.appendChild(sx);
-    var bc = buyCard(); if (bc) { root.appendChild(el('h2', null, 'Get ' + (RETAIL[cfg.key] ? RETAIL[cfg.key][0] : cfg.name))); root.appendChild(bc); }
+    var bc = buyCard(); if (bc) { root.appendChild(el('h2', null, (RETAIL[cfg.key] && RETAIL[cfg.key][2] && RETAIL[cfg.key][2] !== RETAIL[cfg.key][0]) ? 'Where ' + RETAIL[cfg.key][0] + ' went' : 'Get ' + (RETAIL[cfg.key] ? RETAIL[cfg.key][0] : cfg.name))); root.appendChild(bc); }
     if (cfg.howto && cfg.howto.length) { root.appendChild(el('h2', null, 'How to use this standalone')); var ol = el('ol'); cfg.howto.forEach(function (h) { ol.appendChild(el('li', null, h)); }); root.appendChild(ol); }
     banner(); needs(); wiz();
   }
