@@ -715,6 +715,23 @@ def i598(root, base, out):
     print('\n'.join(l[:600] for l in lines))
     return [l[:600] for l in lines[1:] or lines] if r.returncode else []
 
+def i599(root, base, out):
+    """Item 599: the CEPO Office, Dash Legal's compliance register, reports and succession and the Executive Recruiting additions in the
+    House, by known answer: every new screen clean, Florida verified 9 of 14 at official sources, the federal baseline 9 of 15, the 22
+    reports and the CEPO office seeded, Excite worked from skill-will, eNPS 50 from a survey of six and no result from one of three,
+    offer acceptance and a 20-of-25 scorecard, a role with no ready successor flagged, a lasting VRIO advantage, a search held at a Blind
+    licensing line, the people measures reading eNPS from the registers; and Dash Ascend's twelve people screens (sweep/ascend599.js)."""
+    faults = []
+    r = subprocess.run(['node', os.path.join(HERE, 'i599.js'), base + 'index.html', out + '/i599.json'], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith('i599:')] or ['i599: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    if r.returncode: faults += [l[:600] for l in lines[1:] or lines]
+    r = subprocess.run(['node', os.path.join(HERE, 'ascend599.js'), base], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith('ascend599:')] or ['ascend599: no output ' + r.stderr.strip()[-300:]]
+    print('\n'.join(l[:600] for l in lines))
+    if r.returncode: faults += [l[:600] for l in lines[:-1] or lines]
+    return faults
+
 def i598b(root, base, out):
     """Item 598: Dash Ascend's Hiring, Benefits and Paperwork screens and the learning record by known answer (sweep/ascend598.js), and the
     website lead-capture form on a stand-in client site (sweep/capture598.js)."""
@@ -897,7 +914,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     faults += ['missing link target ' + m for m in missing]
     srv, base = serve(root)
     try:
-        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + stake(root, base, out) + board559(root, base, out) + i560(root, base, out) + i598(root, base, out) + i598b(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + staletab(root, base, out) + ascend(root, base, out) + publishing(root, base, out) + products(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
+        if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + stake(root, base, out) + board559(root, base, out) + i560(root, base, out) + i598(root, base, out) + i598b(root, base, out) + i599(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + staletab(root, base, out) + ascend(root, base, out) + publishing(root, base, out) + products(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
         faults += forwarders(root) + philosophy(root, base, out)   # Item 593: the launcher standalones are retired; the six products are swept in products()
         if ceo:
             r = subprocess.run(['node', os.path.join(HERE, 'ceo_excel.js'), base + 'index.html', out + '/ceo'] + (['--quick'] if quick else []), capture_output=True, text=True)
@@ -905,7 +922,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
             if r.returncode: faults.append('CEO sweep reported faults (see ceo.json)')
             bad = opens(glob.glob(out + '/ceo/*.xlsx')); faults += ['CEO export will not open: %s %s' % b for b in bad]
             print('CEO exports opened: %d, faults %d' % (len(glob.glob(out + '/ceo/*.xlsx')) - len(bad), len(bad)))
-            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + stake(root, base, out) + board559(root, base, out) + i560(root, base, out) + i598(root, base, out) + i598b(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + staletab(root, base, out) + ascend(root, base, out) + publishing(root, base, out) + products(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
+            faults += names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + stake(root, base, out) + board559(root, base, out) + i560(root, base, out) + i598(root, base, out) + i598b(root, base, out) + i599(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + staletab(root, base, out) + ascend(root, base, out) + publishing(root, base, out) + products(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out)
     finally: srv.shutdown()
     return faults
 
@@ -1082,7 +1099,7 @@ def books_plants(shard=None, names=False, only=None):
 def _plant_step(want):
     """Item 531 Pass 6: a Books plant is read by the step its catch text names. A typed list of names sent two plants to the wrong step."""
     head = want.split(':', 1)[0]
-    return {'i560': i560, 'i598': i598, 'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'stake': stake, 'frx554': frx554, 'roundtrip': roundtrip, 'staletab': staletab, 'bellaall': bellaall, 'vmode': vmode, 'demo': demo, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'ar553': ar553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'Brain signal plants failed': signals, 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
+    return {'i560': i560, 'i598': i598, 'i599': i599, 'decide': decide, 'ledger': ledger, 'crm': crm, 'brainmap': brainmap, 'phone': phone, 'talent': talent, 'strategy': strategy, 'stake': stake, 'frx554': frx554, 'roundtrip': roundtrip, 'staletab': staletab, 'bellaall': bellaall, 'vmode': vmode, 'demo': demo, 'erp552': erp552, 'i553': i553, 'bella40': bella40, 'ar553': ar553, 'retired': lambda r, b, o: retired(r), 'statutory': lambda r, b, o: statutory(r), 'Brain signal plants failed': signals, 'finset': finset}.get(head, books)   # Item 548: statutory reads the source alone   # a catch text with no step named is the books step's own
 
 def _core(half=None):
     """The control's own planted copy, swept twice. Returns the two lists of fault lines the verdict reads.

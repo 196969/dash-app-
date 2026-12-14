@@ -124,13 +124,27 @@
   }
   function railGroups() { return cfg.rail.concat([['Account', ['people', 'plan'].concat(linkRules().length ? ['links'] : []).concat(['privacy', 'help'])]]); }
   /* Item 598 · automatic links between the apps: drafts only, logged, switchable by the owner or an admin (supabase/022) */
-  var APPN = { growth: 'Dash Growth', crm: 'Dash CRM', books: 'Dash Books', portal: 'Dash Client Portal', learn: 'Dash Learning and Development', ascend: 'Dash Ascend' };
+  var APPN = { growth: 'Dash Growth', crm: 'Dash CRM', books: 'Dash Books', portal: 'Dash Client Portal', learn: 'Dash Learning and Development', ascend: 'Dash Ascend', legal: 'Dash Legal', mentor: 'Dash Mentorship' };
   var LINKS = { growth_to_crm: ['growth', 'crm', 'A target account marked Handed to Dash CRM becomes a CRM company, with a contact for each prospect free to contact. Anyone on the do-not-contact list is left out.'],
     crm_won_to_books: ['crm', 'books', 'A deal marked Won drafts an invoice in Dash Books for its value. You review and send it.'],
     crm_won_to_portal: ['crm', 'portal', 'A deal marked Won adds the client to the Client Portal, marked Onboarding.'],
     books_to_portal: ['books', 'portal', 'An invoice marked Sent is shared in the Client Portal with the client of the same name; marked Paid, it reads Paid there too.'],
     learn_to_ascend: ['learn', 'ascend', 'A course completion goes on the person’s Dash Ascend record.'],
-    ascend_to_books: ['ascend', 'books', 'Time off approved in Dash Ascend becomes paid time off hours on a Books timesheet for the pay period you set.'] };
+    ascend_to_books: ['ascend', 'books', 'Time off approved in Dash Ascend becomes paid time off hours on a Books timesheet for the pay period you set.'],
+    crm_staffing_to_legal: ['crm', 'legal', 'People needed on signed work become a line on the workforce plan in Dash Legal, with the state read against its compliance lines.'],
+    legal_workforce_to_ascend: ['legal', 'ascend', 'A workforce line marked Open the role in Ascend becomes an open role in Dash Ascend hiring.'],
+    growth_applicant_to_ascend: ['growth', 'ascend', 'An applicant from a recruiting campaign marked Send to hiring joins the matching open role in Dash Ascend.'],
+    ascend_hire_onboard: ['ascend', 'learn', 'An applicant marked Hired gets onboarding training in Learning and Development and, when you hold Mentorship, a buddy request.'],
+    ascend_hire_books: ['ascend', 'books', 'An applicant marked Hired is added to Books payroll with no rate; you set the pay.'],
+    ascend_start_to_legal: ['ascend', 'legal', 'Onboarding started in a state runs a legal gate check: Cleared only when that state’s employer lines are verified, otherwise Needs counsel.'],
+    ascend_review_to_learn: ['ascend', 'learn', 'A signed annual review’s development plan becomes a development path.'],
+    ascend_promo_to_books: ['ascend', 'books', 'An approved promotion becomes a pay change in Dash Books waiting for the owner.'],
+    ascend_risk_to_legal: ['ascend', 'legal', 'A stay interview rating someone a high flight risk opens a succession line in Dash Legal.'],
+    ascend_exit_to_books: ['ascend', 'books', 'An offboarding becomes a final-pay line in Dash Books, timed by the work state’s line in Dash Legal.'],
+    legal_policy_to_ascend: ['legal', 'ascend', 'A policy published in Dash Legal becomes an HR date in Ascend to collect acknowledgments.'],
+    legal_req_to_gate: ['legal', 'legal', 'A changed state requirement opens a gate check so everything that relies on it is looked at again.'],
+    legal_privacy_to_growth: ['legal', 'growth', 'A Stop contacting me privacy request goes on the Dash Growth do-not-contact list.'],
+    portal_advisory_to_crm: ['portal', 'crm', 'An HR advisory request in the Client Portal becomes a task in Dash CRM.'] };
   function linkRules() { return Object.keys(LINKS).filter(function (k) { return LINKS[k][0] === cfg.app || LINKS[k][1] === cfg.app; }); }
   function viewLinks(m) {
     var mine = linkRules();

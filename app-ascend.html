@@ -155,6 +155,7 @@
     function manages(target) { var p = person(target), n = 0; while (p && p.manager_id && n < 25) { if (p.manager_id === me) return true; p = person(p.manager_id); n++; } return false; }
     function isAdmin() { var p = person(me); return !!(p && p.access === 'admin'); }
     function canRead(i) {
+      if (i.kind === 'exitint') return isAdmin();   /* Item 599: exit interviews are the admin's alone */
       if (isAdmin() || i.author_id === me) return true;
       if (i.person_id && manages(i.person_id)) return true;
       if (i.person_id === me && !(i.kind === 'review' && i.data.shared !== true)) return true;
@@ -175,7 +176,11 @@
         if (Object.keys(data || {}).some(function (k) { return /^(pay|salary|wages?|rate|hourly_rate|pay_rate|compensation|comp|bonus|ssn|sin|tin|ein|bank|bank_account|account_number|routing|routing_number|iban|tax_id)$/i.test(k); })) return Promise.reject(new Error('Pay and identity numbers are not kept in Dash Ascend; pay lives in Dash Books.'));
         if ((kind === 'hrdate' || kind === 'safety') && !isAdmin()) return Promise.reject(new Error('The HR calendar and the safety log are kept by the admin.'));
         if (kind === 'learned') return Promise.reject(new Error('A learning record comes from Dash Learning and Development, not by hand.'));   /* Item 598 */
-        if (['opening', 'benefit', 'paperwork'].indexOf(kind) >= 0 && !isAdmin()) return Promise.reject(new Error('Hiring, benefits and paperwork are kept by the admin.'));
+        if (['opening', 'benefit', 'paperwork', 'promo', 'exitint', 'score'].indexOf(kind) >= 0 && !isAdmin()) return Promise.reject(new Error('Hiring, benefits, paperwork, promotions, exit interviews and scorecards are kept by the admin.'));
+        if (['onboard', 'pip', 'skillwill', 'stay', 'annual'].indexOf(kind) >= 0 && (!personId || personId === me || !(manages(personId) || isAdmin()))) return Promise.reject(new Error('The person’s manager or the admin writes this, never the person about themselves.'));   /* Item 599 */
+        if (kind === 'mgr90' && personId !== me && !isAdmin()) return Promise.reject(new Error('A manager writes their own 30-60-90.'));
+        if (kind === 'skillwill' && (['High', 'Low'].indexOf(data.skill) === -1 || ['High', 'Low'].indexOf(data.will) === -1)) return Promise.reject(new Error('A skill-will placement needs High or Low for skill and for will.'));
+        if (kind === 'score' && ['s1', 's2', 's3', 's4', 's5'].some(function (k) { var n = Number(data[k]); return !(n >= 1 && n <= 5); })) return Promise.reject(new Error('Each of the five parts is scored 1 to 5.'));
         if (kind === 'ack' && personId !== me) return Promise.reject(new Error('Each person signs for themselves.'));
         if (kind === 'offboard' && (personId === me || !(manages(personId) || isAdmin()))) return Promise.reject(new Error('A manager or the admin starts an offboarding for someone else.'));
         if (kind === 'timeoff' && !(Number(data.hours) > 0)) return Promise.reject(new Error('Time off is recorded in hours, more than 0.'));
@@ -184,7 +189,7 @@
         if (kind === 'safety' && data.privacy_case) data = Object.assign({}, data, { employee: 'Privacy case' });
         if (kind === 'goal' && data.level === 'company' && !isAdmin()) return Promise.reject(new Error('Only the admin sets a company goal.'));
         if (kind === 'feedback' && (personId === me || ['given', 'request'].indexOf(data.type || 'given') === -1)) return Promise.reject(new Error('Feedback goes to a colleague, not to yourself.'));
-        if (['praise', 'feedback', 'ack', 'offboard', 'hrdate', 'safety', 'opening', 'benefit', 'paperwork'].indexOf(kind) === -1 && !(kind === 'goal' && data.level === 'company') && !(personId === me || manages(personId) || isAdmin())) return Promise.reject(new Error('You can only write for yourself or the people who report to you.'));
+        if (['praise', 'feedback', 'ack', 'offboard', 'hrdate', 'safety', 'opening', 'benefit', 'paperwork', 'promo', 'exitint', 'score', 'onboard', 'pip', 'skillwill', 'stay', 'annual', 'mgr90'].indexOf(kind) === -1 && !(kind === 'goal' && data.level === 'company') && !(personId === me || manages(personId) || isAdmin())) return Promise.reject(new Error('You can only write for yourself or the people who report to you.'));
         if (kind === 'review' && personId === me && data.type !== 'self') return Promise.reject(new Error('You write a self review of yourself, not a manager review.'));
         I.push({ id: uid(), company_id: cid, kind: kind, person_id: personId, author_id: me, version: 1, created_at: new Date().toISOString(), data: data }); return Promise.resolve();
       },
@@ -349,13 +354,25 @@
     ['hiring', 'Hiring', function () { return isAdmin(); }, 'HR'],
     ['benefits', 'Benefits', function () { return isAdmin(); }, 'HR'],
     ['paperwork', 'Paperwork', function () { return isAdmin(); }, 'HR'],
+    ['onboarding', 'Onboarding', function () { return isManager(); }, 'People'],
+    ['mgr90', 'Manager’s 30-60-90', function () { return isManager(); }, 'People'],
+    ['annual', 'Annual reviews', function () { return isManager() && has('full'); }, 'People'],
+    ['pip', 'Improvement plans', function () { return isManager(); }, 'People'],
+    ['skillwill', 'Skill-will', function () { return isManager(); }, 'People'],
+    ['stays', 'Stay interviews', function () { return isManager(); }, 'People'],
+    ['promos', 'Promotions', function () { return isAdmin(); }, 'People'],
+    ['exits', 'Exit interviews', function () { return isAdmin(); }, 'People'],
+    ['scores', 'Applicant scorecards', function () { return isAdmin(); }, 'People'],
+    ['peoplereports', 'People reports', function () { return isAdmin(); }, 'People'],
+    ['leaders', 'Leader library', function () { return true; }, 'People'],
+    ['mydev', 'My development', function () { return true; }, 'You'],
     ['people', 'People & settings', function () { return isAdmin(); }, 'Company'],
     ['profile', 'My profile', function () { return true; }, 'You'],
     ['privacy', 'Data & privacy', function () { return true; }, 'You'],
     ['guide', 'How it works', function () { return true; }, 'You'],
     ['person', 'Person', function () { return !!personById(S.personId); }, '', true]
   ];
-  var GROUPS = ['', 'Performance', 'Engagement', 'Manage', 'HR', 'Company', 'You'];
+  var GROUPS = ['', 'Performance', 'Engagement', 'Manage', 'People', 'HR', 'Company', 'You'];
   function nav() {
     clear($nav);
     GROUPS.forEach(function (g) {
@@ -444,7 +461,7 @@
     if (!S.store) return;
     if (!S.company) { clear($nav); title('Dash Ascend', 'Image First. Pulsing Momentum.'); return companyPicker(); }
     if (!S.me) { clear($nav); clear($main); title(S.company.name, 'DashRite view'); add($main, h('div', { 'class': 'c' }, h('h3', null, S.company.name), h('p', null, 'You can see this company as DashRite, but you are not one of its people, so there is no week to show.'), S.operator ? h('p', { 'class': 'muted' }, 'To work inside it, have the company admin add your email as a person. Performance records show here only while the admin has DashRite support access switched on.') : null)); return; }
-    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety, hiring: hiring, benefits: benefits, paperwork: paperwork }[S.view];
+    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety, hiring: hiring, benefits: benefits, paperwork: paperwork, onboarding: onboarding, mgr90: mgr90, annual: annual, pip: pip, skillwill: skillwill, stays: stays, promos: promos, exits: exits, scores: scores, peoplereports: peoplereports, leaders: leaders, mydev: mydev }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     nav();
@@ -1107,6 +1124,92 @@
       return h('div', { style: 'flex:1' }, h('div', null, h('b', null, nameOf(i.person_id)), ' · ' + (i.data.type === '1099' ? '1099 contractor' : 'W-2 employee') + ' · ' + done + ' of ' + steps.length + ' done'),
         h('div', null, steps.map(function (st, k) { var d = inp({ type: 'date', value: st.done_on || '', 'aria-label': st.step + ' for ' + nameOf(i.person_id) }); d.addEventListener('change', function () { upd(i, { steps: steps.map(function (x, j) { return j === k ? { step: x.step, done_on: d.value } : x; }) }, 'Saved.'); }); return h('label', { 'class': 'small', style: 'display:flex;gap:8px;align-items:center;margin-top:4px' }, h('span', { style: 'min-width:260px' }, st.step), d); })));
     }, 'Empty: no paperwork open.')));
+  }
+  /* Item 599 · the CEPO's people content in Ascend: onboarding, the manager's 30-60-90, annual reviews, improvement plans, skill-will,
+     promotions, stay and exit interviews, applicant scorecards, people reports, the leader library and each person's own development page.
+     Pay never enters Ascend; exit interviews are the admin's alone; a person always sees their own placement and plan. */
+  function pplFor(who) { var L = isAdmin() ? S.people.filter(function (p) { return p.active; }) : reportsOf(S.me.id, true); if (who === 'others') L = L.filter(function (p) { return p.id !== S.me.id; }); if (who === 'self') L = isAdmin() ? S.people.filter(function (p) { return p.active; }) : [S.me]; return [['', 'Choose a person']].concat(L.map(function (p) { return [p.id, p.name]; })); }
+  function regForm(o) {
+    var s = section(o.title, o.sub); var ins = {}, rowsF = [];
+    var who = o.person ? sel(pplFor(o.person), o.person === 'self' && !isAdmin() ? S.me.id : '', { 'aria-label': 'Person' }) : null;
+    o.fields.forEach(function (f) { var k = f[0], lbl = f[1], ty = f[2]; var e = ty === 'select' ? sel([['', lbl]].concat(f[3].map(function (x) { return [x, x]; })), '', { 'aria-label': lbl }) : inp({ type: ty === 'date' ? 'date' : ty === 'num' ? 'number' : 'text', 'aria-label': lbl }); ins[k] = e; rowsF.push(field(lbl, e)); });
+    var grid = []; if (who) grid.push(field('Person', who)); grid = grid.concat(rowsF); var rws = []; for (var j = 0; j < grid.length; j += 2) rws.push(h('div', { 'class': 'row' }, grid[j], grid[j + 1] || h('div')));
+    s.appendChild(card(o.add, rws, h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      var d = {}; Object.keys(ins).forEach(function (k) { if (String(ins[k].value || '').trim()) d[k] = String(ins[k].value).trim(); });
+      var miss = (o.req || []).filter(function (k) { return !d[k]; }); if (o.person && !who.value) miss.unshift('person');
+      if (miss.length) { S.msg = { text: 'Not saved: fill in ' + miss.map(function (k) { var f = o.fields.filter(function (x) { return x[0] === k; })[0]; return f ? f[1].toLowerCase() : k; }).join(', ') + '.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, o.kind, who ? who.value : null, Object.assign({}, o.extra || {}, d)), o.ok || 'Saved.');
+    } }, o.add)));
+    var L = mine(o.kind); if (o.reads) s.appendChild(card('What this reads', o.reads(L).map(function (r) { return h('p', { 'class': 'small ' + (r[1] ? 'bad' : 'muted') }, r[0]); })));
+    s.appendChild(card(o.listTitle || 'On file', rowsOf(L, function (i) { return h('div', { style: 'flex:1' }, h('div', null, h('b', null, i.person_id ? nameOf(i.person_id) : (i.data.cand || '')), ' · ' + o.line(i)), o.flag && o.flag(i) ? h('div', { 'class': 'small bad' }, o.flag(i)) : null); }, 'Empty: nothing recorded yet.')));
+    return s;
+  }
+  var R5 = ['1', '2', '3', '4', '5'];
+  function quad(d) { return d.skill === 'High' ? (d.will === 'High' ? 'Delegate' : 'Excite') : (d.will === 'High' ? 'Guide' : 'Direct'); }
+  function cnt(L, f) { var o = {}; L.forEach(function (i) { var k = i.data[f] || '(none)'; o[k] = (o[k] || 0) + 1; }); return Object.keys(o).map(function (k) { return k + ' ' + o[k]; }).join(' · ') || 'None'; }
+  function onboarding() { regForm({ kind: 'onboard', title: 'Onboarding', person: 'others', add: 'Start onboarding', ok: 'Onboarding started.', sub: 'Five phases: before day one, week one, then days 1 to 30, 31 to 60 and 61 to 90, each with three to five goals, a buddy and a check-in. The work state is checked at the legal gate in Dash Legal.',
+    fields: [['phase', 'Phase', 'select', ['Before day one', 'Week one', 'Days 1-30', 'Days 31-60', 'Days 61-90', 'Complete']], ['start', 'Start date', 'date'], ['state', 'Work state', 'text'], ['buddy', 'Buddy', 'text'], ['plan', '30-60-90 plan drafted on', 'date'], ['c30', '30-day check-in on', 'date'], ['c60', '60-day check-in on', 'date'], ['c90', '90-day check-in on', 'date']], req: ['phase', 'start'],
+    line: function (i) { return (i.data.phase || '') + ' · started ' + fmtDate(i.data.start || '') + (i.data.buddy ? ' · buddy ' + i.data.buddy : ''); },
+    flag: function (i) { var d = i.data; if (d.phase === 'Complete' || !d.start) return ''; var since = Math.round((new Date(today()) - new Date(d.start)) / 86400000); var late = [[30, 'c30'], [60, 'c60'], [90, 'c90']].filter(function (x) { return since >= x[0] + 3 && !d[x[1]]; }).map(function (x) { return x[0] + '-day'; }); return (late.length ? late.join(', ') + ' check-in overdue' : '') + (!d.buddy ? (late.length ? ' · ' : '') + 'no buddy' : ''); },
+    reads: function (L) { return [['People by phase: ' + cnt(L, 'phase')]]; } }); }
+  function mgr90() { regForm({ kind: 'mgr90', title: 'Manager’s 30-60-90', person: 'self', add: 'Add the area', sub: 'A new manager’s first 90 days in eight areas, each with a measure, a target and the result at 30, 60 and 90 days.',
+    fields: [['area', 'Area', 'select', ['Team assessment', 'Goal setting', 'Communication', 'Performance', 'Process improvement', 'Team development', 'Relationships', 'Problem solving']], ['measure', 'Measure', 'text'], ['target', 'Target', 'text'], ['day', 'At day', 'select', ['30', '60', '90']], ['result', 'Result', 'text']], req: ['area', 'measure'],
+    line: function (i) { return i.data.area + ' · day ' + (i.data.day || '?') + ' · ' + (i.data.measure || '') + (i.data.target ? ' · target ' + i.data.target : '') + (i.data.result ? ' · result ' + i.data.result : ''); }, flag: function (i) { return i.data.result ? '' : 'No result yet'; } }); }
+  function annual() { regForm({ kind: 'annual', title: 'Annual reviews', person: 'others', add: 'Open the review', sub: 'Thirteen parts, self-review first, evidence from the whole period, calibrated across teams before a rating is shared, then a conversation and a development plan. A signed plan becomes a development path in Learning and Development.',
+    fields: [['cycle', 'Cycle', 'text'], ['self', 'Self-review done on', 'date'], ['calib', 'Calibrated on', 'date'], ['rating', 'Rating', 'select', ['Exceeds', 'Meets', 'Partly meets', 'Does not meet']], ['dev', 'Development plan', 'text'], ['signed', 'Signed on', 'date']], req: ['cycle'],
+    line: function (i) { return (i.data.cycle || '') + (i.data.rating ? ' · ' + i.data.rating : '') + (i.data.dev ? ' · plan: ' + i.data.dev : ''); },
+    flag: function (i) { return i.data.rating && !i.data.calib ? 'Rated before calibration' : (i.data.rating && !i.data.self ? 'No self-review' : ''); },
+    reads: function (L) { var c = L.filter(function (i) { return i.data.calib && i.data.rating; }); return [['Rating spread after calibration: ' + (c.length ? cnt(c, 'rating') : 'Blind')]]; } }); }
+  function pip() { regForm({ kind: 'pip', title: 'Improvement plans', person: 'others', add: 'Open the plan', sub: 'Fifteen dated steps to a decision. The person always sees their own plan; documentation is kept apart from support, and no health detail is ever kept.',
+    fields: [['step', 'Step reached', 'select', ['1 Recognize the problem', '2 Meeting to find the cause', '3 Restate expectations', '4 Manage expectations', '5 Plan made together', '6 Regular check-ins', '7 Recognize progress', '8 Coaching', '9 Feedback', '10 Documentation', '11 Decision if no improvement', '12 Work-life balance', '13 Job crafting', '14 Role fit revisited', '15 Assistance program offered']], ['next', 'Next check-in', 'date'], ['shared', 'Shared with the person on', 'date'], ['outcome', 'Outcome', 'select', ['Open', 'Improved', 'Moved role', 'Separated']]], req: ['step'],
+    line: function (i) { return (i.data.step || '') + ' · ' + (i.data.outcome || 'Open') + (i.data.next ? ' · next check-in ' + fmtDate(i.data.next) : ''); }, flag: function (i) { return i.data.shared ? '' : 'Not yet shared with the person'; } }); }
+  function skillwill() { regForm({ kind: 'skillwill', title: 'Skill-will', person: 'others', add: 'Place the person', sub: 'Guide (low skill, high will), Delegate (high, high), Direct (low, low) or Excite (high skill, low will), worked from the two ratings. The person always sees their own placement.',
+    fields: [['task', 'For the task or role', 'text'], ['skill', 'Skill', 'select', ['High', 'Low']], ['will', 'Will', 'select', ['High', 'Low']], ['approach', 'Your approach', 'text'], ['expect', 'Result expected', 'text'], ['shared', 'Shown to the person on', 'date']], req: ['skill', 'will'],
+    line: function (i) { return quad(i.data) + (i.data.task ? ' · ' + i.data.task : '') + (i.data.approach ? ' · approach: ' + i.data.approach : ''); }, flag: function (i) { return i.data.shared ? '' : 'Not yet shown to the person'; },
+    reads: function (L) { var o = {}; L.forEach(function (i) { var q = quad(i.data); o[q] = (o[q] || 0) + 1; }); return [['Placements: ' + (Object.keys(o).map(function (k) { return k + ' ' + o[k]; }).join(' · ') || 'None')]]; } }); }
+  function promos() { regForm({ kind: 'promo', title: 'Promotions', person: 'others', add: 'Record the promotion', sub: 'Vertical, horizontal, dry (new title, no raise yet), open (posted to everyone eligible) or closed (decided by leadership, with the reason). An approved promotion becomes a pay change for the owner in Dash Books; no pay is kept here.',
+    fields: [['type', 'Type', 'select', ['Vertical', 'Horizontal', 'Dry', 'Open', 'Closed']], ['from', 'From role', 'text'], ['to', 'To role', 'text'], ['date', 'Effective on', 'date'], ['decided', 'Decided by', 'text'], ['why', 'Why', 'text'], ['posted', 'Posted to staff on', 'date'], ['payrev', 'Pay revisited on (dry)', 'date'], ['status', 'Status', 'select', ['Proposed', 'Approved']]], req: ['type', 'to'],
+    line: function (i) { return i.data.type + ' · ' + (i.data.from ? i.data.from + ' to ' : '') + i.data.to + ' · ' + (i.data.status || 'Proposed'); },
+    flag: function (i) { var d = i.data; return d.type === 'Dry' && !d.payrev ? 'No pay revisit date' : d.type === 'Open' && !d.posted ? 'Not posted to staff' : d.type === 'Closed' && (!d.decided || !d.why) ? 'Decision not recorded' : ''; },
+    reads: function (L) { var act0 = S.people.filter(function (p) { return p.active; }).length; return [['Promotions by type: ' + cnt(L, 'type')], ['Internal-move rate: ' + (act0 ? Math.round(L.filter(function (i) { return i.data.status === 'Approved'; }).length * 100 / act0) + '% of active people' : 'Blind')]]; } }); }
+  function stays() { regForm({ kind: 'stay', title: 'Stay interviews', person: 'others', add: 'Log the interview', sub: 'Why people stay, run by their manager. A high flight risk opens a succession line in Dash Legal.',
+    fields: [['date', 'Held on', 'date'], ['reason', 'Main reason they stay', 'select', ['Growth and career', 'Manager', 'Pay and benefits', 'Work and workload', 'Flexibility', 'Culture', 'Other']], ['risk', 'Flight risk', 'select', ['Low', 'Medium', 'High']], ['role', 'Their role', 'text'], ['impact', 'Impact if they left', 'select', ['High', 'Medium', 'Low']], ['theme', 'Theme', 'text']], req: ['date', 'risk'],
+    line: function (i) { return fmtDate(i.data.date || '') + ' · ' + (i.data.reason || '') + ' · risk ' + i.data.risk; }, flag: function (i) { return i.data.risk === 'High' ? 'High flight risk' : ''; },
+    reads: function (L) { return [['Reasons people stay: ' + cnt(L, 'reason')]]; } }); }
+  function exits() { regForm({ kind: 'exitint', title: 'Exit interviews', person: 'others', add: 'Log the interview', sub: 'Read by the admin only. Reasons feed the turnover report as totals with no names.',
+    fields: [['date', 'Held on', 'date'], ['reason', 'Main reason for leaving', 'select', ['Growth and career', 'Manager', 'Pay and benefits', 'Work and workload', 'Flexibility', 'Culture', 'Relocation', 'Personal', 'Other']], ['again', 'Would return or recommend', 'select', ['Yes', 'No']], ['theme', 'Theme', 'text']], req: ['date', 'reason'],
+    line: function (i) { return fmtDate(i.data.date || '') + ' · ' + i.data.reason; }, reads: function (L) { return [['Reasons for leaving (totals): ' + cnt(L, 'reason')], ['Would return or recommend: ' + (L.filter(function (i) { return i.data.again; }).length ? L.filter(function (i) { return i.data.again === 'Yes'; }).length + ' of ' + L.filter(function (i) { return i.data.again; }).length : 'Blind')]]; } }); }
+  function scores() { var roles = mine('opening').map(function (i) { return i.data.role; }); regForm({ kind: 'score', title: 'Applicant scorecards', add: 'Score the applicant', sub: 'Every finalist is asked the same vetted questions and scored 1 to 5 on skills and qualifications, experience, competencies, team fit by described behaviors, and growth potential. Names and scores only.',
+    fields: [['role', 'Role', 'select', roles.length ? roles : ['(open a role first)']], ['cand', 'Applicant', 'text'], ['s1', 'Skills and qualifications', 'select', R5], ['s2', 'Experience', 'select', R5], ['s3', 'Competencies', 'select', R5], ['s4', 'Team fit, by described behaviors', 'select', R5], ['s5', 'Growth potential', 'select', R5]], req: ['role', 'cand', 's1', 's2', 's3', 's4', 's5'],
+    line: function (i) { var d = i.data; return d.role + ' · score ' + ['s1', 's2', 's3', 's4', 's5'].reduce(function (a, k) { return a + Number(d[k] || 0); }, 0) + ' of 25'; } }); }
+  function peoplereports() {
+    var s = section('People reports', 'Headcount, turnover, absence, engagement, training, performance and safety, worked from Ascend. Pay is never shown here; the pay and benefits report is the owner’s, in Dash Books.');
+    var act0 = S.people.filter(function (p) { return p.active; }), yr = today().slice(0, 4); var to = mine('timeoff').filter(function (i) { return i.data.status === 'approved' && String(i.data.from || '').slice(0, 4) === yr; });
+    var off = mine('offboard').filter(function (i) { return String(i.data.last_day || '').slice(0, 4) === yr; }), ex = mine('exitint'), rv = mine('annual'), lr = mine('learned'), sf = mine('safety'), pr = mine('promo').filter(function (i) { return i.data.status === 'Approved'; });
+    var L = [['Headcount', act0.length + ' active people' + (act0.length ? ' · ' + ['admin', 'manager', 'employee'].map(function (a) { return act0.filter(function (p) { return p.access === a; }).length + ' ' + a; }).join(', ') : '')],
+      ['Turnover this year', act0.length ? off.length + ' leaving (' + Math.round(off.length * 100 / act0.length) + '% of headcount)' : 'Blind'],
+      ['Reasons for leaving (totals)', ex.length ? cnt(ex, 'reason') : 'Blind · no exit interview on file'],
+      ['Absence this year', to.length ? to.reduce(function (a, i) { return a + Number(i.data.hours || 0); }, 0) + ' approved hours of time off' : 'None'],
+      ['Training completed', lr.length ? lr.length + ' courses from Learning and Development' : 'Blind'],
+      ['Annual reviews calibrated', rv.length ? rv.filter(function (i) { return i.data.calib; }).length + ' of ' + rv.length : 'Blind'],
+      ['Internal moves this year', String(pr.filter(function (i) { return String(i.data.date || '').slice(0, 4) === yr; }).length)],
+      ['Safety log cases', String(sf.length)]];
+    s.appendChild(card('This year', L.map(function (r) { return h('div', { 'class': 'check' }, h('div', { style: 'flex:1' }, h('b', null, r[0]), ' · ' + r[1])); })));
+  }
+  function leaders() {
+    var s = section('Leader library', 'What DashRite expects of every leader: the eight leadership skills on three levels and the eleven skills that carry people through change. Managers use it as a self-check; the CEPO uses it for succession readiness.');
+    s.appendChild(card('Leading self', h('p', null, 'Learning agility: learns fast and changes course on evidence. Self-management: steady under pressure, keeps commitments.')));
+    s.appendChild(card('Leading others', h('p', null, 'Emotional intelligence: reads people and responds well. Conflict management: settles disputes fairly and early. Coaching: grows people through feedback and practice.')));
+    s.appendChild(card('Leading the company', h('p', null, 'Social intelligence: builds trust across teams and clients. Change management: brings people through change. Entrepreneurship: sees and builds new value.')));
+    s.appendChild(card('Change skills self-check', h('p', null, 'Communication · Adaptability · Problem solving · Collaboration · Leadership · Negotiation · Resilience · Cultural awareness · Coaching · Data analysis · Crisis management. Rate yourself 1 to 5 on each, with one example, before every review.')));
+  }
+  function mydev() {
+    var s = section('My development', 'Your own records: your skill-will placement, any improvement plan, your onboarding and your annual reviews. You always see these.');
+    var me0 = S.me.id; var ofMe = function (k) { return S.items.filter(function (i) { return i.kind === k && i.person_id === me0; }); };
+    s.appendChild(card('My skill-will placement', rowsOf(ofMe('skillwill'), function (i) { return h('div', { style: 'flex:1' }, h('b', null, quad(i.data)), (i.data.task ? ' · ' + i.data.task : '') + (i.data.approach ? ' · how your manager will work with you: ' + i.data.approach : '')); }, 'None yet.')));
+    s.appendChild(card('My improvement plan', rowsOf(ofMe('pip'), function (i) { return h('div', { style: 'flex:1' }, h('b', null, i.data.step || ''), ' · ' + (i.data.outcome || 'Open') + (i.data.next ? ' · next check-in ' + fmtDate(i.data.next) : '')); }, 'None.')));
+    s.appendChild(card('My onboarding', rowsOf(ofMe('onboard'), function (i) { return h('div', { style: 'flex:1' }, h('b', null, i.data.phase || ''), ' · started ' + fmtDate(i.data.start || '') + (i.data.buddy ? ' · buddy ' + i.data.buddy : '')); }, 'None.')));
+    s.appendChild(card('My annual reviews', rowsOf(ofMe('annual'), function (i) { return h('div', { style: 'flex:1' }, h('b', null, i.data.cycle || ''), (i.data.rating && i.data.calib ? ' · ' + i.data.rating : '') + (i.data.dev ? ' · plan: ' + i.data.dev : '')); }, 'None.')));
   }
   function learnedCard(pid) {
     var L = mine('learned').filter(function (i) { return i.person_id === pid; });
