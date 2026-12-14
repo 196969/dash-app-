@@ -54,9 +54,10 @@
       priority: K('Priority', 'Quarterly priorities', F.priority, ['name', 'quarter', 'owner', 'status', 'due'], { date: 'due' }),
       decision: K('Decision', 'Decision log', F.decision, ['what', 'date', 'who', 'reversible', 'review'], { date: 'review', title: function (r) { return r.what; }, sort: function (a, b) { return String(b.date).localeCompare(String(a.date)); } }),
       form: K('Form', 'Lead-capture forms', F.form, ['name', 'stage', 'owner', 'live']),
-      case: K('Service case', 'Service cases', [{ k: 'company', label: 'Company', type: 'ref', to: 'company' }, { k: 'what', label: 'What the customer needs', type: 'text', long: true, req: true }, { k: 'priority', label: 'Priority', type: 'select', opts: ['Urgent, same day', 'High, next day', 'Normal, 3 days'], req: true }, { k: 'opened', label: 'Opened', type: 'date', req: true, def: function (a) { return a.today(); } }, { k: 'owner', label: 'Owner', type: 'text' }, { k: 'status', label: 'Status', type: 'select', opts: ['Open', 'Waiting on customer', 'Solved'], def: function () { return 'Open'; } }], ['what', 'priority', 'opened', 'status'], { date: 'opened', title: function (r) { return String(r.what || '').slice(0, 70); } })
+      case: K('Service case', 'Service cases', [{ k: 'company', label: 'Company', type: 'ref', to: 'company' }, { k: 'what', label: 'What the customer needs', type: 'text', long: true, req: true }, { k: 'priority', label: 'Priority', type: 'select', opts: ['Urgent, same day', 'High, next day', 'Normal, 3 days'], req: true }, { k: 'opened', label: 'Opened', type: 'date', req: true, def: function (a) { return a.today(); } }, { k: 'owner', label: 'Owner', type: 'text' }, { k: 'status', label: 'Status', type: 'select', opts: ['Open', 'Waiting on customer', 'Solved'], def: function () { return 'Open'; } }, { k: 'csat', label: 'How we did (customer, 1 to 5)', type: 'select', opts: ['Not asked', '1', '2', '3', '4', '5'], def: function () { return 'Not asked'; } }], ['what', 'priority', 'opened', 'status'], { date: 'opened', title: function (r) { return String(r.what || '').slice(0, 70); } }),
+      article: K('Help article', 'Help articles', [{ k: 'title', label: 'Question it answers', type: 'text', req: true }, { k: 'answer', label: 'Answer', type: 'text', long: true, req: true }, { k: 'topic', label: 'Topic', type: 'text' }, { k: 'updated', label: 'Last checked', type: 'date', def: function (a) { return a.today(); } }, { k: 'audience', label: 'For', type: 'select', opts: ['Our team', 'Customers too'], def: function () { return 'Our team'; } }], ['title', 'topic', 'updated'], { title: function (r) { return r.title; } })
     },
-    rules: { case: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin']],
+    rules: { article: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager'], ['owner', 'admin']], case: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin']],
       company: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']], contact: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']],
       deal: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']], quote: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']],
       product: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin'], ['owner', 'admin']], renewal: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager']],
@@ -65,6 +66,32 @@
       decision: [['owner', 'admin', 'manager'], ['owner', 'admin'], ['owner', 'admin']], form: [['owner', 'admin', 'manager'], ['owner', 'admin'], ['owner', 'admin']]
     },
     screens: {
+      sync: { title: 'Email and calendar', sub: 'Log the emails and meetings you have with your contacts, without typing them in.', roles: ['owner', 'admin', 'manager', 'member'], view: function (m, s, a) {
+        var el = a.el, back = location.origin + location.pathname;
+        m.appendChild(el('p', { cls: 'lead', text: 'Dash reads only who wrote to whom, the subject and the date, never the message itself, and logs an activity on each CRM contact involved. Nothing is sent from your mailbox, and only you can connect your own account.' }));
+        var res = (location.search.match(/[?&]sync=([a-z_]+)/) || [])[1]; if (res) m.appendChild(el('p', { cls: res === 'connected' ? 'ok' : 'muted', text: { connected: 'Connected. Press Log my last 7 days to start.', declined: 'Not connected: the permission was declined.', failed: 'The connection did not finish. Try again.', no_offline_access: 'Not connected: allow Dash to stay connected when asked.' }[res] || '' }));
+        m.appendChild(el('h3', { text: '1 · Copy your BCC address' }));
+        m.appendChild(el('p', { text: 'Add it as BCC on any email to a client or prospect, from any mailbox, Gmail included. The email is logged on each contact it was sent to.' }));
+        var box = el('p', { cls: 'muted', text: a.live() ? 'Finding your address…' : 'Your own address appears here when you sign in to your company.' }); m.appendChild(box);
+        if (a.live()) a.rpc('dash_log_token', { c: a.company() }).then(function (t) { box.textContent = 'log+' + t + '@log.dashriteadvisory.com'; box.className = ''; box.style.fontFamily = 'monospace'; }).catch(function (e) { box.textContent = e.message; });
+        m.appendChild(el('h3', { text: '2 · Or connect your calendar and mail' }));
+        m.appendChild(el('p', { text: 'Microsoft 365: your calendar and your mail headers. Google: your calendar (Gmail is logged by BCC). Each connection can be removed in your Microsoft or Google account at any time.' }));
+        var row = el('div', { cls: 'row' }); m.appendChild(row);
+        [['microsoft', 'Connect Microsoft 365'], ['google', 'Connect Google Calendar']].forEach(function (p) { row.appendChild(el('button', { cls: 'btn', type: 'button', text: p[1], onclick: function () { a.server('/api/sync/start', { company: a.company(), provider: p[0], back: back }).then(function (j) { location.href = j.url; }).catch(function (e) { DashShell.toast(e.message); }); } })); });
+        row.appendChild(el('button', { cls: 'btn ghost', type: 'button', text: 'Log my last 7 days', onclick: function () { a.server('/api/sync/run', { company: a.company() }).then(function (j) { DashShell.toast(j.logged + ' activit' + (j.logged === 1 ? 'y' : 'ies') + ' logged'); a.refresh(); }).catch(function (e) { DashShell.toast(e.message); }); } }));
+        var st = el('p', { cls: 'muted', text: a.live() ? '' : 'In the sample nothing is connected.' }); m.appendChild(st);
+        if (a.live()) a.rpc('dash_sync_status', { c: a.company() }).then(function (d) { var L = (d && d.accounts) || []; st.textContent = L.length ? L.map(function (x) { return (x.provider === 'microsoft' ? 'Microsoft 365' : 'Google Calendar') + (x.account ? ' (' + x.account + ')' : '') + ': ' + (x.last_note || 'connected') + (x.last_run ? ', ' + String(x.last_run).slice(0, 10) : ''); }).join(' · ') : 'Nothing connected yet.'; }).catch(function () {});
+      } },
+      formcode: { title: 'Website form code', sub: 'The code to paste into your website so a form sends its leads straight into Dash CRM.', roles: ['owner', 'admin', 'manager'], view: function (m, s, a) {
+        var el = a.el, L = a.rows('form');
+        m.appendChild(el('p', { cls: 'lead', text: 'Each lead becomes a contact (source Website form) and a task for the person named on the form. A form takes leads only while On the website is ticked; at most 30 an hour per form. Visitors see a short thank-you; nothing is emailed for you.' }));
+        if (!L.length) { m.appendChild(el('p', { cls: 'muted', text: 'Empty: design a form under Lead-capture forms first.' })); return; }
+        L.forEach(function (f) {
+          m.appendChild(el('h3', { text: (f.name || 'Form') + (f.live ? '' : ' · not on the website yet') }));
+          m.appendChild(el('pre', { cls: 'code', style: 'white-space:pre-wrap;word-break:break-all;font-size:12px', text: '<div data-dash-form="' + f.id + '"></div>\n<script src="https://196969.github.io/dash-app-/capture.js" async><\/script>' }));
+        });
+      } },
+      articles: { title: 'Help articles', sub: 'The answers to the questions customers ask most, so every case is answered the same way.', kind: 'article' },
       cases: { title: 'Service cases', sub: 'What each customer needs after the sale, by priority, with the promised answer time.', kind: 'case' },
       owner: { title: 'Owner dashboard', roles: ['owner', 'admin', 'manager', 'member'],  sub: 'The quarter, the decisions and the whole company on one page.', view: function (m, s, a) {
         var pr = a.rows('priority'), dec = a.rows('decision'), el = a.el;
@@ -116,11 +143,14 @@
         m.appendChild(el('div', { cls: 'g4' }, [tile(a, 'Contacts who agreed to email', c.length ? cons + ' of ' + c.length : null, 'Empty: no contact on file', 'contacts'), tile(a, 'Without agreement', c.length ? String(c.length - cons) : null, 'Empty: no contact on file', 'contacts')]));
         m.appendChild(el('div', { cls: 'muted', text: 'Email only people who agreed, keep an unsubscribe link in every message, and honor it within ten days (CAN-SPAM).' }));
       } },
-      forms: { title: 'Lead-capture forms', sub: 'The forms on your website, the fields they ask and who gets each lead.', kind: 'form', lead: 'Design each form here. The embed code that posts leads straight into Dash CRM opens when the intake address goes live; until then a form’s leads are entered as contacts with source "Website form".' }
+      forms: { title: 'Lead-capture forms', sub: 'The forms on your website, the fields they ask and who gets each lead.', kind: 'form', lead: 'Design each form here, then copy its code from Website form code. Leads arrive as contacts with source Website form, each with a task to answer it.' }
     },
-    rail: [['Today', ['today', 'owner']], ['Pipeline', ['deals', 'board', 'forecast']], ['Records', ['companies', 'contacts']], ['Selling', ['quotes', 'products', 'renewals']], ['Work', ['tasks', 'activities', 'quality']], ['Owner', ['priorities', 'decisions']], ['Reach', ['deliver', 'forms']], ['Service', ['cases']]],
+    rail: [['Today', ['today', 'owner']], ['Pipeline', ['deals', 'board', 'forecast']], ['Records', ['companies', 'contacts']], ['Selling', ['quotes', 'products', 'renewals']], ['Work', ['tasks', 'activities', 'sync', 'quality']], ['Owner', ['priorities', 'decisions']], ['Reach', ['deliver', 'forms', 'formcode']], ['Service', ['cases', 'articles']]],
     needs: function (a) {
       var t = a.today(), out = [];
+      (function () { var seen = {}; a.rows('company').forEach(function (x) { var n = String(x.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\b(inc|llc|co|corp|ltd|the)\b/g, '').trim(); if (!n) return; if (seen[n]) out.push({ t: 'Possible duplicate company: ' + x.name + '. Merge it with the record of the same name.', go: 'rec/company/' + x.id, soft: true }); else seen[n] = 1; }); var em = {}; a.rows('contact').forEach(function (x) { var e = String(x.email || '').toLowerCase().trim(); if (!e) return; if (em[e]) out.push({ t: 'Two contacts share ' + e + '. Keep one.', go: 'rec/contact/' + x.id, soft: true }); else em[e] = 1; }); })();
+      a.rows('case').forEach(function (x) { if (x.status === 'Solved' && (!x.csat || x.csat === 'Not asked')) out.push({ t: 'Ask how we did: ' + a.title('case', x), go: 'rec/case/' + x.id, soft: true }); });
+      a.rows('article').forEach(function (x) { if (a.has(x.updated) && a.daysBetween(x.updated, a.today()) > 180) out.push({ t: 'Check the help article is still right: ' + x.title, go: 'rec/article/' + x.id, soft: true }); });
       a.rows('case').forEach(function (x) { if (x.status === 'Solved' || !a.has(x.opened)) return; var lim = /^Urgent/.test(x.priority) ? 0 : /^High/.test(x.priority) ? 1 : 3; if (a.daysBetween(x.opened, a.today()) >= lim) out.push({ t: 'Service case past its answer time: ' + a.title('case', x), go: 'rec/case/' + x.id }); });
       open(a).forEach(function (d) { if (!a.has(d.next)) out.push({ t: d.name + ' has no next step', go: 'rec/deal/' + d.id }); else if (a.has(d.nextDate) && d.nextDate < t) out.push({ t: d.name + ': next step was due ' + d.nextDate, go: 'rec/deal/' + d.id }); });
       a.rows('task').forEach(function (x) { if (x.done !== true && a.has(x.due) && x.due < t) out.push({ t: 'Overdue task: ' + x.title, go: 'rec/task/' + x.id }); });
@@ -138,7 +168,8 @@
         !o.length ? { label: 'Weighted pipeline', state: 'Empty', why: 'No open deal on file.', go: 'deals' } : blind.length ? { label: 'Weighted pipeline', state: 'Blind', why: blind.length + ' open deal' + (blind.length === 1 ? '' : 's') + ' without a value or win chance.', go: 'forecast' } : { label: 'Weighted pipeline', value: a.money(o.reduce(function (s, d) { return s + a.num(d.value) * a.num(d.chance) / 100; }, 0)), note: o.length + ' open deals', go: 'forecast' },
         closed.length < 5 ? { label: 'Win rate', state: closed.length ? 'Blind' : 'Empty', why: closed.length ? 'Needs five closed deals; ' + closed.length + ' so far.' : 'No deal has closed yet.' } : { label: 'Win rate', value: Math.round(won.length / closed.length * 100) + '%', note: won.length + ' won of ' + closed.length + ' closed' },
         ren.length ? { label: 'Renewals in 90 days', value: a.money(ren.reduce(function (s, r) { return s + a.num(r.value); }, 0)), note: ren.length + ' renewal' + (ren.length === 1 ? '' : 's'), go: 'renewals' } : { label: 'Renewals in 90 days', state: 'Empty', why: 'Nothing renews in the next 90 days.', go: 'renewals' },
-        { label: 'Open tasks', value: String(a.rows('task').filter(function (x) { return x.done !== true; }).length), go: 'tasks' }
+        { label: 'Open tasks', value: String(a.rows('task').filter(function (x) { return x.done !== true; }).length), go: 'tasks' },
+        { label: 'Customer satisfaction', value: (function () { var r = a.rows('case').filter(function (x) { return /^[1-5]$/.test(x.csat || ''); }); return r.length ? (r.reduce(function (s, x) { return s + Number(x.csat); }, 0) / r.length).toFixed(1) + ' of 5' : ''; })() || undefined, state: a.rows('case').some(function (x) { return /^[1-5]$/.test(x.csat || ''); }) ? undefined : 'Blind', why: 'No solved case has been rated yet.', go: 'cases' }
       ];
     },
     start: [
@@ -152,6 +183,7 @@
     sample: function (a) {
       var t = a.today(), d = function (n) { return a.addDays(t, n); };
       return {
+        article: [{ title: 'How fast do you answer a service case?', answer: 'Urgent the same day, high the next day, normal within three days.', topic: 'Service', updated: t, audience: 'Customers too' }],
         company: [{ id: '00000000-0000-4000-8000-000000000c01', name: 'Bayside Dental Group', industry: 'Healthcare', city: 'Tampa', state: 'FL', owner: 'Sam Lee' }, { id: '00000000-0000-4000-8000-000000000c02', name: 'Coastal Freight Co', industry: 'Logistics', city: 'Savannah', state: 'GA', owner: 'Rae Ortiz' }],
         contact: [{ id: '00000000-0000-4000-8000-0000000000a1', name: 'Dana Park', company: '00000000-0000-4000-8000-000000000c01', title: 'Practice manager', email: 'dana@bayside.test', source: 'Referral', consent: true }, { id: '00000000-0000-4000-8000-0000000000a2', name: 'Lee Grant', company: '00000000-0000-4000-8000-000000000c02', title: 'COO', email: 'lee@coastal.test', source: 'Event', consent: false }],
         product: [{ id: '00000000-0000-4000-8000-0000000000b1', name: 'Quarterly service plan', code: 'QSP', price: '1200', unit: 'Monthly', active: true }, { id: '00000000-0000-4000-8000-0000000000b2', name: 'Setup', code: 'SET', price: '2500', unit: 'One time', active: true }],

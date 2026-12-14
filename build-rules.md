@@ -360,3 +360,58 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - People's "Pay & payroll" dropdown (Compensation, Pay equity & risk, Payroll, Paystub, Compensation plans) moves into Dash Books as its last dropdown, beside Payroll registers. People keeps Hire, Onboard & org, Engage and Perform & grow. Nothing was removed; breadcrumbs read Books › Pay & payroll.
 - The Dash House label carries a "Work the leads:" row with a link to the HOT Leads workboard (https://196969.github.io/hotleads-repo/), opening in a new tab.
 - Sweeps: nav-screens.json moves the dropdown to Books; nav 311 screens, navmap, philosophy and i560 clean.
+
+## Item 598 · Legal in Dash House, the gaps, and the Dash family joined up (13 Dec 2026, the Chair's ruling of 8:49 PM)
+Founders 72 balloted first: the brief read 18 agree, 36 neutral and 18 dissent (188, 363 and 186 of 737). It is applied as principles:
+- containment: links write drafts only, log each one, and can be switched off
+- privacy: mail bodies are never read; no identity numbers or résumés are kept
+- finish before starting: Ascend joins Core before anything new
+- the books dissent (no bank reconciliation recorded) stands with the Chair
+
+**House Legal header** (between Books and People), mirroring Dash Legal:
+- Company & governance: `lgentity`, `lgminutes`, `lgowner`
+- Protect the firm: `lgip`, `lginsure`, `lglicense`
+- Contracts & risk: `lgoblig`, `lgdispute`, `lgprivacy`
+- Counsel: `lgcounsel`
+- One generic reader (`Component.X598`, in `_x560`) for all of these: dates are read against today (due within 60 days, past due), missing lines are flagged, and figures are worked from the entries. An ownership register that does not total 100% is flagged.
+
+**House gaps:**
+- People › Leave & benefits: `hrleave`, `hrbenefit`
+- People › Policies & paperwork: `hrhandbook`, `hrpaper` (dates only)
+- Delivery › Project control: `dchange` (work started before the client signed is flagged), `dlesson`
+- Clients › Retention: `cloff`
+- Sales › Pipeline & deals: `winloss` (the win rate is worked, never typed)
+- Executive Recruiting: `exslate`, `explace` (the fee is basis × compensation; a placement with no Books invoice is flagged; the guarantee end date is worked)
+- Growth › Outreach: `grdnc`
+
+**App gaps:**
+- CRM: help articles, a customer satisfaction score when a case closes, duplicate companies and contacts flagged
+- Growth: a do-not-contact list checked against prospects, message templates, and a lead score (fit × 10 plus the strongest signal)
+- Books: recurring invoices, credit notes, invoices in other currencies with a rate to USD (otherwise "Owed to you" reads Blind), and a figure for the next 13 weeks of cash in less cash out
+- Legal: an ownership register and licenses and permits
+- Portal: satisfaction surveys (a recommend score once there are five answers) and help articles (the pay-now link was already there)
+- Learning and Development: required training with due dates, and outside certifications with continuing-education credits
+- Mentorship: mentor availability and cohort progress
+- Ascend: Hiring, Benefits and Paperwork (admin only, names and dates only), and a learning record on My profile
+
+**Version 2** (dash-api 022_links_capture_sync_ascend.sql):
+- Six automatic links, drafts only, logged in `dash_link_log`, each switched in Connected apps (a new built-in screen in each app that takes part):
+  - growth_to_crm
+  - crm_won_to_books
+  - crm_won_to_portal
+  - books_to_portal (Paid follows)
+  - learn_to_ascend
+  - ascend_to_books
+- The website form: `capture.js`, and `dash_capture_lead` for visitors who are not signed in (a live form only, 30 an hour, a hidden field for bots), with the form code shown in CRM › Website form code.
+- Email and calendar:
+  - a BCC address per person (`workers/dash-mail-log-worker.js` reads headers only)
+  - Microsoft 365 (mail headers and calendar) and Google Calendar sync through `/api/sync/*` on `/api/hooks`, still within the twelve functions
+  - refresh tokens sealed with SYNC_KEY
+  - CRM › Email and calendar
+- Ascend on Dash Core:
+  - each Ascend company has a Dash Core company, one member list (a role is never lowered) and an `ascend` entitlement
+  - the records stay in Ascend's tables because they carry the manager-line privacy rules
+
+**Proved:**
+- test_022 45/45, test_004 154/154 with 022 applied, test_013, 014 and 015 pass, and test_598 20/20
+- Sweeps: i598, ascend598, capture598, the seven product sweeps, nav (332 screens), navmap, i560, philosophy, brainmap, signals, the gate and names

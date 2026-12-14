@@ -78,7 +78,7 @@
     if (!live()) { S.db[kind] = (S.db[kind] || []).filter(function (x) { return x.id !== r.id; }); return Promise.resolve(); }
     return S.client.from('dash_items').delete().eq('company', S.company).eq('id', r.id).select('id').then(function (x) { if (x.error) throw x.error; if (!x.data || !x.data.length) throw new Error('Not removed: your role cannot remove this record'); return load(); });
   }
-  var api = { can: function (k, w) { return w === 'write' ? canWrite(k) : w === 'remove' ? canRemove(k) : rule(k, w || 'read'); }, rows: rows, find: find, title: title, today: today, addDays: addDays, daysBetween: daysBetween, money: money, num: num, has: has, el: el, role: function () { return S.role; }, me: function () { return S.me; }, go: go, add: add, save: save, refresh: refresh, cfg: function () { return cfg; } };
+  var api = { can: function (k, w) { return w === 'write' ? canWrite(k) : w === 'remove' ? canRemove(k) : rule(k, w || 'read'); }, rows: rows, find: find, title: title, today: today, addDays: addDays, daysBetween: daysBetween, money: money, num: num, has: has, el: el, role: function () { return S.role; }, me: function () { return S.me; }, go: go, add: add, save: save, refresh: refresh, cfg: function () { return cfg; }, live: live, company: function () { return S.company; }, rpc: function (fn, args) { return live() ? rpc(fn, args) : Promise.reject(new Error('Sign in to your company to use this.')); }, server: function (path, body) { return live() ? server(path, body) : Promise.reject(new Error('Sign in to your company to use this.')); }, api: API };
 
   /* ---------- reading figures: Empty and Blind are words ---------- */
   function figureNode(f) {
@@ -119,9 +119,35 @@
     out.plan = { title: 'Plan', sub: 'Your trial and your subscription. Prices are shown on the secure Stripe page.', view: viewPlan };
     out.privacy = { title: 'Data & privacy', sub: 'What is kept, who reads what, and your records in full.', view: viewPrivacy };
     out.help = { title: 'How it works', sub: 'Every screen in a sentence or two.', view: viewHelp };
+    if (linkRules().length) out.links = { title: 'Connected apps', sub: 'What Dash carries between this app and the rest of the Dash family, and the log of each draft it made.', roles: ['owner', 'admin', 'manager'], view: viewLinks };   /* Item 598 */
     return out;
   }
-  function railGroups() { return cfg.rail.concat([['Account', ['people', 'plan', 'privacy', 'help']]]); }
+  function railGroups() { return cfg.rail.concat([['Account', ['people', 'plan'].concat(linkRules().length ? ['links'] : []).concat(['privacy', 'help'])]]); }
+  /* Item 598 · automatic links between the apps: drafts only, logged, switchable by the owner or an admin (supabase/022) */
+  var APPN = { growth: 'Dash Growth', crm: 'Dash CRM', books: 'Dash Books', portal: 'Dash Client Portal', learn: 'Dash Learning and Development', ascend: 'Dash Ascend' };
+  var LINKS = { growth_to_crm: ['growth', 'crm', 'A target account marked Handed to Dash CRM becomes a CRM company, with a contact for each prospect free to contact. Anyone on the do-not-contact list is left out.'],
+    crm_won_to_books: ['crm', 'books', 'A deal marked Won drafts an invoice in Dash Books for its value. You review and send it.'],
+    crm_won_to_portal: ['crm', 'portal', 'A deal marked Won adds the client to the Client Portal, marked Onboarding.'],
+    books_to_portal: ['books', 'portal', 'An invoice marked Sent is shared in the Client Portal with the client of the same name; marked Paid, it reads Paid there too.'],
+    learn_to_ascend: ['learn', 'ascend', 'A course completion goes on the person’s Dash Ascend record.'],
+    ascend_to_books: ['ascend', 'books', 'Time off approved in Dash Ascend becomes paid time off hours on a Books timesheet for the pay period you set.'] };
+  function linkRules() { return Object.keys(LINKS).filter(function (k) { return LINKS[k][0] === cfg.app || LINKS[k][1] === cfg.app; }); }
+  function viewLinks(m) {
+    var mine = linkRules();
+    m.appendChild(el('p', { cls: 'lead', text: 'Dash writes a draft into another app only when your company holds that app. Nothing is sent, posted, filed or paid; every draft says where it came from, and the owner or an admin can switch each link off.' }));
+    function table(state, log) {
+      var canSet = live() && (S.role === 'owner' || S.role === 'admin');
+      m.appendChild(el('div', { cls: 'tw' }, el('table', null, [el('thead', null, el('tr', null, ['From', 'To', 'What it does', 'State', ''].map(function (h) { return el('th', { text: h }); }))),
+        el('tbody', null, mine.map(function (k) { var on = state[k] !== false; return el('tr', null, [el('td', { text: APPN[LINKS[k][0]] }), el('td', { text: APPN[LINKS[k][1]] }), el('td', { text: LINKS[k][2] }), el('td', { text: on ? 'On' : 'Off' }),
+          el('td', null, canSet ? el('button', { cls: 'btn ghost small', type: 'button', text: on ? 'Switch off' : 'Switch on', onclick: function () { rpc('dash_link_set', { c: S.company, r: k, turn_on: !on }).then(function () { DashShell.toast('Link switched ' + (on ? 'off' : 'on')); render(); }).catch(function (e) { DashShell.toast(e.message); }); } }) : null)]); }))])));
+      var L = (log || []).filter(function (x) { return mine.indexOf(x.rule) >= 0; }).slice(0, 25);
+      m.appendChild(el('h3', { text: 'The last drafts and notes' }));
+      m.appendChild(L.length ? el('ul', null, L.map(function (x) { return el('li', { text: String(x.at || '').slice(0, 10) + ' · ' + x.note }); })) : el('p', { cls: 'muted', text: live() ? 'Empty: no link has run yet.' : 'In the sample nothing is carried between apps; with your company signed in, each draft is listed here.' }));
+    }
+    if (!live()) return table({}, []);
+    rpc('dash_links_read', { c: S.company }).then(function (d) { var st = {}; (d && d.rules || []).forEach(function (x) { st[x.rule] = x.on; }); table(st, d && d.log); }).catch(function (e) { m.appendChild(el('p', { cls: 'muted', text: 'The links could not be read: ' + e.message })); });
+  }
+  function server(path, body) { return S.client.auth.getSession().then(function (r) { var tok = r.data && r.data.session && r.data.session.access_token; if (!tok) throw new Error('Sign in again first'); return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body || {}) }).then(function (x) { return x.json().then(function (j) { if (!x.ok || !j.ok) throw new Error(j.error === 'not_configured' ? 'Not switched on yet: the Chair sets ' + (j.what || 'the keys') + ' first' : (j.error || 'The server did not answer')); return j; }); }); }); }
   function needsList() { try { return (cfg.needs ? cfg.needs(api) : []).filter(Boolean); } catch (e) { return [{ t: 'Needs you could not be worked out: ' + e.message, go: 'help' }]; } }
   function drawNav(cur) {
     var nav = $('nav'); nav.textContent = ''; var SC = screens(), need = needsList().length;

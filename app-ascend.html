@@ -145,6 +145,7 @@
       { id: 'i6', company_id: 'sample', kind: 'review', person_id: 'p4', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'manager', cycle: 'H1 2027', rating: 3, evidence: 'Met the account target in two of three months.', strengths: 'Client relationships', growth: 'Pipeline follow-up', shared: false } }
     ];
     (function () { var y = new Date().getFullYear(), d = function (m, dd) { return y + '-' + String(m).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); }, n = new Date().toISOString();
+      I.push({ id: 'i30', company_id: 'sample', kind: 'learned', person_id: 'p1', author_id: 'p1', version: 1, created_at: n, data: { course: 'Leading your first team', date: d(12, 4), score: 92, source: 'Dash Learning and Development' } }, { id: 'i31', company_id: 'sample', kind: 'opening', person_id: null, author_id: 'p1', version: 1, created_at: n, data: { role: 'Office manager', team: 'Operations', manager: 'p2', target: d(12, 30), opened: d(12, 1), status: 'Interviewing', applicants: [{ name: 'Sample Applicant A', stage: 'Interviewed' }, { name: 'Sample Applicant B', stage: 'Applied' }] } });   /* Item 598 */
       I.push({ id: 'i20', company_id: 'sample', kind: 'timeoff', person_id: 'p3', author_id: 'p3', version: 1, created_at: n, data: { from: d(12, 22), to: d(12, 23), hours: 16, type: 'vacation', status: 'requested' } },
         { id: 'i21', company_id: 'sample', kind: 'oneonone', person_id: 'p3', author_id: 'p2', version: 1, created_at: n, data: { date: d(12, 18), agenda: ['Quarter priorities', 'Training plan'], agreed: '' } },
         { id: 'i22', company_id: 'sample', kind: 'hrdate', person_id: null, author_id: 'p1', version: 1, created_at: n, data: { title: 'Post the OSHA 300A summary', due: (y + 1) + '-02-01', owner: 'Sample admin', done: false } },
@@ -173,6 +174,8 @@
       addItem: function (cid, kind, personId, data) {
         if (Object.keys(data || {}).some(function (k) { return /^(pay|salary|wages?|rate|hourly_rate|pay_rate|compensation|comp|bonus|ssn|sin|tin|ein|bank|bank_account|account_number|routing|routing_number|iban|tax_id)$/i.test(k); })) return Promise.reject(new Error('Pay and identity numbers are not kept in Dash Ascend; pay lives in Dash Books.'));
         if ((kind === 'hrdate' || kind === 'safety') && !isAdmin()) return Promise.reject(new Error('The HR calendar and the safety log are kept by the admin.'));
+        if (kind === 'learned') return Promise.reject(new Error('A learning record comes from Dash Learning and Development, not by hand.'));   /* Item 598 */
+        if (['opening', 'benefit', 'paperwork'].indexOf(kind) >= 0 && !isAdmin()) return Promise.reject(new Error('Hiring, benefits and paperwork are kept by the admin.'));
         if (kind === 'ack' && personId !== me) return Promise.reject(new Error('Each person signs for themselves.'));
         if (kind === 'offboard' && (personId === me || !(manages(personId) || isAdmin()))) return Promise.reject(new Error('A manager or the admin starts an offboarding for someone else.'));
         if (kind === 'timeoff' && !(Number(data.hours) > 0)) return Promise.reject(new Error('Time off is recorded in hours, more than 0.'));
@@ -181,13 +184,14 @@
         if (kind === 'safety' && data.privacy_case) data = Object.assign({}, data, { employee: 'Privacy case' });
         if (kind === 'goal' && data.level === 'company' && !isAdmin()) return Promise.reject(new Error('Only the admin sets a company goal.'));
         if (kind === 'feedback' && (personId === me || ['given', 'request'].indexOf(data.type || 'given') === -1)) return Promise.reject(new Error('Feedback goes to a colleague, not to yourself.'));
-        if (['praise', 'feedback', 'ack', 'offboard', 'hrdate', 'safety'].indexOf(kind) === -1 && !(kind === 'goal' && data.level === 'company') && !(personId === me || manages(personId) || isAdmin())) return Promise.reject(new Error('You can only write for yourself or the people who report to you.'));
+        if (['praise', 'feedback', 'ack', 'offboard', 'hrdate', 'safety', 'opening', 'benefit', 'paperwork'].indexOf(kind) === -1 && !(kind === 'goal' && data.level === 'company') && !(personId === me || manages(personId) || isAdmin())) return Promise.reject(new Error('You can only write for yourself or the people who report to you.'));
         if (kind === 'review' && personId === me && data.type !== 'self') return Promise.reject(new Error('You write a self review of yourself, not a manager review.'));
         I.push({ id: uid(), company_id: cid, kind: kind, person_id: personId, author_id: me, version: 1, created_at: new Date().toISOString(), data: data }); return Promise.resolve();
       },
       updateItem: function (id, data, version) {
         var i = I.filter(function (x) { return x.id === id; })[0]; if (!i) return Promise.reject(new Error('That record is gone.'));
         if (i.kind === 'ack') return Promise.reject(new Error('A signed acknowledgment cannot be changed.'));
+        if (i.kind === 'learned') return Promise.reject(new Error('A learning record is kept as Dash Learning and Development sent it.'));
         var decider = isAdmin() || (i.person_id && manages(i.person_id));
         if (!(i.author_id === me || isAdmin() || (i.kind === 'timeoff' && decider) || (i.kind === 'oneonone' && (decider || i.person_id === me)))) return Promise.reject(new Error('Only the author or the admin changes this record.'));
         if (i.kind === 'timeoff' && !decider && (data.status === 'approved' || data.status === 'declined') && data.status !== i.data.status) return Promise.reject(new Error('Only the manager or the admin approves or declines time off.'));
@@ -342,6 +346,9 @@
     ['offboarding', 'Offboarding', function () { return isManager(); }, 'HR'],
     ['hrcal', 'HR calendar', function () { return isAdmin(); }, 'HR'],
     ['safety', 'Safety log', function () { return isAdmin(); }, 'HR'],
+    ['hiring', 'Hiring', function () { return isAdmin(); }, 'HR'],
+    ['benefits', 'Benefits', function () { return isAdmin(); }, 'HR'],
+    ['paperwork', 'Paperwork', function () { return isAdmin(); }, 'HR'],
     ['people', 'People & settings', function () { return isAdmin(); }, 'Company'],
     ['profile', 'My profile', function () { return true; }, 'You'],
     ['privacy', 'Data & privacy', function () { return true; }, 'You'],
@@ -437,7 +444,7 @@
     if (!S.store) return;
     if (!S.company) { clear($nav); title('Dash Ascend', 'Image First. Pulsing Momentum.'); return companyPicker(); }
     if (!S.me) { clear($nav); clear($main); title(S.company.name, 'DashRite view'); add($main, h('div', { 'class': 'c' }, h('h3', null, S.company.name), h('p', null, 'You can see this company as DashRite, but you are not one of its people, so there is no week to show.'), S.operator ? h('p', { 'class': 'muted' }, 'To work inside it, have the company admin add your email as a person. Performance records show here only while the admin has DashRite support access switched on.') : null)); return; }
-    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety }[S.view];
+    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety, hiring: hiring, benefits: benefits, paperwork: paperwork }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     nav();
@@ -908,6 +915,7 @@
       h('tr', null, h('th', null, 'People reporting to me'), h('td', null, String(reportsOf(S.me.id, true).length))),
       h('tr', null, h('th', null, 'Sign-in email'), h('td', null, S.me.email + ' (the admin changes it)')))),
       h('p', { 'class': 'small muted' }, 'Your manager and the admin read your check-ins, goals and plans. A manager review reaches you once it is shared. Survey answers carry no name.')));
+    s.appendChild(learnedCard(S.me.id));
     s.appendChild(card('My records', h('p', { 'class': 'small muted' }, 'Everything about you that you can read, as a file that opens in Excel.'), h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () {
       download('Dash Ascend - My records.csv', [['Kind', 'Week or cycle', 'Detail', 'Written by']].concat(S.items.filter(function (i) { return i.person_id === S.me.id; }).map(function (i) { var d = i.data; return [i.kind, d.week || d.cycle || d.due || '', d.wins || d.title || d.notes || d.evidence || d.note || d.strength || '', nameOf(i.author_id)]; })));
     } }, 'Download my records')));
@@ -1056,6 +1064,53 @@
       var active = S.people.filter(function (p) { return p.active; });
       s.appendChild(card('Who has signed', h('div', null, pol.map(function (p) { var n = active.filter(function (x) { return mine('ack').some(function (a) { return a.person_id === x.id && a.data.policy === p.policy && a.data.version === p.version; }); }).length; return h('div', { 'class': 'small' }, p.policy + ' ' + p.version + ': ' + n + ' of ' + active.length + ' signed'); }))));
     }
+  }
+  /* Item 598 · the Ascend gaps: hiring, benefits and new-hire paperwork (the admin's), and the learning record from Dash Learning and Development */
+  function hiring() {
+    var s = section('Hiring', 'Each role being hired, its hiring manager and target date, and the people applying with the stage each reached. Names and stages only: no résumés, identity numbers or pay are kept in Ascend.');
+    var role = inp({ 'aria-label': 'Role' }), team = inp({ 'aria-label': 'Team' }), hm = sel([['', 'Choose the hiring manager']].concat(S.people.filter(function (p) { return p.active; }).map(function (p) { return [p.id, p.name]; })), '', { 'aria-label': 'Hiring manager' }), tgt = inp({ type: 'date', 'aria-label': 'Target start' });
+    s.appendChild(card('Open a role', h('div', { 'class': 'row' }, field('Role', role), field('Team', team)), h('div', { 'class': 'row' }, field('Hiring manager', hm), field('Target start', tgt)), h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      if (!role.value.trim()) { S.msg = { text: 'Name the role.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, 'opening', null, { role: role.value.trim(), team: team.value.trim(), manager: hm.value || '', target: tgt.value || '', opened: today(), status: 'Open', applicants: [] }), 'Role opened: ' + role.value.trim() + '.');
+    } }, 'Open the role')));
+    var STG = ['Applied', 'Screened', 'Interviewed', 'Offer', 'Hired', 'Declined', 'Withdrew'];
+    s.appendChild(card('Roles', rowsOf(mine('opening'), function (i) {
+      var d = i.data, apps = d.applicants || [], who = inp({ 'aria-label': 'Applicant name for ' + d.role, placeholder: 'Applicant name' }), live = apps.filter(function (a) { return ['Hired', 'Declined', 'Withdrew'].indexOf(a.stage) === -1; }).length;
+      var late = d.target && d.status !== 'Filled' && d.status !== 'Closed' && d.target < today();
+      return h('div', { style: 'flex:1' }, h('div', null, h('b', null, d.role), (d.team ? ' · ' + d.team : '') + ' · ' + d.status + (d.manager ? ' · hiring manager ' + nameOf(d.manager) : '') + (d.target ? ' · target ' + fmtDate(d.target) : '')),
+        h('div', { 'class': 'small ' + (late ? 'bad' : 'muted') }, apps.length + ' applicant' + (apps.length === 1 ? '' : 's') + ', ' + live + ' still in the running' + (late ? ' · past the target date' : '')),
+        h('div', null, apps.map(function (a, k) { var st = sel(STG.map(function (x) { return [x, x]; }), a.stage, { 'aria-label': 'Stage for ' + a.name }); st.addEventListener('change', function () { var L = apps.map(function (x, j) { return j === k ? { name: x.name, stage: st.value } : x; }); upd(i, { applicants: L, status: st.value === 'Hired' ? 'Filled' : d.status === 'Open' && st.value !== 'Applied' ? 'Interviewing' : d.status }, 'Saved.'); }); return h('div', { 'class': 'small', style: 'display:flex;gap:8px;align-items:center;margin-top:4px' }, h('span', { style: 'min-width:140px' }, a.name), st); })),
+        d.status !== 'Filled' && d.status !== 'Closed' ? h('div', { style: 'display:flex;gap:6px;margin-top:6px' }, who, h('button', { type: 'button', 'class': 'btn small', onclick: function () { if (!who.value.trim()) return; upd(i, { applicants: apps.concat([{ name: who.value.trim(), stage: 'Applied' }]) }, 'Applicant added.'); } }, 'Add applicant'), h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { upd(i, { status: 'Closed' }, 'Role closed.'); } }, 'Close the role')) : null);
+    }, 'Empty: no role is being hired.')));
+  }
+  function benefits() {
+    var s = section('Benefits', 'What each person chose for each benefit and when it starts. Health details are never kept here; costs and payroll deductions are run in Dash Books.');
+    var who = sel([['', 'Choose a person']].concat(S.people.filter(function (p) { return p.active; }).map(function (p) { return [p.id, p.name]; })), '', { 'aria-label': 'Person' }), plan = inp({ 'aria-label': 'Benefit', placeholder: 'Health, dental, vision, 401(k)…' }), el2 = sel([['Enrolled', 'Enrolled'], ['Waived', 'Waived'], ['Pending', 'Pending']], 'Pending', { 'aria-label': 'Election' }), eff = inp({ type: 'date', 'aria-label': 'Starts on' });
+    s.appendChild(card('Record an election', h('div', { 'class': 'row' }, field('Person', who), field('Benefit', plan)), h('div', { 'class': 'row' }, field('Election', el2), field('Starts on', eff)), h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      if (!who.value || !plan.value.trim()) { S.msg = { text: 'Choose the person and name the benefit.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, 'benefit', who.value, { plan: plan.value.trim(), election: el2.value, effective: eff.value || '' }), 'Saved: ' + nameOf(who.value) + ', ' + plan.value.trim() + ', ' + el2.value.toLowerCase() + '.');
+    } }, 'Save')));
+    var pend = mine('benefit').filter(function (i) { return i.data.election === 'Pending'; });
+    s.appendChild(card('Elections', h('p', { 'class': 'small ' + (pend.length ? 'bad' : 'muted') }, pend.length ? pend.length + ' still pending: ' + pend.map(function (i) { return nameOf(i.person_id) + ' (' + i.data.plan + ')'; }).join(', ') : 'None pending.'),
+      rowsOf(mine('benefit'), function (i) { return h('div', { style: 'flex:1' }, h('b', null, nameOf(i.person_id)), ' · ' + i.data.plan + ' · ' + i.data.election + (i.data.effective ? ' from ' + fmtDate(i.data.effective) : '')); }, 'Empty: no election recorded.')));
+  }
+  function paperwork() {
+    var s = section('Paperwork', 'The hiring paperwork for each person, recorded by the date each step was done. Dates only: no identity numbers, bank details or copies of documents are kept in Ascend.');
+    var W2 = ['Offer letter signed', 'W-4 received', 'Employment eligibility verified (I-9)', 'State new-hire report filed', 'Direct deposit set up', 'Handbook signed'], C99 = ['Contractor agreement signed', 'W-9 received'];
+    var who = sel([['', 'Choose a person']].concat(S.people.filter(function (p) { return p.active; }).map(function (p) { return [p.id, p.name]; })), '', { 'aria-label': 'Person' }), ty = sel([['W-2', 'W-2 employee'], ['1099', '1099 contractor']], 'W-2', { 'aria-label': 'Worker type' });
+    s.appendChild(card('Start the paperwork', h('div', { 'class': 'row' }, field('Person', who), field('Worker type', ty)), h('button', { type: 'button', 'class': 'btn', style: 'margin-top:12px', onclick: function () {
+      if (!who.value) { S.msg = { text: 'Choose the person.', bad: true }; return render(); }
+      act(S.store.addItem(S.company.id, 'paperwork', who.value, { type: ty.value, steps: (ty.value === '1099' ? C99 : W2).map(function (x) { return { step: x, done_on: '' }; }) }), 'Paperwork started for ' + nameOf(who.value) + '.');
+    } }, 'Start')));
+    s.appendChild(card('Open paperwork', rowsOf(mine('paperwork'), function (i) {
+      var steps = i.data.steps || [], done = steps.filter(function (x) { return x.done_on; }).length;
+      return h('div', { style: 'flex:1' }, h('div', null, h('b', null, nameOf(i.person_id)), ' · ' + (i.data.type === '1099' ? '1099 contractor' : 'W-2 employee') + ' · ' + done + ' of ' + steps.length + ' done'),
+        h('div', null, steps.map(function (st, k) { var d = inp({ type: 'date', value: st.done_on || '', 'aria-label': st.step + ' for ' + nameOf(i.person_id) }); d.addEventListener('change', function () { upd(i, { steps: steps.map(function (x, j) { return j === k ? { step: x.step, done_on: d.value } : x; }) }, 'Saved.'); }); return h('label', { 'class': 'small', style: 'display:flex;gap:8px;align-items:center;margin-top:4px' }, h('span', { style: 'min-width:260px' }, st.step), d); })));
+    }, 'Empty: no paperwork open.')));
+  }
+  function learnedCard(pid) {
+    var L = mine('learned').filter(function (i) { return i.person_id === pid; });
+    return card('Learning record', h('p', { 'class': 'small muted' }, 'Courses completed in Dash Learning and Development arrive here on their own.'), rowsOf(L, function (i) { return h('div', { style: 'flex:1' }, h('b', null, i.data.course || 'A course'), ' · completed ' + fmtDate(i.data.date || '') + (i.data.score ? ' · score ' + i.data.score + '%' : '')); }, 'Empty: no course completed yet.'));
   }
   function offboarding() {
     var s = section('Offboarding', 'When someone leaves: the last day, the handover and the access to close, each step with a date. Final pay is run in Dash Books.');
