@@ -355,3 +355,8 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
   - philosophy.js reads eight app links
   - nav-screens.json is regenerated (Growth header, 311 screens)
   - gate.py reads area names starting Dash, House or Growth
+
+## Item 597 · Pay and payroll in Dash Books, and the HOT Leads link (13 Dec 2026, the Chair's ruling of 8:32 PM)
+- People's "Pay & payroll" dropdown (Compensation, Pay equity & risk, Payroll, Paystub, Compensation plans) moves into Dash Books as its last dropdown, beside Payroll registers. People keeps Hire, Onboard & org, Engage and Perform & grow. Nothing was removed; breadcrumbs read Books › Pay & payroll.
+- The Dash House label carries a "Work the leads:" row with a link to the HOT Leads workboard (https://196969.github.io/hotleads-repo/), opening in a new tab.
+- Sweeps: nav-screens.json moves the dropdown to Books; nav 311 screens, navmap, philosophy and i560 clean.
