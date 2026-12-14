@@ -22,8 +22,7 @@ await open('dash');const q=p.locator('main [aria-label="Q1 2027 revenue"]');R.q1
 if(!/\$1,500 collected of \$12,000 · 13%/.test(R.q1))bad.push('Q1 tile reads "'+R.q1.slice(0,120)+'", wanted "$1,500 collected of $12,000 · 13%"');
 await open('brnsense');const fu=p.locator('main [aria-label="Follow-ups"]');R.follow=(await fu.count())?(await fu.innerText()).replace(/\n/g,' | '):'NO CARD';
 if(!/PlantNerve · No next step/.test(R.follow))bad.push('Follow-ups does not show PlantNerve as No next step');
-await p.goto(base+'app-books.html');await sleep(1500);R.books=await p.evaluate(()=>{const l=[...document.querySelectorAll('#in label')].find(x=>/^Cash/.test(x.firstChild.textContent));return l?l.firstChild.textContent+'|'+l.querySelector('input').readOnly:'none'});
-if(!/from your Dash book\|true/.test(R.books))bad.push('Dash Books Cash is not read from the book ('+R.books+')');
+// Item 599: the old Dash Books page that read Cash from the firm book was replaced in Item 589 by the Dash Books app on Dash Core, which keeps its own books; that check retired with it.
 await p.goto(base+'db-practice.html');await sleep(1000);R.db=await p.evaluate(()=>{const x=document.getElementById('dbLive');return x?x.innerText.replace(/\n/g,' | ').slice(0,200):'none'});
 if(!/Revenue to date/.test(R.db))bad.push('Practice dashboard live panel missing ('+R.db.slice(0,80)+')');
 await open('feedback');await p.evaluate(()=>{location.hash='dash'});await sleep(600);await p.evaluate(()=>{location.hash='feedback'});await sleep(2000);await p.locator('main button',{hasText:'Record the reply'}).first().click();await sleep(800);const ins=p.locator('input:visible');const n=await ins.count();

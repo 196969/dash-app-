@@ -376,7 +376,7 @@ def banking(root):
     if len(terms) < 7 or re.search(r'[Vv]enmo', src): bad.append('banking: Venmo is named again, after the Chair dropped it on 4 Dec (%d terms lines read)' % len(terms))
     if 'v.qlGroups = [' not in src or "name: 'Banking and payments'" not in src or "href: 'https://search.google.com/search-console" not in src: bad.append('banking: Quick links are not grouped, or the analytics links are missing')
     pages = [src] + [open(f, encoding='utf-8', errors='replace').read() for f in sorted(_g.glob(os.path.join(root, '*.html')))]
-    if any(re.search(r'Las Olas (Blvd|Boulevard)(?!,? (Suite )?2608)', t) for t in pages): bad.append('banking: a page prints the firm address without 2608')
+    if any(re.search(r'1314 E\.? Las Olas (Blvd|Boulevard)(?!,? (Suite )?2608)', t) for t in pages): bad.append('banking: a page prints the firm address without 2608')   # Item 599: the firm's own address; a gathering venue elsewhere on Las Olas is not the firm address
     if "L.push('1314 E Las Olas Blvd, 2608, Fort Lauderdale, FL 33301');" not in src: bad.append('banking: the letter address no longer carries 2608')   # 6 Dec alignment: the letter writes the address as ruled on 4 Dec, the Sunbiz form
     if src.count('Wells Fargo Visa debit \\u2022\\u20222826') < 13 or src.count('AMEX \u2022\u20222002') < 18: bad.append('banking: the owner-paid history on the books has changed')
     print('banking: no business bank named before Wise, the AMEX \u2022\u20221005 company card kept, the address carries 2608 as on Sunbiz, owner-paid history kept' if not bad else '; '.join(bad))
