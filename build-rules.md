@@ -296,3 +296,8 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Ascend's page and the family page now read "The Dash family by DashRite Advisory LLC"; the House name stays on the Chair's own pages.
 - Item 593 repair: the House keeps its own area list (_houseAreas: House Command, Dash Books, House Growth, House Operations, House People, Dash Learning and Development, Dash Client Portal, Dash Legal, Dash Legal · Transactions, House Systems, Dash Mentorship). The read bus, the editions, the Brain map, the apps dropdown, the launcher map and the playbooks on Live Links read it; the customer family stays in _liveLinks().apps for apps.html and links.html. Every Brain map node opens its House screen again.
 - Item 593 repair 2: the Dash Software family arrives in a book by the load merge (Item 463), as the retired families did, not in the seed; the ledger sweep's first-load check reads Dash Mentorship and Dash Software, so plant firstcat is caught again.
+
+## Chair ruling, 13 Dec 2026 18:41 MT · Dash Books holds everything financial, payroll included
+- The House sidebar runs Books, then Books · Money in & out, Books · Tax and Books · Payroll, together. Each heading carries Dash Books beneath it (Books · Payroll had read House People).
+- Nothing was removed: the payroll registers (new-hire reporting, garnishments, workers' comp, 941 and 940 worksheets, PTO accrual, the payroll mirror), pay runs and paystubs, and fractional payroll with its posting codes stand as they were.
+- Sweeps renamed in step: nav-screens.json, i560.js (the Chair's order), ledger.js, sweep.py.

@@ -887,7 +887,7 @@ def books_plants(shard=None, names=False, only=None):
     Item 533: shard=(i, n) runs every n-th plant from the i-th, so n shares together run each plant once; names=True returns the plant names and runs nothing."""
     sys.path.insert(0, ROOT); from codec import decode, encode
     P = [('store', "static get STORE() { return Component.BOOKMODE === 'customer' ? (Component.DEMO ? 'dashbooks.demo.v1' : Component.COMPANY === 1 ? 'dashbooks.customer.v1' : 'dashbooks.customer.co' + Component.COMPANY + '.v1') : 'dashrite.book.v8'; }", "static get STORE() { return 'dashrite.book.v8'; }", 'stored under the firm key'),
-         ('parity', ".concat(navSpec.filter(g => g[0] === 'Books' || g[0] === 'Money in & out'))", ".concat(navSpec.filter(g => g[0] === 'Books'))", 'books: parity, one-sided Books screens: firm only [retainers, invoices'),
+         ('parity', ".concat(navSpec.filter(g => g[0] === 'Books' || g[0] === 'Books · Money in & out'))", ".concat(navSpec.filter(g => g[0] === 'Books'))", 'books: parity, one-sided Books screens: firm only [retainers, invoices'),
          ('match', "Math.abs((Number(p.signed) || 0) - l.amount) <= 0.01", "Math.abs((Number(p.signed) || 0) - l.amount) <= -1", 'books: after Add to the book, 3 lines remain unmatched'),
          ('batch', "if (Math.abs(d - c) >= 0.005) e.bad.push(", "if (false) e.bad.push(", 'wanted 1 posted, 1 skipped'),
          ('fx', "const jeUsd = Math.round(jeAmt * jeRate * 100) / 100;", "const jeUsd = jeAmt;", 'books: the EUR entry posts $100.00'),
