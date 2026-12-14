@@ -82,7 +82,7 @@ const loadErrs=[];const open=async(q,h)=>{const p=await ctx.newPage();p.on('page
   if(!st)bad.push('ledger: the address check had no saved firm book to reopen');else if(at!=='catalog')bad.push('ledger: a saved firm book opened at the catalog address shows '+at+', not the catalog');}
  /* 8c Item 534: a brand-new book, with nothing saved, lists every catalog family at its first load */
  {const c2=await b.newContext({viewport:{width:1400,height:950}});await c2.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");const d=await c2.newPage();d.on('pageerror',e=>errs.push(e.message.slice(0,120)));await d.goto(base+'#catalog',{timeout:120000});await d.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);
-  const miss=await d.evaluate(()=>{const t=(document.querySelector('main')||document.body).innerText;return ['Dash Mentorship','Dash Self-Serve Software'].filter(x=>t.indexOf(x)<0)});await c2.close();R.firstCatalog=miss;
+  const miss=await d.evaluate(()=>{const t=(document.querySelector('main')||document.body).innerText;return ['Dash Mentorship','Dash Software'].filter(x=>t.indexOf(x)<0)});await c2.close();R.firstCatalog=miss;
   if(miss.length)bad.push('ledger: a brand-new book opened at the catalog does not list '+miss.join(' or '));}}
 // 8d Item 531 Pass 6: every report in a fresh customer book. A report written around the firm's own figures reads Not run, and no tab shows a firm name, a firm term or a dollar figure that is not a sourced reference amount
 {const p=await open('?book=customer&co=15','reports');await sleep(700);
