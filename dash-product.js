@@ -440,6 +440,14 @@
     var SC = screens();
     m.appendChild(el('p', { cls: 'lead', text: cfg.about || '' }));
     railGroups().forEach(function (g) { m.appendChild(el('h3', { text: g[0] })); m.appendChild(el('ul', null, g[1].filter(function (id) { return SC[id]; }).map(function (id) { return el('li', null, [el('button', { cls: 'linkbtn', type: 'button', text: SC[id].title, onclick: function () { go(id); } }), ': ' + (SC[id].sub || '')]); }))); });
+    /* Item 610: the support route and the answer times the Chair set on 14 Dec 2026, as in each product's Support and Escalation Runbook */
+    m.appendChild(el('h3', { text: 'Getting help' }));
+    m.appendChild(el('ul', null, [
+      el('li', { text: 'Write to TEdick@dashriteadvisory.com with the screen, the record and what you expected. Never send a password.' }),
+      el('li', { text: 'Urgent (nobody can sign in, or records look lost): a first answer the same business day.' }),
+      el('li', { text: 'High (one screen or step does not work): a first answer the next business day.' }),
+      el('li', { text: 'Normal (how-to questions and requests): a first answer within 3 business days.' }),
+      el('li', { text: 'DashRite reads your records only if your owner switches support access on under Data & privacy; it is off by default.' })]));
     m.appendChild(el('p', { cls: 'muted', text: 'Questions: TEdick@dashriteadvisory.com. DashRite Advisory LLC, Fort Lauderdale, Florida.' }));
   }
 

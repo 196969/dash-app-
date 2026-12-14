@@ -454,3 +454,13 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **What changed:** app-acquisitions.html now forwards to app-growth.html, where Acquisitions and exits has lived since Item 596, and its note names Dash Growth. sweep.py's RETIRED map expects app-growth.html for it.
 
 **Proved:** the forwarders check reads 11 retired pages, each opening its new home.
+
+## Item 610 · The apps carry the support route and answer times set by the Chair (14 Dec 2026)
+
+**Asked by the Chair:** 14 Dec 2026, 2:53 PM MT: bring the Dash apps and the hard-copy standalones (Complete Package › Dash Packages › Dash Standalones) level in both directions.
+
+**Founders 72:** 13 agree, 37 neutral, 22 dissent (138, 373 and 226 of 737), on the final sweep ballot; applied as principles.
+
+**What changed:** How it works in every Dash Core product (dash-product.js, v=610) and Data & privacy in Dash Ascend gain Getting help: write to TEdick@dashriteadvisory.com; Urgent the same business day, High the next business day, Normal within 3 business days; support reads records only when the owner switches it on. The words match each product's Support and Escalation Runbook.
+
+**Proved:** the seven product sweeps meet every known answer; ascend, ascend598 and ascend599 show 0 faults; How it works on Dash CRM shows the section.
