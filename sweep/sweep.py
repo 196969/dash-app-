@@ -757,6 +757,13 @@ def roundtrip(root, base, out):
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'roundtrip: no output'])[-1][:500])
     return [x for x in r.stdout.strip().splitlines() if x.startswith('roundtrip: ') and 'fault(s)' not in x and 'leaves and returns whole' not in x] or (['roundtrip: no output'] if r.returncode else [])
 
+def philosophy(root, base, out):
+    """Chair, 13 Dec 2026: the Dash philosophy bar reads its two tabs, opens each reading, its links open their screens, and the Dash family carries seven Open the app links."""
+    r = subprocess.run(['node', os.path.join(HERE, 'philosophy.js'), base + 'index.html'], capture_output=True, text=True)
+    lines = [x for x in r.stdout.strip().splitlines() if x.startswith('philosophy: ')]
+    print((lines or [r.stderr.strip()[-200:] or 'philosophy: no output'])[-1][:500])
+    return [x for x in lines if 'fault(s)' not in x] or (['philosophy: no output ' + r.stderr.strip()[-200:]] if r.returncode else [])
+
 def ascend(root, base, out):
     """Item 574: Dash Ascend, the standalone with its own sign-in, by known answer on the sample company and on a stand-in sign-in library.
     The database's own access rules are proved separately in dash-api supabase/test_004.sh."""
@@ -871,7 +878,7 @@ def sweep(root, quick=False, ceo=True, navonly=False):
     srv, base = serve(root)
     try:
         if navonly: return names(root) + homes(root, base, out) + ballot(root, base, out) + speed(root, base, out) + nerve(root, base, out) + bella(root, base, out) + books(root, base, out) + decide(root, base, out) + crm(root, base, out) + phone(root, base, out) + install(root, base, out) + ask(root, base, out) + talent(root, base, out) + strategy(root, base, out) + stake(root, base, out) + board559(root, base, out) + i560(root, base, out) + frx554(root, base, out) + roundtrip(root, base, out) + staletab(root, base, out) + ascend(root, base, out) + publishing(root, base, out) + products(root, base, out) + bellaall(root, base, out) + vmode(root, base, out) + demo(root, base, out) + erp552(root, base, out) + i553(root, base, out) + bella40(root, base, out) + ar553(root, base, out) + ledger(root, base, out) + selects(root) + swallowed(root) + grounds(root, base, out) + brainmap(root, base, out) + finset(root, base, out) + living(root, base, out) + perf(root, base, out) + rendermem(root, base, out) + firstload(root) + numfmt(root, base, out) + roster(root) + carries(root) + mentorcat(root) + statutory(root) + rulings(root) + banking(root) + books0(root) + typedrows(root) + retired(root) + navmap(root) + nav(root, base, out) + signals(root, base, out) + deadbtn(root, base, out) + a11y(root, base, out) + a11y(root, base, out)
-        faults += forwarders(root)   # Item 593: the launcher standalones are retired; the six products are swept in products()
+        faults += forwarders(root) + philosophy(root, base, out)   # Item 593: the launcher standalones are retired; the six products are swept in products()
         if ceo:
             r = subprocess.run(['node', os.path.join(HERE, 'ceo_excel.js'), base + 'index.html', out + '/ceo'] + (['--quick'] if quick else []), capture_output=True, text=True)
             print('\n'.join(l for l in r.stdout.splitlines() if not l.endswith('| ok')) or 'CEO screens: all ok')

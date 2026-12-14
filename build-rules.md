@@ -311,3 +311,11 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - The menu opens with two marked groups. "Dash family · sellable" (gold) lists the sellable products, each opening its House area: Dash CRM, Dash Ascend, Dash Books, Dash Legal, Dash Legal · Transactions, Dash Client Portal, Dash Learning and Development, Dash Mentorship. "Dash House · in-house" (navy) lists House Command, House Operations, House People and House Systems. The old group at the bottom is gone.
 - The Work header is folded into Performance; its sections (Today & inbox, Daily & weekly, Plan ahead) follow Performance's own, in the same order.
 - Sweeps: i560.js reads that the family and the House lead the menu and the family's eight entries; nav-screens.json regenerated (14 dropdown headers); 310 screens open.
+
+## Chair ruling, 13 Dec 2026 19:40 MT · the Dash philosophy at the top of Dash, and Open the app links
+- The top of every House screen carries "The Dash philosophy" with two tabs. Each opens a reading drawn from the post the Chair shared (Jack Dorsey's reorganization of Block around a company-wide AI model), set down in DashRite's own words:
+  - 1 · One living brain: make what the company knows queryable (Dash Brain, the Rulebook, the decision log, Ask the Brain); bring agents into the shared work (the Second Seat roster, delegations, boundary); one record behind every app (the Dash family).
+  - 2 · People and judgment: individual contributors (Today, 1:1s, weekly updates); directly responsible individuals (the strategy chain, Executive Team, critical roles); player-coaches (reviews, Dash Mentorship, Dash Learning and Development); judgment as the scarce capability (the Founders council, the firm decision ballot, the one thing). Every part names where it lives in Dash and opens that screen.
+- The philosophy drives the Brain: Ask the Brain answers from its seven parts (PH-1 to PH-7), naming the tab as the source, alongside the Rulebook. Component.PHILOSOPHY holds the text once.
+- The Dash family header carries Open the app links to the seven customer apps.
+- Sweep: sweep/philosophy.js (two tabs, each reading, a link opening its screen, seven app links, axe clean); i560.js reads the app links.
