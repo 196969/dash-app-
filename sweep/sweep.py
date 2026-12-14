@@ -19,9 +19,9 @@ quickly and keeps typed text; accessibility adds a daily seventh of all screens.
 import re, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, http.server, functools, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-PAGES = ['app-%s.html' % k for k in 'crm mentorship portal books legal learn'.split()]   # Item 593: the six customer products on dash-product.js
+PAGES = ['app-%s.html' % k for k in 'crm growth mentorship portal books legal learn'.split()]   # Items 593, 596: the seven customer products on dash-product.js
 # Item 593: the retired standalones and the older forwarding pages, each with the page it now opens (Master Standalone Build Brief, Revision 2)
-RETIRED = {'app-command.html': 'app-crm.html', 'app-growth.html': 'app-crm.html', 'app-people.html': 'app-ascend.html', 'app-acquisitions.html': 'app-legal.html',
+RETIRED = {'app-command.html': 'app-crm.html', 'app-people.html': 'app-ascend.html', 'app-acquisitions.html': 'app-legal.html',
            'app-projects.html': 'apps.html', 'app-connectors.html': 'apps.html', 'app-brain.html': 'app-crm.html', 'app-one.html': 'app-crm.html', 'app-founders.html': 'app-crm.html',
            'app-offerings.html': 'app-crm.html', 'app-compliance.html': 'app-legal.html', 'app-fractionals.html': 'app-legal.html'}
 

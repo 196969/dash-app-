@@ -9,7 +9,7 @@ await p.click('main button:has-text("One living brain")');await p.waitForTimeout
 await p.click('main button:has-text("People and judgment")');await p.waitForTimeout(400);m=await p.innerText('main');ok(m.includes('Judgment is the scarce capability')&&!m.includes('Make what the company knows queryable'),'tab 2 replaces tab 1');
 
 await p.click('main button:has-text("Strategy chain")');await p.waitForTimeout(800);ok(await p.evaluate(()=>window.DashFin.view())==='strchain','link opens its screen');
-const apps=await p.$$eval('aside a[href*="app-"]',a=>a.map(x=>x.textContent));ok(apps.length===7,'open-the-app links '+apps.join(','));
+const apps=await p.$$eval('aside a[href*="app-"]',a=>a.map(x=>x.textContent));ok(apps.length===8,'open-the-app links '+apps.join(','));
 await p.addScriptTag({content:fs.readFileSync(require.resolve('axe-core/axe.min.js',{paths:[process.cwd()]}),'utf8')});
 await p.click('main button:has-text("One living brain")');await p.waitForTimeout(300);
 const ax=await p.evaluate(async()=>{const r=await axe.run(document.querySelector('main [aria-label="The Dash philosophy"]'),{runOnly:['wcag2a','wcag2aa']});return r.violations.map(v=>v.id+'×'+v.nodes.length)});ok(!ax.length,'axe '+ax.join(','));

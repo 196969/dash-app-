@@ -7,7 +7,7 @@
 // the dated records the stored rows hold for its two months. Exit 1 on any fault; each fault is printed on its own line.
 const {chromium}=require('playwright');const fs=require('fs');const os=require('os');const path=require('path');
 const BASE=process.argv[2];const OUT=process.argv[3];
-const PAGES={crm:'Dash CRM',mentorship:'Dash Mentorship',portal:'Dash Client Portal',books:'Dash Books',legal:'Dash Legal',learn:'Dash Learning and Development'};   // Item 593: the six products on dash-product.js
+const PAGES={crm:'Dash CRM',growth:'Dash Growth',mentorship:'Dash Mentorship',portal:'Dash Client Portal',books:'Dash Books',legal:'Dash Legal',learn:'Dash Learning and Development'};   // Item 593: the six products on dash-product.js
 const WANT=['Sample member B · Growth, Scaling and Entrepreneurship · unmatched · offer Sample mentor B (0 of 3 places used)',
  'Sample member C · Operations and Process Excellence · unmatched · no mentor holding this seat has a place free',
  'Sample member A · Operations and Process Excellence · matched to Sample mentor A (1 of 1 places used)'];

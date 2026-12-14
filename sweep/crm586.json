@@ -1,4 +1,1 @@
-{"screens": 21, "needs": ["Coastal: fleet pilot has no next step", "Overdue task: Send the case study to Lee", "Harbor annual support renews", "Quality: Bayside onboarding visit needs rework"],
- "figures": {"Weighted pipeline": "Blind", "Win rate": "Empty", "Renewals in 90 days": "$6,000", "Open tasks": "1"},
- "rec": "Bayside: service plan", "add": {"screen": "companies", "fields": {"name": "Sweep Test Co", "industry": "Testing"}},
- "memberCannot": ["Decision log", "Lead-capture forms"], "guestSees": 5}
+{"screens": 22, "needs": ["Coastal: fleet pilot has no next step", "Overdue task: Send the case study to Lee", "Harbor annual support renews", "Quality: Bayside onboarding visit needs rework"], "figures": {"Weighted pipeline": "Blind", "Win rate": "Empty", "Renewals in 90 days": "$6,000", "Open tasks": "1"}, "rec": "Bayside: service plan", "add": {"screen": "companies", "fields": {"name": "Sweep Test Co", "industry": "Testing"}}, "memberCannot": ["Decision log", "Lead-capture forms"], "guestSees": 5}

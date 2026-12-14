@@ -223,16 +223,16 @@ def membership_check(src):
     R |= set(bx or {}) & set(reg)   # Item 593: an area the bus declares excluded (Mentorship) is still a House area
     if bx is None: P.append('BUS_EXCLUDED: the declared exclusion block for the bus is missing')
     else:
-        i = src.find("const T = [{'id': "); compare('read-bus declaration', re.findall(r"\{'id': '([a-z0-9]+)', 'name': '(?:Dash|House) ", src[i:src.index('}];', i)]), bx)
+        i = src.find("const T = [{'id': "); compare('read-bus declaration', re.findall(r"\{'id': '([a-z0-9]+)', 'name': '(?:Dash|House|Growth) ", src[i:src.index('}];', i)]), bx)
         i = src.find('const WM = {'); compare('bus census (WM)', re.findall(r'(?:\{|\]\},|\},)"([a-z0-9]+)":\{"located"', src[i:src.index('};', i) + 1]), bx)
     if re.search(r"const APPS = \['Dash ", src): P.append('editions list: a literal list of edition names is back; it must be derived from the registry')
     i = src.find('const DD = { ')
     if i < 0: P.append('apps dropdown: the content map DD is missing')
-    else: compare('apps dropdown', re.findall(r"(?:\{|\}, ) ?([a-z0-9]+): \{ name: '(?:Dash|House) ", src[i:i + 8000]), {})
+    else: compare('apps dropdown', re.findall(r"(?:\{|\}, ) ?([a-z0-9]+): \{ name: '(?:Dash|House|Growth) ", src[i:i + 8000]), {})
     cx = excl('CATALOGUE_EXCLUDED')
     i = src.find("[{ key: 'books', name: 'Dash Books',")
     if cx is None: P.append('CATALOGUE_EXCLUDED: the declared exclusion block for the offerings catalogue is missing')
-    elif i >= 0: compare('offerings catalogue', re.findall(r"\{ key: '([a-z0-9]+)', name: '(?:Dash|House) ", src[i:i + 40000]), cx, strict=False)
+    elif i >= 0: compare('offerings catalogue', re.findall(r"\{ key: '([a-z0-9]+)', name: '(?:Dash|House|Growth) ", src[i:i + 40000]), cx, strict=False)
     pp = excl('PB_PENDING')
     if pp is None: P.append('PB_PENDING: the declared list of unwritten action lines is missing')
     else:

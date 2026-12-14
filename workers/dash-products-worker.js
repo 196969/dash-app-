@@ -1,10 +1,10 @@
 // Cloudflare Worker "dash-products" · Item 586 (13 Dec 2026). One Worker serves each Dash customer product on its own address, as
-// "dash-ascend" serves Dash Ascend: crm., books., legal., portal., learn. and mentor.dashriteadvisory.com. It serves only that product's
+// "dash-ascend" serves Dash Ascend: crm., growth., books., legal., portal., learn. and mentor.dashriteadvisory.com. It serves only that product's
 // own page and the shared kit from the Dash build on GitHub Pages, never Dash House or any other page, and adds security headers.
 // Set up once by the Chair in Cloudflare (Workers & Pages > Create > Worker > paste this > Deploy), then add each address under the
 // Worker's Settings > Domains & Routes > Add > Custom domain.
 const ORIGIN = 'https://196969.github.io/dash-app-/';
-const PAGES = { crm: 'app-crm.html', books: 'app-books.html', legal: 'app-legal.html', portal: 'app-portal.html', learn: 'app-learn.html', mentor: 'app-mentorship.html' };
+const PAGES = { crm: 'app-crm.html', growth: 'app-growth.html', books: 'app-books.html', legal: 'app-legal.html', portal: 'app-portal.html', learn: 'app-learn.html', mentor: 'app-mentorship.html' };
 const SHARED = ['sw.js', 'dash-theme.css', 'dash-shell.js', 'dash-product.js', 'dash-product.css', 'icons/dash-mono-180.png', 'icons/dash-mono-192.png', 'icons/dash-mono-512.png'];
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://dash-api-steel.vercel.app https://euunkzuepjetjqkjchqz.supabase.co wss://euunkzuepjetjqkjchqz.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 export default {

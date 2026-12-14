@@ -319,3 +319,39 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - The philosophy drives the Brain: Ask the Brain answers from its seven parts (PH-1 to PH-7), naming the tab as the source, alongside the Rulebook. Component.PHILOSOPHY holds the text once.
 - The Dash family header carries Open the app links to the seven customer apps.
 - Sweep: sweep/philosophy.js (two tabs, each reading, a link opening its screen, seven app links, axe clean); i560.js reads the app links.
+
+## Item 596 · Dash Growth, Dash Legal on its own, and the gaps (13 Dec 2026, the Chair's ruling of 8:01 PM)
+- Dash Growth (app-growth.html, growth.dashriteadvisory.com) is the eighth Dash family product and the front of selling, before Dash CRM:
+  - target accounts
+  - prospects, each with the date and the way it was verified
+  - outreach cadences and touches
+  - markets and territories
+  - networking and referrals
+  - campaigns and the content calendar
+  - the funnel
+  - Acquisitions and exits (moved from Dash Legal's Transactions): a sale, a purchase or a raise; the data room; buyer questions; confidentiality; the 100-day integration. Never a valuation opinion.
+- Nothing is sent from Dash Growth. Prospects hand to Dash CRM by CSV in version 1. Database: dash-api 021_growth_and_gaps.sql.
+- Price (Founders 72 and competitive analysis): $19 / $39 / $69 per user per month. Benchmarks: Apollo, lemlist and HubSpot. Revenue posts to 4080 Dash Growth subscriptions; posting code DGR-.
+- Dash House mirrors the product:
+  - the Business Development header reads Growth, and holds Acquisitions and exits (acqhub)
+  - the Dash family lists Dash Growth after Dash CRM
+  - "Dash Legal · Transactions" is gone, and the area reads Growth · Acquisitions and exits
+- Dash Legal stands on its own. Transactions left it, and it adds:
+  - entities
+  - resolutions and minutes
+  - trademarks and IP
+  - disputes and claims
+  - insurance
+  - privacy requests (screen privreq; the built-in Data & privacy keeps its name)
+- Gap records, each with a screen, the rules and a Needs-you line:
+  - Dash CRM: service cases with an answer time by priority
+  - Dash Books: fixed assets (depreciation choices confirmed with the CPA) and expense claims
+  - Dash Client Portal: client approvals and meeting requests
+  - Dash Learning and Development: live sessions and the skills matrix
+  - Dash Mentorship: measured goals (the one number, baseline, 90-day target, latest reading) and session feedback
+- Sweeps:
+  - sweep/product.js reads all seven products by known answer (growth596.json is new; the others are updated)
+  - i560.js reads the Dash family's eight entries and nine app links
+  - philosophy.js reads eight app links
+  - nav-screens.json is regenerated (Growth header, 311 screens)
+  - gate.py reads area names starting Dash, House or Growth

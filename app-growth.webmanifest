@@ -1,0 +1,25 @@
+{
+ "id": "app-growth.html",
+ "name": "Dash Growth",
+ "short_name": "Dash Growth",
+ "description": "Dash Growth: target accounts, verified prospects, outreach cadences and touches, markets, networking, referrals, campaigns and content, and Acquisitions and exits.",
+ "start_url": "app-growth.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0f1424",
+ "theme_color": "#0f1424",
+ "icons": [
+  {
+   "src": "icons/dash-mono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/dash-mono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
