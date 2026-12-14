@@ -328,8 +328,34 @@
     });
   }
   function act(promise, okMsg) {
-    return promise.then(function () { S.msg = { text: okMsg }; return refresh(); }).catch(function (e) { S.msg = { text: (e && e.message) || 'That did not save.', bad: true }; }).then(render);
+    return promise.then(function () { dropDrafts(); S.msg = { text: okMsg }; return refresh(); }).catch(function (e) { S.msg = { text: saveError(e), bad: true }; }).then(render);
   }
+  /* Item 601 · nothing typed is lost. Every field on a screen is kept as a draft on this device from the first keystroke until it saves:
+     a failed save, a reload, a bumped Back button or a move to another screen brings the typing back, and leaving the page with unsaved
+     typing asks first. A save that fails says why in plain words, at the top of the page and in a notice that stays on screen. */
+  var DRAFT = { dirty: false };
+  function draftKey() { return 'dash.ascend.draft.' + ((S.company && S.company.id) || '-') + '.' + ((S.me && S.me.id) || '-') + '.' + S.view + (S.view === 'person' && S.personId ? '.' + S.personId : ''); }
+  function draftFields() { return Array.prototype.slice.call($main.querySelectorAll('textarea, input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=search]):not([type=button]):not([type=submit]), select')); }
+  function keepDrafts() {
+    var key = draftKey(), saved = {}; DRAFT.dirty = false;
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { saved = {}; }
+    var back = 0, seen = {};
+    draftFields().forEach(function (el, i) {
+      var base = (el.getAttribute('aria-label') || el.name || el.placeholder || 'field') + '|' + el.tagName, k = base + '|' + (seen[base] = (seen[base] || 0) + 1);
+      if (Object.prototype.hasOwnProperty.call(saved, k) && saved[k] !== el.value) { el.value = saved[k]; back++; DRAFT.dirty = true; }
+      var keep = function () { saved[k] = el.value; DRAFT.dirty = true; try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} };
+      el.addEventListener('input', keep); el.addEventListener('change', keep);
+    });
+    if (back && !(S.msg && S.msg.bad)) $main.insertBefore(note('Your unsaved typing is back (' + back + (back === 1 ? ' field' : ' fields') + '). It stays on this device until you save it.', false), $main.firstChild);
+  }
+  function dropDrafts() { try { localStorage.removeItem(draftKey()); } catch (e) {} DRAFT.dirty = false; }
+  function saveError(e) {
+    var m = (e && e.message) || '';
+    if (/check constraint|schema cache|could not find the function|does not exist|PGRST20[0-9]/i.test(m)) return 'That did not save: the Dash Ascend database has not had its latest update, so it cannot keep this kind of record yet. What you typed is kept on this device. Tell DashRite, then press save again once the update is in.';
+    if (/failed to fetch|network|load failed/i.test(m)) return 'That did not save: Dash Ascend could not reach its server. What you typed is kept on this device; press save again when you are back online.';
+    return 'That did not save: ' + (m || 'no reason was given') + ' What you typed is kept on this device.';
+  }
+  window.addEventListener('beforeunload', function (e) { if (DRAFT.dirty) { e.preventDefault(); e.returnValue = ''; return ''; } });
 
   // ---------------------------------------------------------------- screens
   var SCREENS = [
@@ -466,8 +492,8 @@
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     nav();
     clear($main);
-    if (S.msg) { $main.appendChild(note(S.msg.text, S.msg.bad)); if (!S.msg.bad) SH.toast(S.msg.text); }
-    fn();
+    if (S.msg) { $main.appendChild(note(S.msg.text, S.msg.bad)); SH.toast(S.msg.text); if (S.msg.bad) window.scrollTo(0, 0); }
+    fn(); keepDrafts();
   }
 
   function card(title) { var c = h('section', { 'class': 'c' }); if (title) c.appendChild(h('h3', null, title)); for (var i = 1; i < arguments.length; i++) add(c, arguments[i]); return c; }
