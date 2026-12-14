@@ -306,3 +306,8 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Books is one sidebar header holding everything financial: Banking & reconciliation, Ledger & close, Reports & analysis, Tax, Close & controls, Money in, Money out, Controls, Tax registers and Payroll registers. The Books · Money in & out, Books · Tax and Books · Payroll headers are folded in (the firm book; the customer book keeps its own Dash Books menu).
 - Executive Recruiting leaves Delivery and stands as its own header after Delivery, with Executive searches and Readiness, coaching & transition under Searches & coaching. People › Hire keeps the firm's own hiring.
 - Sweeps in step: nav-screens.json (15 dropdown headers), i560.js (the Chair's order). 310 screens open from the sidebar.
+
+## Chair rulings, 13 Dec 2026 19:21 and 19:24 MT · the Dash family leads the menu; Work folds into Performance
+- The menu opens with two marked groups. "Dash family · sellable" (gold) lists the sellable products, each opening its House area: Dash CRM, Dash Ascend, Dash Books, Dash Legal, Dash Legal · Transactions, Dash Client Portal, Dash Learning and Development, Dash Mentorship. "Dash House · in-house" (navy) lists House Command, House Operations, House People and House Systems. The old group at the bottom is gone.
+- The Work header is folded into Performance; its sections (Today & inbox, Daily & weekly, Plan ahead) follow Performance's own, in the same order.
+- Sweeps: i560.js reads that the family and the House lead the menu and the family's eight entries; nav-screens.json regenerated (14 dropdown headers); 310 screens open.
