@@ -559,7 +559,7 @@ def perf(root, base, out):
         return files[f]
     col = {'green': 0, 'amber': 0, 'grey': 0, 'red': 0}; found = part = 0
     for c in reg['cells']:
-        if c['status'] == 'server': col['grey'] += 1; continue
+        if c['status'] in ('server', 'none'): col['grey'] += 1; continue   # Item 600: none = not built, no claim
         page = rd('app-%s.html' % c['s']); f = rd(c['probe']['file'])
         loads = page is not None and (c['probe']['file'] == 'app-%s.html' % c['s'] or c['probe']['file'] in page)
         if not (loads and f is not None and c['probe']['needle'] in f): col['red'] += 1

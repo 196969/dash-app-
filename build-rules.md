@@ -432,3 +432,17 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Proved:** test_023 38/38; test_004 154/154, test_013 53/53, test_014 31/31, test_015 36/36 with 023; test_022 45/45. Sweeps: i599 0, ascend599 0, the seven product sweeps, nav (384 screens), navmap, i598, ascend598, i560 (Executive Team now 10 · 2 standing), philosophy, brainmap, signals, the gate and names.
 
 **Not legal advice.** Dash keeps the record and the dates; licensed counsel advises; the Chair acts. Engaging counsel of record is the Chair's step.
+
+## Item 600 · The Performance register re-measured for the Dash family (14 Dec 2026)
+
+**Why:** the Item 476 capability register still listed eleven standalones and checked a shared file (standalone-kit.js) that no longer ships, so the Performance board read Not run and the perf sweep failed. That failure predated Item 599.
+
+**What changed:** capability-register.json now measures the eight sellable apps: Dash CRM, Ascend, Books, Legal, Growth, Client Portal, Learning and Development and Mentorship, 14 capabilities each, 112 cells. Every built or partial claim carries a code probe found live in the shipped page, dash-product.js, dash-product.css or app-ascend.html. A capability that is not built is marked none and makes no claim: it reads grey and counts as zero. Sign-in, multi-user and checkout read partial until the Chair switches on the server steps. Mentorship's price row is none, since its prices are never public. Command, Operations, People, Deals and Systems move to a retired list. The board's grey reads "Not built or needs a server", and it reads "the eight sellable app pages".
+
+**Measured outside the app:** 35 built, 45 partial, 32 not built or needing a server, 0 claimed without code; coverage 51.3%.
+
+**Founders 72:** agree 18 (188), neutral 36 (363), dissent 18 (186) of 737.
+
+**Proved:** the perf sweep shows 112 cells at 51.3% coverage, matching the figure worked out outside the app. It also passes its GitHub fixtures, the Excel download, the 390 px layout and the service-worker read. checks.py passes.
+
+**Still open:** the Brain map's standalone list and its "eleven standalones" wording still read the pre-merge apps. Charts, targets, Excel workbooks and an AI assistant are not built on the shared app engine.
