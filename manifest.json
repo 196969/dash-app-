@@ -1,24 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "app-publishing.html": {
-      "sha256": "032579070c1ca01f06ecad0dfaf16c179d82d1159050abe0c2b8d7f436dbbb4a",
-      "size": 90490
+    "app-acquisitions.html": {
+      "sha256": "14639f08db14de0ae110d0ed93eb189a17065a8fb87a43126dbca18b7814e12e",
+      "size": 1003
     },
     "build-rules.md": {
-      "sha256": "af3a581722485d483c28924913c30555425d760c22434e25d46678729d313568",
-      "size": 42827
-    },
-    "sweep/publishing.js": {
-      "sha256": "d829f269a2193102840cffb2147a4a7673123f14874e32f5174d451f539528c2",
-      "size": 16815
+      "sha256": "5cdb5330a71de93553bd1663148e98fc4fa2a05b3097e7757e42f3a2dc53619f",
+      "size": 76659
     },
     "sweep/sweep.py": {
-      "sha256": "242822b8ac483263c01a0db8c289f7ac3607e114e55eb5d047b07bc3c5da75b1",
-      "size": 157591
+      "sha256": "8943a467845bac26cf5f878581075151c2532f6c3833bf2ee94f2d1d2a5eb6d4",
+      "size": 159805
     }
   },
-  "pass": "Item 576e: Dash Publishing full upgrade",
+  "pass": "Item 606: old Dash Deals address opens Dash Growth",
   "repo": "196969/dash-app-",
-  "written": "2026-12-13 17:38:12 UTC"
+  "written": "2026-12-14 20:33:51 UTC"
 }

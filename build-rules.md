@@ -446,3 +446,11 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Proved:** the perf sweep shows 112 cells at 51.3% coverage, matching the figure worked out outside the app. It also passes its GitHub fixtures, the Excel download, the 390 px layout and the service-worker read. checks.py passes.
 
 **Still open:** the Brain map's standalone list and its "eleven standalones" wording still read the pre-merge apps. Charts, targets, Excel workbooks and an AI assistant are not built on the shared app engine.
+
+## Item 606 · The old Dash Deals address opens Dash Growth (14 Dec 2026)
+
+**Approved by the Chair:** 14 Dec 2026, 1:33 PM MT ("yes"), after Item 605 found the forward still pointed at Dash Legal.
+
+**What changed:** app-acquisitions.html now forwards to app-growth.html, where Acquisitions and exits has lived since Item 596, and its note names Dash Growth. sweep.py's RETIRED map expects app-growth.html for it.
+
+**Proved:** the forwarders check reads 11 retired pages, each opening its new home.
