@@ -301,3 +301,8 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - The House sidebar runs Books, then Books · Money in & out, Books · Tax and Books · Payroll, together. Each heading carries Dash Books beneath it (Books · Payroll had read House People).
 - Nothing was removed: the payroll registers (new-hire reporting, garnishments, workers' comp, 941 and 940 worksheets, PTO accrual, the payroll mirror), pay runs and paystubs, and fractional payroll with its posting codes stand as they were.
 - Sweeps renamed in step: nav-screens.json, i560.js (the Chair's order), ledger.js, sweep.py.
+
+## Chair ruling, 13 Dec 2026 19:08 MT · Books is one header; Executive Recruiting has its own
+- Books is one sidebar header holding everything financial: Banking & reconciliation, Ledger & close, Reports & analysis, Tax, Close & controls, Money in, Money out, Controls, Tax registers and Payroll registers. The Books · Money in & out, Books · Tax and Books · Payroll headers are folded in (the firm book; the customer book keeps its own Dash Books menu).
+- Executive Recruiting leaves Delivery and stands as its own header after Delivery, with Executive searches and Readiness, coaching & transition under Searches & coaching. People › Hire keeps the firm's own hiring.
+- Sweeps in step: nav-screens.json (15 dropdown headers), i560.js (the Chair's order). 310 screens open from the sidebar.

@@ -1,6 +1,6 @@
 // Item 560 · node sweep/i560.js <index-url> <out.json>
 // Dash House · A World-Class ERP Software Program, by known answer through Dash's own writers:
-//  · the tab and the sidebar carry the product name; the sidebar runs in the Chair's order with Performance, Books · Tax and Books · Payroll,
+//  · the tab and the sidebar carry the product name; the sidebar runs in the Chair's order with Performance, Executive Recruiting and Books (holding money in and out, tax and payroll),
 //    and no Proposals & Contracts or Marketing & Brand header;
 //  · Rulebook: a three-rule seed imports as three rules, two named to a source and one Blind; Ask the Brain names T1 and its source for a
 //    question about prospect email, and answers "No rule on file" for a question no rule touches;
@@ -14,7 +14,7 @@
 //  · every new screen opens with no page error, and none runs off the edge at 390 px.
 const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const PN='Dash House · A World-Class ERP Software Program';
-const ORDER=['Work','CEO','Performance','Dash Brain','Clients','Sales','Business Development','Delivery','Books','Books · Money in & out','Books · Tax','Books · Payroll','People','Dash Ascend','Learn','Tech & continuity','Owner'];
+const ORDER=['Work','CEO','Performance','Dash Brain','Clients','Sales','Business Development','Delivery','Executive Recruiting','Books','People','Dash Ascend','Learn','Tech & continuity','Owner'];
 const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp','modelhub','chanhub','firmdec','mtgdec','credlimit','apprmatrix','writeoff','billrun','dimreg','vendcred','bankrule','closesign','interco','leases','csvmap','fincal','nexus','salestax','booktax','taxmap','sec179','cpapack','dmtax','exteam','critrole','capmatrix','exsearch','excoach','dtickets','netreg','mirrorst','mirrorcit','leaddiag','opshealth','capplan','stategate','monthrpt','pbiexp','erpimpl','svclog','svcstd','clretain','onbcheck','activate','asnine','aslevel','asscore','asroot','asrole','asmeet','newhire','garnish','wcomp','f941','ptoacc','prmirror','sellcodes','sellpl','sellful','outcohort','pfcycle','pfreview','pffeed','pftalent','pfplan','pfsucc','pfsurvey','pfcomp','pfskill','pfupdate','pfread','asone','aswarn','aspromo','asgoal','asqbr','asteam','asassist','asleader','astier','askaizen','asvcp','asint','asexit','aschange'];
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:1300,height:900}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");
