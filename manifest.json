@@ -1,48 +1,12 @@
 {
   "branch": "branch",
   "files": {
-    "app-ascend.html": {
-      "sha256": "75e748a2198b099b92bf73744e51a585453fae74406b63e47ae95fc92d514826",
-      "size": 214751
-    },
     "app-books.html": {
-      "sha256": "c23ff4a02ad4f04742b2da42b954803fef363f516dcf26c5715b0cbb6cee1648",
-      "size": 45703
-    },
-    "app-crm.html": {
-      "sha256": "089fdcc8ba28b18a2e32d08e4e84536d34d71d832b317baf3591998e08ddd936",
-      "size": 40246
-    },
-    "app-growth.html": {
-      "sha256": "ded810e9ed5ffab186cf6c7e2aebddf6c5c4650d2adf62f970095c0a800c10ae",
-      "size": 28533
-    },
-    "app-learn.html": {
-      "sha256": "357cd48ffe086dab6aeed5e8dede23b4b725042dcbe793ce416eee9b350e334c",
-      "size": 21920
-    },
-    "app-legal.html": {
-      "sha256": "5a36d1fad5fbd263729e9f5400fb56ac2dd96338caffe3215bb2597490ffb407",
-      "size": 45412
-    },
-    "app-mentorship.html": {
-      "sha256": "d0997407fa62bfdaa71d8c92f5b5570ec9c755203fe1b1d2a24cec8661567a9b",
-      "size": 30668
-    },
-    "app-portal.html": {
-      "sha256": "edebaef7cb26a543587d6eeb5cb121f9a15f716930759e273805eb071445a5c0",
-      "size": 20357
-    },
-    "build-rules.md": {
-      "sha256": "22697c13bd478d474b33d206b391435b33f2827f7b4159d426eb98f8acb4cd5f",
-      "size": 77607
-    },
-    "dash-product.js": {
-      "sha256": "e81b31133d331e72b30b23297fffc8c16c6c86b73f49940bb00ec25798d725c3",
-      "size": 59502
+      "sha256": "8cdc688c0d1bb86ed08e95a90f673a9c4159df1fc32e85a0ec08648dcd28b12e",
+      "size": 52394
     }
   },
-  "pass": "Item 610: Getting help in every Dash app",
+  "pass": "Item 617",
   "repo": "196969/dash-app-",
-  "written": "2026-12-14 22:47:19 UTC"
+  "written": "2026-12-15 21:18:45 UTC"
 }
