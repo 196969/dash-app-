@@ -514,3 +514,25 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Proved:** sweep/i623.js, 0 faults on a local copy: a full one-to-one scores 10 and an empty one 0; the overdue, no-next-date, talking-share and not-sent lines each name the right person; two Accountable names and a missing Responsible are named and the load reads Bo 2; three named successors read as two people for three slots, one stalled, one on two plans, one on one opinion with interest unconfirmed, and depth reads 2 named with 1 holding up and 1 named with 0; a STOP off the do-not-contact list is named; 390 px holds. i622 still reads 0 faults. Sidebar map, naming sweep and home-address sweep (733 screens) read 0 faults. The full sweep runs on the push.
 
 **Founders 72:** applied as principles; the ballot runs on the push.
+
+## Item 624 · The handoff brief and the people practices in the Dash family (18 Dec 2026)
+
+**Ruling:** the Chair, 18 Dec 2026, 12:56 PM ET, the same word as Item 623: the standalones take what the handoff brief and the three sheets give them. The sheets are other people's published work: the method is used, in DashRite's own words and layout; nothing is copied and no author is named in the product.
+
+**Built, seven products, no new record type and no database script:**
+
+- **Dash Growth.** The prospect takes a rule-out and four typed factors (decision maker, owner-led, size fit, pressure signal, each 0 to 2) and a LinkedIn-activity read. The fit score is worked from them, with email and phone each worth a point: 9 or 10 points is 5, 7 or 8 is 4, 5 or 6 is 3, under 5 is 2; a rule-out is 1; a factor not read counts 1; with no factor read no score is shown. The score sits in the record's title. Today names a score-5 prospect with no touch yet. The typed "Fit (1 to 5)" field stays for firms that already use it. The rule-outs are worded for the customer's own firm, not DashRite's.
+- **Dash Mentorship.** The session takes the loop: agenda agreed beforehand, last session's actions checked, the member's share of the talking, actions sent in writing on, next session booked for. Today names a session whose actions were agreed and not sent in writing.
+- **Dash Ascend.** The one-on-one form takes the four loop habits and the next date; "My one-on-ones" and the export carry them, with the loop read as "n of 4". Talent & readiness asks whether the person wants the role, and refuses "Ready now" with no evidence. Dash Ascend keeps each item's detail as one data field, so these fields needed no database script (the note in Item 623 that it would is corrected here by measurement).
+- **Dash Legal.** The succession line takes the pressure test: evidence of readiness, whether the successor has said they want it, who named them, planning rounds named without moving up, what could stop the move, and whether an outside hire was weighed. Today names "Ready now" with no evidence, a named successor who does not want the role, and three or more rounds without moving up. RACI and DACI takes an activity line, so a project is built as a matrix, one line per activity; Today names a line with no one responsible.
+- **Client Portal.** The shared task takes Responsible, Accountable, Consulted and Informed. A separate "Project roles" screen was built and withdrawn in the same pass: a new record type needs a row in the access-rules table in the database, and the fields on the shared task give the client the same answer without it.
+- **Customer Dash CRM.** The contact takes a fit score and a next touch date; Today names a touch that is due.
+- **Learning and Development.** The sample course "Leading your first team" takes two sample lessons, the one-on-one loop and the four roles.
+
+**Fixed on the way:** sweep/books589.json read 31 screens; Dash Books has had 33 since Item 617 added two. The answer file now reads 33.
+
+**Left open:** the Florida prospects are not loaded into the Router; the playbook's message text and its ten opening questions wait on the playbook document; HOT Leads' nine fields are their own build.
+
+**Proved:** sweep/i624.js, 0 faults on a local copy, 10 cases: Dash Growth reads score 5 at 10 points, 2 at 3 points, 1 on a rule-out and none unread, and names only the score-5 prospect; Dash Mentorship, Dash Legal (four lines), the customer Dash CRM and the Portal task each read their known answer. Dash Ascend's one-on-one saved with the loop, and "Ready now" with no evidence was refused, then saved with evidence, in the sample. The seven product sweeps and the Dash Ascend sweeps read 0 faults. The full sweep runs on the push.
+
+**Founders 72:** applied as principles; the ballot runs on the push.

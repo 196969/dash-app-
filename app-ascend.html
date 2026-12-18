@@ -314,6 +314,8 @@
   function isAdmin() { return !!(S.me && S.me.access === 'admin'); }
   function isManager() { return !!(S.me && (S.me.access === 'admin' || reportsOf(S.me.id).length > 0)); }
   function has(engine) { var p = (S.company || {}).package || 'full'; return p === 'full' || p === engine; }
+  /* Item 624 · the one-on-one loop: of the four habits recorded, how many were kept */
+  function loopOf(d) { d = d || {}; if (!d.agenda && !d.lastchk && !d.share && !d.next_on) return '\u2014'; var n = (d.agenda === 'Yes' ? 1 : 0) + (d.lastchk === 'Yes' ? 1 : 0) + (d.share === 'Half or more' ? 1 : 0) + (d.next_on ? 1 : 0); return n + ' of 4'; }
   function heldFor(pid, wk) { return S.items.some(function (i) { return i.kind === 'update' && i.person_id === pid && i.data.type === 'one-on-one' && i.data.week === wk; }); }
   function mine(kind) { return S.items.filter(function (i) { return i.kind === kind && i.person_id === (S.me && S.me.id); }); }
 
@@ -574,18 +576,19 @@
       }); t.appendChild(tb);
       s.appendChild(card('My direct reports this week', team.length ? t : h('p', { 'class': 'muted' }, 'Empty: no one reports to you directly.')));
       if (team.length) {
-        var who = sel(team.map(function (p) { return [p.id, p.name]; }), team[0].id), nt = h('textarea'), ac = h('textarea');
+        var who = sel(team.map(function (p) { return [p.id, p.name]; }), team[0].id), nt = h('textarea'), ac = h('textarea'), ag = sel([['', 'Not set'], 'Yes', 'No'], ''), lc = sel([['', 'Not set'], 'Yes', 'No'], ''), sh = sel([['', 'Not set'], 'Half or more', 'Under half'], ''), nx = inp({ type: 'date' });
         s.appendChild(card('Record a one-on-one', h('p', { 'class': 'small muted' }, 'The agenda: their wins, their priorities, what is in the way, one piece of feedback each way, then the actions. Your notes and the actions are read by that person.'), field('With', who), field('Notes', nt), assistButton('Draft an agenda with Assist', 'agenda', function () { return who.value; }, nt, function () {}), field('Actions, owner and date', ac),
+          h('p', { 'class': 'small muted', style: 'margin-top:12px' }, 'The loop, four habits that make a one-on-one worth holding: prepare, listen, agree, follow up.'), h('div', { 'class': 'row', style: 'gap:12px;flex-wrap:wrap;align-items:flex-end' }, field('Agenda agreed beforehand', ag), field('Last time\u2019s actions checked first', lc), field('Their share of the talking', sh), field('Next one-on-one booked for', nx)),
           h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
             if (!nt.value.trim() && !ac.value.trim()) { S.msg = { text: 'Add notes or at least one action.', bad: true }; return render(); }
-            act(S.store.addItem(S.company.id, 'update', who.value, { type: 'one-on-one', week: wk, held: true, held_on: today(), notes: nt.value.trim(), actions: ac.value.trim() }), 'One-on-one recorded with ' + nameOf(who.value) + '.');
+            act(S.store.addItem(S.company.id, 'update', who.value, { type: 'one-on-one', week: wk, held: true, held_on: today(), notes: nt.value.trim(), actions: ac.value.trim(), agenda: ag.value || null, lastchk: lc.value || null, share: sh.value || null, next_on: nx.value || null }), 'One-on-one recorded with ' + nameOf(who.value) + '.');
           } }, 'Save one-on-one'))));
       }
     }
     var ones = S.items.filter(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one' && i.person_id === S.me.id; });
     if (ones.length) {
-      var ot = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Week'), h('th', null, 'With'), h('th', null, 'Notes'), h('th', null, 'Actions')))), ob = h('tbody');
-      ones.forEach(function (i) { ob.appendChild(h('tr', null, h('td', null, i.data.week || ''), h('td', null, nameOf(i.author_id)), h('td', null, i.data.notes || '—'), h('td', null, i.data.actions || '—'))); });
+      var ot = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Week'), h('th', null, 'With'), h('th', null, 'Notes'), h('th', null, 'Actions'), h('th', null, 'The loop'), h('th', null, 'Next')))), ob = h('tbody');
+      ones.forEach(function (i) { ob.appendChild(h('tr', null, h('td', null, i.data.week || ''), h('td', null, nameOf(i.author_id)), h('td', null, i.data.notes || '—'), h('td', null, i.data.actions || '—'), h('td', null, loopOf(i.data)), h('td', null, i.data.next_on ? fmtDate(i.data.next_on) : '—'))); });
       ot.appendChild(ob); s.appendChild(card('My one-on-ones', ot));
     }
   }
@@ -876,7 +879,7 @@
       h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Check-ins.csv', [['Week', 'Person', 'Wins', 'Priorities', 'Roadblocks', 'Feedback', 'Feeling (of 5)', 'One-on-one held']].concat(S.items.filter(function (i) { return i.kind === 'checkin'; }).map(function (i) { return [i.data.week, nameOf(i.person_id), i.data.wins, i.data.priorities, i.data.roadblocks, i.data.feedback, i.data.mood, heldFor(i.person_id, i.data.week) ? 'Yes' : 'No']; }))); } }, 'Export check-ins'),
       h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Goals.csv', [['Level', 'Goal', 'Measure', 'Owner', 'Due', 'Progress %', 'Status']].concat(S.items.filter(function (i) { return i.kind === 'goal'; }).map(function (i) { return [i.data.level, i.data.title, i.data.measure, i.person_id ? nameOf(i.person_id) : 'Company', i.data.due, i.data.progress, i.data.status || 'On track']; }))); } }, 'Export goals'),
       h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Reviews and plans.csv', [['About', 'Type', 'Cycle', 'Rating', 'Evidence', 'Shared', 'Written by']].concat(S.items.filter(function (i) { return i.kind === 'review' || i.kind === 'plan'; }).map(function (i) { return [nameOf(i.person_id), i.kind === 'plan' ? 'Development plan' : i.data.type, i.data.cycle, i.data.rating || (i.data.rite ? JSON.stringify(i.data.rite) : ''), i.data.evidence || i.data.note || '', i.data.shared ? 'Yes' : 'No', nameOf(i.author_id)]; }))); } }, 'Export reviews and plans'),
-      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - One-on-ones.csv', [['Week', 'Person', 'Held on', 'Notes', 'Actions', 'Written by']].concat(S.items.filter(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one'; }).map(function (i) { var d = i.data; return [d.week || '', nameOf(i.person_id), d.held_on || '', d.notes || '', d.actions || '', nameOf(i.author_id)]; }))); } }, 'Export one-on-ones'),
+      h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - One-on-ones.csv', [['Week', 'Person', 'Held on', 'Notes', 'Actions', 'Written by', 'Agenda agreed beforehand', 'Last actions checked', 'Their share of the talking', 'Next booked for']].concat(S.items.filter(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one'; }).map(function (i) { var d = i.data; return [d.week || '', nameOf(i.person_id), d.held_on || '', d.notes || '', d.actions || '', nameOf(i.author_id), d.agenda || '', d.lastchk || '', d.share || '', d.next_on || '']; }))); } }, 'Export one-on-ones'),
       h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { download('Dash Ascend - Recognition and feedback.csv', [['Date', 'Kind', 'About', 'RITE value or request', 'Text', 'From']].concat(S.items.filter(function (i) { return i.kind === 'praise' || i.kind === 'feedback'; }).map(function (i) { var d = i.data; return [String(i.created_at || '').slice(0, 10), i.kind === 'praise' ? 'Recognition' : d.type === 'request' ? 'Feedback request' : 'Feedback', nameOf(i.person_id), i.kind === 'praise' ? d.value : (d.about || ''), d.note || '', nameOf(i.author_id)]; }))); } }, 'Export recognition and feedback'))));
     var sup = h('input', { type: 'checkbox', checked: S.company.support_access, 'aria-label': 'DashRite support access' }); sup.style.width = 'auto';
     sup.addEventListener('change', function () { S.company.support_access = sup.checked; act(S.store.setSupport(S.company.id, sup.checked), sup.checked ? 'DashRite support access is on.' : 'DashRite support access is off.'); });
@@ -915,18 +918,19 @@
     var s = section('Talent & readiness', 'Twice a year, after reviews. Readiness is a manager’s call, kept between managers and the admin: the person does not see it. Dash Ascend counts and compares; people make every call.');
     var team = isAdmin() ? S.people.filter(function (p) { return p.active && p.id !== S.me.id; }) : reportsOf(S.me.id, true);
     var latest = function (pid) { return S.items.filter(function (i) { return i.kind === 'review' && i.data.type === 'readiness' && i.person_id === pid; })[0]; };
-    var t = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Person'), h('th', null, 'Readiness'), h('th', null, 'Potential'), h('th', null, 'Why'), h('th', null, '')))), tb = h('tbody');
+    var t = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Person'), h('th', null, 'Readiness'), h('th', null, 'Potential'), h('th', null, 'Why'), h('th', null, 'Do they want it'), h('th', null, '')))), tb = h('tbody');
     team.forEach(function (p) {
       var cur = latest(p.id), d = cur ? cur.data : {};
-      var rd = sel([['', 'Not set'], 'Ready now', 'Ready soon', 'Ready later'], d.readiness || '', { 'aria-label': 'Readiness for ' + p.name }), pt = sel([['', 'Not set'], 'High', 'Medium', 'Developing'], d.potential || '', { 'aria-label': 'Potential for ' + p.name }), nt = inp({ value: d.note || '', 'aria-label': 'Why, for ' + p.name, placeholder: 'Evidence' });
-      tb.appendChild(h('tr', null, h('td', null, h('div', { style: 'display:flex;align-items:center' }, avatar(p.name, true), p.name), h('div', { 'class': 'small muted' }, p.title || '')), h('td', null, rd), h('td', null, pt), h('td', null, nt), h('td', null, h('button', { type: 'button', 'class': 'btn small', onclick: function () {
+      var rd = sel([['', 'Not set'], 'Ready now', 'Ready soon', 'Ready later'], d.readiness || '', { 'aria-label': 'Readiness for ' + p.name }), pt = sel([['', 'Not set'], 'High', 'Medium', 'Developing'], d.potential || '', { 'aria-label': 'Potential for ' + p.name }), nt = inp({ value: d.note || '', 'aria-label': 'Why, for ' + p.name, placeholder: 'Evidence' }), wn = sel([['', 'Not asked'], 'Yes', 'No'], d.wants || '', { 'aria-label': 'Do they want it, for ' + p.name });
+      tb.appendChild(h('tr', null, h('td', null, h('div', { style: 'display:flex;align-items:center' }, avatar(p.name, true), p.name), h('div', { 'class': 'small muted' }, p.title || '')), h('td', null, rd), h('td', null, pt), h('td', null, nt), h('td', null, wn), h('td', null, h('button', { type: 'button', 'class': 'btn small', onclick: function () {
+        if (rd.value === 'Ready now' && !nt.value.trim()) { S.msg = { text: 'Ready now needs evidence. Say what ' + p.name + ' has done that shows it.', bad: true }; return render(); }
         if (!rd.value) { S.msg = { text: 'Choose a readiness for ' + p.name + '.', bad: true }; return render(); }
-        var data = { type: 'readiness', readiness: rd.value, potential: pt.value || null, note: nt.value.trim(), shared: false, set_on: today() };
+        var data = { type: 'readiness', readiness: rd.value, potential: pt.value || null, note: nt.value.trim(), wants: wn.value || null, shared: false, set_on: today() };
         act(cur && cur.author_id === S.me.id ? S.store.updateItem(cur.id, data, cur.version) : S.store.addItem(S.company.id, 'review', p.id, data), 'Readiness saved for ' + p.name + '.');
       } }, 'Save readiness for ' + p.name))));
     });
     t.appendChild(tb);
-    s.appendChild(card('Readiness', team.length ? t : h('p', { 'class': 'muted' }, 'Empty: no one reports to you yet.')));
+    s.appendChild(card('Readiness', team.length ? t : h('p', { 'class': 'muted' }, 'Empty: no one reports to you yet.'), team.length ? h('p', { 'class': 'small muted' }, 'The pressure test: Ready now needs evidence, and a successor who has not been asked is a guess. Ask before the plan counts on them.') : null));
     var cols = ['Ready later', 'Ready soon', 'Ready now'], rowsP = ['High', 'Medium', 'Developing'];
     var grid = h('div', { 'class': 'grid3', role: 'group', 'aria-label': 'Readiness grid: potential by readiness' });
     rowsP.forEach(function (pp) { cols.forEach(function (cc) { var names = team.filter(function (p) { var l = latest(p.id); return l && l.data.readiness === cc && l.data.potential === pp; }).map(function (p) { return p.name; }); grid.appendChild(h('div', { 'class': 'cell' }, h('b', null, pp + ' potential · ' + cc), names.length ? names.join(', ') : h('span', { 'class': 'muted' }, '—'))); }); });
