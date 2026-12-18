@@ -1,0 +1,35 @@
+// Item 623 · node sweep/i623.js <index-url> <out.json>
+// One-to-ones, the RACI matrix by activity, succession depth and the STOP link in Dash CRM, by known answer through Dash's own writers:
+//  · a one-to-one with every part logged scores 10 of 10; one with nothing but an action scores 0; a passed next date reads overdue;
+//    no next date, under half the talking and actions not sent in writing are each named;
+//  · an activity with two Accountable names and one with no Responsible are both named; the Responsible load is counted;
+//  · succession: three named successors, two people; one stalled, one on two plans, one on one opinion with interest unconfirmed;
+//    stated depth 2 and 1 against realistic depth 1 and 0, read ahead of the roles the firm book already holds; the role with no outside candidate is named;
+//  · a STOP whose company is not on the do-not-contact list is named; the audit trail carries the new events; 390 px holds.
+const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
+ const ctx=await b.newContext({viewport:{width:1300,height:900}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");
+ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+ await p.goto(URL_,{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);
+ const go=async h=>{await p.evaluate(h=>{location.hash=h},h);await sleep(1300);};
+ const fill=async(label,v)=>{const e=p.locator('main [aria-label="'+label+'"]').first();const tag=await e.evaluate(x=>x.tagName);if(tag==='SELECT')await e.selectOption(v);else{await e.fill(v);await e.press('Tab');}await sleep(120);};
+ const read=async n=>p.evaluate(n=>{const L=document.querySelector('main').innerText.split('\n').map(x=>x.trim()).filter(Boolean);const I=L.map((x,i)=>x===n?i:-1).filter(i=>i>=0);return I.length?L[I[I.length-1]+1]:'MISSING';},n);
+ const text=async()=>p.evaluate(()=>document.querySelector('main').innerText);
+ const click=async t=>{await p.locator('main button',{hasText:t}).first().click();await sleep(600);};
+ const want=(name,got,exp)=>{R[name]=got;if(String(got)!==exp)bad.push('i623: '+name+' reads "'+String(got).slice(0,140)+'", wanted "'+exp+'"');};
+ const set=async o=>{for(const k of Object.keys(o))await fill(k,o[k]);};
+ await go('otoone');if((await p.title()).indexOf('One-to-ones')!==0)bad.push('i623: otoone does not open as One-to-ones');
+ await set({'Person':'Pat Lee','Held on':'2026-12-01','Agenda agreed beforehand':'Yes','Last time’s actions checked at the start':'Yes','Open question asked':'What went well since we last met','Their share of the talking, %':'60','Listened before replying':'Yes','Thanked them for something specific':'Yes','Action 1':'Send the plan','Action 1 owner':'Pat','Action 1 due':'2026-12-10','Actions sent in writing on':'2026-12-01','One thing to do differently next time':'Start on time','Next one-to-one booked for':'2026-12-10'});await click('Log the one-to-one');
+ await go('otoone');await set({'Person':'Sam Roe','Held on':'2026-12-02','Agenda agreed beforehand':'No','Last time’s actions checked at the start':'No','Their share of the talking, %':'30','Listened before replying':'No','Thanked them for something specific':'No','Action 1':'Fix the report'});await click('Log the one-to-one');await go('otoone');
+ want('overdue',await read('One-to-ones overdue'),'1 · next: hold the one with Pat Lee');want('scores',await read('Score out of 10, latest for each person'),'Pat Lee 10 (keep the rhythm); Sam Roe 0 (book the next one now)');want('no next',await read('No next one-to-one booked'),'Sam Roe');want('talk',await read('They spoke for less than half'),'Sam Roe 30%');want('not sent',await read('Actions agreed but not sent in writing'),'Sam Roe 2 Dec 2026');
+ await go('raciact');if((await p.title()).indexOf('RACI matrix')!==0)bad.push('i623: raciact does not open as RACI matrix');
+ for(const [act,a,r] of [['Charter','Ann','Bo'],['Scope','Ann, Cy','Bo'],['Testing','Ann','']]){await go('raciact');await set({'Project':'Plant move','Activity':act,'Accountable (one person)':a,'Responsible':r});await click('Add the activity');}
+ await go('raciact');want('raci fix',await read('Activities to fix'),'2 · next: name one Accountable for Scope');want('raci A',await read('Not exactly one Accountable'),'Scope');want('raci R',await read('No one Responsible'),'Testing');want('raci load',await read('Responsible load by person'),'Bo 2');
+ for(const [role,s,cy,ev,it,out] of [['Plant manager','Dee','2','Assessment','2026-12-01','No'],['Plant manager','Eli','0','Assessment','2026-12-01','Yes'],['Sales lead','Eli','0','None yet','','No']]){await go('cpsuccess');await set({'Critical role':role,'Successor':s,'Readiness':'Ready now','Reviews at this readiness':cy,'Evidence beyond the nomination':ev,'Interest confirmed on':it,'From outside the function':out});await click('Add the role or successor');}
+ await go('cpsuccess');want('depth',String(await read('Stated depth against realistic depth')).slice(0,65),'Sales lead: 1 named, 0 hold up; Plant manager: 2 named, 1 hold up');want('stalled',await read('Stalled readiness, two or more reviews with no change'),'Plant manager · Dee');want('several plans',await read('One person on more than one plan'),'Sales lead · Eli, Plant manager · Eli');want('unique',await read('Unique successors against successor slots'),'2 people for 3 slots');want('one opinion',await read('Named on one opinion, no further evidence'),'Sales lead · Eli');want('interest',await read('Interest not confirmed'),'Sales lead · Eli');want('outside',String(await read('Roles with no candidate from outside the function')).split(',')[0],'Sales lead');
+ await go('sqreply');await set({'Company, as scored':'Zed Co','What came back':'STOP or unsubscribe (08)'});await click('Log what came back');await go('sqreply');want('stop link',await read('Stops not yet on the do-not-contact list'),'Zed Co');
+ await go('audit');const tx=await text();for(const ev of ['oneone.logged','raci.set','stop.logged'])if(tx.indexOf(ev)===-1)bad.push('i623: the audit trail does not carry '+ev);
+ await p.setViewportSize({width:390,height:800});for(const id of ['otoone','raciact','cpsuccess']){await go(id);const w=await p.evaluate(()=>document.documentElement.scrollWidth);if(w>392)bad.push('i623: '+id+' runs off the edge at 390px ('+w+')');}
+ if(errs.length)bad.push('i623: page errors: '+errs.slice(0,3).join(' | '));
+ }catch(e){bad.push('i623: the sweep threw: '+String(e&&e.message||e).slice(0,200));}finally{if(b)await b.close();}
+ R.faults=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log(bad.length?bad.join('\n'):'i623: one-to-one scores and flags · RACI one A and one R · succession depth pressure-tested · stop link · events on the audit trail · faults 0');process.exit(bad.length?1:0);})();

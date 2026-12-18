@@ -497,3 +497,20 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Proved:** sweep/i622.js, 0 faults on a local copy: six screens open with no page error and hold at 390 px; 10 points is score 5 on S5; a rule-out forces score 1; five unread factors score 5 points; a touch moves the step; Thursday 17 Dec plus three days rolls to Monday 21 Dec; seven touches park S4 with a revive date of 15 Nov 2026; STOP, bounce and reply each read as ruled; the audit trail carries each event. The sidebar map, the naming sweep and the home-address sweep read 0 faults. The full sweep runs on the push.
 
 **Founders 72:** applied as principles; the ballot runs on the push.
+
+## Item 623 · One-to-ones, the RACI matrix, succession depth and the STOP link in Dash CRM (18 Dec 2026)
+
+**Ruling:** the Chair, 18 Dec 2026, 12:56 PM ET: the recommendations made on the three sheets he sent (a one-to-one playbook, five ways to pressure-test succession depth, a RACI matrix) and on the handoff brief are approved, beginning to end. The sheets are other people's published work: the method is used, in DashRite's own words and layout; nothing is copied and no author is named in the product.
+
+**What changed, in the in-house Dash CRM:**
+- Dash Ascend gains One-to-ones (otoone). Each one-to-one is logged on the day. Dash works a score out of ten from what was logged (agenda agreed, last actions checked, an open question, their share of the talking at half or more, listened before replying, a specific thank-you, actions with an owner and a date, sent in writing the same day, one thing to do differently, the next one booked), carries the actions to the next one, and names an overdue one-to-one, a missing next date, a talking share under half and actions not sent in writing. The share of talking is the manager's own note: declared, not measured.
+- Delivery gains RACI matrix (raciact), one line for each activity: exactly one Accountable and at least one Responsible, with both faults named and the Responsible load counted by person. The one-line RACI & DACI register under Legal stays for decisions.
+- Succession plan (cpsuccess) gains six fields (reviews at this readiness, nominated by, evidence beyond the nomination, interest confirmed on, constraints, from outside the function) and the pressure tests: stalled readiness, one person on more than one plan, one opinion, interest not confirmed, no outside candidate, and stated depth against realistic depth for each role. Every line it read before is unchanged.
+- Replies (sqreply) names a STOP whose company is not yet on the do-not-contact list.
+- Events on the audit trail: oneone.logged and raci.set. Sidebar badges: one-to-ones overdue and RACI activities to fix.
+
+**Not in this item:** the standalones. Dash Ascend, Dash Mentorship, Dash Legal, the Client Portal, Dash Growth and the customer Dash CRM are their own build; Dash Ascend keeps its records in Supabase, so its fields need a database script the Chair runs.
+
+**Proved:** sweep/i623.js, 0 faults on a local copy: a full one-to-one scores 10 and an empty one 0; the overdue, no-next-date, talking-share and not-sent lines each name the right person; two Accountable names and a missing Responsible are named and the load reads Bo 2; three named successors read as two people for three slots, one stalled, one on two plans, one on one opinion with interest unconfirmed, and depth reads 2 named with 1 holding up and 1 named with 0; a STOP off the do-not-contact list is named; 390 px holds. i622 still reads 0 faults. Sidebar map, naming sweep and home-address sweep (733 screens) read 0 faults. The full sweep runs on the push.
+
+**Founders 72:** applied as principles; the ballot runs on the push.
