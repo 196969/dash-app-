@@ -478,3 +478,22 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Proved:** the template round-trips byte for byte; the logic script parses; sc-if and sc-for balance; sweep/i560.js on a local copy reads the name on the tab and the sidebar with 0 faults. The full sweep runs on the push.
 
 **Founders 72:** applied as principles; the ballot runs on the push.
+
+## Item 622 · The outbound sequence in Dash CRM: scores, router, touches and six views (18 Dec 2026)
+
+**Ruling:** the Chair, 18 Dec 2026, 12:12 PM ET: what the handoff brief of 18 Dec leaves for the CRM is approved to build now, beginning to end. Built from the handoff brief's account of the Sequence Fields and Views Build Brief; the 13-page Build Brief itself was not given to this build.
+
+**What changed:** Growth gains a dropdown, Outbound sequence, with six screens on the register engine: Router (sqrows), Touches due today (sqtouch), LinkedIn by hand (sqli), Replies (sqreply), Parked and revive (sqpark) and Score review (sqreview). One model, _sq622, works every figure from what is logged:
+- Score: four typed factors and reachability from the email and phone lines, 0 to 2 each; an unread factor scores 1; 9–10 is score 5, 7–8 is 4, 5–6 is 3, 0–4 is 2; a rule-out, or a logged STOP, forces 1.
+- Router: 5 to S5 · The Chair's Touch, 4 to S4 · The Six Weeks, 3 to S3 · Fit Check, 2 parked, 1 never worked.
+- A logged touch moves the step and sets the next touch date; weekends roll to Monday. A reply stops the sequence. A STOP (08) is permanent. A bounce (07) turns email off and keeps the call track. The last step parks a score 4 or 5 row with a revive date 45 days on and closes a score 3 row. A new signal on a parked row queues one revive touch.
+- Each view opens with one number and the next action. The counts the playbook names are there: rows by score, touches by sequence, replies by sequence and score, revives sent and answered. A rate reads Blind until ten sit in the denominator.
+- Nervous system: every entry writes its event by name to the audit trail (score.set, touch.logged, reply.logged, stop.logged, bounce.logged, row.parked, row.revived, score.reviewed), and the sidebar badges carry touches due, LinkedIn rows waiting, replies open and revives due.
+
+**Declared, for the Chair to confirm:** the six weeks run seven days apart and Fit Check on day 0, 3 and 7, as the handoff brief says. The four hand steps before WK1 in S5 are set one working day apart, and the calls and LinkedIn messages take no day gap of their own; the brief did not give these. row.parked is written when a signal is filed on a parked row, because parking itself is worked out, not typed.
+
+**Not in this item:** Dash never sends, never automates LinkedIn or Facebook, never scrapes and never reverses a STOP. No row was loaded: the registers start empty. The database script, the HOT Leads fields and the tracker columns are separate.
+
+**Proved:** sweep/i622.js, 0 faults on a local copy: six screens open with no page error and hold at 390 px; 10 points is score 5 on S5; a rule-out forces score 1; five unread factors score 5 points; a touch moves the step; Thursday 17 Dec plus three days rolls to Monday 21 Dec; seven touches park S4 with a revive date of 15 Nov 2026; STOP, bounce and reply each read as ruled; the audit trail carries each event. The sidebar map, the naming sweep and the home-address sweep read 0 faults. The full sweep runs on the push.
+
+**Founders 72:** applied as principles; the ballot runs on the push.
