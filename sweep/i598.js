@@ -1,5 +1,5 @@
 // Item 598 · node sweep/i598.js <index-url> <out.json>
-// The House Legal header and the House gap registers, by known answer through their own forms:
+// The CRM Legal header and the in-house gap registers, by known answer through their own forms:
 //  · Legal sits between Books and People; every Item 598 screen opens with no page error and none runs off the edge at 390 px;
 //  · Ownership register: 60% and 30% on one entity reads "not totaling 100%", and adding 10% clears it;
 //  · Entities: an annual report dated in the past reads past due; Insurance adds the premiums;

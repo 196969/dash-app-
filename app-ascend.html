@@ -1381,7 +1381,7 @@
       var nm = inp(), pk = sel([['full', 'Ascend Full'], ['pulse', 'Ascend Pulse'], ['momentum', 'Ascend Momentum']], 'full'), ae = inp({ type: 'email' }), an = inp();
       s.appendChild(h('h2', null, 'DashRite: set up a client company'));
       s.appendChild(card(null, h('div', { 'class': 'row' }, field('Company name', nm), field('Package', pk)), h('div', { 'class': 'row' }, field('First admin’s name', an), field('First admin’s work email', ae)),
-        h('p', { 'class': 'small muted' }, 'The admin signs in at this page with that email and adds their own people. Prices and invoices stay in the Dash House.'),
+        h('p', { 'class': 'small muted' }, 'The admin signs in at this page with that email and adds their own people. Prices and invoices stay in the Dash CRM.'),
         h('button', { type: 'button', 'class': 'btn', onclick: function () {
           var e = ae.value.trim().toLowerCase();
           if (!nm.value.trim() || !an.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { S.msg = { text: 'Add the company name, the admin’s name and a valid email.', bad: true }; return companyPicker(); }

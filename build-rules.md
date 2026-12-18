@@ -464,3 +464,17 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **What changed:** How it works in every Dash Core product (dash-product.js, v=610) and Data & privacy in Dash Ascend gain Getting help: write to TEdick@dashriteadvisory.com; Urgent the same business day, High the next business day, Normal within 3 business days; support reads records only when the owner switches it on. The words match each product's Support and Escalation Runbook.
 
 **Proved:** the seven product sweeps meet every known answer; ascend, ascend598 and ascend599 show 0 faults; How it works on Dash CRM shows the section.
+
+## Item 621 · Dash CRM: the private system takes its name back (18 Dec 2026)
+
+**Ruling:** the Chair, 18 Dec 2026, 12:12 PM ET: the name change is not to be used. The private system is called Dash CRM again, not Dash House (and not "home"). The tag "A World-Class ERP Software Program" stays. This reverses the naming of Item 584; the entries above keep the name used on their day.
+
+**What changed:** the product name on every tab, the sidebar mark, Dash Brain, the Second Seat, the dashboards, the links and apps pages and the sweeps read Dash CRM · A World-Class ERP Software Program. The in-house menu group is keyed In-house and shows "Dash CRM · in-house". Its areas read CRM Command, CRM Growth, CRM Operations, CRM People, CRM Systems and CRM Legal (each was "House …"), a one-for-one change so no two screens share a name. 307 places in 74 files; gate.py accepts the "CRM " area prefix beside "House ".
+
+**Left as they were:** House Format, House voice and House rule (the house style, not the product); the publishing house in Dash Publishing; internal keys and icons. "Dash CRM" in the Dash family still names the customer product (catalog rows, account 4055, the product page).
+
+**For the Chair's ruling:** the private system and the customer product now share the name Dash CRM; the menu tells them apart by group (Dash family · sellable, Dash CRM · in-house). The area names CRM Command to CRM Legal are the builder's choice and change in one pass if he names others.
+
+**Proved:** the template round-trips byte for byte; the logic script parses; sc-if and sc-for balance; sweep/i560.js on a local copy reads the name on the tab and the sidebar with 0 faults. The full sweep runs on the push.
+
+**Founders 72:** applied as principles; the ballot runs on the push.

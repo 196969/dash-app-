@@ -24,7 +24,7 @@
 </style>
 <link rel="stylesheet" href="dash-theme.css?v=578">
 <style id="pub-kit">
-/* Dash Publishing on the Dash family palette (Chair ruling, 13 Dec 2026): the kit's DashRite colours as on Dash House and Dash Ascend; the Dash Publishing logo stays. */
+/* Dash Publishing on the Dash family palette (Chair ruling, 13 Dec 2026): the kit's DashRite colours as on Dash CRM and Dash Ascend; the Dash Publishing logo stays. */
 .dk-tools{flex-wrap:wrap}.dk-tools button{white-space:nowrap}
 #main:focus{outline:none}
 .backbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px}
@@ -54,7 +54,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
 </div>
 <script>
 /* Dash Publishing · Item 576 (13 Dec 2026). Its own sign-in (emailed link, Supabase Auth) and its own records
-   (dash-api supabase/006_publishing.sql). Chair ruling 13 Dec 2026 (Rulebook MB19): Dash Publishing LLC stays outside the Dash House;
+   (dash-api supabase/006_publishing.sql). Chair ruling 13 Dec 2026 (Rulebook MB19): Dash Publishing LLC stays outside the Dash CRM;
    nothing here reads or writes DashRite's firm book. Row-level security in the database decides who sees what; this page never decides
    access on its own. The sample house runs in this browser only, applies the same reading rules, and saves nothing. */
 (function () {
@@ -454,7 +454,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     var g = h('div', { 'class': 'g' });
     g.appendChild(card('What is kept', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Each person’s name, email and role in the house.'), h('li', null, 'Titles, royalty lines, costs, launch tasks, readers and rights, each with who entered it.'), h('li', null, 'A trail of who added or changed what, read by the owner.'), h('li', null, 'Whether the EIN is on file. Never the number, and never a bank or card number.'))));
     g.appendChild(card('Who reads what', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'The owner: everything.'), h('li', null, 'Staff: titles, launch tasks, readers and rights. Never a royalty or a cost.'), h('li', null, 'An author: their own titles, those titles’ tasks and rights, and their royalty lines with their share. Never another author’s, never a cost, never the reader list.'), h('li', null, 'The database decides this on every request, not this page.'))));
-    g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Nothing is shared with DashRite Advisory’s books or its Dash House.'), h('li', null, 'Your sign-in link is sent by email. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
+    g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Nothing is shared with DashRite Advisory’s books or its Dash CRM.'), h('li', null, 'Your sign-in link is sent by email. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
     s.appendChild(g);
     s.appendChild(card('You', table(['Name', 'Email', 'Role', 'House'], [[S.me.name, S.me.email, { owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role], S.house.name]], 'Your profile'), h('p', { 'class': 'small muted' }, 'The owner keeps names and roles under People. You sign in with this email by an emailed link; there is no password.')));
     s.appendChild(card('Download my records', h('p', { 'class': 'muted' }, 'Every record you can read here, as one spreadsheet file.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () {
@@ -627,7 +627,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
 
   // The house (owner)
   function house() {
-    var s = section('The house', 'The company behind the imprint. Dash Publishing LLC is its own company, outside DashRite’s Dash House; its records live only here.');
+    var s = section('The house', 'The company behind the imprint. Dash Publishing LLC is its own company, outside DashRite’s Dash CRM; its records live only here.');
     var nm = inp({ value: S.house.name }), im = inp({ value: S.house.imprint || '' }), stt = inp({ value: S.house.state || '' }), ein = sel([['false', 'Not yet'], ['true', 'On file']], String(!!S.house.ein_on_file));
     s.appendChild(card('Details', h('div', { 'class': 'row' }, field('Legal name', nm), field('Imprint', im), field('State of formation', stt), field('EIN on file', ein)), h('p', { 'class': 'small muted' }, 'Only whether the EIN is on file is kept here, never the number itself.'),
       h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.updateHouse(S.house.id, { name: nm.value.trim() || S.house.name, imprint: im.value.trim() || null, state: stt.value.trim() || null, ein_on_file: ein.value === 'true' }).then(function () { S.house = Object.assign({}, S.house, { name: nm.value.trim() || S.house.name, imprint: im.value.trim() || null, state: stt.value.trim() || null, ein_on_file: ein.value === 'true' }); }), 'Saved.'); } }, 'Save')));
@@ -659,7 +659,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     var s = section('How it works', 'Dash Publishing runs a publishing house: its titles, the royalties each channel pays, what each book cost, the launch calendar, the readers and the rights.');
     s.appendChild(card('Who reads what', table(['Role', 'Reads and writes', 'Never sees'], [['Owner', 'Everything: titles, royalties, costs, profit, launches, readers, rights, people, the trail', ''], ['Staff', 'Titles, launch tasks, readers and rights', 'Any royalty, any cost, the trail'], ['Author', 'Their own titles, those titles’ launch tasks and rights, the royalty lines of their titles and their share; adds launch tasks on their titles', 'Another author’s title or royalties, any cost, the reader list']], 'Who reads what'), h('p', { 'class': 'small muted' }, 'The database decides this for every request, not this page.')));
     s.appendChild(card('The figures', h('ul', null, h('li', null, 'Every total is added from the lines on file; nothing is typed as a total.'), h('li', null, 'An author’s share is the royalty the house received times the author’s percent on the title.'), h('li', null, 'Profit by title is its royalties less its own costs. House costs count against the house, not a title.'), h('li', null, 'Empty means nothing is on file. Blind means a figure cannot be worked because something it needs is missing, such as an author’s share. A Blind figure is never shown as zero.'))));
-    s.appendChild(card('What stays out', h('ul', null, h('li', null, 'DashRite Advisory’s books and its Dash House. Dash Publishing LLC is its own company (Rulebook MB19).'), h('li', null, 'Tax identification numbers and bank details. Only whether the EIN is on file is kept.'), h('li', null, 'Any price shown to the public. List prices here are the house’s own records.'))));
+    s.appendChild(card('What stays out', h('ul', null, h('li', null, 'DashRite Advisory’s books and its Dash CRM. Dash Publishing LLC is its own company (Rulebook MB19).'), h('li', null, 'Tax identification numbers and bank details. Only whether the EIN is on file is kept.'), h('li', null, 'Any price shown to the public. List prices here are the house’s own records.'))));
     s.appendChild(card('The Founders’ principles behind it', h('ul', null, h('li', null, 'Containment: the publisher’s money never shares a book with DashRite’s, and every role reads only what it needs.'), h('li', null, 'Simplicity: a few screens that each answer one question.'), h('li', null, 'Cash as the scoreboard: royalties, costs and profit by title, read from the statements themselves.'), h('li', null, 'People, process, product: the same tested process as Dash Ascend, set to a publisher’s work.'))));
   }
 

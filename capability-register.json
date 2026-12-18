@@ -153,7 +153,7 @@
    "cap": "AI assistant",
    "core": false,
    "status": "none",
-   "how": "Not built in the app; Dash Brain reads it from the Dash House"
+   "how": "Not built in the app; Dash Brain reads it from the Dash CRM"
   },
   {
    "s": "crm",
@@ -277,7 +277,7 @@
    "cap": "Price and a way to buy",
    "core": false,
    "status": "none",
-   "how": "No buy step on the page; prices and invoices stay in the Dash House"
+   "how": "No buy step on the page; prices and invoices stay in the Dash CRM"
   },
   {
    "s": "ascend",
@@ -433,7 +433,7 @@
    "cap": "AI assistant",
    "core": false,
    "status": "none",
-   "how": "Not built in the app; Dash Brain reads it from the Dash House"
+   "how": "Not built in the app; Dash Brain reads it from the Dash CRM"
   },
   {
    "s": "books",
@@ -571,7 +571,7 @@
    "cap": "AI assistant",
    "core": false,
    "status": "none",
-   "how": "Not built in the app; Dash Brain reads it from the Dash House"
+   "how": "Not built in the app; Dash Brain reads it from the Dash CRM"
   },
   {
    "s": "legal",
@@ -709,7 +709,7 @@
    "cap": "AI assistant",
    "core": false,
    "status": "none",
-   "how": "Not built in the app; Dash Brain reads it from the Dash House"
+   "how": "Not built in the app; Dash Brain reads it from the Dash CRM"
   },
   {
    "s": "growth",
@@ -847,7 +847,7 @@
    "cap": "AI assistant",
    "core": false,
    "status": "none",
-   "how": "Not built in the app; Dash Brain reads it from the Dash House"
+   "how": "Not built in the app; Dash Brain reads it from the Dash CRM"
   },
   {
    "s": "portal",
@@ -985,7 +985,7 @@
    "cap": "AI assistant",
    "core": false,
    "status": "none",
-   "how": "Not built in the app; Dash Brain reads it from the Dash House"
+   "how": "Not built in the app; Dash Brain reads it from the Dash CRM"
   },
   {
    "s": "learn",
@@ -1101,7 +1101,7 @@
    "cap": "Price and a way to buy",
    "core": false,
    "status": "none",
-   "how": "By invitation only; Mentorship prices stay in the Dash House and are never public"
+   "how": "By invitation only; Mentorship prices stay in the Dash CRM and are never public"
   },
   {
    "s": "mentorship",
@@ -1119,7 +1119,7 @@
    "cap": "AI assistant",
    "core": false,
    "status": "none",
-   "how": "Not built in the app; Dash Brain reads it from the Dash House"
+   "how": "Not built in the app; Dash Brain reads it from the Dash CRM"
   },
   {
    "s": "mentorship",

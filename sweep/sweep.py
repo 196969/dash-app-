@@ -243,8 +243,8 @@ def forwarders(root):
     return bad
 
 def mentorcat(root):
-    """Item 532, revised in Item 593: Dash House's catalog lists Dash Mentorship's three member tiers at the approved prices (1 Dec 2026), and
-    the Dash Mentorship product shows no price at all (Chair ruling, 13 Dec 2026: Mentorship prices live in Dash House only)."""
+    """Item 532, revised in Item 593: Dash CRM's catalog lists Dash Mentorship's three member tiers at the approved prices (1 Dec 2026), and
+    the Dash Mentorship product shows no price at all (Chair ruling, 13 Dec 2026: Mentorship prices live in Dash CRM only)."""
     sys.path.insert(0, root); from codec import decode
     src = decode(open(os.path.join(root, 'index.html'), encoding='utf-8').read())[1]
     m = re.search(r'\{"name": "Dash Mentorship", .*?"services": (\[\[.*?\]\]), "improves"', src, re.S)
@@ -258,9 +258,9 @@ def mentorcat(root):
         elif cat[line[0]] != price: bad.append('mentorship catalog: %s reads %s, approved %s' % (name, cat[line[0]], price))
     pg = open(os.path.join(root, 'app-mentorship.html'), encoding='utf-8').read()
     hit = re.search(r'\$\s?\d[\d,]*', pg)
-    if hit: bad.append('mentorship: the page shows a price (%s); Dash Mentorship prices live in Dash House only' % hit.group(0))
+    if hit: bad.append('mentorship: the page shows a price (%s); Dash Mentorship prices live in Dash CRM only' % hit.group(0))
     if not re.search(r"static MENTOR_WINDOW = Object\.freeze\(\{ days: \[", src): bad.append('mentorship window: Dash declares no session window')
-    print('mentorship catalog: the three member tiers at the approved prices in Dash House; no price on the Dash Mentorship page' if not bad else '; '.join(bad))
+    print('mentorship catalog: the three member tiers at the approved prices in Dash CRM; no price on the Dash Mentorship page' if not bad else '; '.join(bad))
     return bad
 
 def statutory(root):
@@ -697,7 +697,7 @@ def board559(root, base, out):
     return [l[:600] for l in lines[1:] or lines] if r.returncode else []
 
 def i560(root, base, out):
-    """Item 560: Dash House · A World-Class ERP Software Program by known answer: the product name on the tab and the sidebar, the Chair's
+    """Item 560: Dash CRM · A World-Class ERP Software Program by known answer: the product name on the tab and the sidebar, the Chair's
     menu order, the Rulebook seed and Ask the Brain with its source, fix once in the Brain Log and the Friday check, the firm decision
     ballot at the 46.5 line, the approval matrix gap, the standard Finance Calendar, a MACRS first year, the chart kit, every new screen
     clean and 390 px holding."""
@@ -707,7 +707,7 @@ def i560(root, base, out):
     return [l[:600] for l in lines[1:] or lines] if r.returncode else []
 
 def i598(root, base, out):
-    """Item 598: the House Legal header between Books and People and the House gap registers, by known answer through their own forms:
+    """Item 598: the CRM Legal header between Books and People and the in-house gap registers, by known answer through their own forms:
     ownership totaling 100%, a past-due annual report, premiums added, a 50% win rate, a worked placement fee with no invoice flagged,
     incomplete W-2 paperwork, work started on an unsigned change, approved leave days; every new screen clean and 390 px holding."""
     r = subprocess.run(['node', os.path.join(HERE, 'i598.js'), base + 'index.html', out + '/i598.json'], capture_output=True, text=True)
@@ -810,7 +810,7 @@ def ascend(root, base, out):
     return [x for x in lines if 'fault(s)' not in x] or (['ascend: no output ' + r.stderr.strip()[-200:]] if r.returncode else [])
 
 def publishing(root, base, out):
-    """Item 576: Dash Publishing, the standalone with its own sign-in (Dash Publishing LLC, kept outside the Dash House by Rulebook MB19),
+    """Item 576: Dash Publishing, the standalone with its own sign-in (Dash Publishing LLC, kept outside the Dash CRM by Rulebook MB19),
     by known answer on the sample house and on a stand-in sign-in library. The database's access rules are proved in dash-api
     supabase/test_006.sh."""
     r = subprocess.run(['node', os.path.join(HERE, 'publishing.js'), base], capture_output=True, text=True)
