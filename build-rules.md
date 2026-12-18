@@ -556,3 +556,17 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Proved:** round trip true; acorn parse and sc-if/sc-for balance pass. sweep/i622.js, 0 faults on a local copy: a touch today puts the next touch seven days on in S4 and in S5, a Saturday touch in S3 puts the next touch on the Monday nine days on, and the Router states the rule. i623, i598 and the ledger sweep read 0 faults. Sidebar map 0, naming sweep 0 shared titles, home-address sweep 733 screens, 0 faults. The full sweep runs on the push.
 
 **Founders 72:** applied as principles; the ballot runs on the push.
+
+## Item 626 · The revenue ceiling is $150 million (18 Dec 2026)
+
+**Ruling:** the Chair, 18 Dec 2026, 2:25 PM ET: "I already confirmed it's 150 million ceiling." The ICP Scoring Rubric he approved on 18 Dec sets it, and "hasn't changed" in his 1:36 PM ruling meant unchanged from that rubric.
+
+**Corrected:** Item 625 read "hasn't changed" as the $100 million of the Apollo profile and wrote $100M into the rule-out and the top revenue factor. That reading was the builder's error. Both read $150M again: "Published revenue over $150M" and "Published, up to $150M". The $100M text was live for about an hour, with no row scored against it (the Router holds no rows).
+
+**Stands from Item 625:** the Dash area names, one touch a week, the wording on who sends. The sign-off is "With thanks, Timothy".
+
+**Open with the records office, not the Chair:** the Apollo company profile still reads up to $100 million and is brought to $150 million at the next Apollo session.
+
+**Proved:** round trip true; acorn parse and sc-if/sc-for balance pass; sweep/i622.js, 0 faults on a local copy with the $150M option. The full sweep runs on the push.
+
+**Founders 72:** applied as principles; the ballot runs on the push.

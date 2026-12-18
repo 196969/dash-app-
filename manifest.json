@@ -2,31 +2,19 @@
   "branch": "branch",
   "files": {
     "build-rules.md": {
-      "sha256": "84322e0d2e2cdd85577b61378b0d5b2feaac3df7e8d9dbc548fb842e15b10349",
-      "size": 92557
+      "sha256": "281d83ce4c0c6e2a814c347ceb9d59eae94d5dc8b2a7f3d6100a652d0925de6a",
+      "size": 93763
     },
     "index.html": {
-      "sha256": "2bce6f7c62d174bcb6fd96253b067528d4253c829014f8f9865390b4324f56e1",
+      "sha256": "c3a3627e368c8e8109cecd18329dfe697ef4e61d7eeba827edb6971d45bd43c0",
       "size": 10651585
     },
-    "sweep/i598.js": {
-      "sha256": "1c06ece82dd088321b0231e01444b58efe6e848d2b20b5e8029ad68f747c5d93",
-      "size": 6339
-    },
     "sweep/i622.js": {
-      "sha256": "0a7878edcf0c617df3baf97c07e4b6643f8fd86a7707976ace3b2b647415e407",
+      "sha256": "b480ca21e2806755951b9f2fe3346e8f27e30ac88780cfac24c50a827365fd10",
       "size": 9818
-    },
-    "sweep/ledger.js": {
-      "sha256": "92eaf21cb5fff1faf480b921ae28c8173780b8ee3a121fc73ce2b4ef4fb8d57d",
-      "size": 33475
-    },
-    "sweep/sweep.py": {
-      "sha256": "d2a14e1cd97821587249ea2a32b785c57200019af3a1f8e8ede40c59ad890751",
-      "size": 162459
     }
   },
-  "pass": "Item 625",
+  "pass": "Item 626",
   "repo": "196969/dash-app-",
-  "written": "2026-12-18 19:22:08 UTC"
+  "written": "2026-12-18 19:27:45 UTC"
 }
