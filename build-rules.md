@@ -536,3 +536,23 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Proved:** sweep/i624.js, 0 faults on a local copy, 10 cases: Dash Growth reads score 5 at 10 points, 2 at 3 points, 1 on a rule-out and none unread, and names only the score-5 prospect; Dash Mentorship, Dash Legal (four lines), the customer Dash CRM and the Portal task each read their known answer. Dash Ascend's one-on-one saved with the loop, and "Ready now" with no evidence was refused, then saved with evidence, in the sample. The seven product sweeps and the Dash Ascend sweeps read 0 faults. The full sweep runs on the push.
 
 **Founders 72:** applied as principles; the ballot runs on the push.
+
+## Item 625 · Four rulings applied: the Dash area names, one touch a week, the $100 million ceiling, who sends (18 Dec 2026)
+
+**Ruling:** the Chair, 18 Dec 2026, 1:36 PM ET, on the five questions put to him after Items 621 to 624.
+
+1. **Sending.** "Claude never sends that is correct unless I authorize it." Nothing goes to a prospect without the Chair's word. The two lines in the outbound sequence that read "The Chair sends every prospect message" now read "No prospect message goes out without the Chair's word". Dash itself still never sends.
+2. **One touch a week.** Every step in S5, S4 and S3 is seven days after the one before it, with a weekend rolled to Monday. S5 runs thirteen weeks, S4 seven, S3 three. The playbook's shorter gaps (Fit Check on day 0, 3 and 7; the S5 hand steps one working day apart; a call on the same day as WK3) are not used. The S3 steps are named week 1, week 2 and week 3. The Router states the rule and its source.
+3. **Sign-off.** Read as "With thanks, Timothy", the sign-off the built drafts already carry. No message text sits in Dash CRM yet, so nothing changed in the product; the playbook's "Tim" is not used when the message text is loaded.
+4. **Revenue ceiling.** "Hasn't changed": it stays at $100 million, the figure the Chair set on 17 Nov 2026. The rule-out reads "Published revenue over $100M" and the top revenue factor reads "Published, up to $100M" (both read $150M from the rubric in Item 622).
+5. **In-house area names.** "CRM Command", "CRM Growth", "CRM Operations", "CRM People" and "CRM Systems" (the builder's choice in Item 621) become "Dash Command", "Dash Growth", "Dash Operations", "Dash People" and "Dash Systems". "CRM Legal" becomes "Dash Legal" on the same pattern; the Chair's message stopped before a sixth name, so this one is the builder's reading and is named to him. 118 replacements in the app; three in the sweeps.
+
+**Named to the Chair:** the in-house area "Dash Growth" now shares its name with the sellable Dash Growth, as the in-house Dash CRM does with the customer Dash CRM. The naming sweep reads no shared screen title.
+
+**Fixed on the way:** sweep/i622.js held a fixed date (a touch on 17 Dec 2026, next touch 21 Dec 2026) that would have read a fault from 21 Dec 2026 on, when that row fell due. Its dates are now worked from the day the sweep runs.
+
+**Not changed:** build-rules history (Items 621 to 624 keep the names they were built with); the ICP Scoring Rubric and the Outbound Sequence Playbook, Word documents from the outbound-sequence chat, still read $150M, the shorter gaps and "Tim" until they are re-issued.
+
+**Proved:** round trip true; acorn parse and sc-if/sc-for balance pass. sweep/i622.js, 0 faults on a local copy: a touch today puts the next touch seven days on in S4 and in S5, a Saturday touch in S3 puts the next touch on the Monday nine days on, and the Router states the rule. i623, i598 and the ledger sweep read 0 faults. Sidebar map 0, naming sweep 0 shared titles, home-address sweep 733 screens, 0 faults. The full sweep runs on the push.
+
+**Founders 72:** applied as principles; the ballot runs on the push.

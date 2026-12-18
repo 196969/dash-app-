@@ -736,7 +736,7 @@ def i560(root, base, out):
     return [l[:600] for l in lines[1:] or lines] if r.returncode else []
 
 def i598(root, base, out):
-    """Item 598: the CRM Legal header between Books and People and the in-house gap registers, by known answer through their own forms:
+    """Item 598: the Dash Legal header between Books and People and the in-house gap registers, by known answer through their own forms:
     ownership totaling 100%, a past-due annual report, premiums added, a 50% win rate, a worked placement fee with no invoice flagged,
     incomplete W-2 paperwork, work started on an unsigned change, approved leave days; every new screen clean and 390 px holding."""
     r = subprocess.run(['node', os.path.join(HERE, 'i598.js'), base + 'index.html', out + '/i598.json'], capture_output=True, text=True)
