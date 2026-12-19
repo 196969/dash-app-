@@ -397,7 +397,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     nav(); clear($main);
     var sc = SCREENS.filter(function (x) { return x[0] === S.view; })[0]; screenTitle(S.view === 'title' && byId()[S.titleId] ? byId()[S.titleId].data.title : sc ? sc[1] : 'Today', S.house.name);
     if (S.msg) $main.appendChild(note(S.msg.text, S.msg.bad));
-    var fn = { home: home, titles: titles, royalties: royaltiesScreen, costs: costs, launches: launches, readers: readers, rights: rights, people: people, house: house, guide: guide, glossary: glossary, privacy: privacy, title: titlePage }[S.view];
+    var fn = { home: home, titles: titles, royalties: royaltiesScreen, costs: costs, launches: launches, readers: readers, rights: rights, people: people, house: house, guide: guide, glossary: glossary, privacy: function () { privacy(); var pc = pwCard(); if (pc) $main.appendChild(pc); }, title: titlePage }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     fn();
@@ -529,7 +529,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     g.appendChild(card('Who reads what', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'The owner: everything.'), h('li', null, 'Staff: titles, launch tasks, readers and rights. Never a royalty or a cost.'), h('li', null, 'An author: their own titles, those titles’ tasks and rights, and their royalty lines with their share. Never another author’s, never a cost, never the reader list.'), h('li', null, 'The database decides this on every request, not this page.'))));
     g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Nothing is shared with DashRite Advisory’s books or its Dash CRM.'), h('li', null, 'Your sign-in link is sent by email. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
     s.appendChild(g);
-    s.appendChild(card('You', table(['Name', 'Email', 'Role', 'House'], [[S.me.name, S.me.email, { owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role], S.house.name]], 'Your profile'), h('p', { 'class': 'small muted' }, 'The owner keeps names and roles under People. You sign in with this email by an emailed link; there is no password.')));
+    s.appendChild(card('You', table(['Name', 'Email', 'Role', 'House'], [[S.me.name, S.me.email, { owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role], S.house.name]], 'Your profile'), h('p', { 'class': 'small muted' }, 'The owner keeps names and roles under People. You sign in with this email and a password you choose.')));
     s.appendChild(card('Download my records', h('p', { 'class': 'muted' }, 'Every record you can read here, as one spreadsheet file.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () {
       var b = byId(), rows = [['Kind', 'Title', 'Detail', 'Month or date', 'Units', 'Amount', 'Your share']];
       S.items.forEach(function (x) { var d = x.data || {}; rows.push([x.kind, x.kind === 'title' ? d.title : titleName(x.title_id), d.task || d.what || d.channel || d.right || d.name || d.status || '', d.period || d.due || d.date || d.pub_date || '', d.units != null ? d.units : '', d.amount != null ? d.amount : '', x.kind === 'sale' && role() === 'author' ? authorShare(x, b) : '']); });
@@ -707,7 +707,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     s.appendChild(card('Details', h('div', { 'class': 'row' }, field('Legal name', nm), field('Imprint', im), field('State of formation', stt), field('EIN on file', ein)), h('p', { 'class': 'small muted' }, 'Only whether the EIN is on file is kept here, never the number itself.'),
       h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.updateHouse(S.house.id, { name: nm.value.trim() || S.house.name, imprint: im.value.trim() || null, state: stt.value.trim() || null, ein_on_file: ein.value === 'true' }).then(function () { S.house = Object.assign({}, S.house, { name: nm.value.trim() || S.house.name, imprint: im.value.trim() || null, state: stt.value.trim() || null, ein_on_file: ein.value === 'true' }); }), 'Saved.'); } }, 'Save')));
     var me = S.me, mn = inp({ value: me.name });
-    s.appendChild(card('Your profile', h('div', { 'class': 'row' }, field('Your name', mn), h('div', null, h('div', { 'class': 'small muted' }, 'Email'), h('div', null, me.email)), h('div', null, h('div', { 'class': 'small muted' }, 'Role'), h('div', null, { owner: 'Owner', staff: 'Staff', author: 'Author' }[me.role]))), h('p', { 'class': 'small muted' }, 'You sign in with this email by an emailed link; there is no password to keep. To change the email, add the new one under People, sign in with it, then remove the old one.'),
+    s.appendChild(card('Your profile', h('div', { 'class': 'row' }, field('Your name', mn), h('div', null, h('div', { 'class': 'small muted' }, 'Email'), h('div', null, me.email)), h('div', null, h('div', { 'class': 'small muted' }, 'Role'), h('div', null, { owner: 'Owner', staff: 'Staff', author: 'Author' }[me.role]))), h('p', { 'class': 'small muted' }, 'You sign in with this email and a password you choose. To change the email, add the new one under People, sign in with it, then remove the old one.'),
       h('button', { type: 'button', 'class': 'btn', onclick: function () { if (!mn.value.trim()) { S.msg = { text: 'Your name cannot be empty.', bad: true }; return render(); } act(S.store.updatePerson(me.id, { name: mn.value.trim() }), 'Your name is saved.'); } }, 'Save your name')));
     if (S.operator) s.appendChild(card('Another publishing house', h('p', { 'class': 'small muted' }, 'Set up a second house only for a separate company. This house stays as it is.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { S.house = null; S.showSetup = true; render(); } }, 'Set up another publishing house')));
     s.appendChild(card('Export everything', h('p', { 'class': 'muted' }, 'Every record of the house as spreadsheet files you can open in Excel: titles, royalties, costs, launch tasks, readers and rights.'),
@@ -758,20 +758,82 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
   }
   function open(c) { S.house = c; var pl = readPlace(location.hash) || storedPlace(c.id) || { view: 'home' }; S.view = pl.view; S.titleId = pl.title; try { history.replaceState(null, '', placeHash()); } catch (e) {} refresh().then(render).catch(function (e) { S.msg = { text: e.message, bad: true }; render(); }); }
   function loadHouses() { return S.store.houses().then(function (H) { S.houses = H || []; }); }
+  /* Item 630 · sign in with email and password (the Chair's ruling, 19 Dec 2026): no sign-in link to wait for */
+  var PW_MIN = 10;
+  function pwInput(ac) { return inp({ type: 'password', autocomplete: ac || 'current-password', placeholder: 'At least ' + PW_MIN + ' characters' }); }
+  function pwShow(list) { var c = h('input', { type: 'checkbox' }); c.addEventListener('change', function () { list.forEach(function (i) { i.type = c.checked ? 'text' : 'password'; }); }); return h('label', { 'class': 'small', style: 'display:flex;gap:8px;align-items:center;margin-top:8px' }, c, 'Show password'); }
+  function pwSignIn(left, client, appKey, word) {
+    var mode = 'in', box = h('div'); left.appendChild(box);
+    function draw() {
+      clear(box);
+      var em = inp({ type: 'email', autocomplete: 'email', placeholder: 'you@yourcompany.com' }); em.value = pwSignIn.email || '';
+      var pw = mode === 'forgot' ? null : pwInput(mode === 'new' ? 'new-password' : 'current-password'), pw2 = mode === 'new' ? pwInput('new-password') : null;
+      var msg = h('div', { 'aria-live': 'polite' }), say = function (t, bad) { clear(msg); msg.appendChild(note(t, bad)); };
+      var email = function () { var e = em.value.trim(); pwSignIn.email = e; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { say('Enter your ' + word + '.', true); return null; } return e.toLowerCase(); };
+      var b = h('button', { type: 'button', 'class': 'btn', onclick: function () {
+        var e = email(); if (!e) return;
+        if (mode === 'forgot') { b.disabled = true; say('Sending…'); client.auth.resetPasswordForEmail(e, { redirectTo: location.origin + location.pathname }).then(function (r) { b.disabled = false; if (r && r.error) say('Could not send: ' + r.error.message, true); else say('Check your email for one link. It opens here so you can choose a new password. After that, you sign in with your password.'); }); return; }
+        if (pw.value.length < PW_MIN) { say('The password needs at least ' + PW_MIN + ' characters.', true); return; }
+        if (mode === 'new') {
+          if (pw.value !== pw2.value) { say('The two passwords do not match.', true); return; }
+          b.disabled = true; say('Creating your password…');
+          client.auth.signUp({ email: e, password: pw.value, options: { emailRedirectTo: location.origin + location.pathname, data: { app: appKey } } }).then(function (r) {
+            b.disabled = false;
+            if (r && r.error) { say(/registered|exists/i.test(r.error.message) ? 'This email already has an account. Use Forgot password to set its password.' : r.error.message, true); return; }
+            if (r.data && r.data.session) { location.replace(location.origin + location.pathname); return; }
+            if (r.data && r.data.user && r.data.user.identities && !r.data.user.identities.length) { say('This email already has an account. Use Forgot password to set its password.', true); return; }
+            say('Done. We sent one email to confirm the address. Click its link once; after that, sign in here with your email and password.');
+          }).catch(function () { b.disabled = false; say('That could not be done just now. Try again in a minute.', true); });
+          return;
+        }
+        b.disabled = true; say('Signing in…');
+        client.auth.signInWithPassword({ email: e, password: pw.value }).then(function (r) {
+          b.disabled = false;
+          if (r && r.error) { say(/confirm/i.test(r.error.message) ? 'Confirm your email first: click the link in the email we sent, then sign in.' : 'That email and password do not match. Try again, or use Forgot password.', true); return; }
+          location.replace(location.origin + location.pathname);
+        }).catch(function () { b.disabled = false; say('Sign-in could not be checked just now. Try again in a minute.', true); });
+      } }, mode === 'new' ? 'Create my password' : mode === 'forgot' ? 'Email me a reset link' : 'Sign in');
+      [em, pw, pw2].forEach(function (x) { if (x) x.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') b.click(); }); });
+      var sw = function (t, m) { return h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { pwSignIn.email = em.value.trim(); mode = m; draw(); } }, t); };
+      add(box, [field(word.charAt(0).toUpperCase() + word.slice(1), em)]);
+      if (pw) add(box, [field(mode === 'new' ? 'Choose a password' : 'Password', pw)]);
+      if (pw2) add(box, [field('Type it again', pw2)]);
+      if (pw) box.appendChild(pwShow(pw2 ? [pw, pw2] : [pw]));
+      if (mode === 'new') box.appendChild(h('p', { 'class': 'small muted', style: 'margin:8px 0 0' }, 'For first-time use. The email must be the one you were added with. We send one email to confirm it; after that it is your email and password only.'));
+      if (mode === 'forgot') box.appendChild(h('p', { 'class': 'small muted', style: 'margin:8px 0 0' }, 'Also for anyone who used to sign in by emailed link: this sets your first password.'));
+      add(box, [h('div', { style: 'margin-top:12px' }, b), msg]);
+      add(box, [h('div', { 'class': 'row', style: 'margin-top:14px;gap:8px;flex-wrap:wrap' }, mode !== 'in' ? sw('Back to sign in', 'in') : null, mode !== 'new' ? sw('First time here? Create your password', 'new') : null, mode !== 'forgot' ? sw('Forgot password?', 'forgot') : null)]);
+    }
+    draw();
+  }
+  function pwSave(client, pw, pw2, msg, btn, then) {
+    clear(msg);
+    if (pw.value.length < PW_MIN) { msg.appendChild(note('At least ' + PW_MIN + ' characters.', true)); return; }
+    if (pw.value !== pw2.value) { msg.appendChild(note('The two passwords do not match.', true)); return; }
+    btn.disabled = true;
+    client.auth.updateUser({ password: pw.value }).then(function (r) { btn.disabled = false; if (r && r.error) { msg.appendChild(note(r.error.message, true)); return; } pw.value = pw2.value = ''; then(); }).catch(function () { btn.disabled = false; msg.appendChild(note('It could not be saved just now. Try again in a minute.', true)); });
+  }
+  function pwRecovery(client) {
+    clear($nav); clear($main);
+    var pw = pwInput('new-password'), pw2 = pwInput('new-password'), msg = h('div', { 'aria-live': 'polite' });
+    var b = h('button', { type: 'button', 'class': 'btn', onclick: function () { pwSave(client, pw, pw2, msg, b, function () { try { SH.toast('Password saved. Use it to sign in from now on.'); } catch (e) {} setTimeout(function () { location.replace(location.origin + location.pathname); }, 900); }); } }, 'Save my password');
+    $main.appendChild(card('Choose your password', h('p', { 'class': 'muted' }, 'From now on you sign in with your email and this password.'), field('New password', pw), field('Type it again', pw2), pwShow([pw, pw2]), h('div', { style: 'margin-top:12px' }, b), msg));
+  }
+  function pwCard() {
+    var client = window.__dashAuth; if (!client || (S.store && S.store.sample)) return null;
+    var pw = pwInput('new-password'), pw2 = pwInput('new-password'), msg = h('div', { 'aria-live': 'polite' });
+    var b = h('button', { type: 'button', 'class': 'btn small', onclick: function () { pwSave(client, pw, pw2, msg, b, function () { msg.appendChild(note('Password saved. Sign in with your email and this password from now on.')); }); } }, 'Save my password');
+    return card('Password', h('p', { 'class': 'small muted' }, 'Set or change the password you sign in with. At least ' + PW_MIN + ' characters.'), field('New password', pw), field('Type it again', pw2), pwShow([pw, pw2]), h('div', { style: 'margin-top:10px' }, b), msg);
+  }
+
   function signInScreen(cfg, client, why) {
     clear($nav); clear($who); clear($main);
     var s = h('div', { 'class': 'g', style: 'margin-top:16px' }); $main.appendChild(s);
     var left = card('Sign in to Dash Publishing');
     if (why) left.appendChild(note(why, true));
     if (client) {
-      var em = inp({ type: 'email', autocomplete: 'email', placeholder: 'you@example.com' }), msg = h('div', { 'aria-live': 'polite' });
-      var b = h('button', { type: 'button', 'class': 'btn', onclick: function () {
-        var e = em.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { clear(msg); msg.appendChild(note('Enter your email.', true)); return; }
-        b.disabled = true; clear(msg); msg.appendChild(note('Sending your sign-in link…'));
-        client.auth.signInWithOtp({ email: e, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { app: 'publishing' } } }).then(function (r) { b.disabled = false; clear(msg); msg.appendChild(r && r.error ? note('Could not send the link: ' + r.error.message, true) : note('Check your email for the sign-in link. It opens Dash Publishing signed in. No password is needed.')); });
-      } }, 'Email me a sign-in link');
-      em.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') b.click(); });
-      add(left, [h('p', { 'class': 'muted' }, 'Use the email the house owner added you with.'), field('Email', em), b, msg]);
+      left.appendChild(h('p', { 'class': 'muted' }, 'Sign in with the email the house owner added you with, and your password.'));
+      pwSignIn(left, client, 'publishing', 'email');
     } else {
       left.appendChild(h('p', null, cfg && cfg.unreachable ? 'The sign-in service cannot be reached right now.' : 'Sign-in is not switched on yet.'));
       left.appendChild(h('p', { 'class': 'muted' }, 'In the meantime the sample house shows how it works. It runs in this browser and saves nothing.'));
@@ -787,10 +849,13 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     fetch(API + '/api/public-config', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return { unreachable: true }; }).then(function (cfg) {
       if (!cfg || !cfg.accounts || !cfg.accounts.enabled) return signInScreen(cfg, null);
       return loadScript(SB_JS).then(function () {
-        var client = window.supabase.createClient(cfg.accounts.supabaseUrl, cfg.accounts.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } });
+        var REC = /type=recovery/.test(location.hash + location.search);
+        var client = window.supabase.createClient(cfg.accounts.supabaseUrl, cfg.accounts.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } }); window.__dashAuth = client;
+        if (client.auth.onAuthStateChange) client.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') { REC = true; pwRecovery(client); } });
         return client.auth.getSession().then(function (r) {
           var session = r && r.data && r.data.session;
           if (!session) return signInScreen(cfg, client);
+          if (REC) return pwRecovery(client);
           S.store = CloudStore(client, session);
           return S.store.claim().catch(function () { return 0; }).then(function () { return S.store.isOperator(); }).then(function (op) { S.operator = op; return loadHouses(); }).then(function () { if (S.houses.length === 1) return open(S.houses[0]); render(); });
         });

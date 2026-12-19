@@ -628,3 +628,18 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Not touched:** the database (no new record type and no script).
 
 **Proved:** sweep/i629.js (both apps, desktop and phone, no page errors); sweep/i629auto.js (the refresh fires after a minute, not at 30 seconds, and holds off while typing, in both apps); ascend, ascend598, ascend599, publishing, i624, i627 and products: 0 faults. Founders 72: applied as principles; the ballot runs on the push.
+
+## Item 630 · Password sign-in for Dash Ascend and Dash Publishing (19 Dec 2026)
+
+The Chair's ruling: no more signing in through an emailed link. Both apps now sign in with **email and password**.
+
+- **Sign in:** email + password, a Show password tick, Enter to submit. Wrong details say so plainly; an unconfirmed email says to click its confirm link first.
+- **First time here? Create your password:** for someone already added. Passwords need at least 10 characters, typed twice. One confirm email is sent; after that it is email and password only. An email that already has an account is told to use Forgot password.
+- **Forgot password?:** sends one reset email; its link opens a Choose your password screen. This is also how anyone who used the old link sign-in sets a first password.
+- **Change it any time:** a Password card on My profile (Ascend) and on Data & privacy (Publishing).
+- **Unchanged:** sign-ups stay invite-only (the sign-up is still marked with the app's name), the Microsoft button stays in Ascend, and two-factor stays off. Passwords are held by Supabase sign-in, never by the apps.
+- **Sweeps updated:** the ascend sweep now checks password sign-in in place of Item 582's code entry (a password works inside the iPhone Home Screen app with no email step); the publishing sweep creates a password and checks the invite-only mark.
+
+**Not touched:** the database and the Supabase sign-in settings (email sign-in with password was already on).
+
+**Proved:** ascend, publishing, i624, i627, products: 0 faults; i629 and i629auto pass in both apps; a stand-in sign-in test covers sign in, wrong password, too short, create, already registered, forgot and the reset screen, with no page errors.

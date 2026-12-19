@@ -78,7 +78,7 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   await as(p,'p4');if(!(await main(p)).includes('Write this week’s check-in'))bad('Needs you does not list a missing check-in');
   await nav(p,'Data & privacy');if(!(await main(p)).includes('Upward review results show only at three answers'))bad('Data & privacy does not state the upward-review hold');
   await nav(p,'My week');const [dl]=await Promise.all([p.waitForEvent('download'),p.click('button:has-text("Add the rhythm to my calendar")')]);const ics=require('fs').readFileSync(await dl.path(),'utf8');if(!ics.includes('RRULE:FREQ=WEEKLY;BYDAY=FR')||!ics.includes('BEGIN:VCALENDAR'))bad('the rhythm calendar file is not a weekly calendar');
-  if(!(await p.content()).includes("data: { app: 'ascend' }"))bad('a sign-up from this page is not marked for the invite-only hook');
+  {const c=await p.content();if(!(c.includes("pwSignIn(left, client, 'ascend'")&&c.includes("data: { app: appKey }")))bad('a sign-up from this page is not marked for the invite-only hook');}
   // Item 578 · private feedback, requests, the admin's review cycle, the one-on-one agenda, goal notes, reminders
   await as(p,'p3');await nav(p,'Feedback');await p.selectOption('select[aria-label="Give feedback to"]','p4');await p.fill('textarea[aria-label="Your feedback"]','Great handover notes on the Miami order');await p.click('button:has-text("Send feedback")');await p.waitForTimeout(150);
   await as(p,'p4');await nav(p,'Feedback');if(!(await main(p)).includes('Great handover notes'))bad('the person cannot read feedback given to them');
@@ -148,8 +148,8 @@ return {auth:{getSession:function(){return Promise.resolve({data:{session:{user:
   await p.context().addInitScript(()=>{try{Object.defineProperty(Notification,'permission',{get:()=>'granted'});Notification.requestPermission=()=>Promise.resolve('granted');}catch(e){}});await p.reload();await p.waitForTimeout(900);await nav(p,'My profile');
   {const on=p.locator('button:has-text("Turn on notifications on this device")');if(await on.count()!==1)bad('signed in: no button to turn on phone notifications');
    else{await on.click();await p.waitForTimeout(1200);if(!/Notifications did not turn on: phone notifications are not switched on at DashRite yet/.test(await main(p)))bad('signed in: turning on notifications with no server key does not say why');}}
-  // Item 582: the sign-in screen accepts the one-time code from the sign-in email (the iPhone Home Screen app needs it)
-  {const a=require('fs').readFileSync(require('path').join(__dirname,'..','app-ascend.html'),'utf8');if(!/verifyOtp\(\{ email: e, token: t, type: 'email' \}\)/.test(a)||!a.includes("'Sign in with the code'")||!a.includes("autocomplete: 'one-time-code'"))bad('the sign-in screen does not accept the code from the sign-in email');}
+  // Item 630 (replaces Item 582's code entry): sign-in is email and password, which works inside the iPhone Home Screen app with no email step
+  {const a=require('fs').readFileSync(require('path').join(__dirname,'..','app-ascend.html'),'utf8');if(!a.includes('client.auth.signInWithPassword(')||!a.includes("autocomplete: ac || 'current-password'")||a.includes('signInWithOtp'))bad('the sign-in screen does not sign in with email and password');}
   {const sw=require('fs').readFileSync(require('path').join(__dirname,'..','sw.js'),'utf8');if(!/addEventListener\('push'[\s\S]*showNotification/.test(sw)||!/addEventListener\('notificationclick'[\s\S]*openWindow/.test(sw))bad('sw.js does not show pushed notifications or open Dash Ascend from one');}
   if(p.__errs.length)bad('page errors signed in: '+p.__errs.slice(0,3).join(' | '));
  }catch(e){bad('the run stopped: '+String(e.message||e).slice(0,200))}
