@@ -262,6 +262,15 @@
     return { answers: n, invited: invited, held: false, enps: Math.round(100 * (pro - det) / n), clarity: avg('clarity'), workload: avg('workload'), support: avg('support') };
   }
 
+
+  // Item 637: sign-out always ends the sign-in on this device, even when the server has already ended it (after a password change)
+  function clearAuth() { try { Object.keys(localStorage).forEach(function (k) { if (/^sb-[a-z0-9]+-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {} }
+  function hardSignOut(client, scope) {
+    return Promise.resolve().then(function () { return client.auth.signOut(scope ? { scope: scope } : undefined); })
+      .then(function (r) { if (r && r.error) return client.auth.signOut({ scope: 'local' }); })
+      .catch(function () {}).then(function () { clearAuth(); location.hash = ''; location.reload(); });
+  }
+  function deadSession(err) { return !!err && (err.status === 401 || err.status === 403 || /session|jwt|refresh token/i.test(err.message || '')) && !/fetch|network/i.test(err.message || ''); }
   function CloudStore(client, session) {
     function ok(r) { if (r.error) throw new Error(r.error.message); return r.data; }
     var store = {
@@ -281,7 +290,7 @@
       setSupport: function (cid, on) { return client.from('ascend_companies').update({ support_access: !!on }).eq('id', cid).then(ok); },
       updateCompany: function (cid, patch) { return client.from('ascend_companies').update(patch).eq('id', cid).then(ok); },
       updateProfile: function (cid, name, title, loc) { return client.rpc('ascend_update_profile', { p_company: cid, p_name: name, p_title: title || null, p_location: loc || null }).then(ok); },
-      signOutAll: function () { return client.auth.signOut({ scope: 'global' }).then(function () { location.hash = ''; location.reload(); }); },
+      signOutAll: function () { return hardSignOut(client, 'global'); },
       answerSurvey: function (cid, rnd, a) { return client.rpc('ascend_answer_survey2', { p_company: cid, p_round: rnd, p_enps: a.enps, p_clarity: a.clarity, p_workload: a.workload, p_support: a.support, p_more: a.more || {} }).then(ok); },
       surveyMore: function (cid, rnd, teamOf) { return client.rpc('ascend_survey_more', { p_company: cid, p_round: rnd, p_team_of: teamOf || null }).then(function (r) { var d = ok(r); return d && typeof d === 'object' ? d : null; }); },
       answerUpward: function (cid, rnd, a) { return client.rpc('ascend_answer_upward', { p_company: cid, p_round: rnd, p_expect: a.expect, p_feedback: a.feedback, p_growth: a.growth, p_respect: a.respect, p_comment: a.comment || null }).then(ok); },
@@ -306,7 +315,7 @@
       },
       surveyResults: function (cid, rnd, teamOf) { return client.rpc('ascend_survey_results', { p_company: cid, p_round: rnd, p_team_of: teamOf || null }).then(function (r) { var d = ok(r); return (d && d[0]) || { answers: 0, held: true }; }); },
       log: function (cid) { return client.from('ascend_log').select('*').eq('company_id', cid).order('at', { ascending: false }).limit(100).then(ok); },
-      signOut: function () { return client.auth.signOut().then(function () { location.hash = ''; location.reload(); }); }
+      signOut: function () { return hardSignOut(client); }
     };
     return store;
   }
@@ -1849,12 +1858,15 @@ function ooOpenCard(i) {
           var session = res && res.data && res.data.session;
           if (!session) return signInScreen(cfg, client);
           if (REC) return pwRecovery(client);
+          return (client.auth.getUser ? client.auth.getUser() : Promise.resolve({})).then(function (u) { return u && u.error && deadSession(u.error) ? 'dead' : 'ok'; }, function () { return 'ok'; }).then(function (st) {
+          if (st === 'dead') { return client.auth.signOut({ scope: 'local' }).catch(function () {}).then(function () { clearAuth(); return signInScreen(cfg, client, 'Your sign-in ended, for example after a password change. Sign in again with your email and password.'); }); }
           S.store = CloudStore(client, session);
           return S.store.claim().catch(function () { return 0; }).then(function () { return S.store.isOperator(); }).then(function (op) { S.operator = op; return loadCompanies(); }).then(function () {
             var last = null; try { last = localStorage.getItem(lastKey()); } catch (e) {}
             var pick = S.companies.filter(function (c) { return c.id === last; })[0] || (S.companies.length === 1 ? S.companies[0] : null);
             if (pick) open(pick); else render();   /* Item 579: open straight into the company; the list is under Switch company */
           }).catch(function (e) { signInScreen(cfg, client, 'Signed in, but Dash Ascend could not read your companies: ' + e.message + '. If this keeps happening, the Dash Ascend database step may not be finished.'); });
+          });
         });
       });
     }).catch(function (e) { signInScreen(null, null, e.message); });

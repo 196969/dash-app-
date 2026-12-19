@@ -197,6 +197,15 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     };
   }
 
+
+  // Item 637: sign-out always ends the sign-in on this device, even when the server has already ended it (after a password change)
+  function clearAuth() { try { Object.keys(localStorage).forEach(function (k) { if (/^sb-[a-z0-9]+-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {} }
+  function hardSignOut(client, scope) {
+    return Promise.resolve().then(function () { return client.auth.signOut(scope ? { scope: scope } : undefined); })
+      .then(function (r) { if (r && r.error) return client.auth.signOut({ scope: 'local' }); })
+      .catch(function () {}).then(function () { clearAuth(); location.hash = ''; location.reload(); });
+  }
+  function deadSession(err) { return !!err && (err.status === 401 || err.status === 403 || /session|jwt|refresh token/i.test(err.message || '')) && !/fetch|network/i.test(err.message || ''); }
   // ---------------------------------------------------------------- the real store (Supabase; row-level security decides)
   function CloudStore(client, session) {
     function ok(r) { if (r.error) throw new Error(r.error.message); return r.data; }
@@ -217,7 +226,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
       updatePerson: function (id, patch) { return client.from('pub_people').update(patch).eq('id', id).then(ok); },
       updateHouse: function (hid, patch) { return client.from('pub_houses').update(patch).eq('id', hid).then(ok); },
       log: function (hid) { return client.from('pub_log').select('*').eq('house_id', hid).order('at', { ascending: false }).limit(100).then(ok); },
-      signOut: function () { return client.auth.signOut().then(function () { location.hash = ''; location.reload(); }); }
+      signOut: function () { return hardSignOut(client); }
     };
     return store;
   }
@@ -1003,8 +1012,11 @@ function needs() { var out = needs0(); if (!isOwner()) return out; contracts().f
           var session = r && r.data && r.data.session;
           if (!session) return signInScreen(cfg, client);
           if (REC) return pwRecovery(client);
+          return (client.auth.getUser ? client.auth.getUser() : Promise.resolve({})).then(function (u) { return u && u.error && deadSession(u.error) ? 'dead' : 'ok'; }, function () { return 'ok'; }).then(function (st) {
+          if (st === 'dead') { return client.auth.signOut({ scope: 'local' }).catch(function () {}).then(function () { clearAuth(); return signInScreen(cfg, client, 'Your sign-in ended, for example after a password change. Sign in again with your email and password.'); }); }
           S.store = CloudStore(client, session);
           return S.store.claim().catch(function () { return 0; }).then(function () { return S.store.isOperator(); }).then(function (op) { S.operator = op; return loadHouses(); }).then(function () { if (S.houses.length === 1) return open(S.houses[0]); render(); });
+          });
         });
       }).catch(function (e) { signInScreen(cfg, null, e.message); });
     });

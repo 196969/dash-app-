@@ -741,3 +741,9 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - **Dash Publishing:** the Dash Books card says there is no QuickBooks for Dash Publishing LLC.
 
 **Proved:** test_030 27/27, test_636 3/3, i636 0 faults, products and publishing sweeps 0 faults.
+
+## Item 637 · Sign out always signs out (19 Dec 2026)
+- The Chair could not sign out of Dash Publishing after resetting his password in Dash Ascend. The password change ended the sign-in on the server; Publishing still held the old one in the browser, Supabase refused to end a session it no longer had (403 "Session ... does not exist") and left it stored, so every reload came back signed in.
+- Both apps (Dash Publishing, Dash Ascend): Sign out and Sign out on every device now end the sign-in on this device even when the server has already ended it, clear the stored sign-in, then reload to the sign-in screen.
+- At start, a stored sign-in the server no longer knows is ended on the device and the sign-in screen says why: "Your sign-in ended, for example after a password change." A network failure never signs anyone out.
+- sweep/i637.js: dead sign-in at start and Sign out with a dead sign-in, both apps; it fails on the old code (6 faults) and passes on the new.
