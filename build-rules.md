@@ -645,3 +645,19 @@ The Chair's ruling: no more signing in through an emailed link. Both apps now si
 **Not touched:** the database and the Supabase sign-in settings (email sign-in with password was already on).
 
 **Proved:** ascend, publishing, i624, i627, products: 0 faults; i629 and i629auto pass in both apps; a stand-in sign-in test covers sign in, wrong password, too short, create, already registered, forgot and the reset screen, with no page errors.
+
+## Item 631 · One-to-ones in Dash Ascend, one place (19 Dec 2026)
+
+The Chair's approval of the 19 Dec gap list ("do all you recommended"). The 18 Dec one-to-one method, in DashRite's own words, now lives in the standalone Dash Ascend.
+
+- **One screen, renamed One-to-ones** (was 1:1s). Pulse check-ins keeps "Mark held" and now points here to record.
+- **Prepare:** agenda lines; a question bank of eight openers and six "instead of, ask" swaps, each one tap into the agenda; open actions from the last one-to-one are shown and carried in as the first agenda line.
+- **Close:** notes, actions each with one owner and one due date (refused without a date), their share of the talking, the next date, and a ten-habit check scored out of ten with three bands (8-10 keep the rhythm; 5-7 close one gap; 0-4 book the next one now).
+- **Who closes:** the manager side. If the employee opened it, closing writes a closed copy that replaces it, because the database lets only a record's author change it. An employee's agenda addition to a one-to-one they did not open is saved as its own line.
+- **Follow-up:** Open actions list with Mark done; My team's one-to-ones table (last held, score, talk balance over 3 months, next booked); Needs you names late actions, a missing or passed next date, and a score of 4 or under. A closed one-to-one counts as held for that week.
+- **Fixed on the way:** managers could not see their reports' one-to-ones on the old screen, and an employee's "Add" to a manager's agenda would have been refused by the database.
+- **Glossary:** One-to-one loop, One-to-one score, Question bank, Talk balance.
+
+**Not touched:** the database (kind oneonone already exists).
+
+**Proved:** sweep/i631.js at 1200 and 390 px (carry-in, bank, refusals, live score and band, close, Needs you, Pulse pointer, employee view): 0 faults; ascend, i624, i627: 0 faults.

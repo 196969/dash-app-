@@ -48,7 +48,7 @@ const CASES = [
       await p.goto(BASE + '/app-ascend.html?sample=1', { waitUntil: 'load' }); await sleep(1500);
       const src = await p.content(); seen.push('app-ascend.html loaded, ' + src.length + ' characters');
       const code = fs.readFileSync(require('path').join(__dirname, '..', 'app-ascend.html'), 'utf8');
-      for (const s of ['Agenda agreed beforehand', 'Their share of the talking', 'Next one-on-one booked for', 'function loopOf(d)', 'Do they want it', 'Ready now needs evidence']) if (!code.includes(s)) miss.push('app-ascend.html lacks "' + s + '"');
+      for (const s of ['OO_HABITS', 'Their share of the talking', 'Next one-to-one booked for', 'function loopOf(d)', 'Do they want it', 'Ready now needs evidence']) if (!code.includes(s)) miss.push('app-ascend.html lacks "' + s + '"');
       const lo = await p.evaluate(() => typeof loopOf === 'function' ? [loopOf({}), loopOf({ agenda: 'Yes', lastchk: 'Yes', share: 'Half or more', next_on: '2027-01-05' }), loopOf({ agenda: 'No', next_on: '2027-01-05' })] : null);
       if (lo) { seen.push('loopOf -> ' + JSON.stringify(lo)); if (lo[0] !== '\u2014' || lo[1] !== '4 of 4' || lo[2] !== '1 of 4') miss.push('app-ascend.html: loopOf gave ' + JSON.stringify(lo) + ', wanted ["\u2014","4 of 4","1 of 4"]'); }
       else seen.push('loopOf is not reachable from the page (inside a closure); read in the code only');
