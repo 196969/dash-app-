@@ -693,3 +693,24 @@ Gap list items 7 to 14, in DashRite's own words.
 **Not touched:** the database.
 
 **Proved:** sweep/i633.js at 1200 and 390 px: 0 faults; ascend, i631, i632, i624, i627: 0 faults; i629 no page errors.
+
+## Item 634 · Dash Publishing against the market (19 Dec 2026)
+
+Gap list items 18 to 31, compared with ScribeCount, PublishDrive Abacus, Crealo, Familiar and Klopotek; DashRite's own words.
+
+- **Import a sales report** (Royalties): upload a CSV from KDP, IngramSpark, Draft2Digital, ACX or any store; the columns are guessed and can be changed; rows match titles by ISBN or ASIN, then by title, are added up by title, month, currency and format, and the unmatched rows are counted. Other currencies need their rate before anything is added.
+- **Statement line:** format, what the units are (copies, Kindle Unlimited page reads, audiobook), the currency and the rate; the amount is kept in US dollars with the original beside it.
+- **Rates by format** on the title (ebook, print, audio, page reads), seen by the author; a blank rate falls back to the title's share. Every author share now uses them.
+- **Author statements** (new screen, owner and author): per quarter, the lines with rate and earnings, then balance brought forward, earned, applied to the advance (with what is left to earn back), reserve held and released, paid, and the balance due; print or save as PDF. The author sees their earnings.
+- **Author payments** (new screen): amount, date, method, period; this year's total per author, what is owed now, W-9 status and the 1099-MISC flag (royalties of $10 or more, box 2; confirmed from 2026 sources; the app says to confirm with the CPA). No bank or tax numbers kept.
+- **Contracts** (new screen, owner): signed date, term, advance, reserve, rights granted, reversion terms, review date, W-9 status; earned-back status.
+- **Title page:** formats and editions (ISBN or ASIN, price, pages, trim; owner also print cost and royalty per copy), store listing (description, three categories, seven keywords, audience, AI use told to the store), budget and break-even copies, author copies in stock with a reorder point.
+- **Costs & profit:** profit now takes off the authors' share at their rates; a title with no rate reads Blind, never a zero share. Sales from ads on an ad cost; an Advertising card with ad cost of sales and spend as a share of royalties. Contracts and author payments never count as costs.
+- **Royalties:** series read-through from book 1.
+- **Settings & export:** the monthly summary for the accountant (CSV): income by channel, costs by kind, author royalties earned and paid.
+- **Today:** contract review within 60 days, a W-9 needed, stock at the reorder point.
+- **Glossary:** ACoS, Advance, Break-even, Form 1099-MISC, Kindle Unlimited page reads, Metadata, Rate by format, Read-through, Reserve, W-9.
+
+**Not touched:** the database (contracts and payments are owner-only cost records; the rest sits on titles and sale lines).
+
+**Proved:** sweep/i634.js at 1280 and 390 px (pound line converted, import with an unmatched row and a missing rate refused, title cards, statement lines, W-9 and 1099 flags, contract listed, payment not a cost, accountant CSV): 0 faults; publishing sweep 0 faults with its known answers moved to after the authors' share ($590.70 to earn out on Book One); i629, i629auto and products pass. A sample statement was checked by hand: $459.30 earned, $300 advance applied, 10% reserve $15.93, $50 paid, $93.37 due.

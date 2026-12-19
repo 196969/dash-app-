@@ -2,9 +2,9 @@
 // library (the real access rules are proved in dash-api supabase/test_006.sh against Postgres).
 //   node sweep/publishing.js <base-url-ending-in-slash>
 // Prints one line per fault, each starting "publishing: ", then "publishing: N fault(s)". Exit 1 on any fault.
-// Sample known answers: royalties on file $412.80 + $326.40 + $98.10 + $60.00 = $897.30; costs $450 + $600 + $295 = $1,345.00, so profit
-// to date reads −$447.70. Book One earned $837.30 against $1,050.00 of its own costs: $212.70 to earn out. Author A's share is 50% of
-// $837.30 = $418.65. Author B's only title has no share on file, so their figure reads Blind, never $0.00.
+// Sample known answers (Item 634): royalties on file $412.80 + $326.40 + $98.10 + $81.30 (page reads) + $60.00 = $978.60; costs $450 + $600 + $295 = $1,345.00;
+// profit is after the authors' share, so it reads Blind (the second author's novel has no rate). Book One: $918.60 less 50% ($459.30) less $1,050.00: $590.70 to earn out. Author A's share is 50% of
+// $918.60 = $459.30. Author B's only title has no share on file, so their figure reads Blind, never $0.00.
 const {chromium}=require('playwright');
 const BASE=process.argv[2];const F=[];const bad=s=>F.push('publishing: '+s);
 const OFF={ok:true,accounts:{enabled:false},billing:{enabled:false},products:{}};
@@ -35,11 +35,11 @@ const FAKE_OUT=FAKE.replace("getSession:function(){return Promise.resolve({data:
   else{await p.click('.needs button:has-text("1 launch task is overdue")');await p.waitForTimeout(150);if(!(await p.innerText('#pageTitle')).includes('Launches'))bad('the Needs you line does not open Launches')}
   await p.keyboard.press('Control+k');await p.waitForTimeout(150);await p.fill('.dk-pal input','Book One');await p.keyboard.press('Enter');await p.waitForTimeout(200);
   if(!(await p.innerText('#pageTitle')).includes('The Sample Guide, Book One'))bad('Jump to does not open the title page');
-  else{const tp=await main(p);if(!tp.includes('$212.70 to earn out'))bad('the title page does not read $212.70 to earn out');if(!tp.includes('Send')&&!tp.includes('Empty: no launch task'))bad('the title page has no launch task card')}
+  else{const tp=await main(p);if(!tp.includes('$590.70 to earn out'))bad('the title page does not read $590.70 to earn out');if(!tp.includes('Send')&&!tp.includes('Empty: no launch task'))bad('the title page has no launch task card')}
   await nav(p,'Today');
   // 2 · the owner: profit to date and earn-out, worked from the lines
-  if((await tileVal(p,'Profit to date'))!=='−$447.70')bad('the owner\'s profit to date reads '+(await tileVal(p,'Profit to date'))+', wanted −$447.70 ($897.30 royalties less $1,345.00 costs)');
-  await nav(p,'Costs & profit');if(!(await main(p)).includes('$212.70 to earn out'))bad('Book One does not read $212.70 to earn out ($837.30 against $1,050.00)');
+  if((await tileVal(p,'Profit to date'))!=='Blind')bad('the owner\'s profit to date reads '+(await tileVal(p,'Profit to date'))+', wanted Blind (the second author\'s novel has no rate on file)');
+  await nav(p,'Costs & profit');if(!(await main(p)).includes('$590.70 to earn out'))bad('Book One does not read $590.70 to earn out ($918.60 less the author\'s $459.30 against $1,050.00)');
   // 3 · staff: no money anywhere, readers yes
   await as(p,'p2');let n=await navs(p);
   if(n.includes('Royalties')||n.includes('Costs & profit'))bad('staff see a money section: '+n.join(', '));
@@ -49,7 +49,7 @@ const FAKE_OUT=FAKE.replace("getSession:function(){return Promise.resolve({data:
   // 4 · author A: only their own titles and their share; author B: Blind, never $0.00
   await as(p,'p3');n=await navs(p);
   if(n.includes('Readers')||n.includes('Costs & profit')||n.includes('People'))bad('an author sees a section that is not theirs: '+n.join(', '));
-  if((await tileVal(p,'My royalties to date'))!=='$418.65')bad('author A\'s royalties read '+(await tileVal(p,'My royalties to date'))+', wanted $418.65 (50% of $837.30)');
+  if((await tileVal(p,'My royalties to date'))!=='$459.30')bad('author A\'s royalties read '+(await tileVal(p,'My royalties to date'))+', wanted $459.30 (50% of $918.60, page reads included)');
   await nav(p,'Titles');if((await main(p)).includes('A Second Author'))bad('author A reads author B\'s title');
   await nav(p,'Royalties');if((await main(p)).includes('$60.00'))bad('author A reads author B\'s royalty line');
   await as(p,'p4');if((await tileVal(p,'My royalties to date'))!=='Blind')bad('author B\'s royalties with no share on file read '+(await tileVal(p,'My royalties to date'))+', wanted Blind');
@@ -62,7 +62,7 @@ const FAKE_OUT=FAKE.replace("getSession:function(){return Promise.resolve({data:
   await as(p,'p1');await nav(p,'Royalties');await p.fill('input[aria-label="Units"]','3');await p.fill('input[aria-label="Royalty received ($)"]','lots');await p.click('button:has-text("Add the line")');await p.waitForTimeout(150);
   if(!(await main(p)).includes('as numbers'))bad('a royalty line with a word for its amount is not refused');
   await p.fill('input[aria-label="Units"]','10');await p.fill('input[aria-label="Royalty received ($)"]','100');await p.click('button:has-text("Add the line")');await p.waitForTimeout(150);
-  await nav(p,'Today');if((await tileVal(p,'Profit to date'))!=='−$347.70')bad('after a $100.00 line the profit reads '+(await tileVal(p,'Profit to date'))+', wanted −$347.70');
+  await nav(p,'Costs & profit');if(!(await main(p)).includes('$540.70 to earn out'))bad('after a $100.00 line on Book One it does not read $540.70 to earn out (half the $100 goes to the author)');
   // 7 · the owner's guards: the last owner, the export
   await nav(p,'People');await p.selectOption('select[aria-label="Role of Sample owner"]','staff');await p.waitForTimeout(150);if(!(await main(p)).includes('at least one owner'))bad('the last owner can be demoted');
   await nav(p,'Settings & export');await p.click('button:has-text("Download the six files")');await p.waitForTimeout(600);if((p.__dl||0)<6)bad('the export gave '+(p.__dl||0)+' files, wanted 6');
