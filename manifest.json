@@ -1,20 +1,44 @@
 {
   "branch": "branch",
   "files": {
+    "app-ascend.html": {
+      "sha256": "b1627593ca4cc21a150104297ab48337d82c790ef5994dd3c3ca03ea0c03341b",
+      "size": 230829
+    },
+    "app-learn.html": {
+      "sha256": "0fc19982e238923864e36bccf1be2251519dd33ad724da8659f2752bb3fe04b7",
+      "size": 24795
+    },
+    "app-mentorship.html": {
+      "sha256": "ae376ba6000a2dbe0c34c9712ac8ce11fb563be135fff801750010929bfafa8e",
+      "size": 32346
+    },
     "build-rules.md": {
-      "sha256": "281d83ce4c0c6e2a814c347ceb9d59eae94d5dc8b2a7f3d6100a652d0925de6a",
-      "size": 93763
+      "sha256": "9906be871b128e096b9e669da8007273ac6ef784e1f8ed934a67abb5a06a95bc",
+      "size": 98648
     },
     "index.html": {
-      "sha256": "c3a3627e368c8e8109cecd18329dfe697ef4e61d7eeba827edb6971d45bd43c0",
-      "size": 10651585
+      "sha256": "3ac4f5a1bd0ec6d31cdf6c2360701f1eccbabe66157d8538c9ab8e00a7cddb91",
+      "size": 10659326
     },
-    "sweep/i622.js": {
-      "sha256": "b480ca21e2806755951b9f2fe3346e8f27e30ac88780cfac24c50a827365fd10",
-      "size": 9818
+    "sweep/i627.js": {
+      "sha256": "e026114cf77a7dd86c56b91fd7fa600824ce630a8fe2b79cdc322e4b25e040b5",
+      "size": 11678
+    },
+    "sweep/learn591.json": {
+      "sha256": "1e126ac4c59f7884c5b91863938c4601efded2a9c2afc189146c1b1fb1ea0d88",
+      "size": 575
+    },
+    "sweep/nav-screens.json": {
+      "sha256": "5aeb3d8261ffa8fde57fa725a1888ccecddca93a52787586dae59aa7c5059587",
+      "size": 15043
+    },
+    "sweep/sweep.py": {
+      "sha256": "0129d7e8ba4b63be2570918f5ff6e9238cc601750eb8c3e6e7d440a41c4fc4cc",
+      "size": 163569
     }
   },
-  "pass": "Item 626",
+  "pass": "Item 627",
   "repo": "196969/dash-app-",
-  "written": "2026-12-18 19:27:45 UTC"
+  "written": "2026-12-19 02:29:31 UTC"
 }

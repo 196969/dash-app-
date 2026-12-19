@@ -142,7 +142,9 @@
       { id: 'i7', company_id: 'sample', kind: 'update', person_id: 'p4', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'one-on-one', week: wk, held: true, notes: 'Walked through the Miami pipeline.', actions: 'Book two site visits by Friday · Sample employee B' } },
       { id: 'i8', company_id: 'sample', kind: 'review', person_id: 'p3', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'readiness', readiness: 'Ready soon', potential: 'High', note: 'Could lead the weekend desk within six months.', shared: false } },
       { id: 'i5', company_id: 'sample', kind: 'praise', person_id: 'p3', author_id: 'p5', version: 1, created_at: new Date().toISOString(), data: { value: 'Teamwork', note: 'Covered my payroll calls on Friday without being asked.' } },
-      { id: 'i6', company_id: 'sample', kind: 'review', person_id: 'p4', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'manager', cycle: 'H1 2027', rating: 3, evidence: 'Met the account target in two of three months.', strengths: 'Client relationships', growth: 'Pipeline follow-up', shared: false } }
+      { id: 'i6', company_id: 'sample', kind: 'review', person_id: 'p4', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'manager', cycle: 'H1 2027', rating: 3, evidence: 'Met the account target in two of three months.', strengths: 'Client relationships', growth: 'Pipeline follow-up', shared: false } },
+      { id: 'i7', company_id: 'sample', kind: 'update', person_id: 'p3', author_id: 'p3', version: 1, created_at: new Date().toISOString(), data: { type: 'year-plan', year: new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0), working: 'Weekly submittal rhythm with the branch.', missing: 'A second source of candidates beyond the job boards.', holding: 'Re-keying candidate notes after every call.', vision: 'Be the recruiter the branch sends its hardest roles to, because they get filled.', p1: 'Fill light-industrial roles inside five days', why1: 'Supports the company fill-rate goal', p2: 'Build a referral list', why2: 'Gives the second source that is missing', rhythm: 'Every two weeks', partner: 'p2', next_review: new Date(Date.now() + 6 * 86400000).toISOString().slice(0, 10), ob1: 'Peak-season order spikes', if1: 'Move sourcing to the first hour of the day' } },
+      { id: 'i8', company_id: 'sample', kind: 'update', person_id: 'p2', author_id: 'p2', version: 1, created_at: new Date().toISOString(), data: { type: 'year-plan', year: new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0), working: 'Friday pipeline review with the team.', missing: '', holding: '', vision: 'Run the branch other branches copy.', p1: 'Twelve new client accounts', why1: 'It is the branch’s share of the company goal', rhythm: 'Monthly', partner: 'p1', next_review: new Date(Date.now() - 3 * 86400000).toISOString().slice(0, 10) } }
     ];
     (function () { var y = new Date().getFullYear(), d = function (m, dd) { return y + '-' + String(m).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); }, n = new Date().toISOString();
       I.push({ id: 'i30', company_id: 'sample', kind: 'learned', person_id: 'p1', author_id: 'p1', version: 1, created_at: n, data: { course: 'Leading your first team', date: d(12, 4), score: 92, source: 'Dash Learning and Development' } }, { id: 'i31', company_id: 'sample', kind: 'opening', person_id: null, author_id: 'p1', version: 1, created_at: n, data: { role: 'Office manager', team: 'Operations', manager: 'p2', target: d(12, 30), opened: d(12, 1), status: 'Interviewing', applicants: [{ name: 'Sample Applicant A', stage: 'Interviewed' }, { name: 'Sample Applicant B', stage: 'Applied' }] } });   /* Item 598 */
@@ -316,6 +318,19 @@
   function has(engine) { var p = (S.company || {}).package || 'full'; return p === 'full' || p === engine; }
   /* Item 624 · the one-on-one loop: of the four habits recorded, how many were kept */
   function loopOf(d) { d = d || {}; if (!d.agenda && !d.lastchk && !d.share && !d.next_on) return '\u2014'; var n = (d.agenda === 'Yes' ? 1 : 0) + (d.lastchk === 'Yes' ? 1 : 0) + (d.share === 'Half or more' ? 1 : 0) + (d.next_on ? 1 : 0); return n + ' of 4'; }
+  /* Item 627 · the year plan: six steps on one record (kind 'update', type 'year-plan'), one plan for each person each year. The count is of steps on file, not a rating. */
+  function planYear() { var d = new Date(); return d.getFullYear() + (d.getMonth() >= 9 ? 1 : 0); }
+  function planSteps(d, goalCount) {
+    d = d || {}; var t = function (v) { return !!String(v == null ? '' : v).trim(); };
+    var whys = t(d.p1) && [[d.p1, d.why1], [d.p2, d.why2], [d.p3, d.why3]].every(function (x) { return !t(x[0]) || t(x[1]); });
+    return [['Look back', t(d.working) && t(d.missing) && t(d.holding)], ['Vision', t(d.vision)], ['Priorities and why', whys], ['Goals', (+goalCount || 0) > 0], ['Rhythm', t(d.rhythm) && t(d.partner) && t(d.next_review)], ['Obstacles', t(d.ob1) && t(d.if1)]];
+  }
+  function planOf(d, goalCount) { return planSteps(d, goalCount).filter(function (x) { return x[1]; }).length + ' of 6'; }
+  function planFor(pid, yr) { return S.items.filter(function (i) { return i.kind === 'update' && i.data.type === 'year-plan' && i.person_id === pid && String(i.data.year) === String(yr); })[0] || null; }
+  function planGoals(pid, yr) { return S.items.filter(function (i) { return i.kind === 'goal' && i.person_id === pid && (i.data.level || 'person') === 'person' && String(i.data.due || '').slice(0, 4) === String(yr); }); }
+  function planMeasured(pid, yr) { return planGoals(pid, yr).filter(function (g) { return !!String(g.data.measure || '').trim(); }).length; }
+  function planDays(r) { return r === 'Weekly' ? 7 : r === 'Every two weeks' ? 14 : 28; }
+  function planPlus(n) { var x = new Date(); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
   function heldFor(pid, wk) { return S.items.some(function (i) { return i.kind === 'update' && i.person_id === pid && i.data.type === 'one-on-one' && i.data.week === wk; }); }
   function mine(kind) { return S.items.filter(function (i) { return i.kind === kind && i.person_id === (S.me && S.me.id); }); }
 
@@ -366,6 +381,7 @@
     ['praise', 'Recognition', function () { return has('pulse'); }, 'Performance'],
     ['feedback', 'Feedback', function () { return has('pulse'); }, 'Performance'],
     ['goals', 'Goals', function () { return has('momentum'); }, 'Performance'],
+    ['yearplan', 'Year plan', function () { return has('momentum'); }, 'Performance'],
     ['reviews', 'Reviews & plans', function () { return has('full'); }, 'Performance'],
     ['upward', 'Upward review', function () { return has('full') && (!!S.me.manager_id || isManager()); }, 'Performance'],
     ['survey', 'Team survey', function () { return has('pulse'); }, 'Engagement'],
@@ -424,6 +440,7 @@
     if (has('pulse') && direct.length) { var nh = direct.filter(function (p) { return !heldFor(p.id, wk); }); if (nh.length) out.push(['Hold your one-on-ones', nh.length + ' of ' + direct.length + ' not held this week', 'pulse', true]); }
     direct.filter(isNew).forEach(function (p) { if (!S.items.some(function (i) { return i.kind === 'update' && i.data.type === 'one-on-one' && i.person_id === p.id; })) out.push(['Welcome ' + p.name + ': hold a first one-on-one', 'New starter' + (p.start_date ? ', started ' + fmtDate(p.start_date) : '') + '. Agree goals in the first 30 days.', 'pulse', true]); });
     if (has('momentum')) { var risk = S.items.filter(function (i) { return i.kind === 'goal' && i.author_id === S.me.id && (i.data.status === 'At risk' || i.data.status === 'Off track'); }); if (risk.length) out.push(['Update ' + risk.length + ' goal' + (risk.length > 1 ? 's' : '') + ' at risk or off track', 'Say what changes next', 'goals', true]); }
+    if (has('momentum')) { var py = planYear(), pl = planFor(S.me.id, py); if (!pl) out.push(['Write your year plan for ' + py, 'Six steps: look back, vision, priorities, goals, rhythm, obstacles', 'yearplan', false]); else { if (pl.data.next_review && pl.data.next_review < today()) out.push(['Hold your year plan check', 'Due ' + fmtDate(pl.data.next_review) + (pl.data.partner && personById(pl.data.partner) ? ' with ' + nameOf(pl.data.partner) : ''), 'yearplan', true]); if (String(pl.data.vision || '').trim() && !planMeasured(S.me.id, py)) out.push(['Set a goal under your ' + py + ' vision', 'The vision is on file with no measured goal dated ' + py, 'goals', false]); } }
     if (has('pulse') && !S.done.survey && activeCount() >= 5) out.push(['Answer this month\u2019s team survey', 'Anonymous. Results show at five answers.', 'survey', false]);
     if (has('full') && !settling(S.me) && !S.items.some(function (i) { return i.kind === 'review' && i.data.type === 'self' && i.person_id === S.me.id && i.data.cycle === cyc; })) out.push(['Write your self review for ' + cyc, 'Rated on RITE, with evidence' + (cycleSet() ? '. Due ' + fmtDate(cycleSet().due) + '.' : ''), 'reviews', !!(cycleSet() && Date.parse(cycleSet().due) - Date.now() < 8 * 86400000)]);
     var due = direct.filter(function (p) { return !settling(p); });
@@ -489,7 +506,7 @@
     if (!S.store) return;
     if (!S.company) { clear($nav); title('Dash Ascend', 'Image First. Pulsing Momentum.'); return companyPicker(); }
     if (!S.me) { clear($nav); clear($main); title(S.company.name, 'DashRite view'); add($main, h('div', { 'class': 'c' }, h('h3', null, S.company.name), h('p', null, 'You can see this company as DashRite, but you are not one of its people, so there is no week to show.'), S.operator ? h('p', { 'class': 'muted' }, 'To work inside it, have the company admin add your email as a person. Performance records show here only while the admin has DashRite support access switched on.') : null)); return; }
-    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety, hiring: hiring, benefits: benefits, paperwork: paperwork, onboarding: onboarding, mgr90: mgr90, annual: annual, pip: pip, skillwill: skillwill, stays: stays, promos: promos, exits: exits, scores: scores, peoplereports: peoplereports, leaders: leaders, mydev: mydev }[S.view];
+    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety, hiring: hiring, benefits: benefits, paperwork: paperwork, onboarding: onboarding, mgr90: mgr90, annual: annual, pip: pip, skillwill: skillwill, stays: stays, promos: promos, exits: exits, scores: scores, peoplereports: peoplereports, leaders: leaders, mydev: mydev, yearplan: yearplan }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     nav();
@@ -690,6 +707,7 @@
       if (i.kind === 'checkin') L.push('Check-in ' + (d.week || '') + ': wins ' + (d.wins || 'none') + '; priorities ' + (d.priorities || 'none') + '; roadblocks ' + (d.roadblocks || 'none') + '.');
       else if (i.kind === 'goal') L.push('Goal: ' + (d.title || '') + ', ' + (+d.progress || 0) + '% done, ' + (d.status || 'On track') + '.');
       else if (i.kind === 'praise') L.push('Recognized for ' + (d.value || '') + ': ' + (d.note || ''));
+      else if (i.kind === 'update' && d.type === 'year-plan') L.push('Year plan ' + (d.year || '') + ': vision ' + (d.vision || 'not written') + '; priorities ' + ([d.p1, d.p2, d.p3].filter(Boolean).join(', ') || 'none') + '.');
       else if (i.kind === 'update' && d.type === 'one-on-one') L.push('One-on-one ' + (d.week || '') + ': ' + (d.notes || '') + (d.actions ? ' Actions: ' + d.actions : ''));
     });
     return scrub(L.join('\n'));
@@ -1014,7 +1032,7 @@
     var s = section('How Dash Ascend works', 'Three engines, one rhythm, built on RITE: Respect, Integrity, Teamwork and Excellence.');
     var g = h('div', { 'class': 'g' });
     g.appendChild(card('Pulse · every week', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Each person writes a five-minute check-in: wins, priorities, roadblocks, feedback and how the week felt.'), h('li', null, 'The manager reads it, holds a 15-minute one-on-one and records the notes and actions.'), h('li', null, 'Recognition is posted against a RITE value for the whole company to see.'), h('li', null, 'Once a month, four anonymous questions. Results show at five answers.'))));
-    g.appendChild(card('Momentum · every month and quarter', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Company goals from the admin, team goals from managers, personal goals from each person, each linked to the goal it supports.'), h('li', null, 'Progress and status (On track, At risk, Off track, Done) are updated monthly.'), h('li', null, 'Each quarter: what moved, what stalled, what changes next. The scorecard shows the rhythm by team and location.'))));
+    g.appendChild(card('Momentum · every month and quarter', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Company goals from the admin, team goals from managers, personal goals from each person, each linked to the goal it supports.'), h('li', null, 'Progress and status (On track, At risk, Off track, Done) are updated monthly.'), h('li', null, 'Each quarter: what moved, what stalled, what changes next. The scorecard shows the rhythm by team and location.'), h('li', null, 'Once a year, the Year plan: look back, write the vision, give each priority its reason, set the goals, fix the rhythm and plan for what will get in the way. A check on the rhythm you chose keeps it moving.'))));
     g.appendChild(card('Ascend · twice a year', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'A self review and a manager review, rated 1 to 5 on RITE with evidence.'), h('li', null, 'The admin calibrates: ratings without evidence read Blind and stay out.'), h('li', null, 'Managers set readiness and potential, then agree a development plan with each person.'))));
     g.appendChild(card('Who reads what', h('table', null, h('tbody', null,
       h('tr', null, h('th', null, 'You'), h('td', { 'class': 'small' }, 'Everything about you, and a manager review once it is shared')),
@@ -1064,6 +1082,63 @@
   function mine(kind) { return S.items.filter(function (i) { return i.kind === kind; }); }
   function rowsOf(list, line, empty) { return list.length ? h('div', null, list.map(function (i) { return h('div', { 'class': 'check' }, line(i)); })) : h('p', { 'class': 'muted' }, empty); }
   function upd(i, patch, ok) { return act(S.store.updateItem(i.id, Object.assign({}, i.data, patch), i.version), ok); }
+  /* Item 627 · Year plan: look back, vision, priorities and why, goals, rhythm, obstacles */
+  function yearplan() {
+    var yr = planYear(), me = S.me.id, cur = planFor(me, yr), d = cur ? cur.data : {};
+    var s = section('Year plan', 'Once a year, step back before you set goals. Six steps: look back, write the vision, tie each priority to its reason, set the goals, fix the rhythm, and plan for what will get in the way. You, your manager and the admin can read your plan.');
+    var ul = function () { var u = h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }); for (var k = 0; k < arguments.length; k++) u.appendChild(h('li', null, arguments[k])); return u; };
+    s.appendChild(card('A vision and a goal are two different things', ul('The vision is where you are heading and why. One or two sentences, no number. It should still read true in December.', 'A goal is a step toward it, with a measure, an owner and a date. Goals get finished and replaced; the vision stays.', 'A vision with no goal dated this year has nothing moving it. Goals with no vision have nothing to choose between them. You need both.')));
+    var ta = function (v, lbl) { var e = h('textarea', { 'aria-label': lbl }); e.value = v || ''; return e; };
+    var working = ta(d.working, 'What is working'), missing = ta(d.missing, 'What is missing'), holding = ta(d.holding, 'What is holding you back'), vision = ta(d.vision, 'Vision for ' + yr);
+    var P = [1, 2, 3].map(function (n) { return [inp({ value: d['p' + n] || '', 'aria-label': 'Priority ' + n }), inp({ value: d['why' + n] || '', 'aria-label': 'Why priority ' + n + ' matters' })]; });
+    var rhythm = sel([['', 'Choose'], 'Weekly', 'Every two weeks', 'Monthly'], d.rhythm || ''), next = inp({ type: 'date', value: d.next_review || '' });
+    var partner = sel([['', 'Choose']].concat(S.people.filter(function (p) { return p.active && p.id !== me; }).map(function (p) { return [p.id, p.name]; })), d.partner || '');
+    var ob1 = inp({ value: d.ob1 || '' }), if1 = inp({ value: d.if1 || '' }), ob2 = inp({ value: d.ob2 || '' }), if2 = inp({ value: d.if2 || '' });
+    var hd = function (t) { return h('p', { style: 'margin:16px 0 4px;font-weight:700' }, t); };
+    s.appendChild(card((cur ? 'Your ' : 'Write your ') + yr + ' plan',
+      hd('1 · Look back'), field('What is working: keep doing it', working), field('What is missing: start it or add it', missing), field('What is holding you back: stop it or remove it', holding),
+      hd('2 · Vision'), field('Where you want to be by the end of ' + yr + ', and why it matters', vision),
+      hd('3 · Priorities and why'), h('p', { 'class': 'small muted', style: 'margin:0' }, 'Up to three. Each one needs its reason: what it serves in the vision, or which company or team goal it supports.'),
+      P.map(function (x, n) { return h('div', { 'class': 'row' }, field('Priority ' + (n + 1), x[0]), field('Why it matters', x[1])); }),
+      hd('4 · Goals'), h('p', { 'class': 'small muted', style: 'margin:0' }, 'Goals live on the Goals screen, each with a measure and a date, linked to the company or team goal it supports. The ones dated ' + yr + ' show below.'),
+      hd('5 · Staying on track'), h('div', { 'class': 'row' }, field('How often you check progress', rhythm), field('Who checks with you', partner), field('Next check', next)),
+      hd('6 · Staying the course'), h('div', { 'class': 'row' }, field('What is likely to get in the way', ob1), field('If it happens, I will', if1)), h('div', { 'class': 'row' }, field('A second one', ob2), field('If it happens, I will', if2)),
+      h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
+        var v = function (e) { return e.value.trim(); }, data = Object.assign({}, d, { type: 'year-plan', year: yr, working: v(working), missing: v(missing), holding: v(holding), vision: v(vision), rhythm: rhythm.value, partner: partner.value, next_review: next.value, ob1: v(ob1), if1: v(if1), ob2: v(ob2), if2: v(if2) });
+        P.forEach(function (x, n) { data['p' + (n + 1)] = v(x[0]); data['why' + (n + 1)] = v(x[1]); });
+        var bare = P.filter(function (x) { return v(x[0]) && !v(x[1]); })[0];
+        if (bare) { S.msg = { text: 'A priority needs its reason. Say why \u201c' + v(bare[0]) + '\u201d matters.', bad: true }; return render(); }
+        if (![data.working, data.missing, data.holding, data.vision, data.p1, data.ob1, data.rhythm].some(Boolean)) { S.msg = { text: 'Write at least one line before saving.', bad: true }; return render(); }
+        act(cur ? S.store.updateItem(cur.id, data, cur.version) : S.store.addItem(S.company.id, 'update', me, data), 'Year plan saved.');
+      } }, cur ? 'Save the plan' : 'Save the plan for ' + yr))));
+    var goalsNow = planGoals(me, yr), measured = planMeasured(me, yr), steps = planSteps(d, measured);
+    var missTxt = { 'Look back': 'Answer all three: what is working, what is missing, what is holding you back.', 'Vision': 'Write where you want to be by the end of ' + yr + '.', 'Priorities and why': 'Name at least one priority, and give every priority its reason.', 'Goals': 'No goal with a measure is dated ' + yr + '. Add one on the Goals screen.', 'Rhythm': 'Choose how often you check, who checks with you, and the next date.', 'Obstacles': 'Name what is likely to get in the way and what you will do when it does.' };
+    if (cur) s.appendChild(card(planOf(d, measured) + ' steps on file for ' + yr, h('div', null, steps.map(function (x, n) { return h('div', { 'class': 'check' }, h('div', { style: 'flex:1' }, h('strong', null, (n + 1) + ' · ' + x[0] + ': ' + (x[1] ? 'on file' : 'missing')), x[1] ? null : h('div', { 'class': 'small muted' }, missTxt[x[0]]))); }))));
+    var gt = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Goal'), h('th', null, 'Due'), h('th', null, 'Status'), h('th', null, 'Last update')))), gb = h('tbody'), gap = planDays(d.rhythm);
+    goalsNow.forEach(function (g) {
+      var last = ((g.data.log || [])[0] || {}).on || String(g.created_at || '').slice(0, 10), age = last ? Math.floor((Date.parse(today()) - Date.parse(last)) / 86400000) : null, open = (g.data.status || 'On track') !== 'Done';
+      gb.appendChild(h('tr', null, h('td', null, g.data.title || '', h('div', { 'class': 'small muted' }, g.data.measure ? g.data.measure : 'No measure yet: say how it is counted')), h('td', null, fmtDate(g.data.due)), h('td', null, (Math.round(+g.data.progress || 0)) + '% · ' + (g.data.status || 'On track')), h('td', null, last ? fmtDate(last) : '\u2014', cur && d.rhythm && open && age !== null && age > gap ? h('div', { 'class': 'small bad' }, 'No update in ' + age + ' days') : null)));
+    });
+    gt.appendChild(gb);
+    s.appendChild(card('Your goals dated ' + yr, goalsNow.length ? h('div', { 'class': 'tw' }, gt) : h('p', { 'class': 'muted' }, 'Empty: no goal of yours is dated ' + yr + ' yet.'), h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn ghost', onclick: function () { go('goals'); } }, 'Open Goals'))));
+    if (cur) {
+      var late = d.next_review && d.next_review < today(), cd = inp({ type: 'date', value: today(), 'aria-label': 'Check held on' }), verdict = sel(['Still the right plan', 'Plan adjusted'], 'Still the right plan', { 'aria-label': 'Result of the check' }), note = inp({ placeholder: 'What moved, what stalled, what changes next', 'aria-label': 'Check note' }), nx = inp({ type: 'date', value: planPlus(planDays(d.rhythm)), 'aria-label': 'Next check after this one' });
+      s.appendChild(card('Hold a check', h('p', { 'class': late ? 'small' : 'small muted', style: 'margin:0 0 8px' }, d.next_review ? (late ? 'Check overdue since ' + fmtDate(d.next_review) + '.' : 'Next check ' + fmtDate(d.next_review) + '.') : 'No next check booked.', d.partner && personById(d.partner) ? ' With ' + nameOf(d.partner) + '.' : ''),
+        h('div', { 'class': 'row' }, field('Held on', cd), field('Result', verdict), field('Next check', nx)), field('What moved, what stalled, what changes next', note),
+        h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', 'class': 'btn', onclick: function () {
+          if (!cd.value || !nx.value) { S.msg = { text: 'Give the date held and the next date.', bad: true }; return render(); }
+          var log = [{ on: cd.value, by: S.me.id, verdict: verdict.value, note: note.value.trim() }].concat(d.log || []).slice(0, 12);
+          upd(cur, { log: log, next_review: nx.value }, 'Check recorded. Next one ' + fmtDate(nx.value) + '.');
+        } }, 'Record the check')),
+        (d.log || []).length ? h('div', { style: 'margin-top:12px' }, (d.log || []).slice(0, 4).map(function (l) { return h('div', { 'class': 'small muted' }, fmtDate(l.on) + ' · ' + (l.verdict || '') + (l.note ? ': ' + l.note : '')); })) : null));
+    }
+    if (isManager()) {
+      var team = reportsOf(me, true), tt = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Person'), h('th', null, 'Plan for ' + yr), h('th', null, 'Next check')))), tb = h('tbody');
+      team.forEach(function (p) { var pl = planFor(p.id, yr), pd = pl ? pl.data : null; tb.appendChild(h('tr', null, h('td', null, p.name), h('td', null, pd ? planOf(pd, planMeasured(p.id, yr)) + ' steps' : 'No plan yet'), h('td', null, pd ? (pd.next_review ? fmtDate(pd.next_review) + (pd.next_review < today() ? ' · overdue' : '') : 'Not booked') : '\u2014'))); });
+      tt.appendChild(tb);
+      s.appendChild(card('My team\u2019s year plans', team.length ? h('div', { 'class': 'tw' }, tt) : h('p', { 'class': 'muted' }, 'Empty: no one reports to you.')));
+    }
+  }
   function oneones() {
     var s = section('1:1s', 'A shared agenda for each one-on-one. Either of you adds to it; the manager records what was agreed.');
     var who = isManager() ? [[S.me.id, 'Me with my manager']].concat(reportsOf(S.me.id, true).map(function (p) { return [p.id, 'Me with ' + p.name]; })) : [[S.me.id, 'Me with my manager']];
