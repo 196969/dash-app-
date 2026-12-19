@@ -755,3 +755,11 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Both playbooks say where they live: Help, then Download the playbook (What is new, the top bar, the Quick Reference).
 - The file sits on the public GitHub Pages address, as every other app file does: the button shows only to people signed in, but the file itself is reachable by anyone who has its exact address. It holds no records, names or figures.
 - sweep/i638.js: signed in, Help has the download in both apps; the sample does not. 0 faults; all other sweeps 0.
+
+## Item 641 · Dash Raptor: the new name for Dash CRM (19 Dec 2026)
+
+**Ruling:** the Chair, 19 Dec 2026, 2:13 PM ET: "I want to call -CRM a different name… -Raptor. It's the new name for the CRM… the main name for it going forward." Dash Raptor, A World-Class ERP Software Program, houses everything; Raptor, the website and HOT Leads read the same.
+
+**What changed:** every place the product is named now reads Dash Raptor — the tabs, the sidebar mark and the in-house group ("Dash Raptor · in-house"), the Dash family list, the product page, the apps and links pages, Dash Brain, the Second Seat, the dashboards, the standalones, the sweeps, the website, HOT Leads ("Hand to Dash Raptor") and dash-api. In the database (dash-api 031, run by the Chair) the hand-off stage reads "Handed to Dash Raptor", a deal moving a HOT Leads row back reads "Dash Raptor deal", and records a link makes read linked_from "Dash Raptor"; the old stage name is still accepted and stored under the new one.
+
+**Left as they were:** file names and addresses (app-crm.html, offering-crm.html, the crm product key), so every link and bookmark still opens; the entries above keep the name used on their date; migrations already run keep their text, 031 supersedes them; the generic word CRM where it means the kind of software (a connector, Zoho CRM).

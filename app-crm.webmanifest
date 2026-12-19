@@ -1,8 +1,8 @@
 {
  "id": "app-crm.html",
- "name": "Dash CRM",
- "short_name": "Dash CRM",
- "description": "Dash CRM: companies, contacts, pipeline and forecast, quotes, renewals, tasks and the owner's dashboard.",
+ "name": "Dash Raptor",
+ "short_name": "Dash Raptor",
+ "description": "Dash Raptor: companies, contacts, pipeline and forecast, quotes, renewals, tasks and the owner's dashboard.",
  "start_url": "app-crm.html",
  "scope": "./",
  "display": "standalone",

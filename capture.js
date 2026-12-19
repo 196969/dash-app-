@@ -1,8 +1,8 @@
-/* Item 598 · the Dash CRM website form. Paste on any page:
+/* Item 598 · the Dash Raptor website form. Paste on any page:
  *   <div data-dash-form="FORM-ID"></div>
  *   <script src="https://196969.github.io/dash-app-/capture.js" async></script>
  * It draws a short form (name, email, company, phone, message) and sends it to public.dash_capture_lead (supabase/022), which takes a
- * lead only while the form is switched On the website in Dash CRM, at most 30 an hour per form. The Supabase address and public key are
+ * lead only while the form is switched On the website in Dash Raptor, at most 30 an hour per form. The Supabase address and public key are
  * read from the Dash server's public configuration; no other data leaves the page. A hidden field catches bots. */
 (function () {
   var API = 'https://dash-api-steel.vercel.app/api/public-config?for=capture';

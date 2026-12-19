@@ -24,7 +24,7 @@
 </style>
 <link rel="stylesheet" href="dash-theme.css?v=578">
 <style id="pub-kit">
-/* Dash Publishing on the Dash family palette (Chair ruling, 13 Dec 2026): the kit's DashRite colours as on Dash CRM and Dash Ascend; the Dash Publishing logo stays. */
+/* Dash Publishing on the Dash family palette (Chair ruling, 13 Dec 2026): the kit's DashRite colours as on Dash Raptor and Dash Ascend; the Dash Publishing logo stays. */
 .dk-tools{flex-wrap:wrap}.dk-tools button{white-space:nowrap}
 #main:focus{outline:none}
 .backbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px}
@@ -54,7 +54,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
 </div>
 <script>
 /* Dash Publishing · Item 576 (13 Dec 2026). Its own sign-in (email and password since Item 630, Supabase Auth) and its own records
-   (dash-api supabase/006_publishing.sql). Chair ruling 13 Dec 2026 (Rulebook MB19): Dash Publishing LLC stays outside the Dash CRM;
+   (dash-api supabase/006_publishing.sql). Chair ruling 13 Dec 2026 (Rulebook MB19): Dash Publishing LLC stays outside the Dash Raptor;
    nothing here reads or writes DashRite's firm book. Row-level security in the database decides who sees what; this page never decides
    access on its own. The sample house runs in this browser only, applies the same reading rules, and saves nothing. */
 (function () {
@@ -539,7 +539,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     var g = h('div', { 'class': 'g' });
     g.appendChild(card('What is kept', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Each person’s name, email and role in the house.'), h('li', null, 'Titles, royalty lines, costs, launch tasks, readers and rights, each with who entered it.'), h('li', null, 'A trail of who added or changed what, read by the owner.'), h('li', null, 'Whether the EIN is on file. Never the number, and never a bank or card number.'))));
     g.appendChild(card('Who reads what', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'The owner: everything.'), h('li', null, 'Staff: titles, launch tasks, readers and rights. Never a royalty or a cost.'), h('li', null, 'An author: their own titles, those titles’ tasks and rights, and their royalty lines with their share. Never another author’s, never a cost, never the reader list.'), h('li', null, 'The database decides this on every request, not this page.'))));
-    g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, S.house && S.house.core_company ? 'Royalty lines, costs and author payments go to Dash Books for Dash Publishing LLC, a company of its own. Nothing goes to DashRite Advisory’s books.' : 'Nothing is shared with DashRite Advisory’s books or its Dash CRM.'), h('li', null, 'Only a confirm or password-reset email is ever sent to you. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
+    g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, S.house && S.house.core_company ? 'Royalty lines, costs and author payments go to Dash Books for Dash Publishing LLC, a company of its own. Nothing goes to DashRite Advisory’s books.' : 'Nothing is shared with DashRite Advisory’s books or its Dash Raptor.'), h('li', null, 'Only a confirm or password-reset email is ever sent to you. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
     s.appendChild(g);
     s.appendChild(card('You', table(['Name', 'Email', 'Role', 'House'], [[S.me.name, S.me.email, { owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role], S.house.name]], 'Your profile'), h('p', { 'class': 'small muted' }, 'The owner keeps names and roles under People. You sign in with this email and a password you choose.')));
     s.appendChild(card('Download my records', h('p', { 'class': 'muted' }, 'Every record you can read here, as one spreadsheet file.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () {

@@ -13,7 +13,7 @@
   var API = 'https://dash-api-steel.vercel.app';
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
   var ROLES = ['owner', 'admin', 'manager', 'member', 'guest'];
-  var PRODUCTS = { crm: 'Dash CRM', ascend: 'Dash Ascend', books: 'Dash Books', legal: 'Dash Legal', portal: 'Dash Client Portal', learn: 'Dash Learning and Development', mentor: 'Dash Mentorship' };
+  var PRODUCTS = { crm: 'Dash Raptor', ascend: 'Dash Ascend', books: 'Dash Books', legal: 'Dash Legal', portal: 'Dash Client Portal', learn: 'Dash Learning and Development', mentor: 'Dash Mentorship' };
   var ORIGIN = function (p) { return p === 'ascend' ? 'https://ascend.dashriteadvisory.com/' : 'https://' + p + '.dashriteadvisory.com/'; };
 
   function el(tag, a, kids) {
@@ -124,8 +124,8 @@
   }
   function railGroups() { return cfg.rail.concat([['Account', ['people', 'plan'].concat(linkRules().length ? ['links'] : []).concat(['privacy', 'help'])]]); }
   /* Item 598 · automatic links between the apps: drafts only, logged, switchable by the owner or an admin (supabase/022) */
-  var APPN = { growth: 'Dash Growth', crm: 'Dash CRM', books: 'Dash Books', portal: 'Dash Client Portal', learn: 'Dash Learning and Development', ascend: 'Dash Ascend', legal: 'Dash Legal', mentor: 'Dash Mentorship' };
-  var LINKS = { growth_to_crm: ['growth', 'crm', 'A target account marked Handed to Dash CRM becomes a CRM company, with a contact for each prospect free to contact. Anyone on the do-not-contact list is left out.'],
+  var APPN = { growth: 'Dash Growth', crm: 'Dash Raptor', books: 'Dash Books', portal: 'Dash Client Portal', learn: 'Dash Learning and Development', ascend: 'Dash Ascend', legal: 'Dash Legal', mentor: 'Dash Mentorship' };
+  var LINKS = { growth_to_crm: ['growth', 'crm', 'A target account marked Handed to Dash Raptor becomes a CRM company, with a contact for each prospect free to contact. Anyone on the do-not-contact list is left out.'],
     crm_won_to_books: ['crm', 'books', 'A deal marked Won drafts an invoice in Dash Books for its value. You review and send it.'],
     crm_won_to_portal: ['crm', 'portal', 'A deal marked Won adds the client to the Client Portal, marked Onboarding.'],
     books_to_portal: ['books', 'portal', 'An invoice marked Sent is shared in the Client Portal with the client of the same name; marked Paid, it reads Paid there too.'],
@@ -144,7 +144,7 @@
     legal_policy_to_ascend: ['legal', 'ascend', 'A policy published in Dash Legal becomes an HR date in Ascend to collect acknowledgments.'],
     legal_req_to_gate: ['legal', 'legal', 'A changed state requirement opens a gate check so everything that relies on it is looked at again.'],
     legal_privacy_to_growth: ['legal', 'growth', 'A Stop contacting me privacy request goes on the Dash Growth do-not-contact list.'],
-    portal_advisory_to_crm: ['portal', 'crm', 'An HR advisory request in the Client Portal becomes a task in Dash CRM.'] };
+    portal_advisory_to_crm: ['portal', 'crm', 'An HR advisory request in the Client Portal becomes a task in Dash Raptor.'] };
   function linkRules() { return Object.keys(LINKS).filter(function (k) { return LINKS[k][0] === cfg.app || LINKS[k][1] === cfg.app; }); }
   function viewLinks(m) {
     var mine = linkRules();

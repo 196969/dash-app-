@@ -1,24 +1,32 @@
 {
   "branch": "branch",
   "files": {
-    "app-books.html": {
-      "sha256": "7fcc055062a6166a954a8a9a512088e8104bf95c73989c307e8dba69e55419d5",
-      "size": 54043
+    "app-ascend.html": {
+      "sha256": "efd1ef88852a7879f43d0d7f8bc4babc36f6abdfc4add5f69a8afe51854a4bde",
+      "size": 296778
     },
     "app-publishing.html": {
-      "sha256": "f39979e6781076bb450a9bca2ed7f5e3b5350bea606cda90296b9360754b1af2",
-      "size": 154853
+      "sha256": "34a75c0ce5f8cbc2ce4dc99bdd77765b515f6dd8dfc7fe01b4a37023c73a1e16",
+      "size": 156822
     },
     "build-rules.md": {
-      "sha256": "1d99d986bfd1a2fdd92e3479ad7c80c843d978593fd7772c63d0470d364cb9c4",
-      "size": 115970
+      "sha256": "aa824a8ece1ca0e9c7f8d9c7639aa793a60fd00ec3af176591acc6cf60f1900b",
+      "size": 118010
     },
-    "sweep/i636.js": {
-      "sha256": "bbdd96c41cd622adde568cc01a3a6876d55973f45ee343c8215e6a5a08e66e06",
-      "size": 1999
+    "playbooks/Dash-Ascend-Playbook.docx": {
+      "sha256": "629aa9be5ccccfcea9652f185ee0a8b25d179a2b698558586d9c2226c6b41a82",
+      "size": 512467
+    },
+    "playbooks/Dash-Publishing-Playbook.docx": {
+      "sha256": "aeff1a7914400f64b40ad8a5ecc324b33a85739de3e3e98c800156e05c5c9d1a",
+      "size": 475299
+    },
+    "sweep/i638.js": {
+      "sha256": "9e674ec0ce2cfe08da5b878aee49126aefbdcea76fd3e1e7a0a9aee74330a76d",
+      "size": 4672
     }
   },
-  "pass": "Item 636",
+  "pass": "Item 638",
   "repo": "196969/dash-app-",
-  "written": "2026-12-19 15:58:19 UTC"
+  "written": "2026-12-19 16:57:32 UTC"
 }

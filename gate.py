@@ -198,7 +198,7 @@ def membership_check(src):
     P, N = [], []
     reg = re.findall(r"\['([a-z0-9]+)', '", src[src.index('const APPS = [[', src.index('_liveLinks()')):].split(']];')[0])
     names = {json.loads('"' + n + '"'): i for i, n in re.findall(r"\['([a-z0-9]+)', '((?:[^'\\]|\\.)*)', '", src[src.index('const APPS = [[', src.index('_liveLinks()')):].split(']];')[0])}
-    # Item 593: the registry now lists the customer Dash family; Dash CRM’s own in-house areas (its read bus T) are the set every
+    # Item 593: the registry now lists the customer Dash family; Dash Raptor’s own in-house areas (its read bus T) are the set every
     # keyed region inside the House must match, so the bus, census, dropdown and actions map are read against T.
     ti = src.find("const T = [{'id': ")
     R = set(re.findall(r"\{'id': '([a-z0-9]+)', 'name': '", src[ti:src.index('}];', ti)])) if ti >= 0 else set(reg)

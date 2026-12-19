@@ -1,5 +1,5 @@
 // Item 623 · node sweep/i623.js <index-url> <out.json>
-// One-to-ones, the RACI matrix by activity, succession depth and the STOP link in Dash CRM, by known answer through Dash's own writers:
+// One-to-ones, the RACI matrix by activity, succession depth and the STOP link in Dash Raptor, by known answer through Dash's own writers:
 //  · a one-to-one with every part logged scores 10 of 10; one with nothing but an action scores 0; a passed next date reads overdue;
 //    no next date, under half the talking and actions not sent in writing are each named;
 //  · an activity with two Accountable names and one with no Responsible are both named; the Responsible load is counted;

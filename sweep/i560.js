@@ -1,5 +1,5 @@
 // Item 560 · node sweep/i560.js <index-url> <out.json>
-// Dash CRM · A World-Class ERP Software Program, by known answer through Dash's own writers:
+// Dash Raptor · A World-Class ERP Software Program, by known answer through Dash's own writers:
 //  · the tab and the sidebar carry the product name; the sidebar runs in the Chair's order with Performance, Executive Recruiting and Books (holding money in and out, tax and payroll),
 //    and no Proposals & Contracts or Marketing & Brand header;
 //  · Rulebook: a three-rule seed imports as three rules, two named to a source and one Blind; Ask the Brain names T1 and its source for a
@@ -13,7 +13,7 @@
 //  · the chart kit names a chart, focuses it and opens its table with T; Escape closes it;
 //  · every new screen opens with no page error, and none runs off the edge at 390 px.
 const {chromium}=require('playwright');const fs=require('fs');const URL_=process.argv[2];const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const PN='Dash CRM · A World-Class ERP Software Program';
+const PN='Dash Raptor · A World-Class ERP Software Program';
 const ORDER=['CEO','Performance','Dash Brain','Clients','Sales','Growth','Delivery','Executive Recruiting','Books','Legal','People','Dash Ascend','Learn','Tech & continuity','Owner'];
 const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp','modelhub','chanhub','firmdec','mtgdec','credlimit','apprmatrix','writeoff','billrun','dimreg','vendcred','bankrule','closesign','interco','leases','csvmap','fincal','nexus','salestax','booktax','taxmap','sec179','cpapack','dmtax','exteam','critrole','capmatrix','exsearch','excoach','dtickets','netreg','mirrorst','mirrorcit','leaddiag','opshealth','capplan','stategate','monthrpt','pbiexp','erpimpl','svclog','svcstd','clretain','onbcheck','activate','asnine','aslevel','asscore','asroot','asrole','asmeet','newhire','garnish','wcomp','f941','ptoacc','prmirror','sellcodes','sellpl','sellful','outcohort','pfcycle','pfreview','pffeed','pftalent','pfplan','pfsucc','pfsurvey','pfcomp','pfskill','pfupdate','pfread','asone','aswarn','aspromo','asgoal','asqbr','asteam','asassist','asleader','astier','askaizen','asvcp','asint','asexit','aschange'];
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
@@ -30,8 +30,8 @@ const NEW=['rulebook','docreg','brainlog','agentreg','seattask','engws','m365imp
  R.side=await p.evaluate(()=>{const e=document.querySelector('aside .dash-product');return e?e.textContent.trim():''});if(R.side!==PN)bad.push('i560: the sidebar does not carry the product name');
  R.headers=await p.$$eval('aside button.nav-dd',bs=>bs.map(x=>x.dataset.dd));const top=R.headers.filter(h=>ORDER.indexOf(h)!==-1);
  if(top.join('|')!==ORDER.join('|'))bad.push('i560: the menu order reads '+top.join(', '));
- {const side=await p.evaluate(()=>document.querySelector('aside').innerText.split('\n').map(x=>x.trim()).filter(Boolean));const fi=side.indexOf('DASH FAMILY · SELLABLE'),hi=side.indexOf('DASH CRM · IN-HOUSE'),wi=side.indexOf('CEO');   /* Chair, 13 Dec 2026 19:21 MT: the sellable family and Dash CRM lead the menu */
-  if(fi<0||hi<0||!(fi<hi&&(wi<0||hi<wi)))bad.push('i560: the Dash family and Dash CRM do not lead the menu');else if(side.slice(fi+1,hi).filter((x,i,A)=>!(A[0]==='Open the app:'&&i<9)).join('|')!=='Dash CRM|Dash Growth|Dash Ascend|Dash Books|Dash Legal|Dash Client Portal|Dash Learning and Development|Dash Mentorship')bad.push('i560: the Dash family lists '+side.slice(fi+1,hi).join(', '));else if(side[fi+1]!=='Open the app:')bad.push('i560: the Dash family has no Open the app links');}
+ {const side=await p.evaluate(()=>document.querySelector('aside').innerText.split('\n').map(x=>x.trim()).filter(Boolean));const fi=side.indexOf('DASH FAMILY · SELLABLE'),hi=side.indexOf('DASH RAPTOR · IN-HOUSE'),wi=side.indexOf('CEO');   /* Chair, 13 Dec 2026 19:21 MT: the sellable family and Dash Raptor lead the menu */
+  if(fi<0||hi<0||!(fi<hi&&(wi<0||hi<wi)))bad.push('i560: the Dash family and Dash Raptor do not lead the menu');else if(side.slice(fi+1,hi).filter((x,i,A)=>!(A[0]==='Open the app:'&&i<9)).join('|')!=='Dash Raptor|Dash Growth|Dash Ascend|Dash Books|Dash Legal|Dash Client Portal|Dash Learning and Development|Dash Mentorship')bad.push('i560: the Dash family lists '+side.slice(fi+1,hi).join(', '));else if(side[fi+1]!=='Open the app:')bad.push('i560: the Dash family has no Open the app links');}
  if(R.headers.some(h=>h==='Proposals & Contracts'||h==='Marketing & Brand'))bad.push('i560: a folded header is still in the sidebar');
  await go('dash');R.slack=await p.evaluate(()=>document.querySelectorAll('a[href="https://dashrite-advisory.slack.com/"]').length);if(!R.slack)bad.push('i560: no Slack link on the firm\'s home or quick links');
  // Item 562 · Dash Mentorship across Dash: eleven seats on the overview, the mentor rates in the catalog, 4040 on the chart

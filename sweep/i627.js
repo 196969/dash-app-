@@ -1,6 +1,6 @@
 // Item 627 · node sweep/i627.js <base-url> <out.json>
 // The year plan (look back, vision, priorities and why, goals, rhythm, obstacles) by known answer, 18 Dec 2026:
-//  · Dash CRM in-house, Year plan register, through Dash's own writers: a plan with every step on file reads 6 (complete); one with a
+//  · Dash Raptor in-house, Year plan register, through Dash's own writers: a plan with every step on file reads 6 (complete); one with a
 //    vision and nothing under it reads 1 with each gap named; a passed check date reads overdue; no check date, a vision with no
 //    measured goal, goals with no vision, a priority with no reason, a goal with no measure and an obstacle with no response are each named;
 //    the audit trail carries the event; 390 px holds;
@@ -11,7 +11,7 @@
 const {chromium}=require('playwright');const fs=require('fs');const BASE=process.argv[2].replace(/\/+$/,'').replace(/\/index\.html$/,'');const OUT=process.argv[3];const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const bad=[],R={};let b;try{b=await chromium.launch();
  const want=(name,got,exp)=>{R[name]=got;if(String(got)!==exp)bad.push('i627: '+name+' reads "'+String(got).slice(0,160)+'", wanted "'+exp+'"');};
- // 1 · Dash CRM in-house
+ // 1 · Dash Raptor in-house
  {const ctx=await b.newContext({viewport:{width:1300,height:900}});await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
  await p.goto(BASE+'/index.html',{timeout:120000});await p.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);
@@ -31,7 +31,7 @@ const {chromium}=require('playwright');const fs=require('fs');const BASE=process
  want('loose goal',await read('Goals with no measure or no date'),'Sam Roe: Grow revenue');want('no response',await read('Obstacles with no response planned'),'Sam Roe: Busy season');
  await go('audit');if((await text()).indexOf('yearplan.set')===-1)bad.push('i627: the audit trail does not carry yearplan.set');
  await p.setViewportSize({width:390,height:800});await go('yrplan');const w=await p.evaluate(()=>document.documentElement.scrollWidth);if(w>392)bad.push('i627: yrplan runs off the edge at 390px ('+w+')');
- if(errs.length)bad.push('i627: Dash CRM page errors: '+errs.slice(0,3).join(' | '));await ctx.close();}
+ if(errs.length)bad.push('i627: Dash Raptor page errors: '+errs.slice(0,3).join(' | '));await ctx.close();}
  // 2 · Dash Ascend, the sample company
  {const OFF={ok:true,accounts:{enabled:false},billing:{enabled:false},products:{}};const ctx=await b.newContext({viewport:{width:1200,height:900}});
  await ctx.route('https://dash-api-steel.vercel.app/**',r=>r.fulfill({status:200,json:OFF,headers:{'access-control-allow-origin':'*'}}));await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({status:200,body:'',contentType:'application/javascript'}));
@@ -66,4 +66,4 @@ const {chromium}=require('playwright');const fs=require('fs');const BASE=process
  await p.evaluate(()=>{location.hash='lessons';});await sleep(400);const lt=await p.evaluate(()=>document.querySelector('main').innerText);want('learn lessons',['Look back before you plan','A vision and a goal are two different things','Give every priority its reason','Set goals you can act on','Stay on track','Stay the course'].filter(x=>lt.includes(x)).length,'6');
  if(errs.length)bad.push('i627: Dash Learning page errors: '+errs.slice(0,3).join(' | '));await ctx.close();}
  }catch(e){bad.push('i627: the sweep threw: '+String(e&&e.message||e).slice(0,200));}finally{if(b)await b.close();}
- R.faults=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log(bad.length?bad.join('\n'):'i627: year plan counted out of six and each gap named in Dash CRM · Dash Ascend screen, refusal, count, asks, check and team view · Dash Mentorship vision and obstacle lines · Dash Learning course · faults 0');process.exit(bad.length?1:0);})();
+ R.faults=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log(bad.length?bad.join('\n'):'i627: year plan counted out of six and each gap named in Dash Raptor · Dash Ascend screen, refusal, count, asks, check and team view · Dash Mentorship vision and obstacle lines · Dash Learning course · faults 0');process.exit(bad.length?1:0);})();

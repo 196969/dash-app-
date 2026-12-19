@@ -1,5 +1,5 @@
 // Item 622 · node sweep/i622.js <index-url> <out.json>
-// The outbound sequence in Dash CRM, by known answer through Dash's own writers:
+// The outbound sequence in Dash Raptor, by known answer through Dash's own writers:
 //  · the six screens open with no page error: Router, Touches due today, LinkedIn by hand, Replies, Parked and revive, Score review;
 //  · 10 points is score 5 and S5; 8 is score 4 and S4; 6 is score 3 and S3; a rule-out forces score 1; five unread factors score 5 points;
 //  · four active rows with no touch are due today, score 5 first; a logged touch moves the row to step 2 and takes it off today's list;

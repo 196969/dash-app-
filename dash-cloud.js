@@ -1,4 +1,4 @@
-/* Dash firm account (Item 494, Pass S in the CRM). Loaded by the CRM at start. It asks dash-api whether accounts are switched on.
+/* Dash firm account (Item 494, Pass S in Dash Raptor). Loaded by Dash Raptor at start. It asks dash-api whether accounts are switched on.
    Until they are, it shows nothing and Dash works exactly as before: the book stays in this browser.
    Once switched on: sign in by emailed link, create or pick the firm, move this browser's book into the firm (the browser copy is kept),
    and the book then saves to the firm's shared record in Supabase. Row-level security decides who can read and write; a stale write is

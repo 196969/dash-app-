@@ -1,5 +1,5 @@
-// Item 598 · the Dash CRM BCC logging address (Cloudflare Email Worker). A person adds their address, log+<token>@<logging domain>,
-// as BCC on an email to a client or prospect; Dash CRM logs it as an activity on each CRM contact among the sender and recipients.
+// Item 598 · the Dash Raptor BCC logging address (Cloudflare Email Worker). A person adds their address, log+<token>@<logging domain>,
+// as BCC on an email to a client or prospect; Dash Raptor logs it as an activity on each CRM contact among the sender and recipients.
 // Only the headers are read: from, to, cc, subject, date, message-id. The body and attachments are never read, kept or forwarded, and
 // the message is not delivered anywhere else. The token is the secret; the Supabase key here is the public anon key, and the
 // database function public.dash_log_email (supabase/022) decides everything else (unknown token refused, 2,000 a day at most).
