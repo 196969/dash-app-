@@ -61,10 +61,14 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var CHANNELS = ['KDP (Amazon)', 'IngramSpark', 'Draft2Digital', 'Apple Books', 'Kobo', 'Barnes & Noble Press', 'Google Play Books', 'Audible (ACX)', 'Lemon Squeezy', 'Payhip', 'Direct sales', 'Other'];
+  var CHANNELS = ['KDP (Amazon)', 'KDP Select (Kindle Unlimited)', 'IngramSpark', 'Draft2Digital', 'Apple Books', 'Kobo', 'Barnes & Noble Press', 'Google Play Books', 'Audible (ACX)', 'Spotify for Authors (Findaway)', 'BookFunnel', 'Bookshop.org', 'Shopify', 'Kickstarter', 'Lemon Squeezy', 'Payhip', 'Library sales', 'Bulk and event sales', 'Direct sales', 'Other'];
   var STATUSES = ['Idea', 'Writing', 'Editing', 'Production', 'Launching', 'Live', 'Retired'];
-  var COSTS = ['Editing', 'Proofreading', 'Cover design', 'Formatting', 'ISBNs', 'Copyright registration', 'Proof copies', 'Author copies', 'Advertising', 'Marketing', 'Launch events', 'Audio narration', 'Printing', 'Store and payment fees', 'Software', 'LLC and state filing', 'Business tax receipts', 'Registered agent', 'Professional fees', 'Other'];
-  var RIGHTS = ['Print', 'Ebook', 'Audio', 'Translation', 'Film and TV', 'Large print', 'Serial'];
+  var TERRITORIES = ['World', 'World English', 'North America', 'United States', 'United Kingdom and Commonwealth', 'Europe', 'Latin America', 'Asia Pacific'];
+  var LAUNCH_PLAN = [[-90, "Final cover approved"], [-75, "Edited manuscript locked"], [-60, "ISBN assigned to each format"], [-60, "Store pages set up with pre-order"], [-45, "Advance copies sent to readers"], [-30, "Launch email drafted"], [-14, "Ads built and scheduled"], [-7, "Reviewers reminded of launch day"], [0, "Launch day: announce to the list and on social"], [14, "Read the first two weeks of sales and reviews"]];
+  var TASK_WORDS = LAUNCH_PLAN.map(function (x) { return x[1]; }).concat(['Back-cover copy written', 'Author photo and bio ready', 'Book trailer made', 'Podcast and interview pitches sent', 'Bookstore and library outreach', 'Price promotion booked', 'Thank-you note to the launch team']);
+  function kitList(id, words) { var d = document.getElementById(id); if (d) return id; d = h('datalist', { id: id }); words.forEach(function (w) { d.appendChild(h('option', { value: w })); }); document.body.appendChild(d); return id; }
+  var COSTS = ['Editing', 'Developmental editing', 'Copyediting', 'Proofreading', 'Sensitivity read', 'Cover design', 'Interior illustration', 'Formatting', 'ISBNs', 'Barcodes', 'Copyright registration', 'Proof copies', 'Author copies', 'Advance reader copies', 'Advertising', 'Amazon ads', 'Social ads', 'Marketing', 'Newsletter promotion', 'Giveaways', 'Launch events', 'Audio narration', 'Audio production', 'Translation', 'Printing', 'Shipping', 'Store and payment fees', 'Website', 'Email list service', 'Software', 'LLC and state filing', 'Business tax receipts', 'Registered agent', 'Professional fees', 'Other'];
+  var RIGHTS = ['Print', 'Ebook', 'Audio', 'Translation', 'Foreign English', 'Film and TV', 'Stage', 'Large print', 'Braille and accessible', 'Serial', 'Excerpt and anthology', 'Graphic novel', 'Merchandise', 'Podcast'];
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, ics: function () {}, print: function () { window.print(); }, toast: function () {}, updates: function () {}, palette: function () { return null; }, themeButton: function () { return null; }, openPalette: function () {} };
 
@@ -254,13 +258,14 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     ['house', 'Settings & export', function () { return isOwner(); }, 'The house'],
     ['privacy', 'Data & privacy', function () { return true; }, 'Help'],
     ['guide', 'How it works', function () { return true; }, 'Help'],
+    ['glossary', 'Glossary & links', function () { return true; }, 'Help'],
     ['title', 'Title', function () { return true; }, '', true]
   ];
   function nav() {
     clear($nav);
     GROUPS.forEach(function (g) {
       var list = SCREENS.filter(function (s) { return s[3] === g && !s[4] && s[2](); }); if (!list.length) return;
-      if (g) $nav.appendChild(h('div', { 'class': 'dk-group' }, g));
+      if (g) $nav.appendChild(h('div', { 'class': 'dk-group', role: 'button', tabindex: '0', style: 'cursor:pointer', title: 'Open ' + list[0][1], onclick: function () { go(g === 'Help' ? 'glossary' : list[0][0]); } }, g));
       list.forEach(function (s) { $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === s[0] || (S.view === 'title' && s[0] === 'titles') ? 'page' : null, onclick: function () { go(s[0]); } }, s[1])); });
     });
   }
@@ -298,7 +303,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
       $who.appendChild(btns);
     }
     if (S.store && S.house && S.me) {
-      $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', title: 'Read the latest records again and stay on this screen', onclick: reload }, 'Refresh'));
+      $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: function () { go('home'); } }, 'Home')); $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', title: 'Read the latest records again and stay on this screen. It also refreshes by itself every minute.', onclick: kitManual }, 'Refresh')); $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: function () { go('glossary'); } }, 'Help'));
       $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', 'aria-keyshortcuts': 'Control+K', onclick: function () { SH.openPalette(); } }, 'Jump to'));
       SH.palette(paletteItems);
       $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: function () { SH.print('Dash Publishing - ' + ($title.textContent || '')); } }, 'Print'));
@@ -315,6 +320,74 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     }
   }
 
+  var KIT = { lead: 'Every word Dash Publishing uses, what it means and where to find it, with the links that matter to the house.', homeName: 'Today', terms: [["Advance reader copy", "A copy given to readers before launch, so reviews are ready on launch day.", "readers"], ["Author’s share", "The percent of the royalty the house received that goes to the author. Set on each title.", "titles"], ["Blind", "A figure that cannot be worked out because something it needs is missing, such as an author’s share. Never shown as zero.", "guide"], ["Channel", "A store or distributor that sells the book and pays a royalty, such as KDP or IngramSpark.", "royalties"], ["Cost", "Money spent making or selling a book, or running the house. A cost for a title counts against that title.", "costs"], ["Empty", "Nothing is on file yet.", "guide"], ["House", "The publishing company this app runs: its titles, people, money and records.", "house"], ["Imprint", "The name the books are published under.", "house"], ["ISBN", "The 13-digit number that identifies one edition of a book in one format. Print and ebook each need their own.", "titles"], ["Launch task", "One dated step in getting a title to launch day. An overdue task is flagged on Today.", "launches"], ["Launch calendar", "Every open launch task with a due date, as a calendar file for your phone or computer.", "launches"], ["Licensee", "The company licensed to use a right, such as an audio publisher.", "rights"], ["List price", "The price the reader pays in the store, for print or for the ebook.", "titles"], ["Owner, Staff, Author", "The three roles. The owner sees everything; staff never see money; an author sees only their own titles and royalties.", "people"], ["Pen name", "The name printed on the book when it is not the author’s own.", "titles"], ["Profit by title", "A title’s royalties less its own costs. House costs count against the house.", "costs"], ["Publication date", "The day the title goes on sale. Launch dates are counted from it.", "titles"], ["Reader list", "Advance readers, reviewers, book clubs and others, with where each one stands.", "readers"], ["Reverted", "A right that came back to the house when a licence ended.", "rights"], ["Right", "A way the book can be used: print, ebook, audio, translation, film and more.", "rights"], ["Royalty received", "What the channel actually paid the house for one title in one month.", "royalties"], ["Series", "Books meant to be read together, numbered in order.", "titles"], ["Status", "Where a title stands: Idea, Writing, Editing, Production, Launching, Live or Retired.", "titles"], ["Territory", "Where a right applies, such as World or North America.", "rights"], ["Term ends", "The day a licence ends. Check it before it lapses.", "rights"], ["The trail", "The record of who added or changed what, read by the owner.", "house"], ["Units", "How many copies a channel reported sold for the month.", "royalties"], ["Year to date", "From 1 January to today.", "royalties"]], links: [["In Dash Publishing", [["Today", "#home", "Where to start"], ["Titles", "#titles", "Every book and its details"], ["Launches", "#launches", "The launch calendar and the standard launch plan"], ["Royalties", "#royalties", "What each channel paid"], ["How it works", "#guide", "Who reads what, and how every figure is worked"], ["Data & privacy", "#privacy", "What is kept and who can read it"]]], ["Where books are published", [["Amazon KDP", "https://kdp.amazon.com/", "Kindle and paperback"], ["IngramSpark", "https://www.ingramspark.com/", "Print and ebook to bookstores and libraries"], ["Draft2Digital", "https://www.draft2digital.com/", "Ebook to many stores at once"], ["ACX", "https://www.acx.com/", "Audiobooks for Audible"]]], ["Records and registrations", [["Bowker ISBNs", "https://www.myidentifiers.com/", "Buying ISBNs in the United States"], ["US Copyright Office", "https://www.copyright.gov/", "Registering the copyright"], ["Florida Sunbiz", "https://dos.fl.gov/sunbiz/", "The LLC’s state record"]]], ["DashRite", [["Dash Ascend", "https://ascend.dashriteadvisory.com/", "DashRite’s performance system"], ["DashRite Advisory", "https://dashriteadvisory.com/", "The website"], ["Write to support", "mailto:TEdick@dashriteadvisory.com", "With the screen and what you pressed"]]]], ready: function () { return !!(S.store && S.house && S.me); } };
+  /* Item 629 · Help, glossary and links; a refresh that runs by itself; no screen can trap you */
+  function kitSearch(list, q) { q = String(q || '').toLowerCase().trim(); return !q ? list : list.filter(function (g) { return (g[0] + ' ' + g[1]).toLowerCase().indexOf(q) >= 0; }); }
+  function glossary() {
+    var s = section('Glossary & links', KIT.lead);
+    var can = function (k) { var x = SCREENS.filter(function (z) { return z[0] === k; })[0]; return x && !x[4] && x[2](); };
+    var q = inp({ placeholder: 'Search a word', 'aria-label': 'Search the glossary', value: S.glossQ || '' });
+    var box = h('div');
+    var draw = function () {
+      clear(box); var L = kitSearch(KIT.terms, q.value).slice().sort(function (a, b) { return a[0].localeCompare(b[0]); });
+      if (!L.length) { box.appendChild(h('p', { 'class': 'muted' }, 'Nothing matches. Try a shorter word.')); return; }
+      var letter = '';
+      L.forEach(function (g) {
+        var l0 = g[0].charAt(0).toUpperCase(); if (l0 !== letter) { letter = l0; box.appendChild(h('div', { 'class': 'small muted', style: 'margin:14px 0 4px;font-weight:700' }, letter)); }
+        box.appendChild(h('div', { 'class': 'check' }, h('div', { style: 'flex:1' }, h('b', null, g[0]), h('div', { 'class': 'small' }, g[1])),
+          g[2] && can(g[2]) ? h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { go(g[2]); } }, 'Open ' + SCREENS.filter(function (z) { return z[0] === g[2]; })[0][1]) : null));
+      });
+    };
+    q.addEventListener('input', function () { S.glossQ = q.value; draw(); });
+    draw();
+    s.appendChild(card('Words you will see', field('Search', q), box));
+    var lk = h('div');
+    KIT.links.forEach(function (grp) {
+      lk.appendChild(h('div', { 'class': 'small muted', style: 'margin:12px 0 4px;font-weight:700' }, grp[0]));
+      grp[1].forEach(function (l) {
+        var a = /^#/.test(l[1]) ? h('a', { href: l[1], onclick: function (e) { e.preventDefault(); go(l[1].slice(1)); } }, l[0]) : /^mailto:/.test(l[1]) ? h('a', { href: l[1] }, l[0]) : h('a', { href: l[1], target: '_blank', rel: 'noopener noreferrer' }, l[0]);
+        if (/^#/.test(l[1]) && !can(l[1].slice(1))) return;
+        lk.appendChild(h('div', { 'class': 'check' }, h('div', { style: 'flex:1' }, a, l[2] ? h('div', { 'class': 'small muted' }, l[2]) : null)));
+      });
+    });
+    s.appendChild(card('Important links', lk));
+    s.appendChild(card('Stuck?', h('ul', null,
+      h('li', null, 'Tap ' + KIT.homeName + ' in the menu, or the Home button at the top, to get back to the start from any screen.'),
+      h('li', null, 'Tap Refresh to read the latest records. The page also refreshes by itself every minute, and each time you come back to it, unless you are in the middle of typing.'),
+      h('li', null, 'On a phone app, a downloaded calendar or file opens in a viewer: tap Done or the arrow at the top left to come back.'),
+      h('li', null, 'Still stuck? Sign out, sign in again, and write to TEdick@dashriteadvisory.com with the screen and what you pressed.'))));
+  }
+  var AUTO = { last: Date.now(), timer: null };
+  function kitBusy() {
+    var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.getAttribute('aria-label') !== 'Search the glossary') return true;
+    var els = $main.querySelectorAll('input,textarea,select');
+    for (var i = 0; i < els.length; i++) { var e = els[i]; if (e.type === 'checkbox' || e.type === 'radio') continue; if (e.__v0 !== undefined && e.value !== e.__v0) return true; }
+    return !!document.querySelector('dialog[open]');
+  }
+  function kitStamp() { var els = $main.querySelectorAll('input,textarea,select'); for (var i = 0; i < els.length; i++) els[i].__v0 = els[i].value; }
+  function kitQuiet(force) {
+    if (!KIT.ready() || (!force && kitBusy())) return Promise.resolve(false);
+    var y = window.scrollY;
+    return refresh().then(function () { AUTO.last = Date.now(); render(); window.scrollTo(0, y); return true; }).catch(function () { return false; });
+  }
+  function kitManual() { kitQuiet(true).then(function (ok) { SH.toast(ok ? 'Up to date as of ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.' : 'Could not read the latest records. Check the connection, then tap Refresh again.'); }); }
+  function kitStart() {
+    if (AUTO.timer) return;
+    AUTO.timer = setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - AUTO.last > 58000) kitQuiet(false); }, 15000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - AUTO.last > 30000) kitQuiet(false); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) kitQuiet(false); });
+  }
+  render = (function (inner) {
+    return function () {
+      try { inner.apply(this, arguments); }
+      catch (err) {
+        try { clear($main); $main.appendChild(note('This screen could not open (' + (err && err.message ? err.message : err) + '). You are back at the start.', true)); } catch (e2) {}
+        if (S.view !== 'home') { S.view = 'home'; try { history.replaceState(null, '', '#home'); } catch (e3) {} try { inner.apply(this, arguments); } catch (e4) {} }
+      }
+      try { $tools.style.flexWrap = 'wrap'; $tools.style.justifyContent = 'flex-end'; kitStamp(); kitStart(); } catch (e5) {}
+    };
+  })(render);
+
   function render() {
     header();
     if (!S.store) return;
@@ -324,7 +397,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     nav(); clear($main);
     var sc = SCREENS.filter(function (x) { return x[0] === S.view; })[0]; screenTitle(S.view === 'title' && byId()[S.titleId] ? byId()[S.titleId].data.title : sc ? sc[1] : 'Today', S.house.name);
     if (S.msg) $main.appendChild(note(S.msg.text, S.msg.bad));
-    var fn = { home: home, titles: titles, royalties: royaltiesScreen, costs: costs, launches: launches, readers: readers, rights: rights, people: people, house: house, guide: guide, privacy: privacy, title: titlePage }[S.view];
+    var fn = { home: home, titles: titles, royalties: royaltiesScreen, costs: costs, launches: launches, readers: readers, rights: rights, people: people, house: house, guide: guide, glossary: glossary, privacy: privacy, title: titlePage }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     fn();
@@ -558,10 +631,12 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     var s = section('Launches', 'The launch calendar: every task with its title and due date. An overdue task is flagged.');
     var mine = kind('title').filter(function (t) { return canWrite(role(), S.me.id, 'task', t); });
     if (mine.length) {
-      var tt = sel(mine.map(function (t) { return [t.id, t.data.title]; }), ''), tk = inp({ placeholder: 'e.g. Send advance copies to 20 readers' }), du = inp({ type: 'date' });
+      var tt = sel(mine.map(function (t) { return [t.id, t.data.title]; }), ''), tk = inp({ placeholder: 'e.g. Send advance copies to 20 readers', list: kitList('dl-tasks', TASK_WORDS) }), du = inp({ type: 'date' });
       s.appendChild(card('Add a launch task', h('div', { 'class': 'row' }, field('Title', tt), field('Task', tk), field('Due', du)),
         h('button', { type: 'button', 'class': 'btn', onclick: function () { if (!tk.value.trim()) { S.msg = { text: 'A task needs its words.', bad: true }; return render(); } act(S.store.addItem(S.house.id, 'task', tt.value, null, { task: tk.value.trim(), due: du.value || null, done: false }), 'Task added.'); } }, 'Add the task')));
     }
+    /* Item 629 · the standard launch plan, dated from the publication date */
+    if (mine.length) { var pt = sel(mine.map(function (t) { return [t.id, t.data.title + (t.data.pub_date ? ' · ' + fmtDate(t.data.pub_date) : ' · no publication date')]; }), ''); s.appendChild(card('Add the standard launch plan', h('p', { 'class': 'small muted' }, 'Ten tasks, from the final cover 90 days out to reading the first two weeks of sales, each dated from the title’s publication date. Tasks the title already has are skipped. Edit or remove any of them afterwards.'), h('ul', { 'class': 'small' }, LAUNCH_PLAN.map(function (x) { return h('li', null, (x[0] < 0 ? -x[0] + ' days before' : x[0] > 0 ? x[0] + ' days after' : 'On the day') + ': ' + x[1]); })), field('Title', pt), h('button', { type: 'button', 'class': 'btn', onclick: function () { var t = byId()[pt.value]; if (!t) return; var base = t.data.pub_date; if (!/^\d{4}-\d{2}-\d{2}$/.test(String(base || ''))) { S.msg = { text: 'Set the publication date on ' + t.data.title + ' first, so the plan can be dated from it.', bad: true }; return render(); } var have = K.filter(function (k) { return k.title_id === t.id; }).map(function (k) { return String(k.data.task || '').toLowerCase(); }); var todo = LAUNCH_PLAN.filter(function (x) { return have.indexOf(x[1].toLowerCase()) < 0; }); if (!todo.length) { S.msg = { text: t.data.title + ' already has every task in the plan.' }; return render(); } var p0 = new Date(base + 'T12:00:00'); var chain = Promise.resolve(); todo.forEach(function (x) { var d = new Date(p0.getTime() + x[0] * 86400000); var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); chain = chain.then(function () { return S.store.addItem(S.house.id, 'task', t.id, null, { task: x[1], due: iso, done: false }); }); }); act(chain, todo.length + ' launch tasks added to ' + t.data.title + '.'); } }, 'Add the plan'))); }
     if (!K.length) { s.appendChild(card(null, h('p', { 'class': 'muted' }, 'Empty: no launch task on file yet.'))); return; }
     var groups = {}; K.forEach(function (k) { (groups[k.title_id] = groups[k.title_id] || []).push(k); });
     var doneAll = K.filter(function (k) { return k.data.done; }).length;
@@ -581,7 +656,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
   function readers() {
     var R = kind('reader');
     var s = section('Readers', 'Advance readers, reviewers and newsletter readers. Their details stay with the owner and staff; authors never see this list.');
-    var nm = inp(), em = inp({ type: 'email' }), ty = sel(['Advance reader', 'Reviewer', 'Newsletter', 'Book club', 'Influencer'], 'Advance reader'), tt = sel([['', 'Any title']].concat(titleOptions()), ''), st = sel(['Invited', 'Reading', 'Reviewed', 'Declined'], 'Invited');
+    var nm = inp(), em = inp({ type: 'email' }), ty = sel(['Advance reader', 'Reviewer', 'Newsletter', 'Book club', 'Influencer', 'Launch team', 'Podcast host', 'Bookstore', 'Library', 'Blogger', 'Media'], 'Advance reader'), tt = sel([['', 'Any title']].concat(titleOptions()), ''), st = sel(['Invited', 'Reading', 'Reviewed', 'Declined'], 'Invited');
     s.appendChild(card('Add a reader', h('div', { 'class': 'row' }, field('Name', nm), field('Email', em), field('Kind', ty), field('For', tt), field('Status', st)),
       h('button', { type: 'button', 'class': 'btn', onclick: function () { if (!nm.value.trim()) { S.msg = { text: 'A reader needs a name.', bad: true }; return render(); } act(S.store.addItem(S.house.id, 'reader', tt.value || null, null, { name: nm.value.trim(), email: em.value.trim() || null, type: ty.value, status: st.value }), 'Reader added.'); } }, 'Add the reader')));
     if (!R.length) { s.appendChild(card(null, h('p', { 'class': 'muted' }, 'Empty: no reader on file yet.'))); return; }
@@ -598,7 +673,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     var G = kind('right'), may = isOwner() || role() === 'staff';
     var s = section('Rights', 'Which rights the house holds for each title, which are licensed and to whom, and which are still available.');
     if (may && kind('title').length) {
-      var tt = sel(titleOptions(), ''), rr = sel(RIGHTS, 'Audio'), te = inp({ value: 'World' }), st = sel(['Held', 'Licensed', 'Available', 'Reverted'], 'Held'), li = inp(), en = inp({ type: 'date' });
+      var tt = sel(titleOptions(), ''), rr = sel(RIGHTS, 'Audio'), te = inp({ value: 'World', list: kitList('dl-territory', TERRITORIES) }), st = sel(['Held', 'Licensed', 'Available', 'Reverted'], 'Held'), li = inp(), en = inp({ type: 'date' });
       s.appendChild(card('Record a right', h('div', { 'class': 'row' }, field('Title', tt), field('Right', rr), field('Territory', te), field('Status', st), field('Licensee', li), field('Term ends', en)),
         h('button', { type: 'button', 'class': 'btn', onclick: function () { act(S.store.addItem(S.house.id, 'right', tt.value, null, { right: rr.value, territory: te.value.trim() || 'World', status: st.value, licensee: li.value.trim() || null, term_end: en.value || null }), 'Right recorded.'); } }, 'Record the right')));
     }

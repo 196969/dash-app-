@@ -2,43 +2,27 @@
   "branch": "branch",
   "files": {
     "app-ascend.html": {
-      "sha256": "b1627593ca4cc21a150104297ab48337d82c790ef5994dd3c3ca03ea0c03341b",
-      "size": 230829
+      "sha256": "cdf58309ddb059354677721274c7b74d7a9fe5fa966f64bfa161d7543b93089b",
+      "size": 241335
     },
-    "app-learn.html": {
-      "sha256": "0fc19982e238923864e36bccf1be2251519dd33ad724da8659f2752bb3fe04b7",
-      "size": 24795
-    },
-    "app-mentorship.html": {
-      "sha256": "ae376ba6000a2dbe0c34c9712ac8ce11fb563be135fff801750010929bfafa8e",
-      "size": 32346
+    "app-publishing.html": {
+      "sha256": "229dae7ef8900a936f7dddcb447f2e737fac85e399f982bc64649ec26003af78",
+      "size": 104606
     },
     "build-rules.md": {
-      "sha256": "9906be871b128e096b9e669da8007273ac6ef784e1f8ed934a67abb5a06a95bc",
-      "size": 98648
+      "sha256": "eb24a6d86c2b7ff3ef18e2268875a5af203a0043ea42c0a7772e6cd6e3c508c6",
+      "size": 102308
     },
-    "index.html": {
-      "sha256": "3ac4f5a1bd0ec6d31cdf6c2360701f1eccbabe66157d8538c9ab8e00a7cddb91",
-      "size": 10659326
+    "sweep/i629.js": {
+      "sha256": "b9e5a9f5793dc1ca830bdd261edc2bf2da558cd6043c3a03be0a2d938a95fb1d",
+      "size": 4810
     },
-    "sweep/i627.js": {
-      "sha256": "e026114cf77a7dd86c56b91fd7fa600824ce630a8fe2b79cdc322e4b25e040b5",
-      "size": 11678
-    },
-    "sweep/learn591.json": {
-      "sha256": "1e126ac4c59f7884c5b91863938c4601efded2a9c2afc189146c1b1fb1ea0d88",
-      "size": 575
-    },
-    "sweep/nav-screens.json": {
-      "sha256": "5aeb3d8261ffa8fde57fa725a1888ccecddca93a52787586dae59aa7c5059587",
-      "size": 15043
-    },
-    "sweep/sweep.py": {
-      "sha256": "0129d7e8ba4b63be2570918f5ff6e9238cc601750eb8c3e6e7d440a41c4fc4cc",
-      "size": 163569
+    "sweep/i629auto.js": {
+      "sha256": "a80d4936de6d2710d04d7a6ca79f879a3d3dc3ac1bfae72d9bf792595afe5eae",
+      "size": 1997
     }
   },
-  "pass": "Item 627",
+  "pass": "Item 629",
   "repo": "196969/dash-app-",
-  "written": "2026-12-19 02:29:31 UTC"
+  "written": "2026-12-19 14:02:10 UTC"
 }

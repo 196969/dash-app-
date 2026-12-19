@@ -414,6 +414,7 @@
     ['profile', 'My profile', function () { return true; }, 'You'],
     ['privacy', 'Data & privacy', function () { return true; }, 'You'],
     ['guide', 'How it works', function () { return true; }, 'You'],
+    ['glossary', 'Glossary & links', function () { return true; }, 'You'],
     ['person', 'Person', function () { return !!personById(S.personId); }, '', true]
   ];
   var GROUPS = ['', 'Performance', 'Engagement', 'Manage', 'People', 'HR', 'Company', 'You'];
@@ -421,7 +422,7 @@
     clear($nav);
     GROUPS.forEach(function (g) {
       var list = SCREENS.filter(function (s) { return s[3] === g && !s[4] && s[2](); }); if (!list.length) return;
-      if (g) $nav.appendChild(h('div', { 'class': 'dk-group' }, g));
+      if (g) $nav.appendChild(h('div', { 'class': 'dk-group', role: 'button', tabindex: '0', style: 'cursor:pointer', title: 'Open ' + list[0][1], onclick: function () { go(list[0][0]); } }, g));
       list.forEach(function (s) { $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === s[0] ? 'page' : null, onclick: function () { go(s[0]); } }, s[1])); });
     });
   }
@@ -487,7 +488,7 @@
     if (S.company && S.me) {
       var n = needs().length;
       $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: function () { go('home'); } }, 'Needs you ', h('span', { 'class': 'pill ' + (n ? 'bad' : 'ok') }, String(n))));
-      var jb = SH.palette(paletteItems); if (jb) $tools.appendChild(jb);
+      var jb = SH.palette(paletteItems); if (jb) $tools.appendChild(jb); $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', title: 'Read the latest records again and stay on this screen. It also refreshes by itself every minute.', onclick: kitManual }, 'Refresh')); $tools.appendChild(h('button', { type: 'button', 'class': 'dk-iconbtn', onclick: function () { go('glossary'); } }, 'Help'));
     }
     var tb = SH.themeButton(); if (tb) $tools.appendChild(tb);
     $railCo.textContent = S.company ? S.company.name : 'Image First. Pulsing Momentum.';
@@ -501,12 +502,80 @@
   }
   function title(t, sub) { $title.textContent = t; $sub.textContent = sub || ''; document.title = (t === 'Dash Ascend' ? '' : t + ' \u00b7 ') + 'Dash Ascend \u2014 DashRite Advisory LLC'; }
 
+  var KIT = { lead: 'Every word Dash Ascend uses, what it means and where to find it, with the links that matter to managing people.', homeName: 'My week', terms: [["Ascend Assist", "Drafts review evidence and one-on-one agendas from notes, with names taken out. Off until the admin switches it on. It never rates or decides.", "reviews"], ["Blind", "A figure that cannot be worked out yet, shown with the reason, such as a rating with no evidence.", "guide"], ["Calibration", "The admin and managers compare ratings across teams, with the evidence, before any review is shared.", "talent"], ["Check-in", "Five minutes each week: wins, priorities, roadblocks, feedback and how the week felt.", "pulse"], ["Development plan", "One strength to build, one gap to close, the support behind it and a check-in date.", "reviews"], ["Empty", "Nothing is on file yet.", "guide"], ["eNPS", "The share of people who answer 9 or 10 to recommending the company, less the share who answer 0 to 6.", "survey"], ["Evidence", "What the person did, with results. Every rating needs it.", "reviews"], ["Flight risk", "How likely a person is to leave, from their stay interview: Low, Medium or High.", "stays"], ["Held", "A survey or upward-review result kept back until enough people answer: five for the survey, three for upward reviews.", "survey"], ["Improvement plan", "Fifteen dated steps to a decision when performance is short. The person always sees their own plan.", "pip"], ["Manager Effectiveness Score", "One-on-ones held, team eNPS, retention and upward reviews, weighted 30, 30, 20 and 20.", "scorecard"], ["Momentum", "The engine for goals: company, team and personal goals on one ladder, and the year plan.", "goals"], ["Needs you", "The list of what wants you now, on My week.", "home"], ["One-on-one loop", "Four habits recorded with each one-on-one: agenda agreed, last actions checked, their share of the talking, next one booked.", "pulse"], ["Package", "Which engines a company has: Ascend Pulse, Ascend Momentum or Ascend Full. DashRite sets it.", "people"], ["Potential", "A manager’s view of how far a person could grow: High, Medium or Developing.", "talent"], ["Pulse", "The weekly engine: check-ins, one-on-ones, recognition, feedback and the monthly survey.", "pulse"], ["Readiness", "A manager’s call on who could step up: Ready now, Ready soon or Ready later. Ready now needs evidence. The person does not see it.", "talent"], ["Recognition", "A public thank-you tied to a RITE value. Everyone in the company sees it.", "praise"], ["RITE", "Respect, Integrity, Teamwork and Excellence: the values every review is rated on.", "guide"], ["Settling in", "A person who started fewer than 60 days before the cycle ends. No review is due for them that cycle.", "reviews"], ["Skill-will", "A placement for a task or role: Guide, Delegate, Direct or Excite, worked from skill and will.", "skillwill"], ["Stay interview", "A conversation about why a person stays, held by their manager.", "stays"], ["Support access", "When the admin switches it on, DashRite can read performance records to help. Never survey answers.", "people"], ["Upward review", "Twice a year, each person rates their manager on four statements. Stored with no name.", "upward"], ["Year plan", "One plan for each person each year in six steps: look back, vision, priorities, goals, rhythm, obstacles.", "yearplan"]], links: [["In Dash Ascend", [["My week", "#home", "Where to start"], ["Pulse check-ins", "#pulse", "This week’s check-in"], ["Goals", "#goals", "The goal ladder"], ["Year plan", "#yearplan", "Your plan for the year"], ["My development", "#mydev", "Your own development records"], ["How it works", "#guide", "The three engines and who reads what"], ["Data & privacy", "#privacy", "What is kept and who can read it"]]], ["People and the law", [["OSHA recordkeeping", "https://www.osha.gov/recordkeeping", "The rules behind the safety log"], ["Form I-9", "https://www.uscis.gov/i-9", "Employment eligibility"], ["US Department of Labor: wage and hour", "https://www.dol.gov/agencies/whd/flsa", "Pay and overtime rules"], ["EEOC", "https://www.eeoc.gov/", "Fair hiring and treatment"]]], ["DashRite", [["Dash Publishing", "https://196969.github.io/dash-app-/app-publishing.html", "The publishing house app"], ["DashRite Advisory", "https://dashriteadvisory.com/", "The website"], ["Write to support", "mailto:TEdick@dashriteadvisory.com", "With the screen and what you pressed"]]]], ready: function () { return !!(S.store && S.company && S.me); } };
+  /* Item 629 · Help, glossary and links; a refresh that runs by itself; no screen can trap you */
+  function kitSearch(list, q) { q = String(q || '').toLowerCase().trim(); return !q ? list : list.filter(function (g) { return (g[0] + ' ' + g[1]).toLowerCase().indexOf(q) >= 0; }); }
+  function glossary() {
+    var s = section('Glossary & links', KIT.lead);
+    var can = function (k) { var x = SCREENS.filter(function (z) { return z[0] === k; })[0]; return x && !x[4] && x[2](); };
+    var q = inp({ placeholder: 'Search a word', 'aria-label': 'Search the glossary', value: S.glossQ || '' });
+    var box = h('div');
+    var draw = function () {
+      clear(box); var L = kitSearch(KIT.terms, q.value).slice().sort(function (a, b) { return a[0].localeCompare(b[0]); });
+      if (!L.length) { box.appendChild(h('p', { 'class': 'muted' }, 'Nothing matches. Try a shorter word.')); return; }
+      var letter = '';
+      L.forEach(function (g) {
+        var l0 = g[0].charAt(0).toUpperCase(); if (l0 !== letter) { letter = l0; box.appendChild(h('div', { 'class': 'small muted', style: 'margin:14px 0 4px;font-weight:700' }, letter)); }
+        box.appendChild(h('div', { 'class': 'check' }, h('div', { style: 'flex:1' }, h('b', null, g[0]), h('div', { 'class': 'small' }, g[1])),
+          g[2] && can(g[2]) ? h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { go(g[2]); } }, 'Open ' + SCREENS.filter(function (z) { return z[0] === g[2]; })[0][1]) : null));
+      });
+    };
+    q.addEventListener('input', function () { S.glossQ = q.value; draw(); });
+    draw();
+    s.appendChild(card('Words you will see', field('Search', q), box));
+    var lk = h('div');
+    KIT.links.forEach(function (grp) {
+      lk.appendChild(h('div', { 'class': 'small muted', style: 'margin:12px 0 4px;font-weight:700' }, grp[0]));
+      grp[1].forEach(function (l) {
+        var a = /^#/.test(l[1]) ? h('a', { href: l[1], onclick: function (e) { e.preventDefault(); go(l[1].slice(1)); } }, l[0]) : /^mailto:/.test(l[1]) ? h('a', { href: l[1] }, l[0]) : h('a', { href: l[1], target: '_blank', rel: 'noopener noreferrer' }, l[0]);
+        if (/^#/.test(l[1]) && !can(l[1].slice(1))) return;
+        lk.appendChild(h('div', { 'class': 'check' }, h('div', { style: 'flex:1' }, a, l[2] ? h('div', { 'class': 'small muted' }, l[2]) : null)));
+      });
+    });
+    s.appendChild(card('Important links', lk));
+    s.appendChild(card('Stuck?', h('ul', null,
+      h('li', null, 'Tap ' + KIT.homeName + ' in the menu, or the Home button at the top, to get back to the start from any screen.'),
+      h('li', null, 'Tap Refresh to read the latest records. The page also refreshes by itself every minute, and each time you come back to it, unless you are in the middle of typing.'),
+      h('li', null, 'On a phone app, a downloaded calendar or file opens in a viewer: tap Done or the arrow at the top left to come back.'),
+      h('li', null, 'Still stuck? Sign out, sign in again, and write to TEdick@dashriteadvisory.com with the screen and what you pressed.'))));
+  }
+  var AUTO = { last: Date.now(), timer: null };
+  function kitBusy() {
+    var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.getAttribute('aria-label') !== 'Search the glossary') return true;
+    var els = $main.querySelectorAll('input,textarea,select');
+    for (var i = 0; i < els.length; i++) { var e = els[i]; if (e.type === 'checkbox' || e.type === 'radio') continue; if (e.__v0 !== undefined && e.value !== e.__v0) return true; }
+    return !!document.querySelector('dialog[open]');
+  }
+  function kitStamp() { var els = $main.querySelectorAll('input,textarea,select'); for (var i = 0; i < els.length; i++) els[i].__v0 = els[i].value; }
+  function kitQuiet(force) {
+    if (!KIT.ready() || (!force && kitBusy())) return Promise.resolve(false);
+    var y = window.scrollY;
+    return refresh().then(function () { AUTO.last = Date.now(); render(); window.scrollTo(0, y); return true; }).catch(function () { return false; });
+  }
+  function kitManual() { kitQuiet(true).then(function (ok) { SH.toast(ok ? 'Up to date as of ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.' : 'Could not read the latest records. Check the connection, then tap Refresh again.'); }); }
+  function kitStart() {
+    if (AUTO.timer) return;
+    AUTO.timer = setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - AUTO.last > 58000) kitQuiet(false); }, 15000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - AUTO.last > 30000) kitQuiet(false); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) kitQuiet(false); });
+  }
+  render = (function (inner) {
+    return function () {
+      try { inner.apply(this, arguments); }
+      catch (err) {
+        try { clear($main); $main.appendChild(note('This screen could not open (' + (err && err.message ? err.message : err) + '). You are back at the start.', true)); } catch (e2) {}
+        if (S.view !== 'home') { S.view = 'home'; try { history.replaceState(null, '', '#home'); } catch (e3) {} try { inner.apply(this, arguments); } catch (e4) {} }
+      }
+      try { $tools.style.flexWrap = 'wrap'; $tools.style.justifyContent = 'flex-end'; kitStamp(); kitStart(); } catch (e5) {}
+    };
+  })(render);
+
   function render() {
     header();
     if (!S.store) return;
     if (!S.company) { clear($nav); title('Dash Ascend', 'Image First. Pulsing Momentum.'); return companyPicker(); }
     if (!S.me) { clear($nav); clear($main); title(S.company.name, 'DashRite view'); add($main, h('div', { 'class': 'c' }, h('h3', null, S.company.name), h('p', null, 'You can see this company as DashRite, but you are not one of its people, so there is no week to show.'), S.operator ? h('p', { 'class': 'muted' }, 'To work inside it, have the company admin add your email as a person. Performance records show here only while the admin has DashRite support access switched on.') : null)); return; }
-    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety, hiring: hiring, benefits: benefits, paperwork: paperwork, onboarding: onboarding, mgr90: mgr90, annual: annual, pip: pip, skillwill: skillwill, stays: stays, promos: promos, exits: exits, scores: scores, peoplereports: peoplereports, leaders: leaders, mydev: mydev, yearplan: yearplan }[S.view];
+    var fn = { home: home, pulse: pulse, praise: praise, survey: survey, goals: goals, reviews: reviews, team: team, scorecard: scorecard, people: people, talent: talent, profile: profile, guide: guide, upward: upward, org: org, person: personPage, privacy: privacy, feedback: feedback, oneones: oneones, timeoff: timeoff, policies: policies, offboarding: offboarding, hrcal: hrcal, safety: safety, hiring: hiring, benefits: benefits, paperwork: paperwork, onboarding: onboarding, mgr90: mgr90, annual: annual, pip: pip, skillwill: skillwill, stays: stays, promos: promos, exits: exits, scores: scores, peoplereports: peoplereports, leaders: leaders, mydev: mydev, yearplan: yearplan, glossary: glossary }[S.view];
     var allowed = SCREENS.filter(function (s) { return s[0] === S.view; })[0];
     if (!fn || !allowed || !allowed[2]()) { S.view = 'home'; fn = home; }
     nav();

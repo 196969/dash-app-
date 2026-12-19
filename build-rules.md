@@ -603,3 +603,28 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Live data:** Edward's own record in the live Dash Ascend database is not in the code. Removing it is a permanent deletion and is staged for the Chair, not run.
 
 **Proved:** sweep/ascend.js 0 faults with the renamed test person; no "Edward" left in any Dash Ascend file. Founders 72: applied as principles; the ballot runs on the push.
+
+## Item 629 · Dash Publishing and Dash Ascend: Help, a glossary with links, a refresh that runs by itself, no screen that can trap you, and more to pick from (19 Dec 2026)
+
+**Ruling:** the Chair, 19 Dec 2026, 8:43 AM ET: Dash Publishing does not look complete; broken tabs; Help does not work; it needs an auto refresh; he gets stuck and cannot get out. In both Dash Publishing and Dash Ascend: relevant content, no broken links, more options to pick from, a glossary with links, and a refresh that works.
+
+**Found:** every Publishing tab opened with content and no error, on the Chair's own signed-in session and in the sample. "Help" was a menu heading that did nothing when tapped, and there was no Help button. Neither app refreshed by itself. A screen that failed to draw left the page blank, with no way back.
+
+**Built, both apps:**
+- **Help** in the top bar, opening a new **Glossary & links** screen.
+- **The glossary:** 28 terms in Publishing and 27 in Ascend, searchable, each with an Open button to the screen that uses it.
+- **Important links:** the app's own screens, outside sites that matter, the other Dash app and support. Every outside address answered when checked from the Chair's Chrome.
+- **Stuck? card:** how to get back.
+- **Refresh:** Refresh now reports "Up to date as of" or says plainly that it could not read. Both apps also refresh by themselves every minute and each time you come back to them. They hold off while someone is typing or has an unsaved form, and keep your place on the page.
+- **Safe recovery:** a screen that fails to draw puts you back at the start with a note saying why.
+- **Menu:** the menu headings are now buttons; Publishing's Help heading opens the glossary.
+- **Phone width:** the top-bar buttons wrap at 390 px.
+- **Publishing only:** a Home button.
+
+**Publishing content:**
+- Channels 12 → 20, costs 20 → 35, rights 7 → 14, reader kinds 5 → 11.
+- Territory suggestions, launch-task suggestions, and **Add the standard launch plan**: ten tasks dated from a title's publication date, skipping any the title already has.
+
+**Not touched:** the database (no new record type and no script).
+
+**Proved:** sweep/i629.js (both apps, desktop and phone, no page errors); sweep/i629auto.js (the refresh fires after a minute, not at 30 seconds, and holds off while typing, in both apps); ascend, ascend598, ascend599, publishing, i624, i627 and products: 0 faults. Founders 72: applied as principles; the ballot runs on the push.
