@@ -53,7 +53,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
  </div>
 </div>
 <script>
-/* Dash Publishing · Item 576 (13 Dec 2026). Its own sign-in (emailed link, Supabase Auth) and its own records
+/* Dash Publishing · Item 576 (13 Dec 2026). Its own sign-in (email and password since Item 630, Supabase Auth) and its own records
    (dash-api supabase/006_publishing.sql). Chair ruling 13 Dec 2026 (Rulebook MB19): Dash Publishing LLC stays outside the Dash CRM;
    nothing here reads or writes DashRite's firm book. Row-level security in the database decides who sees what; this page never decides
    access on its own. The sample house runs in this browser only, applies the same reading rules, and saves nothing. */
@@ -527,7 +527,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     var g = h('div', { 'class': 'g' });
     g.appendChild(card('What is kept', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Each person’s name, email and role in the house.'), h('li', null, 'Titles, royalty lines, costs, launch tasks, readers and rights, each with who entered it.'), h('li', null, 'A trail of who added or changed what, read by the owner.'), h('li', null, 'Whether the EIN is on file. Never the number, and never a bank or card number.'))));
     g.appendChild(card('Who reads what', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'The owner: everything.'), h('li', null, 'Staff: titles, launch tasks, readers and rights. Never a royalty or a cost.'), h('li', null, 'An author: their own titles, those titles’ tasks and rights, and their royalty lines with their share. Never another author’s, never a cost, never the reader list.'), h('li', null, 'The database decides this on every request, not this page.'))));
-    g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Nothing is shared with DashRite Advisory’s books or its Dash CRM.'), h('li', null, 'Your sign-in link is sent by email. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
+    g.appendChild(card('What leaves the house', h('ul', { 'class': 'small', style: 'padding-left:18px;margin:0' }, h('li', null, 'Nothing is shared with DashRite Advisory’s books or its Dash CRM.'), h('li', null, 'Only a confirm or password-reset email is ever sent to you. Nothing else is sent anywhere.'), h('li', null, 'Downloads go to your own computer only.'))));
     s.appendChild(g);
     s.appendChild(card('You', table(['Name', 'Email', 'Role', 'House'], [[S.me.name, S.me.email, { owner: 'Owner', staff: 'Staff', author: 'Author' }[S.me.role], S.house.name]], 'Your profile'), h('p', { 'class': 'small muted' }, 'The owner keeps names and roles under People. You sign in with this email and a password you choose.')));
     s.appendChild(card('Download my records', h('p', { 'class': 'muted' }, 'Every record you can read here, as one spreadsheet file.'), h('button', { type: 'button', 'class': 'btn ghost', onclick: function () {
@@ -690,7 +690,7 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
   function people() {
     var s = section('People', 'Who works in the house. Owner: everything. Staff: titles, launches, readers and rights, never money. Author: their own titles and royalties only.');
     var nm = inp(), em = inp({ type: 'email' }), rl = sel([['author', 'Author'], ['staff', 'Staff'], ['owner', 'Owner']], 'author');
-    s.appendChild(card('Add a person', h('div', { 'class': 'row' }, field('Name', nm), field('Email', em), field('Role', rl)), h('p', { 'class': 'small muted' }, 'They sign in with this email by an emailed link. Their sign-in is linked to this record only when they do.'),
+    s.appendChild(card('Add a person', h('div', { 'class': 'row' }, field('Name', nm), field('Email', em), field('Role', rl)), h('p', { 'class': 'small muted' }, 'They create a password with this email on the sign-in page (First time here?). Their sign-in is linked to this record only when they do.'),
       h('button', { type: 'button', 'class': 'btn', onclick: function () { var e = em.value.trim().toLowerCase(); if (!nm.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { S.msg = { text: 'A person needs a name and an email.', bad: true }; return render(); } act(S.store.addPerson(S.house.id, { name: nm.value.trim(), email: e, role: rl.value }), 'Person added.'); } }, 'Add the person')));
     s.appendChild(card('In the house', table(['Name', 'Email', 'Role', 'Signed in', ''], S.people.map(function (p) {
       var r = sel([['owner', 'Owner'], ['staff', 'Staff'], ['author', 'Author']], p.role, { 'aria-label': 'Role of ' + p.name });

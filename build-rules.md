@@ -640,6 +640,8 @@ The Chair's ruling: no more signing in through an emailed link. Both apps now si
 - **Unchanged:** sign-ups stay invite-only (the sign-up is still marked with the app's name), the Microsoft button stays in Ascend, and two-factor stays off. Passwords are held by Supabase sign-in, never by the apps.
 - **Sweeps updated:** the ascend sweep now checks password sign-in in place of Item 582's code entry (a password works inside the iPhone Home Screen app with no email step); the publishing sweep creates a password and checks the invite-only mark.
 
+**Wording:** every on-screen mention of the old emailed link now speaks of the password (people list, privacy, reminders).
+
 **Not touched:** the database and the Supabase sign-in settings (email sign-in with password was already on).
 
 **Proved:** ascend, publishing, i624, i627, products: 0 faults; i629 and i629auto pass in both apps; a stand-in sign-in test covers sign in, wrong password, too short, create, already registered, forgot and the reset screen, with no page errors.
