@@ -661,3 +661,18 @@ The Chair's approval of the 19 Dec gap list ("do all you recommended"). The 18 D
 **Not touched:** the database (kind oneonone already exists).
 
 **Proved:** sweep/i631.js at 1200 and 390 px (carry-in, bank, refusals, live score and band, close, Needs you, Pulse pointer, employee view): 0 faults; ascend, i624, i627: 0 faults.
+
+## Item 632 · RACI and the succession pressure test in Dash Ascend (19 Dec 2026)
+
+The 18 Dec RACI and succession methods, in DashRite's own words, now in the standalone Dash Ascend (Manage).
+
+- **Project roles (RACI)**, managers and the admin: start a project (name, people, activities, review date); a grid gives each person R, A, C or I on each line. Checks: exactly one Accountable per line (two or none are named), at least one Responsible. Needs you names a project with gaps and a passed review date. The page says who can see it (the maker, their managers, the admin), because the database reads it that way.
+- **Succession**, managers and the admin (full package): one slate per role, started from the person who holds it. A candidate carries readiness with a dated history of rounds, who named them, evidence beyond the nomination, a second view, interest (confirmed in a career conversation, with the date), constraints, and an outside or less-obvious flag. Outside names can be typed.
+- **Five pressure tests on every slate:** stalled readiness (same level two rounds running), one person on several slates, thin evidence (no evidence or no second view), interest not confirmed, no outside candidate. Each has its questions to ask and what to do. Ready now is refused without evidence.
+- **Depth:** stated depth (names on the slate) against realistic depth (those passing, each person counted once across slates), per slate and company-wide with different people against places.
+- **Talent & readiness** now keeps a dated history of readiness rounds instead of overwriting.
+- **Glossary:** RACI, Stated depth, Realistic depth, Pressure test.
+
+**Not touched:** the database (both are update records, like the year plan).
+
+**Proved:** sweep/i632.js at 1200 and 390 px: 0 faults; ascend, i631, i624: 0 faults.
