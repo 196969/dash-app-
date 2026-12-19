@@ -1,24 +1,20 @@
 {
   "branch": "branch",
   "files": {
+    "app-crm.html": {
+      "sha256": "a0af60c29eabee2d9020f5db7c2c7630a1c4e4aeec9e96253d49ae0a34dd0279",
+      "size": 42435
+    },
     "app-publishing.html": {
-      "sha256": "7517c8a41e973083061645c58c021d0dcc3a162f42f63c6356d8b10de46f962b",
-      "size": 153718
+      "sha256": "6826ef1fb58106c3ba148f7f7078d176314f0c84d4bfb5ed139216e5ffc44393",
+      "size": 154602
     },
     "build-rules.md": {
-      "sha256": "f6912f2b1cec2ea8be70d369160efed8cb630273ecb7023507cb065be5c22965",
-      "size": 112850
-    },
-    "sweep/i634.js": {
-      "sha256": "b97a2c9bc1b39ca8ed442d98ef06e81584cdf070a31926bdd7d02a3ba816a74a",
-      "size": 5443
-    },
-    "sweep/publishing.js": {
-      "sha256": "c4d57c2e4ba0c19cb360be9902e816d428c3a484b60a1eab89a9b30a115e1c9e",
-      "size": 17290
+      "sha256": "93094496234dd9c8524dd8da51ddc7de702af4ad40a34bf8ea1c0eb8f55253bf",
+      "size": 114789
     }
   },
-  "pass": "Item 634",
+  "pass": "Item 635",
   "repo": "196969/dash-app-",
-  "written": "2026-12-19 15:09:22 UTC"
+  "written": "2026-12-19 15:17:30 UTC"
 }

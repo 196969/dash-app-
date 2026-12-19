@@ -714,3 +714,19 @@ Gap list items 18 to 31, compared with ScribeCount, PublishDrive Abacus, Crealo,
 **Not touched:** the database (contracts and payments are owner-only cost records; the rest sits on titles and sale lines).
 
 **Proved:** sweep/i634.js at 1280 and 390 px (pound line converted, import with an unmatched row and a missing rate refused, title cards, statement lines, W-9 and 1099 flags, contract listed, payment not a cost, accountant CSV): 0 faults; publishing sweep 0 faults with its known answers moved to after the authors' share ($590.70 to earn out on Book One); i629, i629auto and products pass. A sample statement was checked by hand: $459.30 earned, $300 advance applied, 10% reserve $15.93, $50 paid, $93.37 due.
+
+## Item 635 · Dash Ascend and Dash Publishing tied into Dash CRM and Dash Books (19 Dec 2026)
+
+Gap list items 15 to 17 and 32, on the Chair's approval of the separate-company route for Dash Publishing LLC.
+
+- **Database (dash-api 030, staged for the Chair; tests test_030.sh 22 passed on Postgres 16):**
+  - Dash Publishing LLC becomes its own company in Dash Core, holding its own Dash Books; the Chair is its owner; the publishing house is joined to it. Its money never posts into DashRite Advisory LLC's books or DashRite's QuickBooks.
+  - pub_to_books: a royalty line becomes a Sent invoice to that store (dated the month end, due three months on); a cost a Paid bill; an author payment a Paid royalty bill to the author as a 1099 supplier. A contract posts nothing.
+  - ascend_people_to_books: a person added in Ascend appears in DashRite's Books, an employee on payroll with no rate, a contractor or fractional as a 1099 supplier; the owner is never put on payroll; once per person.
+  - mentor_to_ascend: a mentorship session for a member who is an Ascend person lands on their development record.
+  - dash_people_summary: counts for Dash CRM (people, contractors, one-to-ones in 30 days, no next date, late actions, slates and stated depth, candidates not yet proven, RACI gaps, time off waiting); managers and above only.
+  - Each link is logged and can be switched off by the owner. Already in place from 022 and 023: hire, promotion, exit and time off to Books; review to Learning; flight risk to Legal; learning to Ascend.
+- **Dash CRM owner dashboard:** a People, from Dash Ascend table (counts only), reading dash_people_summary.
+- **Dash Publishing, Settings & export:** a Dash Books and QuickBooks card saying whether the house is joined and how its QuickBooks is kept separate.
+
+**Proved:** test_030.sh 22 of 22; products, publishing and i634 sweeps 0 faults; the Dash CRM sample shows the new section asking to sign in.
