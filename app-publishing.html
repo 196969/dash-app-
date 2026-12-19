@@ -352,6 +352,8 @@ details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-st
     };
     q.addEventListener('input', function () { S.glossQ = q.value; draw(); });
     draw();
+    /* Item 638: the playbook, for everyone signed in (not the sample) */
+    if (S.store && !S.store.sample) s.appendChild(card('The Dash Publishing playbook', h('p', null, 'Every screen, who sees it, and how to use it, step by step. 19 December 2026 edition, 24 pages, a Word file.'), h('a', { href: 'https://196969.github.io/dash-app-/playbooks/Dash-Publishing-Playbook.docx', 'class': 'btn', target: '_blank', rel: 'noopener', download: 'Dash Publishing - Playbook.docx', 'data-playbook': '1' }, 'Download the playbook'), h('p', { 'class': 'small muted' }, 'It opens in Word, Google Docs or Pages. A new edition replaces this one here when the app changes.')));
     s.appendChild(card('Words you will see', field('Search', q), box));
     var lk = h('div');
     KIT.links.forEach(function (grp) {

@@ -747,3 +747,11 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Both apps (Dash Publishing, Dash Ascend): Sign out and Sign out on every device now end the sign-in on this device even when the server has already ended it, clear the stored sign-in, then reload to the sign-in screen.
 - At start, a stored sign-in the server no longer knows is ended on the device and the sign-in screen says why: "Your sign-in ended, for example after a password change." A network failure never signs anyone out.
 - sweep/i637.js: dead sign-in at start and Sign out with a dead sign-in, both apps; it fails on the old code (6 faults) and passes on the new.
+
+## Item 638 · The playbooks inside their apps (19 Dec 2026)
+- The Chair: anyone with access to Dash Ascend or Dash Publishing can get that app's playbook there.
+- playbooks/Dash-Ascend-Playbook.docx (54 pages) and playbooks/Dash-Publishing-Playbook.docx (24 pages), the 19 December 2026 editions with the sign-out and password-change pages. The file names stay fixed, so a new edition replaces the file and the link never changes.
+- Help (Glossary & links) in each app now opens with a card, The Dash … playbook, and Download the playbook, for everyone signed in. The sample does not show it.
+- Both playbooks say where they live: Help, then Download the playbook (What is new, the top bar, the Quick Reference).
+- The file sits on the public GitHub Pages address, as every other app file does: the button shows only to people signed in, but the file itself is reachable by anyone who has its exact address. It holds no records, names or figures.
+- sweep/i638.js: signed in, Help has the download in both apps; the sample does not. 0 faults; all other sweeps 0.
