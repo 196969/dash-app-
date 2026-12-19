@@ -676,3 +676,20 @@ The 18 Dec RACI and succession methods, in DashRite's own words, now in the stan
 **Not touched:** the database (both are update records, like the year plan).
 
 **Proved:** sweep/i632.js at 1200 and 390 px: 0 faults; ascend, i631, i624: 0 faults.
+
+## Item 633 · Dash Ascend against the market leaders (19 Dec 2026)
+
+Gap list items 7 to 14, in DashRite's own words.
+
+- **Performance and potential** (Talent & readiness): a three-by-three grid, latest manager rating across, potential down, each box named; anyone missing a rating or a potential is listed as not placed.
+- **Peer input:** a manager asks up to three peers for review input on a person; requests reach the peers' Needs you; answers show only to the manager beside the review.
+- **Review cycle tracker:** per person for the current cycle: self review, peer input (answered of asked), manager review, shared, signed.
+- **Signing:** a shared manager review or an improvement plan is signed by the person ("I have read it", not "I agree"), with an optional comment; Needs you asks for it; a signature cannot be changed.
+- **Role ladders** (new screen): four levels for every role, Starter, Skilled, Advanced, Leading, read against RITE; the manager review records level now and level next; the person sees theirs.
+- **Survey heat map:** the admin sees each team's eNPS, clear expectations, workload and support for the round; a team under five answers reads Held. (The six-month eNPS trend already existed.)
+- **Edit a saved line:** every People screen built on the shared form (onboarding, improvement plans, skill-will, stay and exit interviews, promotions and the rest) now has Edit this line, for the author or the admin, keeping required fields.
+- **Activity trail:** already on People & settings (latest 100); no change needed. The gap list counted it in error.
+
+**Not touched:** the database.
+
+**Proved:** sweep/i633.js at 1200 and 390 px: 0 faults; ascend, i631, i632, i624, i627: 0 faults; i629 no page errors.
