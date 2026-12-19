@@ -6,8 +6,8 @@
       "size": 42435
     },
     "app-publishing.html": {
-      "sha256": "6826ef1fb58106c3ba148f7f7078d176314f0c84d4bfb5ed139216e5ffc44393",
-      "size": 154602
+      "sha256": "71779197788d06d5e3fbaa63f6d9246d4e18fb845235a7333891d191e04762f3",
+      "size": 154873
     },
     "build-rules.md": {
       "sha256": "93094496234dd9c8524dd8da51ddc7de702af4ad40a34bf8ea1c0eb8f55253bf",
@@ -16,5 +16,5 @@
   },
   "pass": "Item 635",
   "repo": "196969/dash-app-",
-  "written": "2026-12-19 15:17:30 UTC"
+  "written": "2026-12-19 15:27:19 UTC"
 }
