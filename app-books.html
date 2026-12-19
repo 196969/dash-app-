@@ -35,7 +35,22 @@
     return b;
   }
   function gross(a, e, t) { var r = a.num(e.rate); if (!a.has(e.rate)) return null; if (e.basis === 'Salary (yearly)') { var per = { Weekly: 52, 'Every two weeks': 26, 'Twice a month': 24, Monthly: 12 }[e.schedule]; return per ? r / per : null; } if (!t) return null; return r * a.num(t.regular) + r * 1.5 * a.num(t.overtime) + r * a.num(t.pto); }
-  var cfg = {
+  /* Item 636 · QuickBooks mirrors Dash Books at all times (the Chair, 19 Dec 2026): while Dash Books is open and signed in, anything waiting
+   in the mirror queue is copied to QuickBooks by itself, at most once a minute, and again every two minutes. It stops for the session if
+   QuickBooks is not connected or the company has No QuickBooks. One way only; nothing is emailed, paid or voided. */
+var QA = { last: 0, busy: false, off: false, api: null, timer: null };
+function qboAuto(a) {
+  QA.api = a; if (!QA.timer) QA.timer = setInterval(function () { try { if (QA.api) qboAuto(QA.api); } catch (e) {} }, 120000);
+  if (QA.busy || QA.off || !a.live || !a.live() || !a.can('qbomirror', 'write')) return;
+  var w = a.rows('qbomirror').filter(function (r) { return (r.status || 'Waiting') === 'Waiting'; }).length;
+  if (!w || Date.now() - QA.last < 60000) return;
+  QA.busy = true; QA.last = Date.now();
+  a.server('/api/qbo/data', { op: 'mirror', company: a.company() }).then(function (r) {
+    QA.busy = false; if (!r || r.ok === false) { if (r && (r.connect || r.noqbo)) QA.off = true; return; }
+    if (r.left) QA.last = 0; if (r.mirrored && a.refresh) a.refresh();
+  }, function () { QA.busy = false; });
+}
+var cfg = {
     app: 'books', name: 'Dash Books', tagline: 'Run the money.', sampleCompany: 'Harbor Light Services (sample)',
     about: 'Dash Books keeps a company’s books: the chart of accounts, bank and card statements reconciled line by line, invoices, bills and receipts, the journal and the reports (P&L, balance sheet, cash flow, budget against actual), sales tax by place, inventory and suppliers, software subscriptions, and payroll preparation for your payroll provider. Your outside accountant gets a free seat.',
     privacy: 'Accounts, statement lines you upload, invoices, payments, bills, receipts (with a link to the image), journal entries, budgets, sales tax rates, software subscriptions, inventory and suppliers. For payroll: names, worker type, pay schedule, pay band, rate and hours. Never a Social Security number, a bank account number or a full EIN; those go only to your payroll provider.',
@@ -140,7 +155,7 @@
         m.appendChild(el('div', { cls: 'note', text: 'Totals of bills marked Paid this year for suppliers who get a 1099. The reporting threshold for payments made in 2026 is $2,000 under the 2025 tax law change; confirm it, and who needs a form, with your CPA. Dash does not file 1099s.' }));
         m.appendChild(el('div', { cls: 'tw' }, el('table', null, [el('thead', null, el('tr', null, ['Contractor', 'W-9 on file', 'Paid in ' + y].map(function (h) { return el('th', { text: h }); }))), el('tbody', null, sup.length ? sup.map(function (x) { var t = a.rows('bill').filter(function (b) { return b.supplier === x.id && b.status === 'Paid' && String(b.date).slice(0, 4) === y; }).reduce(function (q, b) { return q + a.num(b.amount); }, 0); return el('tr', null, [el('td', { text: x.name }), el('td', { text: x.w9 === true ? 'Yes' : 'No' }), el('td', { text: a.money(t) })]); }) : [el('tr', null, el('td', { colspan: '3', cls: 'muted', text: 'Empty: no supplier is marked as getting a 1099.' }))])])));
       } },
-      mirror: { title: 'QuickBooks mirror', sub: 'Dash Books is your books of record. Everything you enter here is copied to QuickBooks Online, one way, when you press Mirror.', roles: ['owner', 'admin', 'manager'], view: function (m, s, a) {
+      mirror: { title: 'QuickBooks mirror', sub: 'Dash Books is your books of record. Everything you enter here is copied to QuickBooks Online, one way, by itself whenever Dash Books is open, or now when you press Mirror.', roles: ['owner', 'admin', 'manager'], view: function (m, s, a) {
         /* Item 617 (Chair's ruling, 15 Dec 2026): Books leads, QuickBooks mirrors. Invoices, payments, bills and suppliers are queued by Dash on every change;
            pressing Mirror copies them into QuickBooks. Nothing is emailed to a customer, nothing is paid and nothing is voided in QuickBooks for you. */
         var el = a.el, q = a.rows('qbomirror'), by = {}; q.forEach(function (r) { by[r.status || 'Waiting'] = (by[r.status || 'Waiting'] || 0) + 1; });
@@ -162,7 +177,7 @@
           }, function (e) { go.disabled = false; go.textContent = 'Mirror to QuickBooks now'; out.textContent = ''; out.appendChild(el('div', { cls: 'note err', text: e.message })); });
         } });
         var conn = el('button', { cls: 'btn', type: 'button', text: 'Connect QuickBooks for the mirror', onclick: function () { location.href = 'https://dash-api-steel.vercel.app/api/qbo/connect?back=' + encodeURIComponent(location.href.split('#')[0].split('?')[0]); } });
-        m.appendChild(el('div', { cls: 'row' }, [go, conn])); m.appendChild(out);
+        var row = el('div', { cls: 'row' }, [go, conn]); m.appendChild(row); m.appendChild(out); if (a.live()) a.rpc('dash_qbo_allowed', { c: a.company() }).then(function (ok) { if (ok === false) { row.remove(); m.insertBefore(el('div', { cls: 'note', text: 'No QuickBooks for this company: its Dash Books is its only books (the Chair, 19 December 2026). Nothing here is ever copied to QuickBooks.' }), m.firstChild); } }, function () {});
         var ref = q.filter(function (r) { return r.status === 'Refused'; });
         m.appendChild(el('h2', { text: 'Refused, with the reason' }));
         m.appendChild(el('div', { cls: 'c list' }, ref.length ? ref.map(function (r) { return el('div', { text: (r.kind || '') + ': ' + (r.error || '') }); }) : [el('div', { cls: 'muted', text: 'Nothing refused.' })]));
@@ -179,7 +194,7 @@
       suppliers: { title: 'Suppliers', sub: 'Each supplier’s scorecard: on time, quality and price.', kind: 'supplier' }
     },
     rail: [['Today', ['today', 'reports']], ['Money in', ['invoices', 'recurring', 'credits', 'payments']], ['Money out', ['bills', 'receipts', 'subs', 'markets']], ['QuickBooks', ['mirror']], ['The books', ['chart', 'statements', 'journal', 'budget', 'tax']], ['Payroll', ['payroll', 'bands', 'time', 'register', 'runs', 'c1099', 'paychanges', 'finalpay']], ['Stock', ['stock', 'suppliers']], ['Assets and claims', ['assets', 'claims']]],
-    needs: function (a) {
+    needs: function (a) { try { qboAuto(a); } catch (e) {}
       var t = a.today(), out = [], un = a.rows('statement').filter(function (s) { return s.reconciled !== true; });
       a.rows('paychange').forEach(function (x) { if (x.status === 'For the owner') out.push({ t: 'Pay change waiting for you: ' + x.person, go: 'rec/paychange/' + x.id }); });
       a.rows('finalpay').forEach(function (x) { if (x.status !== 'Paid' && !a.has(x.due)) out.push({ t: 'Set the final pay date from the state rule: ' + x.person, go: 'rec/finalpay/' + x.id }); else if (x.status !== 'Paid' && a.daysBetween(a.today(), x.due) <= 3) out.push({ t: 'Final pay due ' + x.due + ': ' + x.person, go: 'rec/finalpay/' + x.id }); });

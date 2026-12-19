@@ -730,3 +730,14 @@ Gap list items 15 to 17 and 32, on the Chair's approval of the separate-company 
 - **Dash Publishing, Settings & export:** a Dash Books and QuickBooks card saying whether the house is joined and how its QuickBooks is kept separate.
 
 **Proved:** test_030.sh 22 of 22; products, publishing and i634 sweeps 0 faults; the Dash CRM sample shows the new section asking to sign in.
+
+## Item 636 · QuickBooks: never for Dash Publishing LLC; always mirroring DashRite's Dash Books (19 Dec 2026)
+
+The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mirrors Dash Books at all times.
+
+- **Database (dash-api 030, section 6, staged):** dash_no_qbo marks Dash Publishing LLC; the mirror queue skips it; a QuickBooks connection or queue record for it is refused; any already queued are removed; dash_qbo_allowed(c) answers the apps. test_030.sh 27 of 27.
+- **Server (dash-api api/qbo/_mirror.js):** the mirror asks dash_qbo_allowed before reading anything and refuses a No-QuickBooks company. test_636 3 of 3.
+- **Dash Books:** mirrors by itself while open and signed in (owner, admin or manager): anything waiting goes to QuickBooks at most once a minute, checked every two minutes, and stops for the session if QuickBooks is not connected. The QuickBooks mirror screen of a No-QuickBooks company says so and has no buttons. sweep/i636.js 0 faults.
+- **Dash Publishing:** the Dash Books card says there is no QuickBooks for Dash Publishing LLC.
+
+**Proved:** test_030 27/27, test_636 3/3, i636 0 faults, products and publishing sweeps 0 faults.
