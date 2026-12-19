@@ -591,3 +591,15 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 **Answer file changed:** sweep/learn591.json reads 3 courses, not 2: the sample gained the course.
 
 **Founders 72:** applied as principles; the ballot runs on the push.
+
+## Item 628 · Edward removed from Dash Ascend's code (19 Dec 2026)
+
+**Ruling:** the Chair, 19 Dec 2026, 8:37 and 8:38 AM ET: Edward Edick was only a test subject in Dash Ascend; remove every trace of him from Dash Ascend, the standalone and Dash CRM.
+
+**Found in the code:** Dash Ascend (app-ascend.html, offering-ascend.html, the manifest) and the in-house Dash CRM (index.html, decoded) name no Edward. The only trace was the Ascend sweep's test person, "Edward Sample" (8 places) with edward@sample.test (1). Renamed "Sample Starter", starter@sample.test.
+
+**Left alone, outside Dash Ascend:** founders-council-example.html (a Founders council example), sweep/sweep.py (the guard that fails a build if the retired roster name comes back), sweep/bella-eval.json ("Edwards Smokehouse", a different business), and this file's history.
+
+**Live data:** Edward's own record in the live Dash Ascend database is not in the code. Removing it is a permanent deletion and is staged for the Chair, not run.
+
+**Proved:** sweep/ascend.js 0 faults with the renamed test person; no "Edward" left in any Dash Ascend file. Founders 72: applied as principles; the ballot runs on the push.
