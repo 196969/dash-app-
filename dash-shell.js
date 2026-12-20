@@ -126,6 +126,43 @@
   var EK = 'dash-email';
   function rememberEmail(e) { e = String(e || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return; if (DOM) put(EK, encodeURIComponent(e), 31536000); try { localStorage.setItem(EK, e); } catch (x) {} }
   function lastEmail() { var v = DOM ? jar()[EK] : null; if (v) { try { return decodeURIComponent(v); } catch (x) {} } try { return localStorage.getItem(EK) || ''; } catch (x) { return ''; } }
+
+  // ---- Item 646: Files on a record (the Chair's ruling, 20 Dec 2026). Kept in the private dash-files bucket at
+  // <company>/<product>/<kind>/<record id>/<time>-<name>; who may read, add and remove follows the record's own rules in the database.
+  function fsize(n) { n = +n || 0; return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : n + ' bytes'; }
+  function filesCard(o) {
+    var head = el('h2', { style: 'margin:0 0 8px;font-size:15px', text: 'Files' }), list = el('div'), msg = el('div', { 'aria-live': 'polite' }), box = el('section', { 'class': 'c' }, [head, list, msg]);
+    if (!o.client || !o.company || !o.client.storage) { list.appendChild(el('p', { 'class': 'small muted', text: o.client && o.company ? 'Files are not available here.' : 'Files are kept once you sign in; the sample keeps none.' })); return box; }
+    var base = o.company + '/' + o.product + '/' + o.kind + '/' + o.id, bucket = o.client.storage.from('dash-files');
+    function say(t) { msg.textContent = t || ''; }
+    function load() {
+      list.textContent = 'Reading\u2026';
+      bucket.list(base, { limit: 100, sortBy: { column: 'name', order: 'asc' } }).then(function (r) {
+        list.textContent = '';
+        if (r.error) { list.appendChild(el('p', { 'class': 'small muted', text: /bucket|not found/i.test(r.error.message) ? 'Files switch on once the 035 database step is run.' : 'Files could not be read: ' + r.error.message })); return; }
+        var fs = (r.data || []).filter(function (f) { return f && f.name && f.id !== null; });
+        if (!fs.length) list.appendChild(el('p', { 'class': 'small muted', text: 'No files yet.' }));
+        fs.forEach(function (f) {
+          var shown = f.name.replace(/^\d+-/, ''), path = base + '/' + f.name;
+          var open = el('button', { type: 'button', 'class': 'btn ghost small', text: 'Open', onclick: function () { bucket.createSignedUrl(path, 120).then(function (x) { if (x.error || !x.data) return say('Could not open it: ' + (x.error ? x.error.message : '')); window.open(x.data.signedUrl, '_blank', 'noopener'); }); } });
+          var rm = o.canRemove ? el('button', { type: 'button', 'class': 'btn ghost small', text: 'Remove', onclick: function () { if (!confirm('Remove ' + shown + '? It cannot be undone.')) return; bucket.remove([path]).then(function (x) { if (x.error) say('Not removed: ' + x.error.message); else { toast('Removed.'); load(); } }); } }) : null;
+          list.appendChild(el('div', { 'class': 'row', style: 'gap:8px;align-items:center;flex-wrap:nowrap;margin-bottom:6px' }, [el('span', { style: 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', title: shown, text: shown + ' \u00b7 ' + fsize(f.metadata && f.metadata.size) }), el('div', { style: 'flex:0 0 auto' }, [open]), rm ? el('div', { style: 'flex:0 0 auto' }, [rm]) : null]));
+        });
+      });
+    }
+    if (o.canWrite) {
+      var input = el('input', { type: 'file', 'aria-label': 'Add a file', style: 'max-width:100%' });
+      input.addEventListener('change', function () {
+        var f = input.files && input.files[0]; if (!f) return;
+        if (f.size > 10485760) { say('That file is over 10 MB; Dash keeps files up to 10 MB.'); input.value = ''; return; }
+        var safe = f.name.replace(/[^A-Za-z0-9._ -]+/g, '').replace(/\s+/g, ' ').trim().slice(-120) || 'file';
+        say('Adding ' + safe + '\u2026');
+        bucket.upload(base + '/' + Date.now() + '-' + safe, f, { upsert: false, contentType: f.type || 'application/octet-stream' }).then(function (x) { input.value = ''; if (x.error) say('Not added: ' + x.error.message); else { say(''); toast('File added.'); load(); } });
+      });
+      box.insertBefore(el('div', { style: 'margin:0 0 10px' }, [el('label', { 'class': 'small muted', text: 'Add a file (up to 10 MB): ' }), input]), list);
+    }
+    load(); return box;
+  }
   function clearAuth() {
     try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
     if (DOM) Object.keys(jar()).forEach(function (k) { var b = k.replace(/\.(n|\d+)$/, ''); if (/^sb-.*-auth-token/.test(b)) cDel(b); });
@@ -160,5 +197,5 @@
   }
 
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, sharedSignIn: !!DOM, version: '645' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, sharedSignIn: !!DOM, version: '646' };
 })();

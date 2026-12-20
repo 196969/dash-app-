@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=578">
-<script src="dash-shell.js?v=645b"></script>
+<script src="dash-shell.js?v=646"></script>
 <style>
 /* Dash Ascend's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -538,7 +538,7 @@
     q.addEventListener('input', function () { S.glossQ = q.value; draw(); });
     draw();
     /* Item 638: the playbook, for everyone signed in (not the sample) */
-    if (S.store && !S.store.sample) s.appendChild(card('The Dash Ascend playbook', h('p', null, 'Every screen, who sees it, and how to use it, step by step. 19 December 2026 edition, 54 pages, a Word file.'), h('a', { href: 'https://196969.github.io/dash-app-/playbooks/Dash-Ascend-Playbook.docx', 'class': 'btn', target: '_blank', rel: 'noopener', download: 'Dash Ascend - Playbook.docx', 'data-playbook': '1' }, 'Download the playbook'), h('p', { 'class': 'small muted' }, 'It opens in Word, Google Docs or Pages. A new edition replaces this one here when the app changes.')));
+    if (S.store && !S.store.sample) s.appendChild(card('The Dash Ascend playbook', h('p', null, 'Every screen, who sees it, and how to use it, step by step. 20 December 2026 edition, 54 pages, a Word file.'), h('a', { href: 'https://196969.github.io/dash-app-/playbooks/Dash-Ascend-Playbook.docx', 'class': 'btn', target: '_blank', rel: 'noopener', download: 'Dash Ascend - Playbook.docx', 'data-playbook': '1' }, 'Download the playbook'), h('p', { 'class': 'small muted' }, 'It opens in Word, Google Docs or Pages. A new edition replaces this one here when the app changes.')));
     s.appendChild(card('Words you will see', field('Search', q), box));
     var lk = h('div');
     KIT.links.forEach(function (grp) {

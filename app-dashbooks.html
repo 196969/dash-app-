@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=645b"></script>
+<script src="dash-shell.js?v=646"></script>
 <style>
 /* Dash Books' own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -325,6 +325,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     if (kind === 'asset' && can('journal', 'write')) out.push(btn('Post this month\u2019s depreciation', function () { postDepreciation(r, month(today())); }, 'ghost small'));
     return out;
   }
+  function filesPart(kind, r) { if (!SH.filesCard || !r || !r.id) return null; return SH.filesCard({ client: S.demo ? null : S.client, company: S.demo ? null : (S.company && S.company.id), product: APP, kind: kind, id: r.id, canWrite: can(kind, 'write'), canRemove: can(kind, 'remove') }); }   /* Item 646: files on every record */
   function openRecord(kind, id) {
     var r = byId(kind, id); if (!r) { SH.toast('That record is not here any more.'); return; }
     CUR = [kind, id]; S.dirty = false;
@@ -338,7 +339,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     if (kind === 'employee') parts.push(card('Time', miniTable(rows('timesheet').filter(function (x) { return x.employee === r.id; }), [['Period', function (x) { return fmtDate(x.period); }], ['Regular', function (x) { return x.regular || 0; }], ['Overtime', function (x) { return x.overtime || 0; }], ['PTO', function (x) { return x.pto || 0; }]], 'timesheet')));
     if (kind === 'asset') parts.push(card('Depreciation', depTable(r)));
     if (kind === 'journal') { var ent = rows('journal').filter(function (j) { return j.entry === r.entry; }); var dd = ent.reduce(function (a, j) { return a + num(j.debit); }, 0), cc = ent.reduce(function (a, j) { return a + num(j.credit); }, 0); parts.push(card('Entry ' + r.entry, miniTable(ent, [['Account', function (j) { return accName(j.account); }], ['Debit', function (j) { return num(j.debit) ? money(j.debit) : ''; }], ['Credit', function (j) { return num(j.credit) ? money(j.credit) : ''; }], ['Memo', function (j) { return j.memo || ''; }]], 'journal'), Math.abs(dd - cc) > 0.005 ? note('Out of balance by ' + money(dd - cc) + '. Debits must equal credits.', true) : h('p', { 'class': 'small muted' }, 'Balanced: ' + money(dd) + ' each side.'))); }
-    drawer([drawerHead(titleOf(kind, r), sub, removeBtn(kind, r)), parts, h('details', { open: true, style: 'margin:0 0 14px' }, h('summary', null, 'Details and editing'), formBox(kind, r, function () { refreshDrawer(); }))]);
+    drawer([drawerHead(titleOf(kind, r), sub, removeBtn(kind, r)), parts, h('details', { open: true, style: 'margin:0 0 14px' }, h('summary', null, 'Details and editing'), formBox(kind, r, function () { refreshDrawer(); })), filesPart(kind, r)]);
   }
 
   // ---------------------------------------------------------------- the books: balances, profit, aging
@@ -858,8 +859,22 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   };
     // Item 645: what world-class business software gives an owner on Settings: who did what (the audit trail the database already keeps)
   // and DashRite support access, off unless the owner switches it on for 1 to 14 days.
+  // Item 646: Text alerts (the Chair's ruling, 20 Dec 2026). One short text a day to the number here when something needs the company:
+  // sent by DashRite's server with the daily run, never more than once a day, and nothing when nothing is waiting.
+  function textCard(srec, key) {
+    var d = srec || {}, ph = inp({ type: 'tel', value: d.sms_to || '', placeholder: '(786) 972-1252', autocomplete: 'tel' }), on = h('input', { type: 'checkbox', checked: d.sms_on !== false }), msg = h('div', { 'aria-live': 'polite' });
+    var save = btn('Save text alerts', function () {
+      var v = ph.value.trim(), digits = v.replace(/\D/g, '');
+      if (v && !(digits.length === 10 || (digits.length === 11 && digits[0] === '1'))) return showErr(msg, 'Enter a ten-digit US number, for example (786) 972-1252.');
+      var patch = { sms_to: v, sms_on: on.checked };
+      (srec ? saveRec(srec, patch) : addRec('setting', Object.assign({ key: key }, patch))).then(function () { SH.toast(v && on.checked ? 'Text alerts are on for ' + v + '.' : 'Text alerts are off.'); render(); });
+    }, 'small');
+    var test = btn('Send me a test text', function () { clear(msg); test.disabled = true; server('/api/notify', { channel: 'dash-sms-test', company: S.company.id, product: APP }).then(function () { test.disabled = false; SH.toast('Test text sent.'); }, function (e) { test.disabled = false; showErr(msg, /not_configured|Not switched on yet/.test(String(e && e.message)) ? 'Text alerts switch on once the texting service is connected on the server (the Chair\u2019s Twilio step).' : /no_number/.test(String(e && e.message)) ? 'Save a number first.' : 'Not sent: ' + (e && e.message ? e.message : 'try again')); }); }, 'ghost small');
+    return card('Text alerts', h('p', { 'class': 'small muted' }, 'One short text a day, about 9 AM Eastern, when something needs this company: what is due and where. Nothing is texted when nothing is waiting.'), h('div', { 'class': 'fgrid' }, field('Text this number', ph), h('label', { style: 'display:flex;gap:10px;align-items:center' }, on, 'Text alerts on')), h('div', { 'class': 'row', style: 'gap:8px;margin-top:10px' }, h('div', { style: 'flex:0 0 auto' }, save), h('div', { style: 'flex:0 0 auto' }, d.sms_to ? test : null)), msg);
+  }
   function ownerCards() {
     if (!isAdmin() || S.demo || !S.client) return;
+    $main.appendChild(textCard(settingRec(), 'books'));
     var sup = h('div'), log = h('div', null, h('p', { 'class': 'small muted' }, 'Reading\u2026'));
     if (role() === 'owner') {
       S.client.from('dash_companies').select('support_access_until').eq('id', S.company.id).then(function (r) {
