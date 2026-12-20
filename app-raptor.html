@@ -1078,7 +1078,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
           return client.rpc('dash_my_products', {}).then(function (r) {
             if (r.error) throw r.error;
             var mine = (r.data || []).filter(function (x) { return x.product === APP; });
-            S.companies = mine.map(function (x) { return { id: x.company, name: x.company_name, role: x.role, status: x.status }; });
+            var seen = {}; S.companies = mine.filter(function (x) { if (seen[x.company]) return false; seen[x.company] = 1; return true; }).map(function (x) { return { id: x.company, name: x.company_name, role: x.role, status: x.status }; });
             if (!S.companies.length) return signInScreen(client, 'You are signed in as ' + S.me.email + ', but no company has added you to Dash Raptor yet. Ask your company owner or admin to add this email on the Team screen.');
             var last = store('raptor.company'), pick = S.companies.filter(function (c) { return c.id === last; })[0] || (S.companies.length === 1 ? S.companies[0] : null);
             return pick ? openCompany(pick) : pickCompany();

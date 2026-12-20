@@ -1,0 +1,1036 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Books — DashRite Advisory LLC</title>
+<link rel="manifest" href="app-dashbooks.webmanifest">
+<meta name="theme-color" content="#0D1625">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/dash-mono-192.png">
+<link rel="apple-touch-icon" href="icons/dash-mono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Dash Books by DashRite Advisory: the books of record for your company. Bank and card lines, invoices, bills, receipts, the journal, month close, reports and payroll preparation, each person with their own sign-in, your accountant free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="dash-theme.css?v=642">
+<script src="dash-shell.js?v=642"></script>
+<style>
+/* Dash Books' own pieces on top of the kit (dash-theme.css) */
+.sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
+.tw{overflow-x:auto}
+.who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--dk-soft)}
+.who .me{display:flex;gap:10px;align-items:center;text-align:right}.who .me b{color:var(--dk-ink);display:block;font-weight:600}
+.lead{color:var(--dk-soft);margin:0 0 16px;max-width:76ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpis .c{padding:14px 16px}.kpis .k{display:block}.kpis small{color:var(--dk-soft);font-size:12px}
+.needs{display:flex;flex-direction:column}.needs button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--dk-line);cursor:pointer}
+.needs button:last-child{border-bottom:0}.needs button:hover .t{color:var(--dk-link)}.needs button:focus-visible{outline:2px solid var(--dk-focus);outline-offset:2px;border-radius:6px}
+.needs .mark{width:8px;height:8px;border-radius:50%;background:var(--dk-red);flex:0 0 auto}.needs .mark.soft{background:var(--dk-amber)}.needs .mark.info{background:var(--dk-focus)}.needs .t{flex:1 1 auto;font-weight:500}.needs .go{color:var(--dk-soft);font-size:13px}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar2 input,.bar2 select{width:auto;min-width:170px;flex:0 1 auto}.bar2 .sp{flex:1 1 auto}
+.lnk{all:unset;color:var(--dk-link);cursor:pointer;font-weight:500}.lnk:hover{text-decoration:underline}.lnk:focus-visible{outline:2px solid var(--dk-focus);border-radius:4px}
+th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+.col{flex:0 0 260px;background:var(--dk-surface-2);border:1px solid var(--dk-line);border-radius:var(--dk-r);display:flex;flex-direction:column;max-height:74vh}
+.col.over{outline:2px dashed var(--dk-focus);outline-offset:-4px}
+.col h3{margin:0;padding:10px 12px 2px;font-size:14px;display:flex;justify-content:space-between;gap:6px}.col .sum{padding:0 12px 8px;font-size:12px;color:var(--dk-soft);border-bottom:1px solid var(--dk-line)}
+.col .cards{padding:8px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:60px}
+.card2{background:var(--dk-surface);border:1px solid var(--dk-line);border-radius:8px;padding:9px 10px;box-shadow:var(--dk-shadow);cursor:grab;font-size:13px}
+.card2 b{display:block;font-size:14px;color:var(--dk-ink)}.card2 .m{color:var(--dk-soft);font-size:12px}.card2 select{min-height:28px;padding:2px 6px;font-size:12px;margin-top:6px}
+.card2.late{border-left:3px solid var(--dk-red)}
+.drawer{position:fixed;inset:0;z-index:70;background:rgba(13,22,37,.45);display:flex;justify-content:flex-end}
+.drawer>section{width:min(760px,100vw);height:100vh;overflow-y:auto;background:var(--dk-ground);box-shadow:-10px 0 40px rgba(0,0,0,.3);padding:18px 22px 60px}
+.drawer header{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:10px}.drawer h2{margin:0;font-size:22px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.fgrid .wide{grid-column:1/-1}
+.tl{border-left:2px solid var(--dk-line);margin-left:6px;padding-left:14px}.tl>div{position:relative;padding:6px 0 10px}.tl>div::before{content:"";position:absolute;left:-21px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--dk-primary)}
+.tl .when{font-size:12px;color:var(--dk-soft)}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.tabs2 button{all:unset;padding:6px 12px;border-radius:999px;border:1px solid var(--dk-line);cursor:pointer;font-size:13px;background:var(--dk-surface)}.tabs2 button[aria-pressed="true"]{background:var(--dk-primary);color:#fff;border-color:var(--dk-primary)}
+.chip{display:inline-block;padding:0 8px;border-radius:999px;background:var(--dk-info-bg);color:var(--dk-link);font-size:12px;margin:0 4px 4px 0}
+.hbar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.hbar .l{flex:0 0 150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbar .b{flex:1 1 auto;height:12px;background:var(--dk-surface-2);border:1px solid var(--dk-line);border-radius:999px;overflow:hidden}.hbar .b i{display:block;height:100%;background:linear-gradient(90deg,var(--dk-primary),var(--dk-cyan))}.hbar .v{flex:0 0 110px;text-align:right;color:var(--dk-soft)}
+.quote{background:#fff;color:#0F1B2D;border:1px solid #DCE3ED;border-radius:10px;padding:28px}.quote h2{color:#0F1B2D}.quote td,.quote th{color:#0F1B2D;background:#fff}
+.upd{font-size:12px;color:var(--dk-soft)}
+.nb{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:#B00017;color:#fff;font-size:11px;font-weight:700;text-align:center}
+@media print{.dk-rail,.dk-top,.dk-foot,#demoNote,.noprint{display:none!important}.dk-app{display:block}.drawer{position:static;background:none}.drawer>section{width:auto;height:auto;box-shadow:none;padding:0}}
+@media (max-width:860px){.who .me>div{display:none}.who{flex-wrap:wrap}.dk-top .dk-tools{order:3;width:100%}.col{flex-basis:230px}.hbar .l{flex-basis:96px}.hbar .v{flex-basis:80px}}
+</style></head><body class="dk">
+<a class="sr" href="#main">Skip to content</a>
+<div class="dk-app">
+ <aside class="dk-rail">
+  <div class="dk-brand"><img src="icons/dash-mono-192.png" alt="Dash monogram" width="40" height="40"><div><b>Dash Books</b><span id="railCo">Run the money</span></div></div>
+  <nav id="nav" aria-label="Dash Books sections"></nav>
+  <div class="dk-railfoot"><b>Built RITE!</b><br>The Dash Starts Now!<br>The books installed by DashRite Advisory.</div>
+ </aside>
+ <div class="dk-body">
+  <header class="dk-top"><div class="dk-title"><h1 id="pageTitle">Dash Books</h1><small id="pageSub">Run the money</small></div><div class="dk-tools" id="tools"></div><div class="who" id="who" aria-live="polite"></div></header>
+  <div id="demoNote"></div>
+  <main id="main" class="dk-content" tabindex="-1"><div class="c">Loading Dash Books…</div></main>
+  <footer class="dk-foot">Dash Books keeps the books of record; your CPA confirms tax. Dash never files, pays or moves money for you. TEdick@dashriteadvisory.com · Built RITE! · The Dash Starts Now!
+   <p class="dash-product" style="margin:8px 0 0">The Dash family by DashRite Advisory LLC</p></footer>
+ </div>
+</div>
+<script>
+/* Dash Books · Item 643 (20 Dec 2026) · the Dash Books standalone, built to Dash Raptor's depth (the Chair's order of 20 Dec 2026, 10:19 AM ET:
+   "create dash books ... every single step that we just did ... in the image of ... the overall dash CRM"). Its own sign-in (email and password, as
+   Dash Ascend and Dash Raptor) on Dash Core; its records are Dash Core items of product "books" (dash-api 017, 027, 030 and 033), with the same
+   field names as the Item 589 edition, so the books already on file read the same. Row-level security decides who reads, writes and removes, and
+   the database refuses any change dated in a closed month (033). Dash Books is the books of record; QuickBooks Online mirrors it, never for
+   Dash Publishing LLC. Payroll preparation only: Dash never files or pays a tax, never moves wages or money, and keeps no Social Security,
+   bank account or full EIN number. The sample company runs in this browser only and saves nothing. */
+(function () {
+  'use strict';
+  var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
+  var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
+  var APP = 'books', NAME = 'Dash Books', VERSION = '643';
+  var PLAYBOOK = 'playbooks/Dash-Books-Playbook.docx';
+  var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
+  var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
+
+  // ---------------------------------------------------------------- small helpers
+  function h(tag, attrs) {
+    var e = document.createElement(tag), a = attrs || {};
+    Object.keys(a).forEach(function (k) {
+      var v = a[k]; if (v == null || v === false) return;
+      if (k === 'text') e.textContent = v; else if (k === 'class') e.className = v; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else if (k === 'value') e.value = v; else if (k === 'checked') e.checked = !!v; else e.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+    return e;
+  }
+  function add(e, c) { if (c == null || c === false) return; if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; } e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); }
+  function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); return e; }
+  function field(lbl, input, cls) { var id = 'f' + Math.random().toString(36).slice(2, 8); input.id = id; if (!input.getAttribute('aria-label')) input.setAttribute('aria-label', lbl); return h('div', { 'class': cls || null }, h('label', { 'for': id, text: lbl }), input); }
+  function inp(attrs) { return h('input', Object.assign({ type: 'text' }, attrs || {})); }
+  function sel(opts, val, attrs) { var s = h('select', attrs || {}); opts.forEach(function (o) { var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; s.appendChild(h('option', { value: v, text: t, selected: String(v) === String(val == null ? '' : val) ? 'selected' : null })); }); return s; }
+  function note(msg, bad) { return h('div', { 'class': 'note' + (bad ? ' err' : ''), role: bad ? 'alert' : 'status', text: msg }); }
+  function card(t) { var c = h('section', { 'class': 'c' }); if (t) c.appendChild(h('h2', { style: 'margin:0 0 10px;font-size:18px', text: t })); for (var i = 1; i < arguments.length; i++) add(c, arguments[i]); return c; }
+  function btn(t, fn, cls) { return h('button', { type: 'button', 'class': 'btn' + (cls ? ' ' + cls : ''), onclick: fn }, t); }
+  function lnk(t, fn) { return h('button', { type: 'button', 'class': 'lnk', onclick: fn }, t); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function today() { return iso(new Date()); }
+  function addDays(s, n) { var d = s ? new Date(s + 'T12:00:00') : new Date(); d.setDate(d.getDate() + n); return iso(d); }
+  function weekday(s) { var d = new Date(s + 'T12:00:00'), w = d.getDay(); if (w === 6) d.setDate(d.getDate() + 2); else if (w === 0) d.setDate(d.getDate() + 1); return iso(d); }
+  function daysBetween(a, b) { return Math.round((Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:00:00')) / 86400000); }
+  function fmtDate(s) { if (!s) return ''; var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s)); var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(s); return isNaN(d) ? String(s) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function money(n) { n = Math.round((Number(n) || 0) * 100) / 100; return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(v) { var n = Number(String(v == null ? '' : v).replace(/[$,\s]/g, '')); return isFinite(n) ? n : 0; }
+  function initials(n) { var w = String(n || '?').replace(/[^A-Za-z .'-]/g, '').trim().split(/\s+/); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
+  var AVC = ['#18599A', '#0094C5', '#9C023B', '#0A6E99', '#7E0033', '#124A82', '#C6001A'];
+  function avatar(n, small) { var x = 0; String(n || '').split('').forEach(function (c) { x = (x * 31 + c.charCodeAt(0)) % 997; }); return h('span', { 'class': 'av' + (small ? ' sm' : ''), 'aria-hidden': 'true', style: 'background:' + AVC[x % AVC.length] }, initials(n)); }
+  function low(s) { return String(s == null ? '' : s).toLowerCase(); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function csvParse(text) {
+    var rows = [], row = [], cur = '', q = false, i, c;
+    text = String(text || '').replace(/^\ufeff/, '');
+    for (i = 0; i < text.length; i++) {
+      c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; continue; }
+      if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(function (x) { return x.trim() !== ''; })) rows.push(row); row = []; } else cur += c;
+    }
+    row.push(cur); if (row.some(function (x) { return x.trim() !== ''; })) rows.push(row);
+    return rows;
+  }
+  function download(name, rows) { SH.csv ? SH.csv(name, rows) : null; }
+  function title(t, s) { $title.textContent = t; $sub.textContent = s || ''; document.title = t + ' · Dash Books'; }
+
+  // ---------------------------------------------------------------- the model: every kind Dash Books keeps (field keys as Item 589, so records already on file read the same)
+  var BK = {"account":{"one":"Account","many":"Chart of accounts","list":["code","name","type","bank"],"f":[["code","Code","text",null,1],["name","Account","text",null,1],["type","Type","select",["Asset","Liability","Equity","Income","Expense"],1],["bank","Bank or card account","check",null,0],["tax","Tax line (for your CPA)","text",null,0]]},"statement":{"one":"Statement line","many":"Statement lines","list":["date","description","amount","category","reconciled"],"f":[["date","Date","date",null,1],["description","Description","text",null,1],["amount","Amount ($, money in positive)","money",null,1],["bank","Bank or card account","ref:account",null,1],["category","Category","ref:account",null,0],["reconciled","Reconciled","check",null,0]]},"invoice":{"one":"Invoice","many":"Invoices","list":["no","customer","amount","due","status"],"f":[["no","Invoice no.","text",null,1],["customer","Customer","text",null,1],["date","Date","date",null,1],["due","Due","date",null,0],["amount","Amount","money",null,1],["currency","Currency","select",["USD","CAD","EUR","GBP","MXN","AUD"],0],["fx","Rate to USD (other currencies)","number",null,0],["tax","Sales tax rate","ref:taxrate",null,0],["income","Income account","ref:account",null,0],["status","Status","select",["Draft","Sent","Paid","Void"],1]]},"payment":{"one":"Payment","many":"Payments received","list":["date","invoice","amount","method"],"f":[["invoice","Invoice","ref:invoice",null,0],["date","Date","date",null,1],["amount","Amount ($)","money",null,1],["method","Method","select",["Card","ACH","Check","Cash","Other"],0]]},"bill":{"one":"Bill","many":"Bills","list":["ref","supplier","amount","due","status"],"f":[["supplier","Supplier","ref:supplier",null,0],["ref","Their reference","text",null,1],["date","Date","date",null,1],["due","Due","date",null,1],["amount","Amount ($)","money",null,1],["expense","Expense account","ref:account",null,0],["status","Status","select",["To pay","Paid","Disputed"],1],["market","Market (for cost by market)","text",null,0]]},"receipt":{"one":"Receipt","many":"Receipts","list":["date","vendor","amount","category"],"f":[["date","Date","date",null,1],["vendor","Paid to","text",null,1],["amount","Amount ($)","money",null,1],["image","Photo link","url",null,0],["category","Category","ref:account",null,0],["by","Added by","text",null,0]]},"subscription":{"one":"Software subscription","many":"Software subscriptions","list":["name","cost","seats","renews","use"],"f":[["name","Software","text",null,1],["cost","Monthly cost ($)","money",null,0],["seats","Seats","number",null,0],["renews","Renews","date",null,0],["owner","Owner","text",null,0],["use","Still used","check",null,0]]},"journal":{"one":"Journal line","many":"Journal","list":["date","entry","account","debit","credit"],"f":[["date","Date","date",null,1],["entry","Entry no.","text",null,1],["account","Account","ref:account",null,1],["debit","Debit ($)","money",null,0],["credit","Credit ($)","money",null,0],["memo","Memo","text",null,0]]},"budget":{"one":"Budget line","many":"Budget","list":["account","month","amount"],"f":[["account","Account","ref:account",null,1],["month","Month (YYYY-MM)","text",null,1],["amount","Budget ($)","money",null,1]]},"taxrate":{"one":"Sales tax rate","many":"Sales tax","list":["place","rate","checked"],"f":[["place","Place","text",null,1],["rate","Rate (%)","number",null,1],["checked","Rate confirmed by your CPA on","date",null,0]]},"employee":{"one":"Person on payroll","many":"People on payroll","list":["name","type","schedule","basis","band"],"f":[["name","Name","text",null,1],["type","Worker type","select",["Employee (W-2)","Contractor (1099)"],1],["schedule","Pay schedule","select",["Weekly","Every two weeks","Twice a month","Monthly"],0],["basis","Paid","select",["Hourly","Salary (yearly)"],0],["rate","Rate ($ an hour, or $ a year)","money",null,0],["band","Pay band","ref:payband",null,0],["dept","Department or seat","text",null,0],["state","Work state","text",null,0],["active","Active","check",null,0]]},"payband":{"one":"Pay band","many":"Pay bands","list":["name","min","mid","max"],"f":[["name","Band","text",null,1],["min","Minimum ($ a year)","money",null,0],["mid","Midpoint ($ a year)","money",null,0],["max","Maximum ($ a year)","money",null,0],["roles","Roles in the band","text",null,0]]},"timesheet":{"one":"Timesheet","many":"Time","list":["employee","period","regular","overtime","pto"],"f":[["employee","Person","ref:employee",null,1],["period","Pay period ending","date",null,1],["regular","Regular hours","number",null,0],["overtime","Overtime hours","number",null,0],["pto","Paid time off hours (from Dash Ascend)","number",null,0]]},"payrun":{"one":"Payroll register","many":"Payroll registers","list":["period","paydate","gross","net","approved"],"f":[["period","Pay period ending","date",null,1],["paydate","Pay date","date",null,1],["gross","Gross pay ($)","money",null,0],["deductions","Employee deductions entered ($)","money",null,0],["employer","Employer taxes from your provider ($)","money",null,0],["net","Net pay from your provider ($)","money",null,0],["approved","Approved for the provider","check",null,0],["posted","Posted to the journal","check",null,0]]},"item":{"one":"Inventory item","many":"Inventory","list":["sku","name","onhand","reorder","cost"],"f":[["sku","SKU","text",null,1],["name","Item","text",null,1],["onhand","On hand","number",null,0],["reorder","Reorder at","number",null,0],["cost","Unit cost ($)","money",null,0],["supplier","Supplier","ref:supplier",null,0]]},"qbomirror":{"one":"QuickBooks mirror record","many":"QuickBooks mirror queue","list":["kind","status","qbo_id","error"],"f":[["kind","Record","text",null,0],["status","Status","text",null,0],["qbo_id","QuickBooks id","text",null,0],["error","Reason refused","text",null,0],["mirrored_at","Mirrored","text",null,0]]},"supplier":{"one":"Supplier","many":"Suppliers","list":["name","contractor","ontime","quality","price"],"f":[["name","Supplier","text",null,1],["contractor","Gets a 1099","check",null,0],["ontime","On time (%)","number",null,0],["quality","Quality (%)","number",null,0],["price","Price score (%)","number",null,0],["w9","W-9 on file","check",null,0]]},"asset":{"one":"Fixed asset","many":"Fixed assets","list":["name","bought","cost","life"],"f":[["name","Asset","text",null,1],["bought","Placed in service","date",null,1],["cost","Cost","money",null,1],["life","Useful life (years)","number",null,1],["method","Method","select",["Straight line","Section 179 (confirm with your CPA)","Bonus (confirm with your CPA)"],0],["salvage","Salvage value","money",null,0],["disposed","Disposed on","date",null,0]]},"claim":{"one":"Expense claim","many":"Expense claims","list":["who","what","amount","status"],"f":[["who","Who paid","text",null,1],["what","What for","text",null,1],["date","Date","date",null,1],["amount","Amount","money",null,1],["receipt","Receipt link","url",null,0],["status","Status","select",["Submitted","Approved","Paid back","Declined"],0]]},"recurring":{"one":"Recurring invoice","many":"Recurring invoices","list":["customer","amount","every","next"],"f":[["customer","Customer","text",null,1],["amount","Amount ($)","money",null,1],["every","Every","select",["Week","Month","Quarter","Year"],1],["next","Next invoice date","date",null,1],["income","Income account","ref:account",null,0],["active","Active","select",["Yes","No"],0]]},"credit":{"one":"Credit note","many":"Credit notes","list":["no","customer","amount","status"],"f":[["no","Credit note no.","text",null,1],["customer","Customer","text",null,1],["date","Date","date",null,1],["amount","Amount ($)","money",null,1],["invoice","Against invoice no.","text",null,0],["reason","Reason","text",null,0],["status","Status","select",["Draft","Issued","Applied"],1]]},"paychange":{"one":"Pay change","many":"Pay changes","list":["person","to","effective","status"],"f":[["person","Person","text",null,1],["from","From role","text",null,0],["to","To role","text",null,0],["type","Promotion type","text",null,0],["effective","Effective on","date",null,0],["newrate","New rate ($ an hour, or $ a year)","money",null,0],["status","Status","select",["For the owner","Approved","Declined"],0]]},"finalpay":{"one":"Final pay","many":"Final pay","list":["person","last_day","due","status"],"f":[["person","Person","text",null,1],["last_day","Last day","date",null,1],["state","Work state","text",null,0],["due","Final pay due by (from the state line in Dash Legal)","date",null,0],["status","Status","select",["To prepare","Prepared","Paid"],0],["note","Note","text",null,0]]}};
+  BK.setting = { one: 'Settings', many: 'Settings', list: ['key'], f: [['key', 'Key', 'text', null, 1]] };
+  BK.close = { one: 'Month close', many: 'Month closes', list: ['month', 'status'], f: [['month', 'Month (YYYY-MM)', 'text', null, 1], ['status', 'Status', 'select', ['Closed', 'Reopened'], 0], ['note', 'Note', 'textarea', null, 0]] };
+  BK.employee.f.forEach(function (f) { if (f[0] === 'rate') f[1] = 'Rate ($ an hour, or $ a year)'; });
+  BK.payband.f.forEach(function (f) { if (f[0] === 'roles') f[2] = 'textarea'; });
+  BK.finalpay.f.forEach(function (f) { if (f[0] === 'note') f[2] = 'textarea'; });
+  BK.bill.f.forEach(function (f) { if (f[0] === 'market') f[1] = 'Market it served (for example Florida)'; });
+  var S = { kinds: {}, rules: {}, members: [], view: 'today', arg: null, demo: false, dirty: false, last: null, filters: {} };
+  function rows(k) { return S.kinds[k] || []; }
+  function byId(k, id) { return rows(k).filter(function (x) { return x.id === id; })[0] || null; }
+  function yes(v) { return v === true || v === 'true' || v === 'Yes'; }
+  function me() { return S.me ? low(S.me.email) : ''; }
+  function role() { return S.company ? S.company.role : 'member'; }
+  function can(kind, what) { if (S.demo) return true; var r = S.rules[kind]; if (!r) return false; return (r[(what || 'read') + '_roles'] || []).indexOf(role()) !== -1; }
+  function isAdmin() { return S.demo || role() === 'owner' || role() === 'admin'; }
+  function memberName(em) { if (!em) return ''; var m = S.members.filter(function (x) { return low(x.email) === low(em); })[0]; return m && m.name ? m.name : em; }
+  function acc(id) { return byId('account', id); }
+  function accName(id) { var a = acc(id); return a ? (a.code ? a.code + ' ' : '') + a.name : ''; }
+  function sign(t) { return t === 'Asset' || t === 'Expense' ? 1 : -1; }
+  function month(d) { return String(d || '').slice(0, 7); }
+  function monthEnd(m) { var p = m.split('-'), d = new Date(+p[0], +p[1], 0); return iso(d); }
+  function fx(i) { return (!i.currency || i.currency === 'USD') ? 1 : Number(i.fx) || 0; }
+  function cents(n) { return Math.round(num(n) * 100) / 100; }
+  function settings() {
+    var r = rows('setting').filter(function (x) { return x.key === 'books'; })[0] || {};
+    return Object.assign({ fiscal_start: '01', lock_date: '', legal_name: '', currency: 'USD' }, r);
+  }
+  function settingRec() { return rows('setting').filter(function (x) { return x.key === 'books'; })[0] || null; }
+  function locked(d) { var L = settings().lock_date; return !!(L && d && String(d).slice(0, 10) <= L); }
+  var DATED = { statement: 'date', invoice: 'date', payment: 'date', bill: 'date', receipt: 'date', journal: 'date', claim: 'date', credit: 'date', payrun: 'period', timesheet: 'period' };
+  function titleOf(k, r) {
+    if (!r) return '';
+    switch (k) {
+      case 'account': return (r.code ? r.code + ' ' : '') + (r.name || '');
+      case 'statement': return r.description || 'Statement line';
+      case 'invoice': return 'Invoice ' + (r.no || '') + (r.customer ? ' · ' + r.customer : '');
+      case 'payment': var inv = byId('invoice', r.invoice); return 'Payment ' + fmtDate(r.date) + (inv ? ' · invoice ' + inv.no : '');
+      case 'bill': var s = byId('supplier', r.supplier); return (s ? s.name + ' · ' : '') + (r.ref || 'Bill');
+      case 'receipt': return r.vendor || 'Receipt';
+      case 'journal': return 'Entry ' + (r.entry || '') + ' · ' + accName(r.account);
+      case 'budget': return accName(r.account) + ' · ' + (r.month || '');
+      case 'taxrate': return (r.place || '') + ' ' + (r.rate || '') + '%';
+      case 'timesheet': var e = byId('employee', r.employee); return (e ? e.name : 'Timesheet') + ' · ' + fmtDate(r.period);
+      case 'payrun': return 'Payroll ' + fmtDate(r.period);
+      case 'qbomirror': return (r.kind || 'Record') + ' · ' + (r.status || 'Waiting');
+      case 'claim': return (r.who || '') + ' · ' + (r.what || '');
+      case 'recurring': return (r.customer || '') + ' · every ' + low(r.every || '');
+      case 'credit': return 'Credit note ' + (r.no || '');
+      case 'paychange': case 'finalpay': return r.person || '';
+      case 'close': return 'Close ' + (r.month || '');
+      default: return r.name || r.title || r.no || r.key || '(no name)';
+    }
+  }
+
+  // ---------------------------------------------------------------- the store: Dash Core items, or the in-browser sample
+  function CloudStore(client) {
+    function page(from) { return client.from('dash_items').select('id,kind,data,version,updated_at,updated_by,created_at,created_by').eq('company', S.company.id).eq('product', APP).order('created_at', { ascending: true }).range(from, from + 999); }
+    return {
+      sample: false,
+      load: function () {
+        var all = [];
+        function more(from) { return page(from).then(function (r) { if (r.error) throw r.error; all = all.concat(r.data || []); return (r.data || []).length === 1000 ? more(from + 1000) : all; }); }
+        return more(0).then(function (list) { var k = {}; list.forEach(function (x) { (k[x.kind] = k[x.kind] || []).push(flat(x)); }); S.kinds = k; });
+      },
+      add: function (kind, data) { return client.from('dash_items').insert({ company: S.company.id, product: APP, kind: kind, data: clean(data) }).select('id,kind,data,version,updated_at,updated_by,created_at,created_by').then(function (r) { if (r.error) throw r.error; var x = flat(r.data[0]); (S.kinds[kind] = S.kinds[kind] || []).push(x); return x; }); },
+      save: function (rec, patch) {
+        var next = clean(Object.assign(strip(rec), patch));
+        return client.from('dash_items').update({ data: next, version: rec.__v + 1 }).eq('company', S.company.id).eq('id', rec.id).eq('version', rec.__v).select('id,kind,data,version,updated_at,updated_by,created_at,created_by').then(function (r) {
+          if (r.error) throw r.error;
+          if (!r.data || !r.data.length) throw new Error('Someone changed this record first, or your role cannot change it. It has been refreshed; make your change again.');
+          var x = flat(r.data[0]), list = S.kinds[rec.__k]; for (var i = 0; i < list.length; i++) if (list[i].id === rec.id) list[i] = x; return x;
+        });
+      },
+      remove: function (rec) { return client.from('dash_items').delete().eq('company', S.company.id).eq('id', rec.id).select('id').then(function (r) { if (r.error) throw r.error; if (!r.data || !r.data.length) throw new Error('Not removed: your role cannot remove this record.'); S.kinds[rec.__k] = rows(rec.__k).filter(function (x) { return x.id !== rec.id; }); }); }
+    };
+  }
+  function SampleStore() {
+    var n = 0; function id() { n++; return 'sample-' + n; }
+    function mk(kind, d, by) { var x = Object.assign({}, d, { id: id(), __k: kind, __v: 1, __u: new Date().toISOString(), __by: by || 'sample', __c: d.__c || new Date().toISOString() }); (S.kinds[kind] = S.kinds[kind] || []).push(x); return x; }
+    function guard(kind, data, old) { var f = DATED[kind]; if (f && (locked(data[f]) || (old && locked(old[f])))) return Promise.reject(new Error('That month is closed. Reopen it on Close the month first.')); return null; }
+    return {
+      sample: true,
+      load: function () { if (!S.kinds.__seeded) { seedSample(mk); S.kinds.__seeded = true; } return Promise.resolve(); },
+      add: function (kind, data) { return guard(kind, data) || Promise.resolve(mk(kind, clean(data), me())); },
+      save: function (rec, patch) { var nx = Object.assign({}, rec, clean(patch)); var g = guard(rec.__k, nx, rec); if (g) return g; var x = Object.assign(nx, { __v: rec.__v + 1, __u: new Date().toISOString(), __by: me() }); var l = S.kinds[rec.__k]; for (var i = 0; i < l.length; i++) if (l[i].id === rec.id) l[i] = x; return Promise.resolve(x); },
+      remove: function (rec) { var g = guard(rec.__k, rec); if (g) return g; S.kinds[rec.__k] = rows(rec.__k).filter(function (x) { return x.id !== rec.id; }); return Promise.resolve(); }
+    };
+  }
+  function flat(x) { return Object.assign({}, x.data || {}, { id: x.id, __k: x.kind, __v: x.version, __u: x.updated_at, __by: x.updated_by, __c: x.created_at, __cby: x.created_by }); }
+  function strip(r) { var o = {}; Object.keys(r).forEach(function (k) { if (k.slice(0, 2) !== '__' && k !== 'id') o[k] = r[k]; }); return o; }
+  function clean(d) { var o = {}; Object.keys(d || {}).forEach(function (k) { var v = d[k]; if (k.slice(0, 2) === '__' || k === 'id' || v === undefined) return; if (typeof v === 'string') v = v.trim(); o[k] = v; }); return o; }
+  function why(e) { var m = e && e.message ? e.message : String(e); if (/closed/i.test(m) && /month|period/i.test(m)) return 'That month is closed. Reopen it on Close the month first.'; return m; }
+  function fail(e) { SH.toast('Not saved: ' + why(e)); if (S.store && !S.store.sample) reload(true); }
+  function settle(invId) { var inv = byId('invoice', invId); if (!inv || inv.status !== 'Sent' || due(inv) > 0.005) return null; return S.store.save(inv, { status: 'Paid' }).then(function () { SH.toast('Invoice ' + inv.no + ' is paid in full and marked Paid.'); }, function () {}); }
+  function addRec(kind, data) { return S.store.add(kind, data).then(function (x) { if (kind === 'payment' && x.invoice) { var p = settle(x.invoice); if (p) return p.then(function () { return x; }); } return x; }).catch(function (e) { fail(e); throw e; }); }
+  function saveRec(rec, patch) { return S.store.save(rec, patch).catch(function (e) { fail(e); throw e; }); }
+  function removeRec(rec) { return S.store.remove(rec).catch(function (e) { fail(e); throw e; }); }
+  function server(path, body) {
+    if (S.demo || !S.client) return Promise.reject(new Error('Sign in to your company to use this.'));
+    return S.client.auth.getSession().then(function (r) { var tok = r.data && r.data.session && r.data.session.access_token; if (!tok) throw new Error('Sign in again first'); return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body || {}) }).then(function (x) { return x.json().then(function (j) { if (!x.ok || !j.ok) throw new Error(j.error === 'not_configured' ? 'Not switched on yet: the Chair sets ' + (j.what || 'the keys') + ' first' : (j.error || 'The server did not answer')); return j; }); }); });
+  }
+
+  // ---------------------------------------------------------------- record forms
+  function control(f, val) {
+    var t = f[2], el;
+    if (t === 'textarea') { el = h('textarea'); el.value = val || ''; }
+    else if (t === 'select') el = sel([''].concat(f[3]), val == null ? '' : val);
+    else if (t === 'check') el = h('input', { type: 'checkbox', checked: yes(val) });
+    else if (t.indexOf('ref:') === 0) { var k = t.slice(4); el = sel([['', '(none)']].concat(rows(k).slice().sort(function (a, b) { return low(titleOf(k, a)).localeCompare(low(titleOf(k, b))); }).map(function (r) { return [r.id, titleOf(k, r)]; })), val); }
+    else { el = inp({ type: t === 'money' || t === 'number' ? 'number' : t === 'date' ? 'date' : t === 'url' ? 'url' : 'text', step: t === 'money' ? '0.01' : t === 'number' ? 'any' : null }); el.value = val == null ? '' : val; }
+    el.dataset.k = f[0]; el.dataset.t = t; return el;
+  }
+  function readForm(box) {
+    var o = {};
+    box.querySelectorAll('[data-k]').forEach(function (el) { var v = el.type === 'checkbox' ? el.checked : el.value; if ((el.dataset.t === 'money' || el.dataset.t === 'number') && v !== '') v = String(cents(v) === num(v) || el.dataset.t === 'money' ? cents(v) : num(v)); o[el.dataset.k] = v; });
+    return o;
+  }
+  function draftKey(kind, id) { return 'books.draft.' + (S.company ? S.company.id : 'x') + '.' + kind + '.' + (id || 'new'); }
+  function showErr(msg, t) { clear(msg); msg.appendChild(note(t, true)); var d = msg.closest('details'); if (d) d.open = true; msg.scrollIntoView && msg.scrollIntoView({ block: 'nearest' }); }
+  function check(kind, d) {
+    var f = BK[kind].f, miss = f.filter(function (x) { return x[4] && (d[x[0]] === '' || d[x[0]] == null); })[0];
+    if (miss) return miss[1] + ' is needed.';
+    if (kind === 'invoice' && d.currency && d.currency !== 'USD' && !(Number(d.fx) > 0) && d.status !== 'Draft') return 'An invoice in ' + d.currency + ' needs its rate to US dollars before it is sent.';
+    if (kind === 'journal' && num(d.debit) && num(d.credit)) return 'A journal line is a debit or a credit, not both.';
+    if (kind === 'month' && !/^\d{4}-\d{2}$/.test(d.month || '')) return 'Write the month as YYYY-MM.';
+    if (kind === 'budget' && !/^\d{4}-\d{2}$/.test(d.month || '')) return 'Write the month as YYYY-MM, for example 2027-01.';
+    if (kind === 'taxrate' && (num(d.rate) < 0 || num(d.rate) > 30)) return 'A sales tax rate is a percent from 0 to 30.';
+    var df = DATED[kind]; if (df && locked(d[df])) return 'That date falls in a closed month (closed through ' + fmtDate(settings().lock_date) + '). Reopen it on Close the month first.';
+    return null;
+  }
+  function formBox(kind, rec, onSave, preset) {
+    var box = h('div', { 'class': 'fgrid' }), src = Object.assign({}, preset || {}, rec || {}), dk = draftKey(kind, rec && rec.id), d0 = null;
+    try { d0 = JSON.parse(store(dk) || 'null'); } catch (e) { d0 = null; }
+    BK[kind].f.forEach(function (f) { box.appendChild(field(f[1] + (f[4] ? ' *' : ''), control(f, src[f[0]]), f[2] === 'textarea' ? 'wide' : null)); });
+    var wrap = h('div');
+    if (d0) wrap.appendChild(h('div', { 'class': 'note' }, 'Unsaved changes from earlier were kept on this device. ', lnk('Put them back', function () { Object.keys(d0).forEach(function (k) { var el = box.querySelector('[data-k="' + k + '"]'); if (!el) return; if (el.type === 'checkbox') el.checked = !!d0[k]; else el.value = d0[k] == null ? '' : d0[k]; }); S.dirty = true; }), ' · ', lnk('Throw them away', function () { store(dk, null); wrap.firstChild.remove(); })));
+    box.addEventListener('input', function () { S.dirty = true; store(dk, JSON.stringify(readForm(box))); });
+    box.addEventListener('change', function () { S.dirty = true; store(dk, JSON.stringify(readForm(box))); });
+    var msg = h('div', { 'aria-live': 'polite' }), canW = can(kind, 'write');
+    var b = btn(rec ? 'Save changes' : 'Add ' + low(BK[kind].one), function () {
+      var data = readForm(box), bad = check(kind, data);
+      if (!bad && rec) { var df = DATED[kind]; if (df && locked(rec[df])) bad = 'This record is in a closed month (closed through ' + fmtDate(settings().lock_date) + '). Reopen it on Close the month first.'; }
+      if (bad) { showErr(msg, bad); return; }
+      b.disabled = true;
+      (rec ? saveRec(rec, data) : addRec(kind, data)).then(function (x) { store(dk, null); S.dirty = false; b.disabled = false; SH.toast(rec ? 'Saved.' : 'Added.'); if (onSave) onSave(x); }, function () { b.disabled = false; });
+    });
+    if (!canW) { box.querySelectorAll('input,select,textarea').forEach(function (x) { x.disabled = true; }); }
+    add(wrap, [box, canW ? h('div', { 'class': 'row noprint', style: 'margin-top:14px;flex-wrap:nowrap' }, h('div', { style: 'flex:0 0 auto' }, b), msg) : h('p', { 'class': 'small muted' }, 'Your role reads this record; it cannot change it.')]);
+    return wrap;
+  }
+
+  // ---------------------------------------------------------------- the drawer: one record and what to do with it
+  var CUR = null;
+  function closeDrawer() { var d = document.querySelector('.drawer'); if (d) d.remove(); S.dirty = false; CUR = null; render(); }
+  function drawer(content) {
+    var old = document.querySelector('.drawer'); if (old) old.remove();
+    var sec = h('section', { role: 'dialog', 'aria-modal': 'true' }), wrap = h('div', { 'class': 'drawer' }, sec);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeDrawer(); });
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape' && document.body.contains(wrap)) { document.removeEventListener('keydown', esc); closeDrawer(); } });
+    add(sec, content); document.body.appendChild(wrap); setTimeout(function () { var f = sec.querySelector('input,select,textarea,button'); if (f) f.focus(); }, 30); return sec;
+  }
+  function drawerHead(t, sub, extra) { return h('header', null, h('div', null, h('h2', { text: t }), sub ? h('div', { 'class': 'muted small' }, sub) : null), h('div', { 'class': 'row noprint', style: 'flex-wrap:nowrap;gap:8px' }, extra || null, btn('Close', closeDrawer, 'ghost small'))); }
+  function refreshDrawer() { if (CUR) openRecord(CUR[0], CUR[1]); }
+  function newRecord(kind, preset) {
+    if (!can(kind, 'write')) { SH.toast('Your role cannot add ' + low(BK[kind].many) + '.'); return; }
+    drawer([drawerHead('New ' + low(BK[kind].one), DATED[kind] && settings().lock_date ? 'Months through ' + fmtDate(settings().lock_date) + ' are closed.' : null), formBox(kind, null, function (x) { closeDrawer(); openRecord(kind, x.id); }, preset)]);
+  }
+  function removeBtn(kind, r) {
+    if (!can(kind, 'remove')) return null;
+    return btn('Remove', function () { if (!confirm('Remove this ' + low(BK[kind].one) + '? It cannot be undone.')) return; removeRec(r).then(function () { SH.toast('Removed.'); closeDrawer(); }); }, 'ghost small');
+  }
+  function miniTable(list, cols, kind) {
+    if (!list.length) return h('p', { 'class': 'muted small' }, 'None yet.');
+    return h('div', { 'class': 'tw', tabindex: '0' }, h('table', null, h('thead', null, h('tr', null, cols.map(function (c) { return h('th', null, c[0]); }))),
+      h('tbody', null, list.map(function (r) { return h('tr', null, cols.map(function (c, i) { var v = c[1](r); return h('td', null, i === 0 && kind ? lnk(String(v || '(no name)'), function () { openRecord(kind, r.id); }) : v); })); }))));
+  }
+  function paidOn(inv) { return rows('payment').filter(function (p) { return p.invoice === inv.id; }).reduce(function (a, p) { return a + num(p.amount); }, 0); }
+  function due(inv) { return Math.max(0, cents(num(inv.amount) * fx(inv) - paidOn(inv))); }
+  function actions(kind, r) {
+    var out = [], w = can(kind, 'write');
+    if (!w) return out;
+    if (kind === 'invoice') {
+      if (r.status === 'Draft') out.push(btn('Mark sent', function () { var bad = check('invoice', Object.assign({}, r, { status: 'Sent' })); if (bad) return SH.toast(bad); saveRec(r, { status: 'Sent' }).then(refreshDrawer); }, 'small'));
+      if (r.status === 'Sent' && can('payment', 'write')) out.push(btn('Record a payment', function () { newRecord('payment', { invoice: r.id, date: today(), amount: String(due(r)), method: 'ACH' }); }, 'small'));
+      out.push(btn('Print or save as PDF', function () { printInvoice(r); }, 'ghost small'));
+      if (r.status !== 'Void' && r.status !== 'Paid') out.push(btn('Void', function () { if (confirm('Void invoice ' + r.no + '? It stays on file, marked Void.')) saveRec(r, { status: 'Void' }).then(refreshDrawer); }, 'ghost small'));
+    }
+    if (kind === 'bill' && r.status !== 'Paid') out.push(btn('Mark paid', function () { saveRec(r, { status: 'Paid', paid_on: today() }).then(refreshDrawer); }, 'small'));
+    if (kind === 'recurring' && r.active !== 'No' && can('invoice', 'write')) out.push(btn('Issue the invoice now', function () { issueRecurring(r); }, 'small'));
+    if (kind === 'claim') { if (r.status === 'Submitted' && isAdmin()) { out.push(btn('Approve', function () { saveRec(r, { status: 'Approved' }).then(refreshDrawer); }, 'small')); out.push(btn('Decline', function () { saveRec(r, { status: 'Declined' }).then(refreshDrawer); }, 'ghost small')); } if (r.status === 'Approved') out.push(btn('Mark paid back', function () { saveRec(r, { status: 'Paid back' }).then(refreshDrawer); }, 'small')); }
+    if (kind === 'paychange' && r.status === 'For the owner' && role() === 'owner' || (kind === 'paychange' && r.status === 'For the owner' && S.demo)) { out.push(btn('Approve', function () { saveRec(r, { status: 'Approved' }).then(refreshDrawer); }, 'small')); out.push(btn('Decline', function () { saveRec(r, { status: 'Declined' }).then(refreshDrawer); }, 'ghost small')); }
+    if (kind === 'payrun') { if (!yes(r.approved)) out.push(btn('Approve for your provider', function () { saveRec(r, { approved: true }).then(refreshDrawer); }, 'small')); if (yes(r.approved) && !yes(r.posted) && can('journal', 'write')) out.push(btn('Post to the journal', function () { postPayroll(r); }, 'small')); }
+    if (kind === 'asset' && can('journal', 'write')) out.push(btn('Post this month\u2019s depreciation', function () { postDepreciation(r, month(today())); }, 'ghost small'));
+    return out;
+  }
+  function openRecord(kind, id) {
+    var r = byId(kind, id); if (!r) { SH.toast('That record is not here any more.'); return; }
+    CUR = [kind, id]; S.dirty = false;
+    var sub = [BK[kind].one, r.__u ? 'changed ' + fmtDate(String(r.__u).slice(0, 10)) + (r.__by ? ' by ' + memberName(r.__by) : '') : null, r.linked_from ? 'from ' + r.linked_from : null].filter(Boolean).join(' · ');
+    var parts = [], df = DATED[kind];
+    if (df && locked(r[df])) parts.push(note('This record is in a closed month (closed through ' + fmtDate(settings().lock_date) + '). It reads only.'));
+    var act = actions(kind, r); if (act.length) parts.push(h('div', { 'class': 'row noprint', style: 'gap:8px;margin-bottom:12px' }, act.map(function (b) { return h('div', { style: 'flex:0 0 auto' }, b); })));
+    if (kind === 'invoice') parts.push(card('Money', h('p', null, 'Amount ' + money(r.amount) + (r.currency && r.currency !== 'USD' ? ' ' + r.currency + (fx(r) ? ' · ' + money(num(r.amount) * fx(r)) + ' in US dollars' : ' · no rate to US dollars yet') : '') + ' · paid ' + money(paidOn(r)) + ' · still owed ' + money(due(r))), miniTable(rows('payment').filter(function (p) { return p.invoice === r.id; }), [['Payment', function (p) { return fmtDate(p.date); }], ['Amount', function (p) { return money(p.amount); }], ['Method', function (p) { return p.method || ''; }]], 'payment')));
+    if (kind === 'account') { var b = balances(), bl = b[r.id] || 0; parts.push(card('Balance', h('div', { 'class': 'stat' }, money(sign(r.type) * bl)), h('p', { 'class': 'small muted' }, 'From the journal and the bank lines. ' + (hasOpening() ? '' : 'Blind until opening balances are in the journal.')))); }
+    if (kind === 'supplier') parts.push(card('Bills', miniTable(rows('bill').filter(function (x) { return x.supplier === r.id; }), [['Bill', function (x) { return x.ref; }], ['Date', function (x) { return fmtDate(x.date); }], ['Amount', function (x) { return money(x.amount); }], ['Status', function (x) { return x.status || ''; }]], 'bill')));
+    if (kind === 'employee') parts.push(card('Time', miniTable(rows('timesheet').filter(function (x) { return x.employee === r.id; }), [['Period', function (x) { return fmtDate(x.period); }], ['Regular', function (x) { return x.regular || 0; }], ['Overtime', function (x) { return x.overtime || 0; }], ['PTO', function (x) { return x.pto || 0; }]], 'timesheet')));
+    if (kind === 'asset') parts.push(card('Depreciation', depTable(r)));
+    if (kind === 'journal') { var ent = rows('journal').filter(function (j) { return j.entry === r.entry; }); var dd = ent.reduce(function (a, j) { return a + num(j.debit); }, 0), cc = ent.reduce(function (a, j) { return a + num(j.credit); }, 0); parts.push(card('Entry ' + r.entry, miniTable(ent, [['Account', function (j) { return accName(j.account); }], ['Debit', function (j) { return num(j.debit) ? money(j.debit) : ''; }], ['Credit', function (j) { return num(j.credit) ? money(j.credit) : ''; }], ['Memo', function (j) { return j.memo || ''; }]], 'journal'), Math.abs(dd - cc) > 0.005 ? note('Out of balance by ' + money(dd - cc) + '. Debits must equal credits.', true) : h('p', { 'class': 'small muted' }, 'Balanced: ' + money(dd) + ' each side.'))); }
+    drawer([drawerHead(titleOf(kind, r), sub, removeBtn(kind, r)), parts, h('details', { open: true, style: 'margin:0 0 14px' }, h('summary', null, 'Details and editing'), formBox(kind, r, function () { refreshDrawer(); }))]);
+  }
+
+  // ---------------------------------------------------------------- the books: balances, profit, aging
+  function hasOpening() { return rows('journal').some(function (j) { return /open/i.test(j.memo || '') || /^OB/i.test(j.entry || ''); }); }
+  function balances(to) {
+    var b = {};
+    rows('journal').forEach(function (j) { if (!j.account || (to && j.date > to)) return; b[j.account] = (b[j.account] || 0) + num(j.debit) - num(j.credit); });
+    rows('statement').forEach(function (s) { if (to && s.date > to) return; if (s.bank) b[s.bank] = (b[s.bank] || 0) + num(s.amount); if (s.category) b[s.category] = (b[s.category] || 0) - num(s.amount); });
+    return b;
+  }
+  function plCash(from, to) {
+    var lines = rows('statement').filter(function (s) { return (!from || s.date >= from) && (!to || s.date <= to); });
+    var blind = lines.filter(function (s) { return !s.category || !acc(s.category); }), by = {};
+    lines.forEach(function (s) { if (blind.indexOf(s) >= 0) return; var c = acc(s.category); if (c.type !== 'Income' && c.type !== 'Expense') return; by[c.id] = (by[c.id] || 0) + num(s.amount); });
+    var inc = 0, exp = 0; Object.keys(by).forEach(function (k) { if (acc(k).type === 'Income') inc += by[k]; else exp += -by[k]; });
+    return { lines: lines, blind: blind, by: by, income: inc, expense: exp, net: inc - exp };
+  }
+  function plAccrual(from, to) {
+    var inr = function (d) { return (!from || d >= from) && (!to || d <= to); }, inc = {}, exp = {}, blind = [];
+    rows('invoice').filter(function (i) { return i.status !== 'Void' && i.status !== 'Draft' && inr(i.date); }).forEach(function (i) { if (!fx(i)) { blind.push('Invoice ' + i.no + ' has no rate to US dollars'); return; } var k = i.income || '_none'; inc[k] = (inc[k] || 0) + num(i.amount) * fx(i); });
+    rows('credit').filter(function (c) { return c.status !== 'Draft' && inr(c.date); }).forEach(function (c) { inc._credit = (inc._credit || 0) - num(c.amount); });
+    rows('bill').filter(function (b) { return inr(b.date); }).forEach(function (b) { var k = b.expense || '_none'; exp[k] = (exp[k] || 0) + num(b.amount); });
+    rows('receipt').filter(function (r) { return inr(r.date); }).forEach(function (r) { var k = r.category || '_none'; exp[k] = (exp[k] || 0) + num(r.amount); });
+    rows('claim').filter(function (c) { return (c.status === 'Approved' || c.status === 'Paid back') && inr(c.date); }).forEach(function (c) { exp._claims = (exp._claims || 0) + num(c.amount); });
+    var ti = Object.keys(inc).reduce(function (a, k) { return a + inc[k]; }, 0), te = Object.keys(exp).reduce(function (a, k) { return a + exp[k]; }, 0);
+    return { inc: inc, exp: exp, income: ti, expense: te, net: ti - te, blind: blind };
+  }
+  function lbl(k) { return k === '_none' ? 'No account set' : k === '_credit' ? 'Credit notes' : k === '_claims' ? 'Expense claims' : accName(k) || 'Unknown account'; }
+  function aging(list, amt, dueOf) {
+    var t = today(), b = { 'Not yet due': 0, '1 to 30 days': 0, '31 to 60 days': 0, '61 to 90 days': 0, 'Over 90 days': 0 };
+    list.forEach(function (x) { var d = dueOf(x), a = amt(x); if (!d || d >= t) b['Not yet due'] += a; else { var n = daysBetween(d, t); b[n <= 30 ? '1 to 30 days' : n <= 60 ? '31 to 60 days' : n <= 90 ? '61 to 90 days' : 'Over 90 days'] += a; } });
+    return b;
+  }
+  function depMonthly(a) { var life = num(a.life); if (!life) return null; return cents((num(a.cost) - num(a.salvage)) / (life * 12)); }
+  function depTable(a) {
+    var m = depMonthly(a); if (m == null) return note('Blind: the asset needs its useful life in years.');
+    if (a.method && a.method !== 'Straight line') return note('This method (' + a.method + ') is set with your CPA; Dash Books shows straight line only.');
+    var start = month(a.bought), now = month(today()), n = 0, y = +start.slice(0, 4), mo = +start.slice(5, 7);
+    while ((y + '-' + pad(mo)) <= now && n < num(a.life) * 12) { n++; mo++; if (mo > 12) { mo = 1; y++; } }
+    var posted = rows('journal').filter(function (j) { return j.asset === a.id && num(j.debit); }).reduce(function (s, j) { return s + num(j.debit); }, 0);
+    return h('div', null, h('p', null, money(m) + ' a month, straight line, over ' + a.life + ' years. Months in service: ' + n + '. Worked to date: ' + money(m * n) + '. Posted to the journal: ' + money(posted) + '. Book value: ' + money(num(a.cost) - posted) + '.'));
+  }
+  function pickAcc(type, re) { return rows('account').filter(function (c) { return c.type === type && (!re || re.test(c.name)); })[0] || null; }
+  function nextEntry(prefix) { var n = rows('journal').filter(function (j) { return String(j.entry || '').indexOf(prefix) === 0; }).length + 1; return prefix + '-' + today().replace(/-/g, '') + '-' + n; }
+  function postLines(lines, then) { return lines.reduce(function (p, l) { return p.then(function () { return addRec('journal', l); }); }, Promise.resolve()).then(function () { SH.toast('Posted to the journal.'); if (then) then(); }); }
+  function postDepreciation(a, m) {
+    var amt = depMonthly(a), dexp = pickAcc('Expense', /depreciation/i), accum = pickAcc('Asset', /accumulated/i);
+    if (amt == null) return SH.toast('Set the asset\u2019s useful life first.');
+    if (!dexp || !accum) return SH.toast('Add a Depreciation expense account and an Accumulated depreciation asset account to the chart first.');
+    if (rows('journal').some(function (j) { return j.asset === a.id && month(j.date) === m; })) return SH.toast('Depreciation for ' + m + ' is already posted for this asset.');
+    var d = monthEnd(m), e = nextEntry('DEP');
+    if (locked(d)) return SH.toast('That month is closed.');
+    postLines([{ date: d, entry: e, account: dexp.id, debit: String(amt), credit: '', memo: 'Depreciation ' + m + ' · ' + a.name, asset: a.id }, { date: d, entry: e, account: accum.id, debit: '', credit: String(amt), memo: 'Depreciation ' + m + ' · ' + a.name, asset: a.id }], refreshDrawer);
+  }
+  function postPayroll(r) {
+    var wages = pickAcc('Expense', /wage|salar|payroll/i), liab = pickAcc('Liability', /payroll/i);
+    if (!wages || !liab) return SH.toast('Add a Wages expense account and a Payroll liabilities account to the chart first.');
+    var g = num(r.gross), er = num(r.employer); if (!g) return SH.toast('Set the gross pay on the register first.');
+    var d = r.paydate || r.period, e = nextEntry('PAY'), lines = [{ date: d, entry: e, account: wages.id, debit: String(cents(g + er)), credit: '', memo: 'Payroll ' + r.period + (er ? ' with employer taxes' : '') }, { date: d, entry: e, account: liab.id, debit: '', credit: String(cents(g + er)), memo: 'Payroll ' + r.period + ' owed to your provider' }];
+    if (locked(d)) return SH.toast('That month is closed.');
+    postLines(lines, function () { saveRec(r, { posted: true }).then(refreshDrawer); });
+  }
+  function issueRecurring(r) {
+    var step = { Week: 7, Month: 0, Quarter: 0, Year: 0 }[r.every], d = r.next || today(), nx;
+    if (r.every === 'Week') nx = addDays(d, 7); else { var p = d.split('-'), add = r.every === 'Month' ? 1 : r.every === 'Quarter' ? 3 : 12, dt = new Date(+p[0], +p[1] - 1 + add, +p[2]); nx = iso(dt); }
+    var no = 'INV-' + d.replace(/-/g, '').slice(0, 6) + '-' + (rows('invoice').length + 1);
+    addRec('invoice', { no: no, customer: r.customer, date: d, due: addDays(d, 30), amount: r.amount, currency: 'USD', income: r.income || '', status: 'Draft', recurring: r.id }).then(function (inv) { return saveRec(r, { next: nx }).then(function () { SH.toast('Draft invoice ' + no + ' made; next one ' + fmtDate(nx) + '.'); openRecord('invoice', inv.id); }); });
+  }
+  function printInvoice(r) {
+    var s = settings(), w = window.open('', '_blank'); if (!w) return SH.toast('Your browser blocked the print window.');
+    var tx = byId('taxrate', r.tax), esc = function (t) { return String(t == null ? '' : t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+    w.document.write('<!DOCTYPE html><title>Invoice ' + esc(r.no) + '</title><body style="font:14px/1.5 Arial,sans-serif;color:#0F1B2D;padding:40px;max-width:720px;margin:auto"><h1 style="margin:0">Invoice ' + esc(r.no) + '</h1><p>' + esc(s.legal_name || (S.company && S.company.name) || '') + '</p><p><b>Bill to:</b> ' + esc(r.customer) + '<br>Date: ' + esc(fmtDate(r.date)) + (r.due ? '<br>Due: ' + esc(fmtDate(r.due)) : '') + '</p><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;border-bottom:1px solid #999">Description</th><th style="text-align:right;border-bottom:1px solid #999">Amount</th></tr><tr><td style="padding:8px 0">' + esc(r.memo || 'Services') + (tx ? ' (sales tax: ' + esc(tx.place) + ' ' + esc(tx.rate) + '%)' : '') + '</td><td style="text-align:right">' + esc(money(r.amount)) + ' ' + esc(r.currency || 'USD') + '</td></tr></table><p style="margin-top:30px">Amount due: <b>' + esc(money(due(r))) + '</b></p><script>window.print()<\/script></body>');
+    w.document.close();
+  }
+
+  // ---------------------------------------------------------------- what needs you
+  function needs() {
+    var t = today(), out = [], push = function (w, tx, s, g) { out.push({ w: w, t: tx, s: s || '', go: g }); };
+    var un = rows('statement').filter(function (s) { return !yes(s.reconciled); }), unc = rows('statement').filter(function (s) { return !s.category; });
+    rows('invoice').forEach(function (i) { if (i.status === 'Sent' && i.due && i.due < t) push(1, 'Overdue: invoice ' + i.no + ' from ' + i.customer, money(due(i)) + ' · due ' + fmtDate(i.due), function () { openRecord('invoice', i.id); }); });
+    rows('invoice').forEach(function (i) { if (i.currency && i.currency !== 'USD' && !fx(i) && i.status !== 'Void') push(i.status === 'Draft' ? 3 : 1, 'Invoice ' + i.no + ' is in ' + i.currency + ' with no rate to US dollars', '', function () { openRecord('invoice', i.id); }); });
+    rows('bill').forEach(function (b) { if (b.status === 'To pay' && b.due && daysBetween(t, b.due) <= 7) push(b.due < t ? 1 : 2, (b.due < t ? 'Bill overdue: ' : 'Bill due ' + fmtDate(b.due) + ': ') + titleOf('bill', b), money(b.amount), function () { openRecord('bill', b.id); }); });
+    rows('payrun').forEach(function (r) { if (!yes(r.approved) && r.paydate && daysBetween(t, r.paydate) <= 3) push(1, 'Payroll ' + fmtDate(r.period) + ' to approve for your provider', 'pay date ' + fmtDate(r.paydate), function () { openRecord('payrun', r.id); }); });
+    rows('paychange').forEach(function (x) { if (x.status === 'For the owner') push(1, 'Pay change waiting for the owner: ' + x.person, '', function () { openRecord('paychange', x.id); }); });
+    rows('finalpay').forEach(function (x) { if (x.status === 'Paid') return; if (!x.due) push(1, 'Set the final pay date from the state rule: ' + x.person, '', function () { openRecord('finalpay', x.id); }); else if (daysBetween(t, x.due) <= 3) push(1, 'Final pay due ' + fmtDate(x.due) + ': ' + x.person, '', function () { openRecord('finalpay', x.id); }); });
+    rows('recurring').forEach(function (x) { if (x.active !== 'No' && x.next && daysBetween(t, x.next) <= 3) push(2, 'Issue the recurring invoice for ' + x.customer, money(x.amount) + ' · ' + fmtDate(x.next), function () { openRecord('recurring', x.id); }); });
+    rows('claim').forEach(function (x) { if (x.status === 'Submitted') push(2, 'Expense claim to approve: ' + titleOf('claim', x), money(x.amount), function () { openRecord('claim', x.id); }); });
+    if (unc.length) push(2, unc.length + ' statement line' + (unc.length === 1 ? '' : 's') + ' with no category', 'the profit reads Blind until each has one', function () { go('statements'); });
+    if (un.length) push(3, un.length + ' statement line' + (un.length === 1 ? '' : 's') + ' to reconcile', '', function () { go('statements'); });
+    var je = {}; rows('journal').forEach(function (j) { je[j.entry] = (je[j.entry] || 0) + num(j.debit) - num(j.credit); }); Object.keys(je).forEach(function (k) { if (Math.abs(je[k]) > 0.005) push(1, 'Journal entry ' + k + ' is out of balance', money(je[k]), function () { go('journal'); }); });
+    var rc = rows('receipt').filter(function (r) { return !r.category; }); if (rc.length) push(3, rc.length + ' receipt' + (rc.length === 1 ? '' : 's') + ' with no category', '', function () { go('receipts'); });
+    rows('item').forEach(function (i) { if (i.reorder !== '' && i.reorder != null && num(i.onhand) <= num(i.reorder)) push(3, 'Reorder: ' + i.name, (i.onhand || 0) + ' on hand', function () { openRecord('item', i.id); }); });
+    rows('subscription').forEach(function (s) { if (s.renews && daysBetween(t, s.renews) >= 0 && daysBetween(t, s.renews) <= 14) push(3, s.name + ' renews ' + fmtDate(s.renews) + (s.use === false || s.use === 'false' ? ', and is marked not used' : ''), money(s.cost) + ' a month', function () { openRecord('subscription', s.id); }); });
+    var ref = rows('qbomirror').filter(function (q) { return q.status === 'Refused'; }); if (ref.length) push(2, ref.length + ' record' + (ref.length === 1 ? '' : 's') + ' QuickBooks refused', 'read the reason', function () { go('mirror'); });
+    var lm = month(addDays(t.slice(0, 7) + '-01', -1)); if (daysBetween(monthEnd(lm), t) >= 10 && !locked(monthEnd(lm)) && (rows('statement').length || rows('journal').length)) push(2, 'Close ' + lm + ': it ended ' + daysBetween(monthEnd(lm), t) + ' days ago', '', function () { go('close'); });
+    return out.sort(function (a, b) { return a.w - b.w; });
+  }
+  function closeChecks(m) {
+    var inm = function (d) { return month(d) === m; }, c = [];
+    var st = rows('statement').filter(function (s) { return inm(s.date); });
+    c.push(['Every statement line has a category', st.filter(function (s) { return !s.category; }).length, 'statements']);
+    c.push(['Every statement line is reconciled', st.filter(function (s) { return !yes(s.reconciled); }).length, 'statements']);
+    var je = {}; rows('journal').filter(function (j) { return inm(j.date); }).forEach(function (j) { je[j.entry] = (je[j.entry] || 0) + num(j.debit) - num(j.credit); });
+    c.push(['Every journal entry balances', Object.keys(je).filter(function (k) { return Math.abs(je[k]) > 0.005; }).length, 'journal']);
+    c.push(['Every receipt has a category', rows('receipt').filter(function (r) { return inm(r.date) && !r.category; }).length, 'receipts']);
+    c.push(['Every bill has an expense account', rows('bill').filter(function (b) { return inm(b.date) && !b.expense; }).length, 'bills']);
+    c.push(['Every invoice in another currency has its rate', rows('invoice').filter(function (i) { return inm(i.date) && i.status !== 'Void' && !fx(i); }).length, 'invoices']);
+    c.push(['Every approved payroll register is posted', rows('payrun').filter(function (r) { return inm(r.paydate || r.period) && yes(r.approved) && !yes(r.posted); }).length, 'register']);
+    c.push(['Depreciation is posted for every asset in service', rows('asset').filter(function (a) { return a.bought && month(a.bought) <= m && !a.disposed && (!a.method || a.method === 'Straight line') && !rows('journal').some(function (j) { return j.asset === a.id && month(j.date) === m; }); }).length, 'assets']);
+    return c;
+  }
+
+  // ---------------------------------------------------------------- the screens
+  var NAV = [
+    ['Work', [['today', 'Today', null], ['close', 'Close the month', 'journal'], ['reports', 'Reports', 'account']]],
+    ['Money in', [['invoices', 'Invoices', 'invoice'], ['recurring', 'Recurring invoices', 'recurring'], ['credits', 'Credit notes', 'credit'], ['payments', 'Payments received', 'payment'], ['receivables', 'Who owes you', 'invoice']]],
+    ['Money out', [['bills', 'Bills', 'bill'], ['payables', 'What you owe', 'bill'], ['receipts', 'Receipts', 'receipt'], ['claims', 'Expense claims', 'claim'], ['suppliers', 'Suppliers', 'supplier'], ['subs', 'Software subscriptions', 'subscription'], ['markets', 'Cost by market', 'bill']]],
+    ['The books', [['statements', 'Bank and card lines', 'statement'], ['chart', 'Chart of accounts', 'account'], ['journal', 'Journal', 'journal'], ['budget', 'Budget', 'budget'], ['assets', 'Fixed assets', 'asset'], ['tax', 'Sales tax', 'taxrate']]],
+    ['Payroll', [['payroll', 'People on payroll', 'employee'], ['bands', 'Pay bands', 'payband'], ['time', 'Time', 'timesheet'], ['register', 'Payroll register', 'payrun'], ['c1099', '1099 totals', 'supplier'], ['paychanges', 'Pay changes', 'paychange'], ['finalpay', 'Final pay', 'finalpay']]],
+    ['Stock', [['stock', 'Inventory', 'item']]],
+    ['QuickBooks', [['mirror', 'QuickBooks mirror', 'qbomirror']]],
+    ['Run', [['import', 'Import and export', null], ['team', 'Team', null], ['settings', 'Settings', null], ['account', 'My account', null], ['help', 'Help', null]]]
+  ];
+  function shown(x) { if (x[0] === 'settings') return isAdmin(); return !x[2] || can(x[2], 'read'); }
+  function navDraw() {
+    clear($nav);
+    var n = needs().length;
+    NAV.forEach(function (g) {
+      var items = g[1].filter(shown); if (!items.length) return;
+      $nav.appendChild(h('div', { 'class': 'dk-group' }, g[0]));
+      items.forEach(function (x) {
+        var badge = x[0] === 'today' ? n : 0;
+        $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === x[0] ? 'page' : null, onclick: function () { go(x[0]); } }, h('span', { style: 'flex:1' }, x[1]), badge ? h('span', { 'class': 'nb', 'aria-label': badge + ' waiting' }, String(badge)) : null));
+      });
+    });
+  }
+  function go(v, arg) { if (S.dirty && !confirm('Leave without saving your changes?')) return; S.view = v; S.arg = arg || null; S.dirty = false; store('books.view', v); try { if (location.hash !== '#' + v) history.replaceState(null, '', location.pathname + location.search + '#' + v); } catch (e) {} render(); $main.focus(); }
+  function hashView() { var x = (location.hash || '').replace(/^#/, ''); return VIEWS[x] ? x : null; }
+  window.addEventListener('hashchange', function () { var x = hashView(); if (x && S.store && x !== S.view) go(x); });
+  function render() {
+    if (!S.store) return;
+    navDraw(); whoDraw(); clear($main);
+    var spec = null; NAV.forEach(function (g) { g[1].forEach(function (x) { if (x[0] === S.view) spec = x; }); });
+    if (spec && !shown(spec)) S.view = 'today';
+    (VIEWS[S.view] || VIEWS.today)();
+  }
+  function whoDraw() {
+    clear($who); clear($tools);
+    var r = btn('Refresh', function () { reload(); }, 'ghost small'); r.title = 'Read the latest from everyone';
+    add($tools, [S.jump || null, h('span', { 'class': 'upd', id: 'upd' }, S.last ? 'Updated ' + S.last.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''), r, SH.themeButton ? SH.themeButton() : null]);
+    if (S.me) add($who, [h('div', { 'class': 'me' }, h('div', null, h('b', null, memberName(me())), h('span', null, (S.company ? S.company.name : '') + ' · ' + role())), avatar(memberName(me()), false)),
+      S.companies && S.companies.length > 1 ? btn('Switch company', function () { S.store = null; pickCompany(); }, 'ghost small') : null,
+      btn(S.demo ? 'Leave the sample' : 'Sign out', signOut, 'ghost small')]);
+  }
+  function toolbar(opts) {
+    var q = inp({ type: 'search', placeholder: opts.ph || 'Search', value: S.filters[S.view + '.q'] || '' }); q.setAttribute('aria-label', opts.ph || 'Search');
+    q.addEventListener('input', function () { S.filters[S.view + '.q'] = q.value; render(); setTimeout(function () { var x = $main.querySelector('input[type=search]'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 0); });
+    [].concat(opts.extra || []).forEach(function (x) { if (x && x.tagName === 'SELECT' && !x.getAttribute('aria-label')) x.setAttribute('aria-label', 'Show'); });
+    return h('div', { 'class': 'bar2 noprint' }, q, opts.extra || null, h('span', { 'class': 'sp' }), opts.csv ? btn('Download CSV', opts.csv, 'ghost small') : null, opts.add ? btn(opts.add[0], opts.add[1], 'small') : null);
+  }
+  function matchQ(r, kind) { var q = low(S.filters[S.view + '.q'] || '').trim(); if (!q) return true; return low(titleOf(kind, r) + ' ' + Object.keys(r).filter(function (k) { return k.slice(0, 2) !== '__'; }).map(function (k) { var v = r[k]; return typeof v === 'object' ? '' : v; }).join(' ')).indexOf(q) !== -1; }
+  function cell(kind, k, r) {
+    var f = BK[kind].f.filter(function (x) { return x[0] === k; })[0], v = r[k]; if (!f) return v == null ? '' : String(v);
+    if (f[2] === 'money') return v === '' || v == null ? '' : money(v);
+    if (f[2] === 'date') return fmtDate(v);
+    if (f[2] === 'check') return yes(v) ? 'Yes' : 'No';
+    if (f[2].indexOf('ref:') === 0) return titleOf(f[2].slice(4), byId(f[2].slice(4), v));
+    return v == null ? '' : String(v);
+  }
+  function sortable(list, cols, kind, key) {
+    var sk = S.filters[key + '.sort'], dir = S.filters[key + '.dir'] || 1;
+    if (sk != null) { var c = cols[sk]; list = list.slice().sort(function (a, b) { var x = c[2] ? c[2](a) : c[1](a), y = c[2] ? c[2](b) : c[1](b); if (typeof x === 'number' && typeof y === 'number') return (x - y) * dir; return String(x == null ? '' : x).localeCompare(String(y == null ? '' : y)) * dir; }); }
+    var body = h('tbody');
+    list.slice(0, 500).forEach(function (r) { body.appendChild(h('tr', null, cols.map(function (c, i) { var v = c[1](r); return h('td', null, i === 0 ? lnk(String(v || '(no name)'), function () { openRecord(kind, r.id); }) : (v == null ? '' : v)); }))); });
+    var head = h('tr', null, cols.map(function (c, i) { return h('th', { 'class': 's', scope: 'col', 'aria-sort': sk === i ? (dir > 0 ? 'ascending' : 'descending') : null, onclick: function () { if (S.filters[key + '.sort'] === i) S.filters[key + '.dir'] = -dir; else { S.filters[key + '.sort'] = i; S.filters[key + '.dir'] = 1; } render(); } }, c[0] + (sk === i ? (dir > 0 ? ' \u25B2' : ' \u25BC') : '')); }));
+    return h('div', { 'class': 'c', style: 'padding:0' }, list.length ? h('div', { 'class': 'tw' }, h('table', null, h('thead', null, head), body)) : h('p', { 'class': 'muted', style: 'padding:16px' }, 'Nothing here yet.'), list.length > 500 ? h('p', { 'class': 'small muted', style: 'padding:8px 16px' }, 'Showing the first 500 of ' + list.length + '. Search to narrow it.') : null);
+  }
+  function exportRows(kind) { var keys = BK[kind].f.map(function (f) { return f[0]; }); return [['id'].concat(keys)].concat(rows(kind).map(function (r) { return [r.id].concat(keys.map(function (k) { var f = BK[kind].f.filter(function (x) { return x[0] === k; })[0]; return f && f[2].indexOf('ref:') === 0 ? titleOf(f[2].slice(4), byId(f[2].slice(4), r[k])) : (typeof r[k] === 'object' && r[k] ? JSON.stringify(r[k]) : r[k]); })); })); }
+  function kpi(l, v, s) { return h('div', { 'class': 'c' }, h('span', { 'class': 'k' }, l), h('div', { 'class': 'stat' }, String(v)), s ? h('small', null, s) : null); }
+  function hbars(pairs, fmt) { var max = Math.max.apply(null, pairs.map(function (p) { return Math.abs(p[1]); }).concat([1])); return h('div', null, pairs.map(function (p) { return h('div', { 'class': 'hbar' }, h('span', { 'class': 'l', title: p[0] }, p[0]), h('span', { 'class': 'b' }, h('i', { style: 'width:' + Math.round(100 * Math.abs(p[1]) / max) + '%' })), h('span', { 'class': 'v' }, fmt ? fmt(p[1]) : String(p[1]))); })); }
+  function tbl(head, body) { return h('div', { 'class': 'tw', tabindex: '0' }, h('table', null, h('thead', null, h('tr', null, head.map(function (x) { return h('th', null, x); }))), h('tbody', null, body.map(function (r) { return h('tr', null, r.map(function (c) { return h('td', null, c); })); })))); }
+
+  var VIEWS = {};
+  // a generic list screen for one kind
+  function listView(view, kind, ttl, sub, opts) {
+    opts = opts || {};
+    VIEWS[view] = function () {
+      title(ttl, sub);
+      var cols = BK[kind].list.map(function (k, i) { var f = BK[kind].f.filter(function (x) { return x[0] === k; })[0]; return [f ? f[1].replace(/ \(.*\)$/, '') : k, function (r) { return i === 0 ? (cell(kind, k, r) || titleOf(kind, r)) : cell(kind, k, r); }, f && (f[2] === 'money' || f[2] === 'number') ? function (r) { return num(r[k]); } : null]; });
+      if (opts.cols) cols = cols.concat(opts.cols);
+      var stF = opts.status ? (S.filters[view + '.st'] || opts.status[1]) : null, s2 = null;
+      if (opts.status) { s2 = sel([['', 'Every status']].concat(opts.status[0].map(function (x) { return [x, x]; })), stF); s2.addEventListener('change', function () { S.filters[view + '.st'] = s2.value; render(); }); }
+      var list = rows(kind).filter(function (r) { return matchQ(r, kind) && (!stF || (r.status || '') === stF) && (!opts.filter || opts.filter(r)); });
+      if (opts.lead) $main.appendChild(note(opts.lead));
+      if (opts.top) opts.top();
+      add($main, [toolbar({ ph: 'Search ' + low(BK[kind].many), extra: s2, add: can(kind, 'write') && !opts.noAdd ? ['New ' + low(BK[kind].one), function () { newRecord(kind, opts.preset ? opts.preset() : null); }] : null, csv: function () { download('dash-books-' + kind + '.csv', exportRows(kind)); } }),
+        opts.sum ? h('p', { 'class': 'small muted' }, opts.sum(list)) : null, sortable(list, cols, kind, view)]);
+    };
+  }
+  var tsum = function (k) { return function (list) { return list.length + ' · total ' + money(list.reduce(function (a, r) { return a + num(r[k]); }, 0)); }; };
+  listView('invoices', 'invoice', 'Invoices', 'What customers owe, and when', { status: [['Draft', 'Sent', 'Paid', 'Void'], ''], sum: function (l) { return l.length + ' invoices · still owed ' + money(l.filter(function (i) { return i.status === 'Sent'; }).reduce(function (a, i) { return a + due(i); }, 0)); }, cols: [['Still owed', function (i) { return i.status === 'Sent' ? money(due(i)) : ''; }, function (i) { return i.status === 'Sent' ? due(i) : 0; }]], preset: function () { return { no: 'INV-' + today().replace(/-/g, '').slice(0, 6) + '-' + (rows('invoice').length + 1), date: today(), due: addDays(today(), 30), currency: 'USD', status: 'Draft' }; } });
+  listView('recurring', 'recurring', 'Recurring invoices', 'Retainers and subscriptions billed on a schedule; Dash makes the draft, you send it', { lead: 'Open one and press Issue the invoice now to make its draft invoice and move the next date on. Nothing is sent for you.' });
+  listView('credits', 'credit', 'Credit notes', 'Money given back or taken off an invoice, with the reason', { status: [['Draft', 'Issued', 'Applied'], ''] });
+  listView('payments', 'payment', 'Payments received', 'Money in against each invoice', { sum: tsum('amount'), noAdd: false, lead: 'The quickest way: open the invoice and press Record a payment. A fully paid invoice is marked Paid.' });
+  listView('bills', 'bill', 'Bills', 'What you owe suppliers, and when', { status: [['To pay', 'Paid', 'Disputed'], ''], sum: tsum('amount'), preset: function () { return { date: today(), due: addDays(today(), 30), status: 'To pay' }; } });
+  listView('receipts', 'receipt', 'Receipts', 'Snap a photo, add the link here, give it a category', { sum: tsum('amount'), preset: function () { return { date: today(), by: memberName(me()) }; } });
+  listView('claims', 'claim', 'Expense claims', 'Money people spent for the company, waiting to be approved and paid back', { status: [['Submitted', 'Approved', 'Paid back', 'Declined'], ''], sum: tsum('amount'), preset: function () { return { date: today(), who: memberName(me()), status: 'Submitted' }; } });
+  listView('suppliers', 'supplier', 'Suppliers', 'Each supplier\u2019s scorecard, and whether they get a 1099');
+  listView('subs', 'subscription', 'Software subscriptions', 'Every tool you pay for, its cost and renewal', { sum: function (l) { return l.length + ' tools · ' + money(l.reduce(function (a, s) { return a + num(s.cost); }, 0)) + ' a month'; } });
+  listView('chart', 'account', 'Chart of accounts', 'Every account, its type and its tax line for your CPA', { cols: [['Balance', function (c) { var b = balances(); return money(sign(c.type) * (b[c.id] || 0)); }, function (c) { var b = balances(); return sign(c.type) * (b[c.id] || 0); }]] });
+  listView('budget', 'budget', 'Budget', 'A budget for each account and month', { sum: tsum('amount') });
+  listView('assets', 'asset', 'Fixed assets', 'Equipment and vehicles: cost, life and depreciation', { lead: 'Straight-line depreciation is worked for you; open an asset and post each month. Section 179 and bonus depreciation are decided with your CPA.', cols: [['A month', function (a) { var m = depMonthly(a); return m == null ? 'Blind' : money(m); }]] });
+  listView('tax', 'taxrate', 'Sales tax', 'Rates by place, recorded for your CPA to confirm', { lead: 'Dash Books records the rates you charge; it does not file or pay sales tax. Confirm each rate with your CPA and note the date.' });
+  listView('payroll', 'employee', 'People on payroll', 'Who is paid, how, and their pay band. No Social Security or bank account number is ever kept here', { preset: function () { return { type: 'Employee (W-2)', basis: 'Hourly', schedule: 'Every two weeks', active: true }; } });
+  listView('bands', 'payband', 'Pay bands', 'The range for each band, and the roles in it');
+  listView('time', 'timesheet', 'Time', 'Hours for each pay period; paid time off arrives from Dash Ascend');
+  listView('paychanges', 'paychange', 'Pay changes', 'Promotions and raises waiting for the owner', { status: [['For the owner', 'Approved', 'Declined'], ''] });
+  listView('finalpay', 'finalpay', 'Final pay', 'Everyone leaving, and when final pay is due under their state\u2019s rule; Dash prepares, nothing is paid for you', { status: [['To prepare', 'Prepared', 'Paid'], ''] });
+  listView('stock', 'item', 'Inventory', 'What is on hand, and what to reorder', { cols: [['Value', function (i) { return money(num(i.onhand) * num(i.cost)); }, function (i) { return num(i.onhand) * num(i.cost); }]] });
+
+  VIEWS.today = function () {
+    var nm = memberName(me()).split(' ')[0], t = today(), y = t.slice(0, 4);
+    title('Today', (S.company ? S.company.name : '') + ' · ' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }));
+    $main.appendChild(h('p', { 'class': 'lead' }, 'Good ' + (new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening') + (nm ? ', ' + nm : '') + '. Here is what needs you, then where the money stands.'));
+    var banks = rows('account').filter(function (c) { return yes(c.bank); }), bal = balances(), cash = banks.reduce(function (a, c) { return a + (bal[c.id] || 0); }, 0);
+    var p = plCash(y + '-01-01', y + '-12-31'), ar = rows('invoice').filter(function (i) { return i.status === 'Sent'; }), ap = rows('bill').filter(function (b) { return b.status === 'To pay'; });
+    var arBlind = ar.some(function (i) { return !fx(i); }), months = {}; rows('statement').forEach(function (s) { months[month(s.date)] = 1; });
+    var e3 = plCash(addDays(t, -90), t), runway = Object.keys(months).length < 3 || e3.expense <= 0 || !hasOpening() ? null : Math.floor(cash / (e3.expense / 3));
+    if (can('account', 'read')) $main.appendChild(h('div', { 'class': 'kpis' },
+      kpi('Cash in the bank', !banks.length ? 'Empty' : !hasOpening() ? 'Blind' : money(cash), !banks.length ? 'no bank account in the chart' : !hasOpening() ? 'until opening balances are in the journal' : banks.length + ' account' + (banks.length === 1 ? '' : 's')),
+      kpi('Net profit this year', !p.lines.length ? 'Empty' : p.blind.length ? 'Blind' : money(p.net), !p.lines.length ? 'no bank line yet' : p.blind.length ? p.blind.length + ' line' + (p.blind.length === 1 ? '' : 's') + ' without a category' : 'cash basis'),
+      kpi('Owed to you', arBlind ? 'Blind' : money(ar.reduce(function (a, i) { return a + due(i); }, 0)), arBlind ? 'an invoice has no rate to US dollars' : ar.length + ' invoice' + (ar.length === 1 ? '' : 's') + ' sent'),
+      kpi('You owe', money(ap.reduce(function (a, b) { return a + num(b.amount); }, 0)), ap.length + ' bill' + (ap.length === 1 ? '' : 's') + ' to pay'),
+      kpi('Runway', runway == null ? 'Blind' : runway + ' months', runway == null ? 'needs three months of bank lines and opening balances' : 'cash over the last 90 days\u2019 spending'),
+      kpi('Books closed through', settings().lock_date ? fmtDate(settings().lock_date) : 'None', settings().lock_date ? 'earlier months read only' : 'no month closed yet')));
+    var n = needs(), list = h('div', { 'class': 'needs' });
+    n.slice(0, 40).forEach(function (x) { list.appendChild(h('button', { type: 'button', onclick: x.go }, h('span', { 'class': 'mark' + (x.w >= 3 ? ' soft' : x.w === 2 ? ' soft' : '') }), h('span', { 'class': 't' }, x.t), h('span', { 'class': 'go' }, x.s))); });
+    var g = h('div', { 'class': 'g' });
+    g.appendChild(card('Needs you (' + n.length + ')', n.length ? list : h('p', { 'class': 'muted' }, 'Nothing is waiting. The books are current.')));
+    if (can('invoice', 'read')) { var dueSoon = ar.filter(function (i) { return i.due && daysBetween(t, i.due) <= 14; }).sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); }); g.appendChild(card('Coming in, next 14 days', dueSoon.length ? miniTable(dueSoon, [['Invoice', function (i) { return i.no + ' · ' + i.customer; }], ['Due', function (i) { return fmtDate(i.due); }], ['Owed', function (i) { return money(due(i)); }]], 'invoice') : h('p', { 'class': 'muted' }, 'No invoice falls due in the next 14 days.'))); }
+    if (can('bill', 'read')) { var payS = ap.filter(function (b) { return b.due && daysBetween(t, b.due) <= 14; }).sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); }); g.appendChild(card('Going out, next 14 days', payS.length ? miniTable(payS, [['Bill', function (b) { return titleOf('bill', b); }], ['Due', function (b) { return fmtDate(b.due); }], ['Amount', function (b) { return money(b.amount); }]], 'bill') : h('p', { 'class': 'muted' }, 'No bill falls due in the next 14 days.'))); }
+    $main.appendChild(g);
+    if (!rows('account').length && isAdmin()) $main.appendChild(card('Getting started', h('ol', null, [['Add your chart of accounts, bank account first', 'chart'], ['Enter opening balances in the journal (memo: Opening balance)', 'journal'], ['Import your first bank statement', 'statements'], ['Invite your accountant as manager, a free seat', 'team']].map(function (x) { return h('li', null, lnk(x[0], function () { go(x[1]); })); }))));
+  };
+
+  VIEWS.statements = function () {
+    title('Bank and card lines', 'Import your statement, give each line a category, tick it reconciled');
+    var w = can('statement', 'write'), bankF = S.filters['st.bank'] || '', showF = S.filters['st.show'] || 'open';
+    var bs = sel([['', 'Every bank or card']].concat(rows('account').filter(function (c) { return yes(c.bank); }).map(function (c) { return [c.id, titleOf('account', c)]; })), bankF); bs.addEventListener('change', function () { S.filters['st.bank'] = bs.value; render(); });
+    var ss = sel([['open', 'Not yet reconciled'], ['nocat', 'No category'], ['all', 'Every line']], showF); ss.addEventListener('change', function () { S.filters['st.show'] = ss.value; render(); });
+    var list = rows('statement').filter(function (s) { return (!bankF || s.bank === bankF) && (showF === 'all' || (showF === 'open' ? !yes(s.reconciled) : !s.category)) && matchQ(s, 'statement'); }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    var cats = [['', '(no category)']].concat(rows('account').filter(function (c) { return !yes(c.bank); }).map(function (c) { return [c.id, titleOf('account', c)]; }));
+    if (w) {
+      var bankI = sel([['', 'Choose the bank or card account']].concat(rows('account').filter(function (c) { return yes(c.bank); }).map(function (c) { return [c.id, titleOf('account', c)]; })), ''), file = h('input', { type: 'file', accept: '.csv,text/csv' }), out = h('div');
+      file.addEventListener('change', function () { var f = file.files[0]; if (!f) return; if (!bankI.value) { clear(out); out.appendChild(note('Choose the bank or card account first.', true)); file.value = ''; return; } var rd = new FileReader(); rd.onload = function () { importStatement(csvParse(rd.result), bankI.value, out); }; rd.readAsText(f); });
+      $main.appendChild(card('Import a statement (CSV)', h('p', { 'class': 'small muted' }, 'Columns Date, Description and Amount (money in positive, money out negative); or Debit and Credit columns. Lines already here (same date, amount and description) are skipped.'), h('div', { 'class': 'fgrid' }, field('Bank or card account', bankI), field('CSV file', file)), out));
+    }
+    var body = list.slice(0, 300).map(function (s) {
+      var cs = sel(cats, s.category || '', { 'aria-label': 'Category for ' + s.description }), rc = h('input', { type: 'checkbox', checked: yes(s.reconciled), 'aria-label': 'Reconciled: ' + s.description });
+      var lk = locked(s.date); if (!w || lk) { cs.disabled = true; rc.disabled = true; }
+      cs.addEventListener('change', function () { saveRec(s, { category: cs.value }).then(function () { SH.toast('Category set.'); }); });
+      rc.addEventListener('change', function () { saveRec(s, { reconciled: rc.checked }).then(function () { SH.toast(rc.checked ? 'Reconciled.' : 'Opened again.'); }); });
+      return [fmtDate(s.date), lnk(s.description || '(no description)', function () { openRecord('statement', s.id); }), money(s.amount), accName(s.bank), cs, rc];
+    });
+    add($main, [toolbar({ ph: 'Search lines', extra: [bs, ss], add: w ? ['New line', function () { newRecord('statement', { date: today(), bank: bankF }); }] : null, csv: function () { download('dash-books-statement.csv', exportRows('statement')); } }),
+      h('p', { 'class': 'small muted' }, list.length + ' line' + (list.length === 1 ? '' : 's') + ' shown · ' + rows('statement').filter(function (s) { return !yes(s.reconciled); }).length + ' not yet reconciled · ' + rows('statement').filter(function (s) { return !s.category; }).length + ' without a category'),
+      card(null, list.length ? tbl(['Date', 'Description', 'Amount', 'Bank or card', 'Category', 'Reconciled'], body) : h('p', { 'class': 'muted' }, 'Nothing here.'))]);
+    if (w && list.length) {
+      var pat = inp({ placeholder: 'Words in the description, for example ADOBE' }), cat = sel(cats, ''), m2 = h('div');
+      $main.appendChild(card('Give every matching line a category', h('div', { 'class': 'fgrid' }, field('Description contains', pat), field('Category', cat)), h('div', { style: 'margin-top:10px' }, btn('Apply to lines without a category', function () {
+        var q = low(pat.value).trim(); if (!q || !cat.value) return showErr(m2, 'Type the words and choose the category.');
+        var hit = rows('statement').filter(function (s) { return !s.category && !locked(s.date) && low(s.description).indexOf(q) !== -1; });
+        hit.reduce(function (p, s) { return p.then(function () { return saveRec(s, { category: cat.value }); }); }, Promise.resolve()).then(function () { SH.toast(hit.length + ' line' + (hit.length === 1 ? '' : 's') + ' categorised.'); render(); });
+      }, 'small')), m2));
+    }
+  };
+  function importStatement(data, bank, out) {
+    clear(out); if (data.length < 2) return out.appendChild(note('The file has no rows under its header.', true));
+    var head = data[0].map(function (x) { return low(x).trim(); }), ix = function (names) { return head.findIndex(function (x) { return names.indexOf(x) !== -1; }); };
+    var di = ix(['date', 'posted date', 'posting date', 'transaction date']), de = ix(['description', 'memo', 'details', 'payee', 'name']), am = ix(['amount']), dr = ix(['debit', 'withdrawal', 'withdrawals']), cr = ix(['credit', 'deposit', 'deposits']);
+    if (di < 0 || de < 0 || (am < 0 && dr < 0 && cr < 0)) return out.appendChild(note('Dash Books needs a Date, a Description and an Amount column (or Debit and Credit).', true));
+    var toIso = function (v) { v = String(v || '').trim(); var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v); if (m) return m[0]; m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(v); if (m) return (m[3].length === 2 ? '20' + m[3] : m[3]) + '-' + pad(m[1]) + '-' + pad(m[2]); return ''; };
+    var lines = data.slice(1).map(function (r) { var a = am >= 0 ? num(r[am]) : num(r[cr]) - Math.abs(num(r[dr])); return { date: toIso(r[di]), description: (r[de] || '').trim(), amount: String(cents(a)), bank: bank, reconciled: false }; }).filter(function (l) { return l.date && l.description; });
+    var have = {}; rows('statement').forEach(function (s) { have[s.date + '|' + cents(s.amount) + '|' + low(s.description)] = 1; });
+    var fresh = lines.filter(function (l) { return !have[l.date + '|' + cents(l.amount) + '|' + low(l.description)]; }), lk = fresh.filter(function (l) { return locked(l.date); });
+    fresh = fresh.filter(function (l) { return !locked(l.date); });
+    add(out, [h('p', { 'class': 'small' }, lines.length + ' lines read; ' + (lines.length - fresh.length - lk.length) + ' already here; ' + lk.length + ' in a closed month and left out; ' + fresh.length + ' to add.'),
+      fresh.length ? btn('Add ' + fresh.length + ' line' + (fresh.length === 1 ? '' : 's'), function () { var n = 0; fresh.reduce(function (p, l) { return p.then(function () { return addRec('statement', l).then(function () { n++; }); }); }, Promise.resolve()).then(function () { SH.toast(n + ' lines added.'); render(); }, function () { SH.toast(n + ' added before a stop.'); render(); }); }, 'small') : null]);
+  }
+
+  VIEWS.journal = function () {
+    title('Journal', 'Opening balances and adjustments, entry by entry; every entry balances');
+    var w = can('journal', 'write'), ents = {}; rows('journal').forEach(function (j) { (ents[j.entry] = ents[j.entry] || []).push(j); });
+    if (w) {
+      var box = h('div'), lines = [{}, {}], d = inp({ type: 'date', value: today() }), en = inp({ value: nextEntry('JE') }), memo = inp({ placeholder: 'Opening balance, accrual, correction…' }), msg = h('div', { 'aria-live': 'polite' });
+      var accOpts = [['', 'Account']].concat(rows('account').map(function (c) { return [c.id, titleOf('account', c)]; }));
+      var draw = function () {
+        clear(box); var td = 0, tc = 0;
+        lines.forEach(function (l, i) { var a = sel(accOpts, l.account || '', { 'aria-label': 'Account, line ' + (i + 1) }), dd = inp({ type: 'number', step: '0.01', placeholder: 'Debit', value: l.debit || '', 'aria-label': 'Debit, line ' + (i + 1) }), cc = inp({ type: 'number', step: '0.01', placeholder: 'Credit', value: l.credit || '', 'aria-label': 'Credit, line ' + (i + 1) });
+          a.addEventListener('change', function () { l.account = a.value; }); dd.addEventListener('input', function () { l.debit = dd.value; tot.textContent = totals(); }); cc.addEventListener('input', function () { l.credit = cc.value; tot.textContent = totals(); });
+          box.appendChild(h('div', { 'class': 'row', style: 'flex-wrap:nowrap;margin-bottom:6px' }, a, h('div', { style: 'flex:0 0 130px' }, dd), h('div', { style: 'flex:0 0 130px' }, cc))); });
+        var tot = h('div', { 'class': 'small', style: 'margin:6px 0' }, totals()); box.appendChild(tot);
+        box.appendChild(h('div', { 'class': 'row', style: 'gap:8px' }, h('div', { style: 'flex:0 0 auto' }, btn('Add a line', function () { lines.push({}); draw(); }, 'ghost small')), h('div', { style: 'flex:0 0 auto' }, btn('Post the entry', post, 'small'))));
+      };
+      var totals = function () { var td = 0, tc = 0; lines.forEach(function (l) { td += num(l.debit); tc += num(l.credit); }); return 'Debits ' + money(td) + ' · credits ' + money(tc) + (Math.abs(td - tc) > 0.005 ? ' · out by ' + money(td - tc) : ' · balanced'); };
+      var post = function () {
+        var use = lines.filter(function (l) { return l.account && (num(l.debit) || num(l.credit)); }), td = 0, tc = 0; use.forEach(function (l) { td += num(l.debit); tc += num(l.credit); });
+        if (use.length < 2) return showErr(msg, 'An entry needs at least two lines with an account and an amount.');
+        if (use.some(function (l) { return num(l.debit) && num(l.credit); })) return showErr(msg, 'Each line is a debit or a credit, not both.');
+        if (Math.abs(td - tc) > 0.005) return showErr(msg, 'Debits and credits must be equal. Out by ' + money(td - tc) + '.');
+        if (!en.value.trim()) return showErr(msg, 'The entry needs a number.');
+        if (ents[en.value.trim()]) return showErr(msg, 'Entry ' + en.value.trim() + ' is already on file; use another number.');
+        if (locked(d.value)) return showErr(msg, 'That date falls in a closed month.');
+        postLines(use.map(function (l) { return { date: d.value, entry: en.value.trim(), account: l.account, debit: num(l.debit) ? String(cents(l.debit)) : '', credit: num(l.credit) ? String(cents(l.credit)) : '', memo: memo.value }; }), function () { render(); });
+      };
+      draw();
+      $main.appendChild(card('New balanced entry', h('div', { 'class': 'fgrid' }, field('Date', d), field('Entry no.', en), field('Memo', memo, 'wide')), box, msg));
+    }
+    var keys = Object.keys(ents).filter(function (k) { return ents[k].some(function (j) { return matchQ(j, 'journal'); }); }).sort(function (a, b) { return String(ents[b][0].date).localeCompare(String(ents[a][0].date)); });
+    add($main, [toolbar({ ph: 'Search the journal', csv: function () { download('dash-books-journal.csv', exportRows('journal')); } }),
+      keys.length ? keys.slice(0, 150).map(function (k) { var e = ents[k], dd = e.reduce(function (a, j) { return a + num(j.debit); }, 0), cc = e.reduce(function (a, j) { return a + num(j.credit); }, 0); return card('Entry ' + k + ' · ' + fmtDate(e[0].date), miniTable(e, [['Account', function (j) { return accName(j.account) || '(no account)'; }], ['Debit', function (j) { return num(j.debit) ? money(j.debit) : ''; }], ['Credit', function (j) { return num(j.credit) ? money(j.credit) : ''; }], ['Memo', function (j) { return j.memo || ''; }]], 'journal'), Math.abs(dd - cc) > 0.005 ? note('Out of balance by ' + money(dd - cc) + '.', true) : null); }) : card(null, h('p', { 'class': 'muted' }, 'No journal entry yet. Start with your opening balances.'))]);
+  };
+
+  VIEWS.receivables = function () {
+    title('Who owes you', 'Sent invoices by how late they are');
+    var ar = rows('invoice').filter(function (i) { return i.status === 'Sent'; }), blind = ar.filter(function (i) { return !fx(i); }), ok = ar.filter(function (i) { return fx(i); });
+    var b = aging(ok, due, function (i) { return i.due; });
+    if (blind.length) $main.appendChild(note('Blind for ' + blind.length + ' invoice' + (blind.length === 1 ? '' : 's') + ' in another currency with no rate to US dollars; they are left out below.', true));
+    var cust = {}; ok.forEach(function (i) { cust[i.customer] = (cust[i.customer] || 0) + due(i); });
+    add($main, [h('div', { 'class': 'kpis' }, Object.keys(b).map(function (k) { return kpi(k, money(b[k])); })),
+      card('By customer', Object.keys(cust).length ? hbars(Object.keys(cust).map(function (k) { return [k, cust[k]]; }).sort(function (a, c) { return c[1] - a[1]; }), money) : h('p', { 'class': 'muted' }, 'Nobody owes you anything.')),
+      card('Every sent invoice', miniTable(ok.sort(function (a, c) { return String(a.due || '').localeCompare(String(c.due || '')); }), [['Invoice', function (i) { return i.no + ' · ' + i.customer; }], ['Due', function (i) { return fmtDate(i.due); }], ['Days late', function (i) { return i.due && i.due < today() ? daysBetween(i.due, today()) : ''; }], ['Owed', function (i) { return money(due(i)); }]], 'invoice'))]);
+  };
+  VIEWS.payables = function () {
+    title('What you owe', 'Bills to pay by how late they are');
+    var ap = rows('bill').filter(function (b) { return b.status === 'To pay'; }), b = aging(ap, function (x) { return num(x.amount); }, function (x) { return x.due; });
+    add($main, [h('div', { 'class': 'kpis' }, Object.keys(b).map(function (k) { return kpi(k, money(b[k])); })),
+      card('Every bill to pay', miniTable(ap.sort(function (a, c) { return String(a.due || '').localeCompare(String(c.due || '')); }), [['Bill', function (x) { return titleOf('bill', x); }], ['Due', function (x) { return fmtDate(x.due); }], ['Days late', function (x) { return x.due && x.due < today() ? daysBetween(x.due, today()) : ''; }], ['Amount', function (x) { return money(x.amount); }]], 'bill'))]);
+  };
+  VIEWS.markets = function () {
+    title('Cost by market', 'What each market cost you this year, from the bills tagged with a market');
+    var y = today().slice(0, 4), by = {}, n = {}; rows('bill').filter(function (b) { return String(b.date || '').slice(0, 4) === y; }).forEach(function (b) { var k = (b.market || '').trim() || 'Not tagged'; by[k] = (by[k] || 0) + num(b.amount); n[k] = (n[k] || 0) + 1; });
+    var ks = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; });
+    add($main, [card(null, ks.length ? tbl(['Market', 'Bills', 'Cost ' + y], ks.map(function (k) { return [k, String(n[k]), money(by[k])]; })) : h('p', { 'class': 'muted' }, 'No bill on file for ' + y + '.')), by['Not tagged'] ? note('Tag each bill with the market it served (for example Florida or Illinois) to read the true cost per market.') : null]);
+  };
+  VIEWS.register = function () {
+    title('Payroll register', 'Prepare the run, approve it for your provider, post it to the journal. Dash never files or pays');
+    $main.appendChild(note('Payroll preparation only: Dash Books works out gross pay from rates and hours and keeps the register. Your licensed payroll provider calculates the taxes, files them and pays your people; enter its employer taxes and net pay back here.'));
+    var emps = rows('employee').filter(function (e) { return e.active !== false && e.active !== 'false'; }), last = rows('timesheet').map(function (t) { return t.period; }).sort().pop();
+    var gross = function (e, t) { var r = num(e.rate); if (e.rate === '' || e.rate == null) return null; if (e.basis === 'Salary (yearly)') { var per = { Weekly: 52, 'Every two weeks': 26, 'Twice a month': 24, Monthly: 12 }[e.schedule]; return per ? r / per : null; } if (!t) return null; return r * num(t.regular) + r * 1.5 * num(t.overtime) + r * num(t.pto); };
+    if (can('employee', 'read')) {
+      var tot = 0, blind = 0, body = emps.map(function (e) { var t = rows('timesheet').filter(function (x) { return x.employee === e.id && x.period === last; })[0], g = gross(e, t); if (g == null) blind++; else tot += g; return [e.name, e.type || '', e.basis || '', t ? [t.regular || 0, t.overtime || 0, t.pto || 0].join(' / ') : '\u2014', g == null ? 'Blind' : money(g)]; });
+      $main.appendChild(card(last ? 'Preview for the period ending ' + fmtDate(last) : 'Preview', emps.length ? tbl(['Person', 'Type', 'Paid', 'Hours reg / OT / PTO', 'Gross'], body.concat([['Total', '', '', '', blind ? 'Blind for ' + blind : money(tot)]])) : h('p', { 'class': 'muted' }, 'Nobody on payroll yet.'),
+        emps.length ? h('div', { 'class': 'row', style: 'gap:8px;margin-top:10px' }, h('div', { style: 'flex:0 0 auto' }, btn('Export for your payroll provider (CSV)', function () { download('Dash Books - payroll preview - ' + (last || today()) + '.csv', [['Name', 'Worker type', 'Pay schedule', 'Paid', 'Rate', 'Regular hours', 'Overtime hours', 'PTO hours', 'Gross']].concat(emps.map(function (e) { var t = rows('timesheet').filter(function (x) { return x.employee === e.id && x.period === last; })[0] || {}; var g = gross(e, t.period ? t : null); return [e.name, e.type, e.schedule, e.basis, e.rate, t.regular || 0, t.overtime || 0, t.pto || 0, g == null ? 'Blind' : cents(g)]; }))); }, 'ghost small')),
+          can('payrun', 'write') && last && !blind ? h('div', { style: 'flex:0 0 auto' }, btn('Record this register', function () { addRec('payrun', { period: last, paydate: addDays(last, 5), gross: String(cents(tot)), approved: false, posted: false }).then(function (r) { openRecord('payrun', r.id); }); }, 'small')) : null) : null));
+    }
+    var runs = rows('payrun').slice().sort(function (a, b) { return String(b.period).localeCompare(String(a.period)); });
+    $main.appendChild(card('Registers', miniTable(runs, [['Register', function (r) { return 'Payroll ' + fmtDate(r.period); }], ['Pay date', function (r) { return fmtDate(r.paydate); }], ['Gross', function (r) { return r.gross ? money(r.gross) : 'not set'; }], ['Net', function (r) { return r.net ? money(r.net) : ''; }], ['Approved', function (r) { return yes(r.approved) ? 'Yes' : 'No'; }], ['Posted', function (r) { return yes(r.posted) ? 'Yes' : 'No'; }]], 'payrun')));
+  };
+  VIEWS.c1099 = function () {
+    title('1099 totals', 'What you paid each contractor this year, for your CPA');
+    var y = today().slice(0, 4), sup = rows('supplier').filter(function (x) { return yes(x.contractor); });
+    add($main, [note('Totals of bills marked Paid this year for suppliers who get a 1099. Confirm the reporting threshold, and who needs a form, with your CPA. Dash does not file 1099s.'),
+      card(null, sup.length ? tbl(['Contractor', 'W-9 on file', 'Paid in ' + y], sup.map(function (x) { var t = rows('bill').filter(function (b) { return b.supplier === x.id && b.status === 'Paid' && String(b.date).slice(0, 4) === y; }).reduce(function (a, b) { return a + num(b.amount); }, 0); return [x.name, yes(x.w9) ? 'Yes' : 'No', money(t)]; })) : h('p', { 'class': 'muted' }, 'No supplier is marked as getting a 1099.'))]);
+  };
+
+  VIEWS.reports = function () {
+    title('Reports', 'Profit and loss, balance sheet, trial balance, cash flow and budget, worked from your records');
+    var y = S.filters['rep.y'] || today().slice(0, 4), ys = sel([0, 1, 2].map(function (i) { var v = String(+today().slice(0, 4) - i); return [v, v]; }), y, { 'aria-label': 'Year' }); ys.addEventListener('change', function () { S.filters['rep.y'] = ys.value; render(); });
+    $main.appendChild(h('div', { 'class': 'bar2 noprint' }, ys, h('span', { 'class': 'sp' }), btn('Print or save as PDF', function () { window.print(); }, 'ghost small')));
+    var from = y + '-01-01', to = y + '-12-31', pc = plCash(from, to), pa = plAccrual(from, to);
+    var g = h('div', { 'class': 'g' });
+    var cashBody = Object.keys(pc.by).map(function (k) { return [k, pc.by[k]]; }).sort(function (a, b) { return String((acc(a[0]) || {}).code).localeCompare(String((acc(b[0]) || {}).code)); }).map(function (r) { var c = acc(r[0]); return [accName(r[0]), c.type, money(c.type === 'Income' ? r[1] : -r[1])]; });
+    g.appendChild(card('Profit and loss ' + y + ', cash basis', !pc.lines.length ? h('p', { 'class': 'muted' }, 'No bank line on file for ' + y + '.') : [pc.blind.length ? note('Blind for ' + pc.blind.length + ' line' + (pc.blind.length === 1 ? '' : 's') + ' with no category; the totals leave them out.', true) : null, tbl(['Account', 'Type', 'Amount'], cashBody.concat([['Income', '', money(pc.income)], ['Expenses', '', money(pc.expense)], ['Net profit', '', money(pc.net)]]))]));
+    var accBody = Object.keys(pa.inc).map(function (k) { return [lbl(k), 'Income', money(pa.inc[k])]; }).concat(Object.keys(pa.exp).map(function (k) { return [lbl(k), 'Expense', money(pa.exp[k])]; }));
+    g.appendChild(card('Profit and loss ' + y + ', accrual basis', [h('p', { 'class': 'small muted' }, 'From invoices sent, credit notes, bills, receipts and approved expense claims, by the date on each.'), pa.blind.length ? note('Blind: ' + pa.blind.join('; ') + '.', true) : null, accBody.length ? tbl(['From', 'Type', 'Amount'], accBody.concat([['Income', '', money(pa.income)], ['Expenses', '', money(pa.expense)], ['Net profit', '', money(pa.net)]])) : h('p', { 'class': 'muted' }, 'No invoice, bill or receipt dated in ' + y + '.')]));
+    var bal = balances(to), bs = rows('account').filter(function (c) { return ['Asset', 'Liability', 'Equity'].indexOf(c.type) >= 0 && Math.abs(bal[c.id] || 0) > 0.005; });
+    var tA = 0, tL = 0, tE = 0; bs.forEach(function (c) { var v = sign(c.type) * bal[c.id]; if (c.type === 'Asset') tA += v; else if (c.type === 'Liability') tL += v; else tE += v; });
+    var earn = 0; rows('account').filter(function (c) { return c.type === 'Income' || c.type === 'Expense'; }).forEach(function (c) { earn += -(bal[c.id] || 0); });
+    g.appendChild(card('Balance sheet at ' + fmtDate(to), [hasOpening() ? null : note('Blind: no opening balances in the journal yet, so balances start from zero. Enter them as a journal entry with the memo Opening balance.', true), tbl(['Account', 'Type', 'Balance'], bs.map(function (c) { return [accName(c.id), c.type, money(c.type === 'Asset' ? bal[c.id] : -bal[c.id])]; }).concat([['Total assets', '', money(tA)], ['Total liabilities', '', money(tL)], ['Equity accounts', '', money(tE)], ['Earnings to date', '', money(earn)], ['Liabilities and equity', '', money(tL + tE + earn)]])), Math.abs(tA - (tL + tE + earn)) > 0.01 ? note('The two sides differ by ' + money(tA - (tL + tE + earn)) + '. A journal entry is out of balance, or a bank line has no category.', true) : h('p', { 'class': 'small muted' }, 'The two sides agree.')]));
+    var tb = []; var TD = 0, TC = 0; rows('account').forEach(function (c) { var v = bal[c.id] || 0; if (Math.abs(v) < 0.005) return; tb.push([accName(c.id), v > 0 ? money(v) : '', v < 0 ? money(-v) : '']); if (v > 0) TD += v; else TC += -v; });
+    g.appendChild(card('Trial balance at ' + fmtDate(to), tb.length ? [tbl(['Account', 'Debit', 'Credit'], tb.concat([['Total', money(TD), money(TC)]])), Math.abs(TD - TC) > 0.01 ? note('Debits and credits differ by ' + money(TD - TC) + '.', true) : h('p', { 'class': 'small muted' }, 'Debits equal credits.')] : h('p', { 'class': 'muted' }, 'No balance yet.')));
+    var cf = {}; rows('statement').filter(function (l) { return String(l.date).slice(0, 4) === y; }).forEach(function (l) { var k = month(l.date); cf[k] = cf[k] || [0, 0]; if (num(l.amount) >= 0) cf[k][0] += num(l.amount); else cf[k][1] += -num(l.amount); });
+    var ks = Object.keys(cf).sort();
+    g.appendChild(card('Cash flow by month, ' + y, ks.length ? tbl(['Month', 'In', 'Out', 'Net'], ks.map(function (k) { return [k, money(cf[k][0]), money(cf[k][1]), money(cf[k][0] - cf[k][1])]; })) : h('p', { 'class': 'muted' }, 'No bank line in ' + y + '.')));
+    var mo = S.filters['rep.m'] || month(today()), ms = inp({ type: 'month', value: mo, 'aria-label': 'Budget month' }); ms.addEventListener('change', function () { S.filters['rep.m'] = ms.value; render(); });
+    var bud = rows('budget').filter(function (b) { return b.month === mo; }), pm = plCash(mo + '-01', monthEnd(mo));
+    g.appendChild(card('Budget against actual', [field('Month', ms), bud.length ? tbl(['Account', 'Budget', 'Actual', 'Difference'], bud.map(function (b) { var c = acc(b.account), act = c ? (c.type === 'Income' ? (pm.by[c.id] || 0) : -(pm.by[c.id] || 0)) : 0; return [accName(b.account), money(b.amount), money(act), money(act - num(b.amount))]; })) : h('p', { 'class': 'muted' }, 'No budget for ' + mo + '.')]));
+    var taxed = {}; rows('invoice').filter(function (i) { return i.tax && i.status !== 'Void' && i.status !== 'Draft' && String(i.date).slice(0, 4) === y; }).forEach(function (i) { var t = byId('taxrate', i.tax); var k = t ? t.place + ' ' + t.rate + '%' : 'Unknown rate'; taxed[k] = (taxed[k] || 0) + num(i.amount) * fx(i); });
+    g.appendChild(card('Invoiced by sales tax place, ' + y, Object.keys(taxed).length ? [tbl(['Place and rate', 'Invoiced'], Object.keys(taxed).map(function (k) { return [k, money(taxed[k])]; })), h('p', { 'class': 'small muted' }, 'For your CPA to work the tax due; Dash Books does not file or pay sales tax.')] : h('p', { 'class': 'muted' }, 'No invoice carries a sales tax rate in ' + y + '.')));
+    $main.appendChild(g);
+  };
+
+  VIEWS.close = function () {
+    title('Close the month', 'Check the month, then close it so nobody changes it by accident');
+    var lk = settings().lock_date, def = lk ? month(addDays(lk, 1)) : month(addDays(today().slice(0, 7) + '-01', -1));
+    var m = S.filters['close.m'] || def, ms = inp({ type: 'month', value: m, 'aria-label': 'Month to close' }); ms.addEventListener('change', function () { S.filters['close.m'] = ms.value; render(); });
+    var checks = closeChecks(m), open = checks.filter(function (c) { return c[1]; }).length;
+    $main.appendChild(card('Month', field('Month', ms), h('p', { 'class': 'small muted' }, lk ? 'Closed through ' + fmtDate(lk) + '. Records dated on or before it read only, for everyone, until an owner or admin reopens.' : 'No month is closed yet.')));
+    $main.appendChild(card('Checklist for ' + m, h('div', { 'class': 'needs' }, checks.map(function (c) { return h('button', { type: 'button', onclick: function () { go(c[2]); } }, h('span', { 'class': 'mark' + (c[1] ? '' : ' info') }), h('span', { 'class': 't' }, c[0]), h('span', { 'class': 'go' }, c[1] ? c[1] + ' to fix' : 'Done')); }))));
+    var cl = rows('close').filter(function (x) { return x.month === m; }).sort(function (a, b) { return String(b.__c).localeCompare(String(a.__c)); })[0];
+    var srec = settingRec(), wS = can('setting', 'write'), msg = h('div');
+    if (wS) {
+      var isClosed = lk && monthEnd(m) <= lk;
+      if (!isClosed) $main.appendChild(card('Close ' + m, h('p', null, open ? open + ' check' + (open === 1 ? ' is' : 's are') + ' still open. You can close anyway; the open items stay on Today.' : 'Every check is done.'), btn('Close ' + m, function () {
+        if (lk && m > month(addDays(lk, 1))) { if (!confirm('Months between ' + month(addDays(lk, 1)) + ' and ' + m + ' are not closed yet. Closing ' + m + ' closes them too. Go ahead?')) return; }
+        else if (!confirm('Close ' + m + '? Records dated in it, and before it, read only until the month is reopened.')) return;
+        var p = srec ? saveRec(srec, { lock_date: monthEnd(m) }) : addRec('setting', { key: 'books', lock_date: monthEnd(m) });
+        p.then(function () { return addRec('close', { month: m, status: 'Closed', checks_open: open, by: me(), on: today() }); }).then(function () { SH.toast(m + ' closed.'); render(); });
+      }), msg));
+      else { var why = inp({ placeholder: 'Why it is reopened' }); $main.appendChild(card('Reopen ' + m, h('p', null, m + ' is closed' + (cl ? ' (' + fmtDate(cl.on) + ' by ' + memberName(cl.by) + ')' : '') + '. Reopening moves the close back to the end of the month before it.'), field('Reason', why), btn('Reopen ' + m, function () {
+        if (!why.value.trim()) return showErr(msg, 'Say why it is reopened; the reason is kept.');
+        var back = monthEnd(month(addDays(m + '-01', -1)));
+        saveRec(srec, { lock_date: back }).then(function () { return addRec('close', { month: m, status: 'Reopened', note: why.value.trim(), by: me(), on: today() }); }).then(function () { SH.toast(m + ' reopened.'); render(); });
+      }, 'ghost'), msg)); }
+    }
+    var hist = rows('close').slice().sort(function (a, b) { return String(b.__c || b.on).localeCompare(String(a.__c || a.on)); });
+    $main.appendChild(card('History', miniTable(hist, [['Month', function (x) { return x.month; }], ['What', function (x) { return x.status; }], ['When', function (x) { return fmtDate(x.on); }], ['Who', function (x) { return memberName(x.by); }], ['Note', function (x) { return x.note || (x.checks_open ? x.checks_open + ' checks open' : ''); }]], 'close')));
+  };
+
+  VIEWS.mirror = function () {
+    title('QuickBooks mirror', 'Dash Books is your books of record; QuickBooks Online mirrors it, one way');
+    var q = rows('qbomirror'), by = {}; q.forEach(function (r) { by[r.status || 'Waiting'] = (by[r.status || 'Waiting'] || 0) + 1; });
+    var pend = null; try { pend = JSON.parse(sessionStorage.getItem('dash.books.qbo.pending') || 'null'); } catch (e) { pend = null; }
+    if (pend && pend.blob && S.client && !S.demo) { try { sessionStorage.removeItem('dash.books.qbo.pending'); } catch (e) {} S.client.rpc('books_qbo_conn_put', { c: S.company.id, blob: pend.blob, realm: pend.realm || null }).then(function (r) { SH.toast(r.error ? 'QuickBooks connection not saved: ' + r.error.message : 'QuickBooks connected for the mirror.'); }); }
+    if (pend && pend.error) $main.appendChild(note('QuickBooks sign-in did not finish: ' + pend.error, true));
+    var out = h('div'), row = h('div', { 'class': 'row', style: 'gap:8px' });
+    add($main, [note('The rule: Dash Books leads and QuickBooks Online mirrors it. Change a record here, never in QuickBooks. Invoices, payments, bills and suppliers are queued on every change and copied while Dash Books is open, or now. Nothing is emailed, paid or voided in QuickBooks for you.'),
+      h('div', { 'class': 'kpis' }, kpi('Waiting', by.Waiting || 0), kpi('Mirrored', by.Mirrored || 0), kpi('Refused', by.Refused || 0)), row, out]);
+    var gob = btn('Mirror to QuickBooks now', function () {
+      gob.disabled = true; clear(out); out.appendChild(note('Mirroring…'));
+      server('/api/qbo/data', { op: 'mirror', company: S.company.id }).then(function (r) { gob.disabled = false; clear(out); out.appendChild(note(r.mirrored + ' mirrored, ' + r.refused + ' refused' + (r.left ? ', ' + r.left + ' still waiting (press again)' : '') + '.')); (r.results || []).forEach(function (x) { out.appendChild(h('div', { 'class': 'small' + (x.ok ? '' : ' muted') }, x.kind + ': ' + (x.ok ? 'QuickBooks id ' + x.qbo_id + (x.note ? ' \u2014 ' + x.note : '') : x.error))); }); reload(true); }, function (e) { gob.disabled = false; clear(out); out.appendChild(note(e.message, true)); });
+    });
+    var conn = btn('Connect QuickBooks for the mirror', function () { location.href = API + '/api/qbo/connect?back=' + encodeURIComponent(location.href.split('#')[0].split('?')[0]); }, 'ghost');
+    if (can('qbomirror', 'write')) add(row, [h('div', { style: 'flex:0 0 auto' }, gob), h('div', { style: 'flex:0 0 auto' }, conn)]);
+    if (S.client && !S.demo) S.client.rpc('dash_qbo_allowed', { c: S.company.id }).then(function (r) { if (r && r.data === false) { clear(row); row.appendChild(note('No QuickBooks for this company: its Dash Books is its only books (the Chair, 19 December 2026). Nothing here is ever copied to QuickBooks.')); } });
+    var ref = q.filter(function (r) { return r.status === 'Refused'; });
+    $main.appendChild(card('Refused, with the reason', ref.length ? h('div', { 'class': 'list' }, ref.map(function (r) { return h('div', null, (r.kind || '') + ': ' + (r.error || '')); })) : h('p', { 'class': 'muted' }, 'Nothing refused.')));
+  };
+  function qboAuto() {
+    if (S.demo || !S.client || !S.company || S.qOff || S.qBusy || !can('qbomirror', 'write')) return;
+    var w = rows('qbomirror').filter(function (r) { return (r.status || 'Waiting') === 'Waiting'; }).length; if (!w || Date.now() - (S.qLast || 0) < 60000) return;
+    S.qBusy = true; S.qLast = Date.now();
+    server('/api/qbo/data', { op: 'mirror', company: S.company.id }).then(function (r) { S.qBusy = false; if (r.left) S.qLast = 0; }, function (e) { S.qBusy = false; if (/connect|QuickBooks|not switched/i.test(e.message)) S.qOff = true; });
+  }
+
+  VIEWS.import = function () {
+    title('Import and export', 'Bring records in by CSV; take everything out at any time');
+    var kinds = ['account', 'invoice', 'bill', 'supplier', 'receipt', 'employee', 'item', 'budget'].filter(function (k) { return can(k, 'write'); });
+    var kindS = sel(kinds.map(function (k) { return [k, BK[k].many]; }), kinds[0]), file = h('input', { type: 'file', accept: '.csv,text/csv' }), out = h('div');
+    file.addEventListener('change', function () { var f = file.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { preview(kindS.value, csvParse(rd.result), out); }; rd.readAsText(f); });
+    var dl = h('div', { 'class': 'row', style: 'gap:8px' }, Object.keys(BK).filter(function (k) { return can(k, 'read') && rows(k).length; }).map(function (k) { return h('div', { style: 'flex:0 0 auto' }, btn(BK[k].many, function () { download('dash-books-' + k + '.csv', exportRows(k)); }, 'ghost small')); }));
+    add($main, [kinds.length ? card('Import from a CSV file', h('p', { 'class': 'small muted' }, 'The first row names the columns, by the field names shown on each form (for example Code, Account, Type for the chart). Bank and card lines import on Bank and card lines.'), h('div', { 'class': 'fgrid' }, field('What the file holds', kindS), field('CSV file', file)), out) : null,
+      card('Export', h('p', { 'class': 'small muted' }, 'Every record your role can read, as CSV, any time. Your books are yours.'), dl, h('div', { style: 'margin-top:10px' }, btn('Download everything as one file (JSON)', function () { var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ company: S.company && S.company.name, exported: new Date().toISOString(), records: S.kinds }, null, 1)], { type: 'application/json' })), download: 'dash-books-export-' + today() + '.json' }); document.body.appendChild(a); a.click(); a.remove(); }, 'ghost small')))]);
+  };
+  function preview(kind, data, out) {
+    clear(out); if (data.length < 2) return out.appendChild(note('The file has no rows under its header.', true));
+    var head = data[0].map(function (x) { return low(x).replace(/\s*\*$/, '').trim(); }), cols = {};
+    BK[kind].f.forEach(function (f) { var i = head.findIndex(function (x) { return x === low(f[0]) || x === low(f[1]) || x === low(f[1].replace(/ \(.*\)$/, '')); }); if (i !== -1) cols[f[0]] = i; });
+    var refs = {}; BK[kind].f.forEach(function (f) { if (f[2].indexOf('ref:') === 0) refs[f[0]] = f[2].slice(4); });
+    var recs = data.slice(1).map(function (r) { var o = {}; Object.keys(cols).forEach(function (k) { var v = (r[cols[k]] || '').trim(); if (refs[k]) { var hit = rows(refs[k]).filter(function (x) { return low(titleOf(refs[k], x)) === low(v) || low(x.name || '') === low(v) || low(x.code || '') === low(v); })[0]; v = hit ? hit.id : ''; } o[k] = v; }); return o; }).filter(function (o) { return !check(kind, o); });
+    var first = BK[kind].f[0][0], have = {}; rows(kind).forEach(function (x) { have[low(x[first])] = 1; }); var fresh = recs.filter(function (o) { return !have[low(o[first])]; });
+    add(out, [h('p', null, 'Matched columns: ', Object.keys(cols).map(function (k) { return h('span', { 'class': 'chip' }, data[0][cols[k]] + ' \u2192 ' + k); })), h('p', { 'class': 'small' }, (data.length - 1) + ' rows read; ' + (data.length - 1 - recs.length) + ' left out (a needed field missing, or a closed month); ' + (recs.length - fresh.length) + ' already here; ' + fresh.length + ' to add.'),
+      fresh.length ? btn('Add ' + fresh.length + ' ' + low(BK[kind].many), function () { var n = 0; fresh.reduce(function (p, o) { return p.then(function () { return addRec(kind, o).then(function () { n++; }); }); }, Promise.resolve()).then(function () { clear(out); out.appendChild(note(n + ' added.')); }, function () { out.appendChild(note(n + ' added before a stop; the rest were not.', true)); }); }) : null]);
+  }
+  VIEWS.team = function () {
+    title('Team', 'Who can sign in, and what each role can do');
+    var list = h('div', { 'class': 'list' }, S.members.slice().sort(function (a, b) { return low(a.name || a.email).localeCompare(low(b.name || b.email)); }).map(function (m) {
+      var rs = sel(['owner', 'admin', 'manager', 'member', 'guest'], m.role), self = low(m.email) === me();
+      return h('div', null, avatar(m.name || m.email, true), h('div', { 'class': 'grow' }, h('b', null, m.name || m.email), h('div', { 'class': 'small muted' }, m.email + (m.active === false ? ' · removed' : ''))),
+        isAdmin() && !self && !S.demo ? h('div', { 'class': 'row', style: 'flex:0 0 auto;gap:6px;flex-wrap:nowrap' }, rs, btn('Save role', function () { setMember(m.email, rs.value, m.active !== false, m.name); }, 'ghost small'), btn(m.active === false ? 'Restore' : 'Remove', function () { setMember(m.email, m.role, m.active === false, m.name); }, 'ghost small')) : h('span', { 'class': 'pill' }, m.role));
+    }));
+    var em = inp({ type: 'email', placeholder: 'name@company.com' }), nmI = inp({ placeholder: 'Their name' }), rl = sel([['manager', 'Manager: the bookkeeper or your outside accountant'], ['admin', 'Admin: the payroll admin'], ['member', 'Member: staff who add receipts and claims'], ['guest', 'Guest: sees nothing']], 'manager');
+    add($main, [card('People (' + S.members.filter(function (m) { return m.active !== false; }).length + ')', list),
+      isAdmin() ? card('Invite someone', h('div', { 'class': 'fgrid' }, field('Email', em), field('Name', nmI), field('Role', rl)), h('div', { style: 'margin-top:10px' }, btn('Invite', function () { if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { SH.toast('Enter their email.'); return; } setMember(em.value.trim(), rl.value, true, nmI.value.trim()).then(function () { SH.toast('Invited. Send them ' + location.origin + location.pathname + ': they choose First time here? Create your password.'); }); })),
+        h('p', { 'class': 'small muted' }, 'Each person signs in with their own email and password. Dash Books sends no invitation email: tell them yourself, with the address. Your outside accountant takes the manager seat.')) : null,
+      card('What each role can do', tbl(['Role', 'Books and reports', 'Payroll', 'Settings and people'], [['Owner', 'Everything', 'Everything; approves pay changes', 'Yes; the only one who makes an owner'], ['Admin', 'Everything; closes and reopens months', 'The payroll admin', 'Yes'], ['Manager', 'The bookkeeper or outside accountant: the books and reports', 'Register totals only', 'No'], ['Member', 'Adds receipts and expense claims; sees inventory', 'No', 'No'], ['Guest', 'Nothing', 'No', 'No']]), h('p', { 'class': 'small muted' }, 'The database enforces these rules, not this page.'))]);
+  };
+  function setMember(email, r, active, name) {
+    if (S.demo) { SH.toast('The sample saves nothing.'); return Promise.resolve(); }
+    return S.client.rpc('dash_set_member', { c: S.company.id, person_email: email, person_role: r, is_active: active, person_name: name || null }).then(function (x) { if (x.error) throw x.error; return loadMembers(); }).then(render).catch(function (e) { SH.toast('Not saved: ' + e.message); });
+  }
+  VIEWS.settings = function () {
+    title('Settings', 'The company behind the books');
+    var s = settings(), rec = settingRec(), ln = inp({ value: s.legal_name || (S.company ? S.company.name : '') }), fy = sel([['01', 'January'], ['02', 'February'], ['03', 'March'], ['04', 'April'], ['05', 'May'], ['06', 'June'], ['07', 'July'], ['08', 'August'], ['09', 'September'], ['10', 'October'], ['11', 'November'], ['12', 'December']], s.fiscal_start), ein = sel([['', 'Not yet'], ['Yes', 'Yes, on file with the CPA']], s.ein_on_file || ''), st = inp({ value: s.state || '' });
+    add($main, [card('The company', h('div', { 'class': 'fgrid' }, field('Legal name', ln), field('State of formation', st), field('First month of the fiscal year', fy), field('EIN on file (the number is never kept here)', ein)), h('div', { style: 'margin-top:12px' }, btn('Save settings', function () { var d = { key: 'books', legal_name: ln.value, state: st.value, fiscal_start: fy.value, ein_on_file: ein.value }; (rec ? saveRec(rec, d) : addRec('setting', d)).then(function () { SH.toast('Settings saved.'); render(); }); }))),
+      card('Closed months', h('p', null, s.lock_date ? 'Closed through ' + fmtDate(s.lock_date) + '.' : 'No month is closed yet.'), lnk('Open Close the month', function () { go('close'); }))]);
+  };
+  VIEWS.account = function () {
+    title('My account', memberName(me()));
+    add($main, [card('Signed in as', h('p', null, h('b', null, memberName(me())), ' · ', me()), h('p', { 'class': 'small muted' }, (S.company ? S.company.name : '') + ' · your role: ' + role())), pwCard(),
+      card('This device', h('p', { 'class': 'small muted' }, 'Install Dash Books as an app: in Chrome or Edge, the install icon in the address bar; on an iPhone, Share then Add to Home Screen. Your books live in the cloud, so any device you sign in on reads the same books.'))]);
+  };
+  var GLOSSARY = [
+    ['Books of record', 'The books that count. Dash Books is the books of record; QuickBooks Online, where used, is its mirror.'],
+    ['Chart of accounts', 'The list of accounts money is sorted into: assets, liabilities, equity, income and expenses.'],
+    ['Bank and card lines', 'Each line of a bank or card statement. Give it a category (the account it belongs to) and tick it reconciled once it matches the statement.'],
+    ['Reconciled', 'The line matches the bank\u2019s own statement, line for line.'],
+    ['Journal entry', 'Lines that move money between accounts. Debits must equal credits; an entry that does not balance is flagged.'],
+    ['Opening balance', 'What each account held on the day the books start, entered as one journal entry with the memo Opening balance.'],
+    ['Cash basis', 'Profit counted when money moves, from the categorised bank and card lines.'],
+    ['Accrual basis', 'Profit counted when it is earned or owed, from invoices, credit notes, bills, receipts and approved claims.'],
+    ['Close the month', 'Check the month, then close it: records dated in it read only, for everyone, until an owner or admin reopens it with a reason.'],
+    ['Trial balance', 'Every account\u2019s balance as a debit or a credit; the two totals must match.'],
+    ['Payroll preparation', 'Dash Books works out gross pay and keeps the register; your licensed payroll provider calculates taxes, files and pays.'],
+    ['QuickBooks mirror', 'A one-way copy of invoices, payments, bills and suppliers into QuickBooks Online. Never for Dash Publishing LLC.'],
+    ['Blind', 'Shown when there is not yet enough data for a figure to be honest, with what is missing.']
+  ];
+  VIEWS.help = function () {
+    title('Help', 'Glossary, how-tos and links');
+    add($main, [h('div', { 'class': 'g' },
+      card('Download the playbook', h('p', { 'class': 'small muted' }, 'The Dash Books Playbook: every screen, what it is for and how to use it, step by step.'), h('a', { 'class': 'btn', href: PLAYBOOK, download: '', 'data-playbook': '1' }, 'Download the playbook (Word)')),
+      card('Quick ways around', h('ul', { 'class': 'small' }, h('li', null, 'Jump to, or Ctrl+K: any screen or record.'), h('li', null, 'Every table sorts by its header; Download CSV takes it out.'), h('li', null, 'Refresh reads the latest; it also refreshes by itself each minute while nothing is open.'), h('li', null, 'Unsaved changes on a form are kept on this device until you save them.'))),
+      card('Getting help', h('p', { 'class': 'small' }, 'Write to ', h('a', { href: 'mailto:TEdick@dashriteadvisory.com' }, 'TEdick@dashriteadvisory.com'), '. Urgent the same business day, high the next business day, normal within three business days. Not tax or accounting advice: confirm tax matters with your CPA.'), h('p', { 'class': 'small muted' }, 'Dash Books ' + VERSION + ' · the Dash family by DashRite Advisory LLC.'))),
+      card('Glossary', tbl(['Word', 'Meaning'], GLOSSARY.map(function (g) { return [h('b', null, g[0]), g[1]]; }))),
+      card('How to', h('details', null, h('summary', null, 'Start your books'), h('ol', { 'class': 'small' }, h('li', null, 'Chart of accounts: add your bank account first (tick Bank or card account), then income and expense accounts.'), h('li', null, 'Journal: one entry with the memo Opening balance for every account\u2019s starting balance.'), h('li', null, 'Bank and card lines: import the statement as CSV and give each line a category.'))),
+        h('details', null, h('summary', null, 'Bill a customer and get paid'), h('ol', { 'class': 'small' }, h('li', null, 'Invoices: New invoice; Mark sent once it goes.'), h('li', null, 'When the money arrives, open the invoice and Record a payment; a fully paid invoice reads Paid.'), h('li', null, 'Who owes you shows anything late.'))),
+        h('details', null, h('summary', null, 'Close a month'), h('ol', { 'class': 'small' }, h('li', null, 'Close the month: work the checklist until each line reads Done.'), h('li', null, 'Press Close. The month and everything before it read only.'), h('li', null, 'To fix a closed month, an owner or admin reopens it with a reason.'))))]);
+  };
+
+  // ---------------------------------------------------------------- sample company (in this browser only)
+  function seedSample(mk) {
+    var t = today(), d = function (n) { return addDays(t, n); }, me0 = 'you@sample.example', A = {};
+    [['1000', 'Operating bank', 'Asset', true], ['1100', 'Accounts receivable', 'Asset'], ['1500', 'Equipment', 'Asset'], ['1510', 'Accumulated depreciation', 'Asset'], ['2000', 'Accounts payable', 'Liability'], ['2100', 'Payroll liabilities', 'Liability'], ['3000', 'Owner equity', 'Equity'], ['4000', 'Service revenue', 'Income'], ['6000', 'Wages', 'Expense'], ['6100', 'Software', 'Expense'], ['6200', 'Rent', 'Expense'], ['6300', 'Supplies', 'Expense'], ['6400', 'Depreciation expense', 'Expense']].forEach(function (a) { A[a[0]] = mk('account', { code: a[0], name: a[1], type: a[2], bank: !!a[3] }); });
+    var ob = d(-95); mk('journal', { date: ob, entry: 'OB-1', account: A['1000'].id, debit: '25000', credit: '', memo: 'Opening balance' }); mk('journal', { date: ob, entry: 'OB-1', account: A['1500'].id, debit: '6000', credit: '', memo: 'Opening balance' }); mk('journal', { date: ob, entry: 'OB-1', account: A['3000'].id, debit: '', credit: '31000', memo: 'Opening balance' });
+    [[-80, 'Client payment Harbor Point', 9000, '4000', true], [-75, 'ADOBE CREATIVE CLOUD', -60, '6100', true], [-70, 'Office rent', -1800, '6200', true], [-50, 'Client payment Bluewater', 6500, '4000', true], [-45, 'ADOBE CREATIVE CLOUD', -60, '6100', true], [-40, 'Office rent', -1800, '6200', true], [-20, 'Staples', -142.35, '6300', false], [-15, 'ADOBE CREATIVE CLOUD', -60, null, false], [-10, 'Office rent', -1800, '6200', false], [-5, 'Client payment Summit Ridge', 4200, null, false]].forEach(function (l) { mk('statement', { date: d(l[0]), description: l[1], amount: String(l[2]), bank: A['1000'].id, category: l[3] ? A[l[3]].id : '', reconciled: l[4] }); });
+    var sup = mk('supplier', { name: 'Brightline Design (sample)', contractor: true, w9: true, ontime: '95', quality: '90', price: '80' }), sup2 = mk('supplier', { name: 'Metro Office Supply (sample)', contractor: false });
+    mk('invoice', { no: 'INV-1001', customer: 'Harbor Point Logistics (sample)', date: d(-40), due: d(-10), amount: '4500', currency: 'USD', income: A['4000'].id, status: 'Sent' });
+    var i2 = mk('invoice', { no: 'INV-1002', customer: 'Bluewater Dental Group (sample)', date: d(-12), due: d(18), amount: '6500', currency: 'USD', income: A['4000'].id, status: 'Sent' });
+    mk('payment', { invoice: i2.id, date: d(-2), amount: '2000', method: 'ACH' });
+    mk('invoice', { no: 'INV-1003', customer: 'Maple Leaf Partners (sample)', date: d(-3), due: d(27), amount: '3000', currency: 'CAD', income: A['4000'].id, status: 'Draft' });
+    mk('bill', { supplier: sup.id, ref: 'BD-221', date: d(-25), due: d(5), amount: '1200', expense: A['6100'].id, status: 'To pay', market: 'Florida' });
+    mk('bill', { supplier: sup2.id, ref: 'MOS-88', date: d(-60), due: d(-30), amount: '310', expense: A['6300'].id, status: 'Paid', market: 'Georgia' });
+    mk('receipt', { date: d(-6), vendor: 'Parking garage', amount: '24', by: 'You (sample)' });
+    mk('claim', { who: 'Dana Ortiz', what: 'Client lunch', date: d(-4), amount: '86.40', status: 'Submitted' });
+    mk('recurring', { customer: 'Summit Ridge Builders (sample)', amount: '2500', every: 'Month', next: d(2), income: A['4000'].id, active: 'Yes' });
+    mk('subscription', { name: 'Design suite', cost: '60', seats: '1', renews: d(9), owner: 'You', use: true });
+    mk('asset', { name: 'Laptops (3)', bought: d(-95), cost: '6000', life: '3', method: 'Straight line', salvage: '0' });
+    var e1 = mk('employee', { name: 'Dana Ortiz', type: 'Employee (W-2)', schedule: 'Every two weeks', basis: 'Hourly', rate: '32', dept: 'Delivery', state: 'FL', active: true });
+    mk('employee', { name: 'Sam Patel', type: 'Employee (W-2)', schedule: 'Every two weeks', basis: 'Salary (yearly)', rate: '78000', dept: 'Sales', state: 'FL', active: true });
+    mk('timesheet', { employee: e1.id, period: d(-1), regular: '80', overtime: '4', pto: '0' });
+    mk('budget', { account: A['6200'].id, month: month(t), amount: '1800' }); mk('budget', { account: A['6100'].id, month: month(t), amount: '100' });
+    mk('taxrate', { place: 'Florida (Broward)', rate: '7', checked: '' });
+    mk('item', { sku: 'KIT-01', name: 'Onboarding kits', onhand: '3', reorder: '5', cost: '18', supplier: sup2.id });
+    mk('paychange', { person: 'Sam Patel', from: 'Account executive', to: 'Senior account executive', type: 'Promotion', effective: d(14), newrate: '86000', status: 'For the owner' });
+    mk('setting', { key: 'books', legal_name: 'Harbor Light Services LLC (sample)', fiscal_start: '01', lock_date: '' });
+  }
+
+  // ---------------------------------------------------------------- sign-in (Item 630's password flow, as Dash Ascend)
+  var PW_MIN = 10;
+  function pwInput(ac) { return inp({ type: 'password', autocomplete: ac || 'current-password', placeholder: 'At least ' + PW_MIN + ' characters' }); }
+  function pwShow(list) { var c = h('input', { type: 'checkbox' }); c.addEventListener('change', function () { list.forEach(function (i) { i.type = c.checked ? 'text' : 'password'; }); }); return h('label', { 'class': 'small', style: 'display:flex;gap:8px;align-items:center;margin-top:8px' }, c, 'Show password'); }
+  function pwSignIn(left, client) {
+    var mode = 'in', box = h('div'); left.appendChild(box);
+    function draw() {
+      clear(box);
+      var em = inp({ type: 'email', autocomplete: 'email', placeholder: 'you@yourcompany.com' }); em.value = pwSignIn.email || '';
+      var pw = mode === 'forgot' ? null : pwInput(mode === 'new' ? 'new-password' : 'current-password'), pw2 = mode === 'new' ? pwInput('new-password') : null;
+      var msg = h('div', { 'aria-live': 'polite' }), say = function (t, bad) { clear(msg); msg.appendChild(note(t, bad)); };
+      var email = function () { var e = em.value.trim(); pwSignIn.email = e; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { say('Enter your work email.', true); return null; } return e.toLowerCase(); };
+      var b = h('button', { type: 'button', 'class': 'btn', onclick: function () {
+        var e = email(); if (!e) return;
+        if (mode === 'forgot') { b.disabled = true; say('Sending…'); client.auth.resetPasswordForEmail(e, { redirectTo: location.origin + location.pathname }).then(function (r) { b.disabled = false; if (r && r.error) say('Could not send: ' + r.error.message, true); else say('Check your email for one link. It opens here so you can choose a new password. After that, you sign in with your password.'); }); return; }
+        if (pw.value.length < PW_MIN) { say('The password needs at least ' + PW_MIN + ' characters.', true); return; }
+        if (mode === 'new') {
+          if (pw.value !== pw2.value) { say('The two passwords do not match.', true); return; }
+          b.disabled = true; say('Creating your password…');
+          client.auth.signUp({ email: e, password: pw.value, options: { emailRedirectTo: location.origin + location.pathname, data: { app: APP } } }).then(function (r) {
+            b.disabled = false;
+            if (r && r.error) { say(/registered|exists/i.test(r.error.message) ? 'This email already has an account (Dash Ascend uses the same one). Sign in with that password, or use Forgot password.' : r.error.message, true); return; }
+            if (r.data && r.data.session) { location.replace(location.origin + location.pathname); return; }
+            if (r.data && r.data.user && r.data.user.identities && !r.data.user.identities.length) { say('This email already has an account. Sign in with its password, or use Forgot password.', true); return; }
+            say('Done. We sent one email to confirm the address. Click its link once; after that, sign in here with your email and password.');
+          }).catch(function () { b.disabled = false; say('That could not be done just now. Try again in a minute.', true); });
+          return;
+        }
+        b.disabled = true; say('Signing in…');
+        client.auth.signInWithPassword({ email: e, password: pw.value }).then(function (r) {
+          b.disabled = false;
+          if (r && r.error) { say(/confirm/i.test(r.error.message) ? 'Confirm your email first: click the link in the email we sent, then sign in.' : 'That email and password do not match. Try again, or use Forgot password.', true); return; }
+          location.replace(location.origin + location.pathname);
+        }).catch(function () { b.disabled = false; say('Sign-in could not be checked just now. Try again in a minute.', true); });
+      } }, mode === 'new' ? 'Create my password' : mode === 'forgot' ? 'Email me a reset link' : 'Sign in');
+      [em, pw, pw2].forEach(function (x) { if (x) x.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') b.click(); }); });
+      var sw = function (t, m) { return h('button', { type: 'button', 'class': 'btn ghost small', onclick: function () { pwSignIn.email = em.value.trim(); mode = m; draw(); } }, t); };
+      add(box, [field('Work email', em)]);
+      if (pw) add(box, [field(mode === 'new' ? 'Choose a password' : 'Password', pw)]);
+      if (pw2) add(box, [field('Type it again', pw2)]);
+      if (pw) box.appendChild(pwShow(pw2 ? [pw, pw2] : [pw]));
+      if (mode === 'new') box.appendChild(h('p', { 'class': 'small muted', style: 'margin:8px 0 0' }, 'For first-time use. The email must be the one your company added. We send one email to confirm it; after that it is your email and password only.'));
+      add(box, [h('div', { style: 'margin-top:12px' }, b), msg]);
+      add(box, [h('div', { 'class': 'row', style: 'margin-top:14px;gap:8px;flex-wrap:wrap' }, mode !== 'in' ? sw('Back to sign in', 'in') : null, mode !== 'new' ? sw('First time here? Create your password', 'new') : null, mode !== 'forgot' ? sw('Forgot password?', 'forgot') : null)]);
+    }
+    draw();
+  }
+  function pwSave(client, pw, pw2, msg, b, then) {
+    clear(msg);
+    if (pw.value.length < PW_MIN) { msg.appendChild(note('At least ' + PW_MIN + ' characters.', true)); return; }
+    if (pw.value !== pw2.value) { msg.appendChild(note('The two passwords do not match.', true)); return; }
+    b.disabled = true;
+    client.auth.updateUser({ password: pw.value }).then(function (r) { b.disabled = false; if (r && r.error) { msg.appendChild(note(r.error.message, true)); return; } pw.value = pw2.value = ''; then(); }).catch(function () { b.disabled = false; msg.appendChild(note('It could not be saved just now. Try again in a minute.', true)); });
+  }
+  function pwRecovery(client) {
+    clear($nav); clear($main);
+    var pw = pwInput('new-password'), pw2 = pwInput('new-password'), msg = h('div', { 'aria-live': 'polite' });
+    var b = h('button', { type: 'button', 'class': 'btn', onclick: function () { pwSave(client, pw, pw2, msg, b, function () { SH.toast('Password saved. Use it to sign in from now on.'); setTimeout(function () { location.replace(location.origin + location.pathname); }, 900); }); } }, 'Save my password');
+    $main.appendChild(card('Choose your password', h('p', { 'class': 'muted' }, 'From now on you sign in with your email and this password.'), field('New password', pw), field('Type it again', pw2), pwShow([pw, pw2]), h('div', { style: 'margin-top:12px' }, b), msg));
+  }
+  function pwCard() {
+    if (!S.client || S.demo) return null;
+    var pw = pwInput('new-password'), pw2 = pwInput('new-password'), msg = h('div', { 'aria-live': 'polite' });
+    var b = h('button', { type: 'button', 'class': 'btn small', onclick: function () { pwSave(S.client, pw, pw2, msg, b, function () { msg.appendChild(note('Password saved. It is the same password for every Dash app you use.')); }); } }, 'Save my password');
+    return card('Password', h('p', { 'class': 'small muted' }, 'Set or change the password you sign in with. At least ' + PW_MIN + ' characters. It is shared with every Dash app on this email.'), field('New password', pw), field('Type it again', pw2), pwShow([pw, pw2]), h('div', { style: 'margin-top:10px' }, b), msg);
+  }
+  function signInScreen(client, why) {
+    S.store = null; clear($nav); clear($who); clear($tools); clear($main); clear($demo);
+    title('Sign in', 'Dash Books · Built RITE!');
+    var left = card('Sign in to Dash Books');
+    if (why) left.appendChild(note(why, true));
+    if (client) { left.appendChild(h('p', { 'class': 'muted' }, 'Sign in with the work email your company added you with, and your password.')); pwSignIn(left, client); }
+    else left.appendChild(note('Sign-in could not be reached just now. Try again in a minute, or open the sample.', true));
+    var right = card('See it first', h('p', { 'class': 'muted' }, 'Open a sample company with a chart of accounts, bank lines, invoices, bills, payroll and a fixed asset. It runs in this browser only and saves nothing.'), btn('Open the sample company', startSample, 'ghost'),
+      h('h3', { style: 'margin:18px 0 6px;font-size:15px' }, 'What Dash Books does'), h('ul', { 'class': 'small' }, ['Today: what needs you, then cash, profit, owed and runway', 'Bank and card lines imported, categorised and reconciled', 'Invoices, payments, bills, receipts and expense claims', 'A balanced journal, fixed assets and depreciation', 'Close the month: a checklist, then the month reads only', 'Reports: profit and loss both ways, balance sheet, trial balance', 'Payroll preparation and the QuickBooks mirror'].map(function (x) { return h('li', null, x); })));
+    $main.appendChild(h('div', { 'class': 'g', style: 'margin-top:8px' }, left, right));
+  }
+  function startSample() {
+    S.demo = true; S.me = { email: 'you@sample.example' }; S.company = { id: 'sample', name: 'Sample company', role: 'owner' }; S.members = [{ email: 'you@sample.example', name: 'You (sample)', role: 'owner', active: true }];
+    S.kinds = {}; S.store = SampleStore(); clear($demo); $demo.appendChild(h('div', { 'class': 'demo' }, 'The sample company: everything here runs in this browser and is gone when you leave. ', lnk('Leave the sample', signOut)));
+    S.store.load().then(function () { $railCo.textContent = 'Sample company'; go(hashView() || 'today'); });
+  }
+  function signOut() {
+    if (S.demo) { S.demo = false; S.kinds = {}; clear($demo); return boot(); }
+    var c = S.client; S.store = null;
+    (c ? c.auth.signOut().catch(function () {}) : Promise.resolve()).then(function () { try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token$/.test(k)) localStorage.removeItem(k); }); } catch (e) {} location.replace(location.origin + location.pathname); });
+  }
+
+  // ---------------------------------------------------------------- loading
+  function loadMembers() { if (S.demo) return Promise.resolve(); return S.client.from('dash_members').select('email,name,role,active').eq('company', S.company.id).then(function (r) { S.members = r.data || []; }); }
+  function reload(quiet) {
+    if (!S.store) return Promise.resolve();
+    return Promise.all([S.store.load(), loadMembers()]).then(function () { S.last = new Date(); if (!document.querySelector('.drawer')) render(); else { var u = document.getElementById('upd'); if (u) u.textContent = 'Updated ' + S.last.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); } if (!quiet) SH.toast('Up to date.'); }).catch(function (e) { if (!quiet) SH.toast('Could not refresh: ' + e.message); });
+  }
+  function pickCompany() {
+    clear($nav); clear($main); title('Choose a company', 'You belong to more than one');
+    $main.appendChild(card('Your companies', h('div', { 'class': 'list' }, S.companies.map(function (c) { return h('div', null, h('div', { 'class': 'grow' }, h('b', null, c.name), h('div', { 'class': 'small muted' }, c.role + ' · ' + c.status)), btn('Open', function () { openCompany(c); }, 'small')); }))));
+  }
+  function openCompany(c) {
+    S.company = c; store('books.company', c.id); $railCo.textContent = c.name; S.store = CloudStore(S.client);
+    return Promise.all([S.store.load(), loadMembers(), S.client.from('dash_kind_rules').select('kind,read_roles,write_roles,remove_roles').eq('product', APP).then(function (r) { (r.data || []).forEach(function (x) { S.rules[x.kind] = x; }); })])
+      .then(function () { S.last = new Date(); S.view = hashView() || store('books.view') || 'today'; if (!VIEWS[S.view]) S.view = 'today'; render(); })
+      .catch(function (e) { signInScreen(S.client, 'Signed in, but Dash Books could not read your records: ' + e.message + '. If this keeps happening, the Dash Books database step (033) may not be run yet.'); });
+  }
+  function loadScript(src) { return new Promise(function (res, rej) { if (window.supabase) return res(); var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('The sign-in library did not load.')); }; document.head.appendChild(s); }); }
+  function boot() {
+    try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    if (SH.updates) SH.updates('Dash Books');
+    if (/[?&]sample=1/.test(location.search)) return startSample();
+    fetch(API + '/api/public-config', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return { unreachable: true }; }).then(function (cfg) {
+      if (!cfg || !cfg.accounts || !cfg.accounts.enabled) return signInScreen(null);
+      return loadScript(SB_JS).then(function () {
+        var REC = /type=recovery/.test(location.hash + location.search);
+        var client = window.supabase.createClient(cfg.accounts.supabaseUrl, cfg.accounts.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } }); S.client = client; window.__dashAuth = client;
+        if (client.auth.onAuthStateChange) client.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') { REC = true; pwRecovery(client); } });
+        return client.auth.getSession().then(function (res) {
+          var session = res && res.data && res.data.session;
+          if (!session) return signInScreen(client);
+          if (REC) return pwRecovery(client);
+          S.me = { email: low(session.user.email) };
+          return client.rpc('dash_my_products', {}).then(function (r) {
+            if (r.error) throw r.error;
+            var mine = (r.data || []).filter(function (x) { return x.product === APP; });
+            var seen = {}; S.companies = mine.filter(function (x) { if (seen[x.company]) return false; seen[x.company] = 1; return true; }).map(function (x) { return { id: x.company, name: x.company_name, role: x.role, status: x.status }; });
+            if (!S.companies.length) return signInScreen(client, 'You are signed in as ' + S.me.email + ', but no company has added you to Dash Books yet. Ask your company owner or admin to add this email on the Team screen.');
+            var last = store('books.company'), pick = S.companies.filter(function (c) { return c.id === last; })[0] || (S.companies.length === 1 ? S.companies[0] : null);
+            return pick ? openCompany(pick) : pickCompany();
+          });
+        });
+      });
+    }).catch(function (e) { signInScreen(S.client || null, e.message); });
+  }
+  // a refresh that runs by itself: each minute while the page is shown and nothing is open
+  setInterval(function () { if (S.store && !S.demo && document.visibilityState === 'visible' && !document.querySelector('.drawer') && !S.dirty) reload(true).then(qboAuto); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && S.store && !S.demo && S.last && Date.now() - S.last > 60000 && !document.querySelector('.drawer')) reload(true); });
+  window.addEventListener('beforeunload', function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+  if (SH.palette) S.jump = SH.palette(function () {
+    var items = [];
+    NAV.forEach(function (g) { g[1].forEach(function (x) { items.push({ label: x[1], hint: 'screen', run: function () { go(x[0]); } }); }); });
+    ['invoice', 'bill', 'supplier', 'account', 'employee'].forEach(function (k) { rows(k).forEach(function (r) { items.push({ label: titleOf(k, r), hint: low(BK[k].one), run: function () { openRecord(k, r.id); } }); }); });
+    return items;
+  });
+  window.DashBooks = { version: VERSION, settings: settings, needs: needs, balances: balances, plCash: plCash, plAccrual: plAccrual, closeChecks: closeChecks, locked: locked };
+  (function () { var hh = location.hash || ''; if (/^#qbo(error)?=/.test(hh)) { var p = new URLSearchParams(hh.slice(1)); try { sessionStorage.setItem('dash.books.qbo.pending', JSON.stringify(p.get('qbo') ? { blob: p.get('qbo'), realm: p.get('realm') || '' } : { error: p.get('qboerror') || 'unknown' })); } catch (e) {} history.replaceState(null, '', location.pathname + location.search + '#mirror'); } })();
+  boot();
+})();
+</script>
+</body></html>
