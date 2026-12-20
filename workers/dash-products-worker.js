@@ -1,6 +1,6 @@
 // Cloudflare Worker "dash-products" · Item 586 (13 Dec 2026). One Worker serves each Dash customer product on its own address, as
-// "dash-ascend" serves Dash Ascend: raptor. (Item 642: the Dash Raptor standalone, app-raptor.html; crm. serves the same page), growth., growth., books., legal., portal., learn. and mentor.dashriteadvisory.com. It serves only that product's
-// own page and the shared kit from the Dash build on GitHub Pages, never Dash Raptor or any other page, and adds security headers.
+// "dash-ascend" serves Dash Ascend: raptor. (Item 642: the Dash Raptor standalone, app-raptor.html; crm. serves the same page), growth., books., legal., portal., learn. and mentor.dashriteadvisory.com. It serves only that product's
+// own page and the shared kit from the Dash build on GitHub Pages, never any other page, and adds security headers.
 // Set up once by the Chair in Cloudflare (Workers & Pages > Create > Worker > paste this > Deploy), then add each address under the
 // Worker's Settings > Domains & Routes > Add > Custom domain.
 const ORIGIN = 'https://196969.github.io/dash-app-/';
