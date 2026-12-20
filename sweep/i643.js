@@ -22,7 +22,7 @@ rpc:function(name){window.__rpc=(window.__rpc||[]).concat([name]);return Promise
   { const p = await br.newPage({ viewport: { width: 1360, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
     await route(p); await p.goto(base + 'app-dashbooks.html?sample=1'); await p.waitForTimeout(1000);
     const titles = await p.evaluate(async () => { const out = []; for (const b of Array.from(document.querySelectorAll('#nav button'))) { b.click(); await new Promise(r => setTimeout(r, 100)); out.push(document.getElementById('pageTitle').textContent + '|' + document.getElementById('main').children.length); } return out; });
-    ok(titles.length === 35, 'sample: the rail lists ' + titles.length + ' screens, not 35');
+    ok(titles.length === 36, 'sample: the rail lists ' + titles.length + ' screens, not 36');
     titles.forEach(t => ok(+t.split('|')[1] > 0, 'sample: screen ' + t.split('|')[0] + ' is empty'));
     const ka = await p.evaluate(() => { const B = window.DashBooks, b = B.balances(), cash = Object.keys(b).length; const pc = B.plCash('2000-01-01', '2999-12-31'), pa = B.plAccrual('2000-01-01', '2999-12-31'); return { needs: B.needs().map(x => x.t), blind: pc.blind.length, accBlind: pa.blind.length, inc: Math.round(pa.income), exp: Math.round(pa.expense * 100) / 100 }; });
     ok(ka.needs.some(t => /^Overdue: invoice INV-1001/.test(t)), 'Needs you: the overdue invoice is missing');
@@ -76,6 +76,6 @@ rpc:function(name){window.__rpc=(window.__rpc||[]).concat([name]);return Promise
     await p.close(); }
   ok(fs.existsSync('playbooks/Dash-Books-Playbook.docx'), 'playbooks/Dash-Books-Playbook.docx is missing');
   await br.close();
-  console.log(faults.length ? 'i643: ' + faults.length + ' fault(s)\n' + faults.join('\n') : 'i643: 0 faults (35 sample screens, cash and both profit bases, Needs you, balanced journal, month close lock, signed in, no seat, sign-in card, phone)');
+  console.log(faults.length ? 'i643: ' + faults.length + ' fault(s)\n' + faults.join('\n') : 'i643: 0 faults (36 sample screens, cash and both profit bases, Needs you, balanced journal, month close lock, signed in, no seat, sign-in card, phone)');
   process.exit(faults.length ? 1 : 0);
 })();

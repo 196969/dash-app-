@@ -363,7 +363,9 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       var ctx2 = { contact: r.id, company: r.company || '' };
       var en = related('enrollment', 'contact', r.id);
       parts.push(h('div', { 'class': 'row noprint', style: 'gap:8px;margin-bottom:12px' },
-        r.email ? h('a', { 'class': 'btn ghost small', href: 'mailto:' + r.email, style: 'flex:0 0 auto' }, 'Email from my mail program') : null,
+        r.email && !r.stopped ? h('a', { 'class': 'btn ghost small', href: 'mailto:' + r.email, style: 'flex:0 0 auto' }, 'Email from my mail program') : null,
+        r.email && !r.stopped && r.consent !== 'No' ? tplPick(r) : null,
+        r.stopped ? h('span', { 'class': 'pill', style: 'flex:0 0 auto' }, 'Asked to stop: no email') : null,
         r.phone || r.mobile ? h('a', { 'class': 'btn ghost small', href: 'tel:' + String(r.mobile || r.phone).replace(/[^\d+]/g, ''), style: 'flex:0 0 auto' }, 'Call') : null,
         btn('Enroll in a sequence', function () { enrollPick([r]); }, 'ghost small'), btn('New deal', function () { newRecord('deal', { contact: r.id, company: r.company || '', name: (nm('company', r.company) || r.name) + ' · new business' }); }, 'ghost small')));
       if (en.length) parts.push(card('Sequences', miniTable(en, [['Sequence', function (e) { return nm('sequence', e.sequence); }], ['Step', function (e) { return e.step + 1; }], ['Next touch', function (e) { return fmtDate(e.next_due); }], ['Status', function (e) { return e.status; }]], 'enrollment')));
@@ -772,15 +774,15 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     title('Forecast', 'Open deals by the month they are expected to close');
     var open = rows('deal').filter(isOpen), t = new Date(), months = [];
     for (var i = 0; i < 6; i++) { var d = new Date(t.getFullYear(), t.getMonth() + i, 1); months.push(d.getFullYear() + '-' + pad(d.getMonth() + 1)); }
-    var noDate = open.filter(function (d) { return !d.close; });
+    var noDate = open.filter(function (d) { return !d.close; }), target = num(settings().target);
     var body = months.map(function (m) {
       var l = open.filter(function (d) { return d.close && d.close.slice(0, 7) === m; });
       var commit = l.filter(function (d) { return prob(d) >= 80; }), best = l.filter(function (d) { return prob(d) >= 40; });
       var won = rows('deal').filter(function (d) { return d.stage === 'Won' && String(d.won_on || '').slice(0, 7) === m; });
-      return h('tr', null, h('td', null, new Date(m + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })), h('td', null, money(sum(won, 'value'))), h('td', null, money(sum(commit, 'value'))), h('td', null, money(sum(best, 'value'))), h('td', null, money(sum(l, 'value'))), h('td', null, money(l.reduce(function (a, d) { return a + num(d.value) * prob(d) / 100; }, 0))), h('td', null, String(l.length)));
+      return h('tr', null, h('td', null, new Date(m + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })), h('td', null, money(sum(won, 'value'))), h('td', null, money(sum(commit, 'value'))), h('td', null, money(sum(best, 'value'))), h('td', null, money(sum(l, 'value'))), h('td', null, money(l.reduce(function (a, d) { return a + num(d.value) * prob(d) / 100; }, 0))), h('td', null, String(l.length)), target ? h('td', null, money(target)) : null, target ? h('td', null, sum(won, 'value') >= target ? 'Met' : money(target - sum(won, 'value')) + ' to go') : null);
     });
-    add($main, [note('Commit counts deals at 80% or more, best case at 40% or more, pipeline every open deal. Weighted multiplies each value by its win chance.'),
-      card(null, h('div', { 'class': 'tw' }, h('table', null, h('thead', null, h('tr', null, ['Month', 'Won', 'Commit', 'Best case', 'Pipeline', 'Weighted', 'Deals'].map(function (x) { return h('th', null, x); }))), h('tbody', null, body)))),
+    add($main, [note('Commit counts deals at 80% or more, best case at 40% or more, pipeline every open deal. Weighted multiplies each value by its win chance.' + (target ? ' The monthly won target is set on Settings.' : ' Set a monthly won target on Settings to see each month against it.')),
+      card(null, h('div', { 'class': 'tw' }, h('table', null, h('thead', null, h('tr', null, ['Month', 'Won', 'Commit', 'Best case', 'Pipeline', 'Weighted', 'Deals'].concat(target ? ['Target', 'To target'] : []).map(function (x) { return h('th', null, x); }))), h('tbody', null, body)))),
       noDate.length ? card('Open deals with no close date (' + noDate.length + ')', h('p', { 'class': 'small muted' }, 'They count in no month until they have one.'), miniTable(noDate, [['Deal', function (d) { return d.name; }], ['Stage', function (d) { return d.stage; }], ['Value', function (d) { return money(d.value); }]], 'deal')) : null]);
   };
   function hbars(pairs, fmt) { var max = Math.max.apply(null, pairs.map(function (p) { return p[1]; }).concat([1])); return h('div', null, pairs.map(function (p) { return h('div', { 'class': 'hbar' }, h('span', { 'class': 'l', title: p[0] }, p[0]), h('span', { 'class': 'b' }, h('i', { style: 'width:' + Math.round(100 * p[1] / max) + '%' })), h('span', { 'class': 'v' }, fmt ? fmt(p[1], p) : String(p[1]))); })); }
@@ -885,17 +887,28 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       box.appendChild(btn('Add a stage', function () { stages.push(['New stage', 50]); draw(); }, 'ghost small'));
     }
     draw();
-    var lostT = h('textarea'); lostT.value = s.lost.join('\n'); var srcT = h('textarea'); srcT.value = s.sources.join('\n'); var actT = h('textarea'); actT.value = s.activities.join('\n'); var stale = inp({ type: 'number', value: s.stale });
+    var lostT = h('textarea'); lostT.value = s.lost.join('\n'); var srcT = h('textarea'); srcT.value = s.sources.join('\n'); var actT = h('textarea'); actT.value = s.activities.join('\n'); var stale = inp({ type: 'number', value: s.stale }); var tgt = inp({ type: 'number', min: '0', step: '100', value: s.target || '', placeholder: 'Blank for none' });
+    var tpls = (Array.isArray(s.templates) ? s.templates : []).map(function (x) { return { name: x.name || '', subject: x.subject || '', body: x.body || '' }; }), tbox = h('div');   /* Item 645: email templates, as every serious CRM keeps */
+    function tdraw() { clear(tbox); tpls.forEach(function (t, i) { var n1 = inp({ value: t.name, 'aria-label': 'Template ' + (i + 1) + ' name' }), s1 = inp({ value: t.subject, 'aria-label': 'Template ' + (i + 1) + ' subject' }), b1 = h('textarea', { 'aria-label': 'Template ' + (i + 1) + ' message' }); b1.value = t.body; n1.addEventListener('input', function () { t.name = n1.value; }); s1.addEventListener('input', function () { t.subject = s1.value; }); b1.addEventListener('input', function () { t.body = b1.value; }); tbox.appendChild(h('div', { 'class': 'c', style: 'margin-bottom:8px' }, h('div', { 'class': 'fgrid' }, field('Name', n1), field('Subject', s1)), field('Message', b1), h('div', { style: 'margin-top:6px' }, btn('Remove this template', function () { tpls.splice(i, 1); tdraw(); }, 'ghost small')))); }); tbox.appendChild(btn('Add a template', function () { tpls.push({ name: 'New template', subject: '', body: 'Hello {first},\n\n\n\nWith thanks,\n' + (memberName(me()) || '') }); tdraw(); }, 'ghost small')); }
+    tdraw();   /* Item 645: a monthly won target, the quota every serious CRM carries */
     add($main, [card('Pipeline stages and win chance %', h('p', { 'class': 'small muted' }, 'Open stages in order. Won (100%) and Lost (0%) are always there.'), box),
-      card('Lists', h('div', { 'class': 'fgrid' }, field('Lost reasons (one a line)', lostT), field('Sources (one a line)', srcT), field('Touch types (one a line)', actT), field('A deal has gone quiet after this many days', stale))),
+      card('Lists', h('div', { 'class': 'fgrid' }, field('Lost reasons (one a line)', lostT), field('Sources (one a line)', srcT), field('Touch types (one a line)', actT), field('A deal has gone quiet after this many days', stale), field('Monthly won target ($)', tgt))),
+      card('Email templates', h('p', { 'class': 'small muted' }, 'Messages your team sends often. On a contact, Email with a template opens your own mail program with it filled in; {first} and {company} fill in. Dash Raptor never sends. Contacts who asked to stop are never offered one.'), tbox),
       h('div', { style: 'margin-top:12px' }, btn('Save settings', function () {
-        var d = { key: 'pipeline', name: 'Pipeline settings', stages: stages.filter(function (x) { return String(x[0]).trim(); }).map(function (x) { return [String(x[0]).trim(), Math.max(0, Math.min(100, num(x[1])))]; }), lost: lostT.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), sources: srcT.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), activities: actT.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), stale: num(stale.value) || 14 };
+        var d = { key: 'pipeline', name: 'Pipeline settings', stages: stages.filter(function (x) { return String(x[0]).trim(); }).map(function (x) { return [String(x[0]).trim(), Math.max(0, Math.min(100, num(x[1])))]; }), lost: lostT.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), sources: srcT.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), activities: actT.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), stale: num(stale.value) || 14, target: tgt.value === '' ? '' : Math.max(0, num(tgt.value)), templates: tpls.filter(function (t) { return String(t.name).trim() && (String(t.subject).trim() || String(t.body).trim()); }) };
         (rec ? saveRec(rec, d) : addRec('setting', d)).then(function () { SH.toast('Settings saved.'); render(); });
       }))]);
     ownerCards();
   };
     // Item 645: what world-class business software gives an owner on Settings: who did what (the audit trail the database already keeps)
   // and DashRite support access, off unless the owner switches it on for 1 to 14 days.
+  // Item 645: Email with a template. Fills {first} and {company}, opens the person's own mail program, logs nothing until they say it went.
+  function tplPick(r) {
+    var t = (settings().templates || []).filter(function (x) { return x && x.name; }); if (!t.length) return null;
+    var sl = h('select', { 'aria-label': 'Email with a template', 'class': 'btn ghost small', style: 'flex:0 0 auto;width:auto' }, [h('option', { value: '' }, 'Email with a template')].concat(t.map(function (x, i) { return h('option', { value: String(i) }, x.name); })));
+    sl.addEventListener('change', function () { var x = t[+sl.value]; if (!x) return; var co = nm('company', r.company) || '', fill = function (v) { return String(v || '').replace(/\{first\}/g, String(r.name || '').split(' ')[0]).replace(/\{company\}/g, co); }; location.href = 'mailto:' + r.email + '?subject=' + encodeURIComponent(fill(x.subject)) + '&body=' + encodeURIComponent(fill(x.body)); sl.value = ''; setTimeout(function () { if (confirm('Did the email go? Press OK to log it as a touch.')) addRec('activity', { type: 'Email', subject: fill(x.subject), date: today(), contact: r.id, company: r.company || '', who: me() }).then(refreshDrawer); }, 800); });
+    return sl;
+  }
   function ownerCards() {
     if (!isAdmin() || S.demo || !S.client) return;
     var sup = h('div'), log = h('div', null, h('p', { 'class': 'small muted' }, 'Reading\u2026'));

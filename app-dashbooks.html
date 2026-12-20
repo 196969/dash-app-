@@ -454,7 +454,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   // ---------------------------------------------------------------- the screens
   var NAV = [
     ['Work', [['today', 'Today', null], ['close', 'Close the month', 'journal'], ['reports', 'Reports', 'account']]],
-    ['Money in', [['invoices', 'Invoices', 'invoice'], ['recurring', 'Recurring invoices', 'recurring'], ['credits', 'Credit notes', 'credit'], ['payments', 'Payments received', 'payment'], ['receivables', 'Who owes you', 'invoice']]],
+    ['Money in', [['invoices', 'Invoices', 'invoice'], ['recurring', 'Recurring invoices', 'recurring'], ['credits', 'Credit notes', 'credit'], ['payments', 'Payments received', 'payment'], ['receivables', 'Who owes you', 'invoice'], ['customers', 'Customers', 'invoice']]],
     ['Money out', [['bills', 'Bills', 'bill'], ['payables', 'What you owe', 'bill'], ['receipts', 'Receipts', 'receipt'], ['claims', 'Expense claims', 'claim'], ['suppliers', 'Suppliers', 'supplier'], ['subs', 'Software subscriptions', 'subscription'], ['markets', 'Cost by market', 'bill']]],
     ['The books', [['statements', 'Bank and card lines', 'statement'], ['chart', 'Chart of accounts', 'account'], ['journal', 'Journal', 'journal'], ['budget', 'Budget', 'budget'], ['assets', 'Fixed assets', 'asset'], ['tax', 'Sales tax', 'taxrate']]],
     ['Payroll', [['payroll', 'People on payroll', 'employee'], ['bands', 'Pay bands', 'payband'], ['time', 'Time', 'timesheet'], ['register', 'Payroll register', 'payrun'], ['c1099', '1099 totals', 'supplier'], ['paychanges', 'Pay changes', 'paychange'], ['finalpay', 'Final pay', 'finalpay']]],
@@ -671,6 +671,34 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     add($main, [h('div', { 'class': 'kpis' }, Object.keys(b).map(function (k) { return kpi(k, money(b[k])); })),
       card('By customer', Object.keys(cust).length ? hbars(Object.keys(cust).map(function (k) { return [k, cust[k]]; }).sort(function (a, c) { return c[1] - a[1]; }), money) : h('p', { 'class': 'muted' }, 'Nobody owes you anything.')),
       card('Every sent invoice', miniTable(ok.sort(function (a, c) { return String(a.due || '').localeCompare(String(c.due || '')); }), [['Invoice', function (i) { return i.no + ' · ' + i.customer; }], ['Due', function (i) { return fmtDate(i.due); }], ['Days late', function (i) { return i.due && i.due < today() ? daysBetween(i.due, today()) : ''; }], ['Owed', function (i) { return money(due(i)); }]], 'invoice'))]);
+  };
+  // Item 645: Customers, as QuickBooks and Xero keep them: one line per customer from the invoices, credit notes and payments already here,
+  // with a statement to print or send from your own mail. Nothing new is stored; the name on the invoice is the customer.
+  function custData() {
+    var by = {}, y = today().slice(0, 4);
+    function c(n) { n = String(n || '').trim() || '(no name)'; return by[n] || (by[n] = { name: n, inv: [], cr: [], ytd: 0, owed: 0, late: 0, last: '' }); }
+    rows('invoice').filter(function (i) { return i.status !== 'Void' && i.status !== 'Draft'; }).forEach(function (i) { var x = c(i.customer); x.inv.push(i); if (String(i.date || '').slice(0, 4) === y) x.ytd += num(i.amount) * fx(i); if (i.status === 'Sent') { var d = due(i); x.owed += d; if (i.due && i.due < today()) x.late += d; } if (String(i.date || '') > x.last) x.last = i.date; });
+    rows('credit').filter(function (r) { return r.status !== 'Draft'; }).forEach(function (r) { c(r.customer).cr.push(r); });
+    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.owed - a.owed || a.name.localeCompare(b.name); });
+  }
+  function custStatement(x) {
+    var s = settings(), w = window.open('', '_blank'); if (!w) return SH.toast('Your browser blocked the print window.');
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]; }); };
+    var lines = []; x.inv.forEach(function (i) { lines.push([i.date, 'Invoice ' + i.no, num(i.amount) * fx(i), 0]); rows('payment').filter(function (p) { return p.invoice === i.id; }).forEach(function (p) { lines.push([p.date, 'Payment, invoice ' + i.no + (p.method ? ' (' + p.method + ')' : ''), 0, num(p.amount)]); }); });
+    x.cr.forEach(function (r) { lines.push([r.date, 'Credit note ' + r.no, 0, num(r.amount)]); });
+    lines.sort(function (a, b) { return String(a[0]).localeCompare(String(b[0])); }); var bal = 0;
+    var tr = lines.map(function (l) { bal = cents(bal + l[2] - l[3]); return '<tr><td>' + esc(fmtDate(l[0])) + '</td><td>' + esc(l[1]) + '</td><td style="text-align:right">' + (l[2] ? esc(money(l[2])) : '') + '</td><td style="text-align:right">' + (l[3] ? esc(money(l[3])) : '') + '</td><td style="text-align:right">' + esc(money(bal)) + '</td></tr>'; }).join('');
+    w.document.write('<!DOCTYPE html><title>Statement · ' + esc(x.name) + '</title><body style="font:14px/1.5 Arial,sans-serif;color:#0F1B2D;padding:40px;max-width:760px;margin:auto"><h1 style="margin:0">Statement</h1><p>' + esc(s.legal_name || (S.company && S.company.name) || '') + '</p><p><b>To:</b> ' + esc(x.name) + '<br>As of ' + esc(fmtDate(today())) + '</p><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;border-bottom:1px solid #999">Date</th><th style="text-align:left;border-bottom:1px solid #999">Item</th><th style="text-align:right;border-bottom:1px solid #999">Charged</th><th style="text-align:right;border-bottom:1px solid #999">Paid or credited</th><th style="text-align:right;border-bottom:1px solid #999">Balance</th></tr>' + tr + '</table><p style="margin-top:24px">Amount owed on invoices still open: <b>' + esc(money(x.owed)) + '</b></p><script>window.print()<\/script></body>');
+    w.document.close();
+  }
+  VIEWS.customers = function () {
+    title('Customers', 'Everyone you invoice: what they have bought this year, what they owe, and a statement');
+    var list = custData(), q = low(S.filters['customers.q'] || ''), shown = list.filter(function (x) { return !q || low(x.name).indexOf(q) !== -1; });
+    var tot = list.reduce(function (a, x) { return a + x.owed; }, 0), late = list.reduce(function (a, x) { return a + x.late; }, 0);
+    add($main, [toolbar({ ph: 'Search customers', csv: function () { SH.csv('dash-books-customers.csv', [['Customer', 'Invoiced this year (USD)', 'Owed (USD)', 'Late (USD)', 'Last invoice']].concat(shown.map(function (x) { return [x.name, cents(x.ytd), cents(x.owed), cents(x.late), x.last]; }))); } }),
+      h('div', { 'class': 'kpis' }, kpi('Customers', list.length), kpi('Owed to you', money(tot)), kpi('Of it late', money(late))),
+      card(null, shown.length ? h('div', { 'class': 'tw', tabindex: '0' }, h('table', null, h('thead', null, h('tr', null, ['Customer', 'Invoiced this year', 'Owed', 'Late', 'Last invoice', ''].map(function (x) { return h('th', { scope: 'col' }, x); }))), h('tbody', null, shown.map(function (x) { return h('tr', null, h('td', null, x.name), h('td', null, money(x.ytd)), h('td', null, money(x.owed)), h('td', null, x.late ? money(x.late) : ''), h('td', null, fmtDate(x.last)), h('td', null, btn('Statement', function () { custStatement(x); }, 'ghost small'))); })))) : h('p', { 'class': 'muted' }, list.length ? 'No customer matches.' : 'No sent invoices yet. A customer appears here with their first sent invoice.')),
+      h('p', { 'class': 'small muted' }, 'Invoices in another currency count at their rate to US dollars; one with no rate counts as nothing here and shows on Today. Drafts and void invoices are left out.')]);
   };
   VIEWS.payables = function () {
     title('What you owe', 'Bills to pay by how late they are');
