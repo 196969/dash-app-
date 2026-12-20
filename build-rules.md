@@ -793,3 +793,8 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - **playbooks/Dash-Books-Playbook.docx:** 22 pages, first edition, verify: no faults.
 
 **Proved:** sweep/i643.js 0 faults (35 sample screens, cash $38,977.65, both profit bases, Needs you, unbalanced entry refused, month close locks, signed in saves as books, no seat, sign-in card, phone); a planted fault (the balance check removed) is caught. axe WCAG 2 A and AA 0 on every screen, light and dark. i642 still 0 faults after the shared company-list fix.
+
+## Item 644 · Dash Publishing gets its own address (20 Dec 2026)
+- The Chair: "dash publishing needs its own address, same as the other ones." publishing.dashriteadvisory.com is served by the dash-products Worker: app-publishing.html, its manifest, its playbook and its own icons (pub-180, pub-192, pub-512), plus the shared kit; any other page answers 404.
+- dash-api allows the address (api/_ss.js origins). Dash Publishing is not a sold product, so it is not added to PRODUCTS.
+- The Chair deploys the Worker, adds the custom domain and adds https://publishing.dashriteadvisory.com/** to the Supabase sign-in redirects. The GitHub address keeps working until the new one is proved live.
