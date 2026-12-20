@@ -817,3 +817,10 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Files: dash-api 035 makes the private dash-files bucket (10 MB a file) with rules that follow each record kind (dash_file_can over core_can). DashShell.filesCard puts Files on every record in Raptor and Books: add (up to 10 MB), open (a two-minute signed link), remove by role. test_035.sh 148/148; sweep/i646.js 0 faults.
 - Custom fields (Raptor): Settings, Custom fields, for companies, contacts, deals and leads: text, number, date, choice list or yes or no, kept on the record as cf_<key>; they show on each form, export, import by name or column and search. sweep/i646.js 0 faults.
 - dash-shell.js version 646; every app loads dash-shell.js?v=646.
+
+## Item 647 (20 Dec 2026): the four live standalones mirrored in-house
+- `_dashFamily()` in index.html is the one list of the four live standalones (Dash Raptor, Dash Books, Dash Ascend, Dash Publishing): name, live address, playbook and purpose. Live links, the glossary, the Playbooks card and the Books home read it; nothing repeats it by hand.
+- Live links & glossary: a "Dash family · live" group leads, each app with its address and its playbook download. The glossary opens with the four apps, Dash Raptor (in-house) and one sign-in, each with a working link and the playbook.
+- Books home: "Dash family · financial opportunities" counts invoices and open deals that name each app, billed, paid and open. No figure is typed; none found reads as an honest zero.
+- gen_launchers.py writes the family cards with the live addresses for Raptor, Ascend and Books. apps.html and links.html carry "The four live standalones" and the four playbooks. The Word live links directory is rebuilt from links.html.
+- sweep/philosophy.js and sweep/i560.js read the Open the app row as nine links (eight family apps plus Publishing), four of them at their own addresses (Item 645).

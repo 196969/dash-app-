@@ -13,11 +13,13 @@ def registry(ix):
     rows = re.findall(r"\['(\w+)', '((?:[^'\\]|\\.)*)', '\w+', '((?:[^'\\]|\\.)*)'", m.group(1))
     un = lambda x: re.sub(r"\\+'", "'", re.sub(r'\\+u([0-9a-fA-F]{4})', lambda k: chr(int(k.group(1), 16)), x))  # index.html is JSON-encoded: escapes arrive doubled
     return [(i, un(n), un(p)) for i, n, p in rows]
+LIVE = {'crm': 'https://raptor.dashriteadvisory.com/', 'ascend': 'https://ascend.dashriteadvisory.com/', 'books': 'https://books.dashriteadvisory.com/'}  # Item 647: the live standalones open at their own addresses
+href = lambda i, base: LIVE.get(i, base + 'app-' + i + '.html')
 esc = lambda x: x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 def gen_apps(R):
-    return OPEN + ''.join(f'<a class="c t" href="app-{i}.html"><b>{esc(n)}</b><br><span style="color:#aab1c5">{esc(p)}</span></a>' for i, n, p in R) + CLOSE
+    return OPEN + ''.join(f'<a class="c t" href="{href(i, '')}"><b>{esc(n)}</b><br><span style="color:#aab1c5">{esc(p)}</span></a>' for i, n, p in R) + CLOSE
 def gen_links(R):
-    return OPEN + ''.join(f'<a class="card" href="https://196969.github.io/dash-app-/app-{i}.html" target="_blank" rel="noopener"><span class="nm">{esc(n)}</span><span class="ds">{esc(p)}.</span><span class="go">Open &#8599;</span></a>' for i, n, p in R) + CLOSE
+    return OPEN + ''.join(f'<a class="card" href="{href(i, 'https://196969.github.io/dash-app-/')}" target="_blank" rel="noopener"><span class="nm">{esc(n)}</span><span class="ds">{esc(p)}.</span><span class="go">Open &#8599;</span></a>' for i, n, p in R) + CLOSE
 def build(root):
     ix = open(os.path.join(root, 'index.html'), encoding='utf-8').read(); R = registry(ix); w = WORDS[len(R)]
     out = {}
