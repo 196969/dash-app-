@@ -2,7 +2,7 @@
    replaces the cached copy when online; cached shell served only when offline.
    Same-origin GET requests only. Registered from index.html; unsupported
    browsers and file:// skip registration silently. */
-const CACHE = 'dash-shell-v230';
+const CACHE = 'dash-shell-v231';
 const SHELL = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', (e) => {
@@ -30,6 +30,13 @@ self.addEventListener('fetch', (e) => {
   if (req.cache === 'no-store' || req.cache === 'no-cache' || req.cache === 'reload') return;   /* Item 523 · a read that asks for fresh bytes goes to the network: the build stamp's manifest, Dash Performance's register and its proof reads */
   const isShell = req.mode === 'navigate' || url.href.split('#')[0].split('?')[0] === SHELL || url.pathname === new URL(self.registration.scope).pathname;
   if (isShell) {
+    /* Item 645 · on the Dash apps' own addresses (raptor., books., ascend., publishing.) the page always comes fresh from the network when
+       online, so a change shows on the first visit, the shared sign-in included; the saved copy is used only offline. */
+    if (/(^|\.)dashriteadvisory\.com$/i.test(self.location.hostname)) {
+      const key0 = url.href.split('#')[0].split('?')[0];
+      e.respondWith(fetch(url.href.split('#')[0], { cache: 'no-cache', credentials: 'same-origin' }).then((res) => { if (res && res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key0, copy)); } return res; }).catch(() => caches.match(key0).then((h) => h || caches.match(req))));
+      return;
+    }
     /* Item 495 · the phone's own copy first, refreshed in the background; a newer build is announced to the page */
     const key = url.href.split('#')[0].split('?')[0];
     const work = caches.open(CACHE).then((c) => c.match(key).then((hit) => {

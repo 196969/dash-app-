@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=645"></script>
+<script src="dash-shell.js?v=645b"></script>
 <style>
 /* Dash Raptor's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -1020,10 +1020,10 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     var mode = 'in', box = h('div'); left.appendChild(box);
     function draw() {
       clear(box);
-      var em = inp({ type: 'email', autocomplete: 'email', placeholder: 'you@yourcompany.com' }); em.value = pwSignIn.email || '';
+      var em = inp({ type: 'email', autocomplete: 'email', placeholder: 'you@yourcompany.com' }); em.value = pwSignIn.email || (window.DashShell && window.DashShell.lastEmail ? window.DashShell.lastEmail() : '');   /* Item 645: the form shows your email */ setTimeout(function () { if (em.value && pw && document.body.contains(pw) && !document.activeElement.matches('input,textarea,select')) pw.focus(); }, 0);
       var pw = mode === 'forgot' ? null : pwInput(mode === 'new' ? 'new-password' : 'current-password'), pw2 = mode === 'new' ? pwInput('new-password') : null;
       var msg = h('div', { 'aria-live': 'polite' }), say = function (t, bad) { clear(msg); msg.appendChild(note(t, bad)); };
-      var email = function () { var e = em.value.trim(); pwSignIn.email = e; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { say('Enter your work email.', true); return null; } return e.toLowerCase(); };
+      var email = function () { var e = em.value.trim(); pwSignIn.email = e; if (window.DashShell && window.DashShell.rememberEmail) window.DashShell.rememberEmail(e); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { say('Enter your work email.', true); return null; } return e.toLowerCase(); };
       var b = h('button', { type: 'button', 'class': 'btn', onclick: function () {
         var e = email(); if (!e) return;
         if (mode === 'forgot') { b.disabled = true; say('Sending…'); client.auth.resetPasswordForEmail(e, { redirectTo: location.origin + location.pathname }).then(function (r) { b.disabled = false; if (r && r.error) say('Could not send: ' + r.error.message, true); else say('Check your email for one link. It opens here so you can choose a new password. After that, you sign in with your password.'); }); return; }

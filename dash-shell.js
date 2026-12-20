@@ -117,10 +117,15 @@
     if (!DOM) return undefined;
     return {
       getItem: function (k) { var v = cGet(k); if (v != null) return v; try { v = localStorage.getItem(k); if (v != null) { cSet(k, v); return v; } } catch (e) {} return null; },   /* a sign-in kept on this address before the shared one moves across */
-      setItem: function (k, v) { cSet(k, v); try { localStorage.removeItem(k); } catch (e) {} },
+      setItem: function (k, v) { cSet(k, v); try { localStorage.removeItem(k); } catch (e) {} try { var u = JSON.parse(v); if (u && u.user && u.user.email) rememberEmail(u.user.email); } catch (e) {} },
       removeItem: function (k) { cDel(k); try { localStorage.removeItem(k); } catch (e) {} }
     };
   }
+  // Item 645: the sign-in form remembers your email (never the password). On the dashriteadvisory.com addresses it is one cookie for all
+  // four apps, written whenever a sign-in is kept, and it stays after you sign out so the form shows it next time.
+  var EK = 'dash-email';
+  function rememberEmail(e) { e = String(e || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return; if (DOM) put(EK, encodeURIComponent(e), 31536000); try { localStorage.setItem(EK, e); } catch (x) {} }
+  function lastEmail() { var v = DOM ? jar()[EK] : null; if (v) { try { return decodeURIComponent(v); } catch (x) {} } try { return localStorage.getItem(EK) || ''; } catch (x) { return ''; } }
   function clearAuth() {
     try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
     if (DOM) Object.keys(jar()).forEach(function (k) { var b = k.replace(/\.(n|\d+)$/, ''); if (/^sb-.*-auth-token/.test(b)) cDel(b); });
@@ -155,5 +160,5 @@
   }
 
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, sharedSignIn: !!DOM, version: '645' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, sharedSignIn: !!DOM, version: '645' };
 })();

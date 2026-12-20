@@ -37,7 +37,7 @@
 details.edit>summary{cursor:pointer;font-weight:600;color:var(--dk-link);list-style:none}details.edit>summary::-webkit-details-marker{display:none}details.edit>summary::before{content:'\25B8  '}details.edit[open]>summary::before{content:'\25BE  '}details.edit[open]>summary{margin-bottom:12px}
 .who .me b,.who .me span{white-space:nowrap}
 </style>
-<script src="dash-shell.js?v=645"></script>
+<script src="dash-shell.js?v=645b"></script>
 </head><body class="dk">
 <a class="sr" href="#main">Skip to content</a>
 <div class="dk-app">
@@ -925,10 +925,10 @@ function needs() { var out = needs0(); if (!isOwner()) return out; contracts().f
     var mode = 'in', box = h('div'); left.appendChild(box);
     function draw() {
       clear(box);
-      var em = inp({ type: 'email', autocomplete: 'email', placeholder: 'you@yourcompany.com' }); em.value = pwSignIn.email || '';
+      var em = inp({ type: 'email', autocomplete: 'email', placeholder: 'you@yourcompany.com' }); em.value = pwSignIn.email || (window.DashShell && window.DashShell.lastEmail ? window.DashShell.lastEmail() : '');   /* Item 645: the form shows your email */ setTimeout(function () { if (em.value && pw && document.body.contains(pw) && !document.activeElement.matches('input,textarea,select')) pw.focus(); }, 0);
       var pw = mode === 'forgot' ? null : pwInput(mode === 'new' ? 'new-password' : 'current-password'), pw2 = mode === 'new' ? pwInput('new-password') : null;
       var msg = h('div', { 'aria-live': 'polite' }), say = function (t, bad) { clear(msg); msg.appendChild(note(t, bad)); };
-      var email = function () { var e = em.value.trim(); pwSignIn.email = e; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { say('Enter your ' + word + '.', true); return null; } return e.toLowerCase(); };
+      var email = function () { var e = em.value.trim(); pwSignIn.email = e; if (window.DashShell && window.DashShell.rememberEmail) window.DashShell.rememberEmail(e); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { say('Enter your ' + word + '.', true); return null; } return e.toLowerCase(); };
       var b = h('button', { type: 'button', 'class': 'btn', onclick: function () {
         var e = email(); if (!e) return;
         if (mode === 'forgot') { b.disabled = true; say('Sending…'); client.auth.resetPasswordForEmail(e, { redirectTo: location.origin + location.pathname }).then(function (r) { b.disabled = false; if (r && r.error) say('Could not send: ' + r.error.message, true); else say('Check your email for one link. It opens here so you can choose a new password. After that, you sign in with your password.'); }); return; }

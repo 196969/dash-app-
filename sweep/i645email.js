@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs');const KIT=fs.readFileSync(__dirname+'/../dash-shell.js','utf8');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext();const F=[];
+await ctx.route(/https:\/\/(raptor|books|ascend|publishing)\.dashriteadvisory\.com\/.*/,r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><script>'+KIT+'<\/script>'}));
+const p=await ctx.newPage();await p.goto('https://raptor.dashriteadvisory.com/');
+await p.evaluate(()=>DashShell.authStorage().setItem('sb-x-auth-token',JSON.stringify({access_token:'a',user:{email:'TEdick@DashRiteAdvisory.com'}})));
+await p.evaluate(()=>DashShell.clearAuth());
+await p.goto('https://publishing.dashriteadvisory.com/');const e=await p.evaluate(()=>DashShell.lastEmail());
+if(e!=='tedick@dashriteadvisory.com')F.push('email not remembered across apps after sign-out: '+e);
+const c=await p.evaluate(()=>document.cookie);if(/auth-token/.test(c))F.push('sign-in left after sign out');
+await b.close();console.log(F.length?F.join('\n'):'email: 0 faults (kept with the sign-in, shown on another app, stays after sign-out, no password kept)');})();
