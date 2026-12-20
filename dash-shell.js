@@ -16,8 +16,8 @@
   // ---- theme
   function theme(set) {
     var root = document.documentElement;
-    if (set === 'light' || set === 'dark') { root.setAttribute('data-theme', set); store(KEY, set); }
-    else if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', store(KEY) === 'light' ? 'light' : 'dark');   /* DashRite dark by default */
+    if (set === 'light' || set === 'dark') { root.setAttribute('data-theme', set); store(KEY, set); try { if (/(^|\.)dashriteadvisory\.com$/i.test(location.hostname)) document.cookie = KEY + '=' + set + '; Domain=.dashriteadvisory.com; Path=/; Max-Age=31536000; Secure; SameSite=Lax'; } catch (e) {} }
+    else if (!root.getAttribute('data-theme')) { var ck = (document.cookie.match(/(?:^|; )dash-theme=(light|dark)/) || [])[1]; root.setAttribute('data-theme', (ck || store(KEY)) === 'light' ? 'light' : 'dark'); }   /* DashRite dark by default; Item 645: the choice follows you across the Dash apps */
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#0D1526' : '#0D1625');
     return root.getAttribute('data-theme');
   }
@@ -102,6 +102,58 @@
   }
   function print(title) { var t = document.title; if (title) document.title = title; window.print(); setTimeout(function () { document.title = t; }, 500); }
 
+
+  // ---- Item 645: one sign-in across the Dash apps. On any *.dashriteadvisory.com address the sign-in is kept in cookies for the whole
+  // domain (in pieces, Secure, SameSite=Lax), so Dash Ascend, Dash Raptor, Dash Books and Dash Publishing share it: open another app and
+  // you are already signed in; sign out of one and you are signed out of all of them in this browser. Anywhere else (the GitHub address,
+  // a test server) it returns nothing and the sign-in library keeps its own storage, as before.
+  var DOM = /(^|\.)dashriteadvisory\.com$/i.test(location.hostname) ? '.dashriteadvisory.com' : null, PIECE = 3000;
+  function jar() { var m = {}; (document.cookie || '').split('; ').forEach(function (x) { var i = x.indexOf('='); if (i > 0) m[x.slice(0, i)] = x.slice(i + 1); }); return m; }
+  function put(k, v, age) { document.cookie = k + '=' + v + '; Domain=' + DOM + '; Path=/; Max-Age=' + age + '; Secure; SameSite=Lax'; }
+  function cGet(k) { var m = jar(), n = +(m[k + '.n'] || 0), s = ''; if (!n) return null; for (var i = 0; i < n; i++) { if (m[k + '.' + i] == null) return null; s += m[k + '.' + i]; } try { return decodeURIComponent(s); } catch (e) { return null; } }
+  function cDel(k) { var m = jar(), n = +(m[k + '.n'] || 0); for (var i = 0; i < Math.max(n, 8); i++) if (m[k + '.' + i] != null) put(k + '.' + i, '', 0); if (m[k + '.n'] != null) put(k + '.n', '', 0); }
+  function cSet(k, v) { var e = encodeURIComponent(v), parts = []; for (var i = 0; i < e.length; i += PIECE) parts.push(e.slice(i, i + PIECE)); cDel(k); parts.forEach(function (p, i) { put(k + '.' + i, p, 2592000); }); put(k + '.n', String(parts.length), 2592000); }
+  function authStorage() {
+    if (!DOM) return undefined;
+    return {
+      getItem: function (k) { var v = cGet(k); if (v != null) return v; try { v = localStorage.getItem(k); if (v != null) { cSet(k, v); return v; } } catch (e) {} return null; },   /* a sign-in kept on this address before the shared one moves across */
+      setItem: function (k, v) { cSet(k, v); try { localStorage.removeItem(k); } catch (e) {} },
+      removeItem: function (k) { cDel(k); try { localStorage.removeItem(k); } catch (e) {} }
+    };
+  }
+  function clearAuth() {
+    try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+    if (DOM) Object.keys(jar()).forEach(function (k) { var b = k.replace(/\.(n|\d+)$/, ''); if (/^sb-.*-auth-token/.test(b)) cDel(b); });
+  }
+
+  // ---- Item 645: the Dash apps menu. Every standalone links to the others at their own addresses; with the shared sign-in above,
+  // moving between them needs no new sign-in. Opens in the same tab, so the browser's Back returns.
+  var APPS = [
+    ['ascend', 'Dash Ascend', 'People and performance', 'https://ascend.dashriteadvisory.com/'],
+    ['raptor', 'Dash Raptor', 'The CRM', 'https://raptor.dashriteadvisory.com/'],
+    ['books', 'Dash Books', 'The books of record', 'https://books.dashriteadvisory.com/'],
+    ['publishing', 'Dash Publishing', 'Dash Publishing LLC', 'https://publishing.dashriteadvisory.com/']
+  ];
+  function appsMenu(current) {
+    var wrap = el('div', { 'class': 'dk-apps' }), open = false;
+    var b = el('button', { type: 'button', 'class': 'dk-iconbtn', 'aria-haspopup': 'true', 'aria-expanded': 'false', text: 'Dash apps' });
+    var list = el('div', { 'class': 'dk-apps-menu', hidden: 'hidden', role: 'menu', 'aria-label': 'Dash apps' });
+    APPS.forEach(function (a) {
+      var here = a[0] === current;
+      list.appendChild(el('a', { href: a[3], role: 'menuitem', 'aria-current': here ? 'page' : null, 'class': here ? 'here' : null }, [el('b', { text: a[1] }), el('span', { text: here ? 'You are here' : a[2] })]));
+    });
+    function set(v) { open = v; if (v) list.removeAttribute('hidden'); else list.setAttribute('hidden', 'hidden'); b.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v) { var f = list.querySelector('a'); if (f) f.focus(); } }
+    b.addEventListener('click', function (e) { e.stopPropagation(); set(!open); });
+    list.addEventListener('keydown', function (e) { var it = [].slice.call(list.querySelectorAll('a')), i = it.indexOf(document.activeElement); if (e.key === 'Escape') { set(false); b.focus(); } else if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); } });
+    document.addEventListener('click', function (e) { if (open && !wrap.contains(e.target)) set(false); });
+    wrap.appendChild(b); wrap.appendChild(list);
+    if (!document.getElementById('dkAppsCss')) document.head.appendChild(el('style', { id: 'dkAppsCss', text: '.dk-apps{position:relative;display:inline-block}.dk-apps-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:250px;background:var(--surface,#14213a);color:var(--ink,#eef3ff);border:1px solid var(--line,#2b3a5a);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)}.dk-apps-menu a{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none}.dk-apps-menu a:hover,.dk-apps-menu a:focus{background:rgba(127,150,200,.18);outline:none}.dk-apps-menu a.here{box-shadow:inset 3px 0 0 #f5b301}.dk-apps-menu span{font-size:12px;opacity:.8}' }));
+    return wrap;
+  }
+  function appsCard(current, mk) {   /* the same list as a block of links, for My account */
+    return el('div', { 'class': 'dk-apps-list' }, APPS.map(function (a) { return el('p', {}, [el('a', { href: a[3] }, [a[1]]), document.createTextNode(a[0] === current ? ' · you are here' : ' · ' + a[2])]); }));
+  }
+
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, version: '578' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, sharedSignIn: !!DOM, version: '645' };
 })();

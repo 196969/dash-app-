@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Books — DashRite Advisory LLC</title>
+<script>/* Item 645: this app lives at its own address; the old GitHub address forwards there, keeping a sign-in link's token */if(location.hostname==='196969.github.io')location.replace('https://books.dashriteadvisory.com/'+location.search+location.hash);</script>
 <link rel="manifest" href="app-dashbooks.webmanifest">
 <meta name="theme-color" content="#0D1625">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dash-mono-192.png">
@@ -8,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=642"></script>
+<script src="dash-shell.js?v=645"></script>
 <style>
 /* Dash Books' own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -487,7 +488,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   function whoDraw() {
     clear($who); clear($tools);
     var r = btn('Refresh', function () { reload(); }, 'ghost small'); r.title = 'Read the latest from everyone';
-    add($tools, [S.jump || null, h('span', { 'class': 'upd', id: 'upd' }, S.last ? 'Updated ' + S.last.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''), r, SH.themeButton ? SH.themeButton() : null]);
+    add($tools, [S.jump || null, h('span', { 'class': 'upd', id: 'upd' }, S.last ? 'Updated ' + S.last.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''), r, SH.appsMenu ? SH.appsMenu('books') : null, SH.themeButton ? SH.themeButton() : null]);
     if (S.me) add($who, [h('div', { 'class': 'me' }, h('div', null, h('b', null, memberName(me())), h('span', null, (S.company ? S.company.name : '') + ' · ' + role())), avatar(memberName(me()), false)),
       S.companies && S.companies.length > 1 ? btn('Switch company', function () { S.store = null; pickCompany(); }, 'ghost small') : null,
       btn(S.demo ? 'Leave the sample' : 'Sign out', signOut, 'ghost small')]);
@@ -825,10 +826,52 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     var s = settings(), rec = settingRec(), ln = inp({ value: s.legal_name || (S.company ? S.company.name : '') }), fy = sel([['01', 'January'], ['02', 'February'], ['03', 'March'], ['04', 'April'], ['05', 'May'], ['06', 'June'], ['07', 'July'], ['08', 'August'], ['09', 'September'], ['10', 'October'], ['11', 'November'], ['12', 'December']], s.fiscal_start), ein = sel([['', 'Not yet'], ['Yes', 'Yes, on file with the CPA']], s.ein_on_file || ''), st = inp({ value: s.state || '' });
     add($main, [card('The company', h('div', { 'class': 'fgrid' }, field('Legal name', ln), field('State of formation', st), field('First month of the fiscal year', fy), field('EIN on file (the number is never kept here)', ein)), h('div', { style: 'margin-top:12px' }, btn('Save settings', function () { var d = { key: 'books', legal_name: ln.value, state: st.value, fiscal_start: fy.value, ein_on_file: ein.value }; (rec ? saveRec(rec, d) : addRec('setting', d)).then(function () { SH.toast('Settings saved.'); render(); }); }))),
       card('Closed months', h('p', null, s.lock_date ? 'Closed through ' + fmtDate(s.lock_date) + '.' : 'No month is closed yet.'), lnk('Open Close the month', function () { go('close'); }))]);
+    ownerCards();
   };
+    // Item 645: what world-class business software gives an owner on Settings: who did what (the audit trail the database already keeps)
+  // and DashRite support access, off unless the owner switches it on for 1 to 14 days.
+  function ownerCards() {
+    if (!isAdmin() || S.demo || !S.client) return;
+    var sup = h('div'), log = h('div', null, h('p', { 'class': 'small muted' }, 'Reading\u2026'));
+    if (role() === 'owner') {
+      S.client.from('dash_companies').select('support_access_until').eq('id', S.company.id).then(function (r) {
+        var until = r.data && r.data[0] && r.data[0].support_access_until, on = until && new Date(until) > new Date();
+        clear(sup); add(sup, [h('p', null, on ? 'On until ' + new Date(until).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) + '.' : 'Off. DashRite cannot read your records.'),
+          h('div', { 'class': 'row', style: 'gap:8px' }, [[0, 'Switch off'], [1, 'On for 1 day'], [7, 'On for 7 days'], [14, 'On for 14 days']].map(function (o) { return h('div', { style: 'flex:0 0 auto' }, btn(o[1], function () { S.client.rpc('dash_support_access', { c: S.company.id, days: o[0] }).then(function (x) { if (x.error) SH.toast('Not saved: ' + x.error.message); else { SH.toast(o[0] ? 'Support access is on for ' + o[0] + ' day' + (o[0] === 1 ? '' : 's') + '.' : 'Support access is off.'); render(); } }); }, o[0] ? 'ghost small' : 'small')); }))]);
+      });
+      $main.appendChild(card('DashRite support access', h('p', { 'class': 'small muted' }, 'Only the owner switches this on, for up to 14 days, when you want DashRite to look at your records with you. It switches itself off; every look is in the audit trail.'), sup));
+    }
+    S.client.from('dash_audit').select('at,who,what').eq('company', S.company.id).order('id', { ascending: false }).limit(200).then(function (r) {
+      var rowsA = r.data || []; clear(log);
+      if (r.error) return log.appendChild(note('The audit trail could not be read: ' + r.error.message, true));
+      if (!rowsA.length) return log.appendChild(h('p', { 'class': 'muted' }, 'Nothing recorded yet.'));
+      add(log, [h('div', { 'class': 'tw', tabindex: '0' }, h('table', null, h('thead', null, h('tr', null, ['When', 'Who', 'What'].map(function (x) { return h('th', { scope: 'col' }, x); }))), h('tbody', null, rowsA.map(function (a) { return h('tr', null, h('td', null, new Date(a.at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })), h('td', null, memberName(a.who) || a.who), h('td', null, a.what)); })))),
+        h('div', { style: 'margin-top:10px' }, btn('Download CSV', function () { SH.csv('audit-trail-' + new Date().toISOString().slice(0, 10) + '.csv', [['When', 'Who', 'What']].concat(rowsA.map(function (a) { return [a.at, a.who, a.what]; }))); }, 'ghost small'))]);
+    });
+    $main.appendChild(card('Audit trail', h('p', { 'class': 'small muted' }, 'Every change anyone makes, newest first (the latest 200). Nobody can change or remove a line, owners included.'), log));
+  }
   VIEWS.account = function () {
     title('My account', memberName(me()));
-    add($main, [card('Signed in as', h('p', null, h('b', null, memberName(me())), ' · ', me()), h('p', { 'class': 'small muted' }, (S.company ? S.company.name : '') + ' · your role: ' + role())), pwCard(),
+    var mine = S.members.filter(function (x) { return low(x.email) === me(); })[0] || {}, nmI = inp({ value: mine.name || '', autocomplete: 'name', maxlength: '80' }), nmMsg = h('div', { 'aria-live': 'polite' }), last = h('span');
+    if (S.client && !S.demo) S.client.auth.getSession().then(function (r) { var u = r && r.data && r.data.session && r.data.session.user; if (u && u.last_sign_in_at) last.textContent = 'Last signed in ' + new Date(u.last_sign_in_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) + '.'; }).catch(function () {});
+    var saveName = btn('Save my name', function () {
+      var v = nmI.value.trim(); clear(nmMsg); if (!v) return showErr(nmMsg, 'Enter your name.');
+      if (S.demo) { SH.toast('The sample saves nothing.'); return; }
+      saveName.disabled = true;
+      S.client.rpc('dash_set_my_name', { person_name: v }).then(function (r) { saveName.disabled = false; if (r.error) return showErr(nmMsg, /function/i.test(r.error.message) ? 'Changing your own name switches on once the 034 database step is run.' : 'Not saved: ' + r.error.message); return loadMembers().then(function () { SH.toast('Your name is saved in every Dash company you belong to.'); render(); }); });
+    }, 'small');
+    var everywhere = btn('Sign out on every device', function () {
+      if (S.demo) return signOut();
+      if (!confirm('Sign out of every Dash app on every device where you are signed in?')) return;
+      S.client.auth.signOut({ scope: 'global' }).catch(function () {}).then(function () { signOut(); });
+    }, 'ghost small');
+    add($main, [
+      card('Signed in as', h('p', null, h('b', null, memberName(me())), ' \u00b7 ', me()), h('p', { 'class': 'small muted' }, (S.company ? S.company.name : '') + ' \u00b7 your role: ' + role() + ' ', last)),
+      card('Your name', h('p', { 'class': 'small muted' }, 'The name your team sees on records, tasks and the audit trail. Your role and access are set by an owner or admin on Team.'), field('Name', nmI), h('div', { style: 'margin-top:10px' }, saveName), nmMsg),
+      pwCard(),
+      card('Your Dash apps', h('p', { 'class': 'small muted' }, 'One sign-in opens every Dash app at its dashriteadvisory.com address: move between them from Dash apps at the top, with no new sign-in. Signing out of one signs you out of all of them in this browser.'), SH.appsCard ? SH.appsCard('books') : null),
+      S.companies && S.companies.length ? card('Your companies', h('div', { 'class': 'list' }, S.companies.map(function (c) { return h('div', null, h('div', { 'class': 'grow' }, h('b', null, c.name), h('div', { 'class': 'small muted' }, c.role + (S.company && c.id === S.company.id ? ' \u00b7 open now' : ''))), S.company && c.id !== S.company.id ? btn('Open', function () { if (S.dirty && !confirm('Leave without saving your changes?')) return; S.dirty = false; openCompany(c); }, 'ghost small') : null); }))) : null,
+      card('Sign-in', h('p', { 'class': 'small muted' }, 'Sign out here ends this browser\u2019s sign-in for every Dash app. Sign out on every device also ends it on your phone and any other computer.'), h('div', { 'class': 'row', style: 'gap:8px' }, h('div', { style: 'flex:0 0 auto' }, btn(S.demo ? 'Leave the sample' : 'Sign out here', signOut, 'ghost small')), h('div', { style: 'flex:0 0 auto' }, everywhere))),
       card('This device', h('p', { 'class': 'small muted' }, 'Install Dash Books as an app: in Chrome or Edge, the install icon in the address bar; on an iPhone, Share then Add to Home Screen. Your books live in the cloud, so any device you sign in on reads the same books.'))]);
   };
   var GLOSSARY = [
@@ -856,6 +899,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       card('How to', h('details', null, h('summary', null, 'Start your books'), h('ol', { 'class': 'small' }, h('li', null, 'Chart of accounts: add your bank account first (tick Bank or card account), then income and expense accounts.'), h('li', null, 'Journal: one entry with the memo Opening balance for every account\u2019s starting balance.'), h('li', null, 'Bank and card lines: import the statement as CSV and give each line a category.'))),
         h('details', null, h('summary', null, 'Bill a customer and get paid'), h('ol', { 'class': 'small' }, h('li', null, 'Invoices: New invoice; Mark sent once it goes.'), h('li', null, 'When the money arrives, open the invoice and Record a payment; a fully paid invoice reads Paid.'), h('li', null, 'Who owes you shows anything late.'))),
         h('details', null, h('summary', null, 'Close a month'), h('ol', { 'class': 'small' }, h('li', null, 'Close the month: work the checklist until each line reads Done.'), h('li', null, 'Press Close. The month and everything before it read only.'), h('li', null, 'To fix a closed month, an owner or admin reopens it with a reason.'))))]);
+    if (SH.appsCard) $main.appendChild(card('The Dash apps', h('p', { 'class': 'small muted' }, 'One sign-in opens each of them; Dash apps at the top moves between them.'), SH.appsCard('books')));   /* Item 645 */
   };
 
   // ---------------------------------------------------------------- sample company (in this browser only)
@@ -971,7 +1015,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   function signOut() {
     if (S.demo) { S.demo = false; S.kinds = {}; clear($demo); return boot(); }
     var c = S.client; S.store = null;
-    (c ? c.auth.signOut().catch(function () {}) : Promise.resolve()).then(function () { try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token$/.test(k)) localStorage.removeItem(k); }); } catch (e) {} location.replace(location.origin + location.pathname); });
+    (c ? c.auth.signOut().catch(function () {}) : Promise.resolve()).then(function () { try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token$/.test(k)) localStorage.removeItem(k); }); } catch (e) {} if (SH.clearAuth) SH.clearAuth(); location.replace(location.origin + location.pathname); });
   }
 
   // ---------------------------------------------------------------- loading
@@ -999,7 +1043,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       if (!cfg || !cfg.accounts || !cfg.accounts.enabled) return signInScreen(null);
       return loadScript(SB_JS).then(function () {
         var REC = /type=recovery/.test(location.hash + location.search);
-        var client = window.supabase.createClient(cfg.accounts.supabaseUrl, cfg.accounts.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } }); S.client = client; window.__dashAuth = client;
+        var shared = window.DashShell && window.DashShell.authStorage ? window.DashShell.authStorage() : undefined; var client = window.supabase.createClient(cfg.accounts.supabaseUrl, cfg.accounts.supabaseAnonKey, { auth: shared ? { persistSession: true, detectSessionInUrl: true, storage: shared } : { persistSession: true, detectSessionInUrl: true } });   /* Item 645: one sign-in across the Dash apps */ S.client = client; window.__dashAuth = client;
         if (client.auth.onAuthStateChange) client.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') { REC = true; pwRecovery(client); } });
         return client.auth.getSession().then(function (res) {
           var session = res && res.data && res.data.session;
