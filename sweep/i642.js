@@ -22,7 +22,7 @@ rpc:function(name){window.__rpc=(window.__rpc||[]).concat([name]);return Promise
   { const p = await br.newPage({ viewport: { width: 1360, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
     await route(p); await p.goto(base + 'app-raptor.html?sample=1'); await p.waitForTimeout(1000);
     const titles = await p.evaluate(async () => { const out = []; for (const b of Array.from(document.querySelectorAll('#nav button'))) { b.click(); await new Promise(r => setTimeout(r, 120)); out.push(document.getElementById('pageTitle').textContent + '|' + document.getElementById('main').children.length); } return out; });
-    ok(titles.length === 20, 'sample: the rail lists ' + titles.length + ' screens, not 20');
+    ok(titles.length === 21, 'sample: the rail lists ' + titles.length + ' screens, not 21 (Item 649 added Follow-ups)');
     titles.forEach(t => ok(+t.split('|')[1] > 0, 'sample: screen ' + t.split('|')[0] + ' is empty'));
     const ka = await p.evaluate(() => { const R = window.DashRaptor, n = R.needs().map(x => x.t); return { n: n, prob: R.prob({ stage: 'Proposal sent' }), over: R.prob({ stage: 'Qualified', prob: 55 }), won: R.prob({ stage: 'Won' }) }; });
     ok(ka.prob === 60 && ka.over === 55 && ka.won === 100, 'win chance: stage 60, override 55, won 100; read ' + [ka.prob, ka.over, ka.won].join(','));

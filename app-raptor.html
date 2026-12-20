@@ -74,7 +74,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'crm', NAME = 'Dash Raptor', VERSION = '642';
+  var APP = 'crm', NAME = 'Dash Raptor', VERSION = '649';
   var PLAYBOOK = 'playbooks/Dash-Raptor-Playbook.docx';
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
@@ -533,6 +533,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     rows('enrollment').filter(function (e) { return e.status === 'Active' && e.next_due && e.next_due <= t && mine(e); }).forEach(function (e) { out.push({ w: 1, t: 'Touch due: ' + nm('contact', e.contact), s: nm('sequence', e.sequence) + ' · week ' + (e.step + 1), go: function () { go('touches'); } }); });
     rows('deal').filter(function (d) { return isOpen(d) && mine(d) && (!d.next_step || (d.next_date && d.next_date < t)); }).forEach(function (d) { out.push({ w: 2, t: (d.next_step ? 'Next step is late: ' : 'No next step: ') + d.name, s: money(d.value) + ' · ' + d.stage, go: function () { openRecord('deal', d.id); } }); });
     rows('deal').filter(function (d) { return isOpen(d) && mine(d) && d.close && d.close < t; }).forEach(function (d) { out.push({ w: 2, t: 'Close date has passed: ' + d.name, s: 'was ' + fmtDate(d.close), go: function () { openRecord('deal', d.id); } }); });
+    /* Item 649 */ (function () { var n = followUps().length; if (n) out.push({ w: 3, t: 'Revenue follow-ups waiting: ' + n, s: 'proposals gone quiet, new leads, referral asks and win-backs', go: function () { go('followups'); } }); })();
     var stale = settings().stale || 14;
     rows('deal').filter(function (d) { if (!isOpen(d) || !mine(d)) return false; var l = lastTouch(related('activity', 'deal', d.id)) || String(d.__c || '').slice(0, 10); return l && daysBetween(l, t) > stale; }).forEach(function (d) { out.push({ w: 3, t: 'Gone quiet: ' + d.name, s: 'no touch logged in ' + stale + '+ days', go: function () { openRecord('deal', d.id); } }); });
     rows('quote').filter(function (q) { return q.status === 'Sent' && q.valid_until && q.valid_until < t; }).forEach(function (q) { out.push({ w: 2, t: 'Quote past its date: ' + q.number, s: nm('company', q.company), go: function () { openQuote(q); } }); });
@@ -551,7 +552,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
 
   // ---------------------------------------------------------------- the screens
   var NAV = [
-    ['Work', [['today', 'Today'], ['touches', 'Touches due'], ['tasks', 'Tasks']]],
+    ['Work', [['today', 'Today'], ['touches', 'Touches due'], ['followups', 'Follow-ups'], ['tasks', 'Tasks']]],
     ['Sell', [['pipeline', 'Pipeline'], ['deals', 'Deals'], ['leads', 'Leads'], ['companies', 'Companies'], ['contacts', 'Contacts'], ['activities', 'Activities']]],
     ['Grow', [['sequences', 'Sequences'], ['quotes', 'Quotes'], ['products', 'Price list'], ['renewals', 'Renewals']]],
     ['Know', [['forecast', 'Forecast'], ['reports', 'Reports']]],
@@ -563,7 +564,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       $nav.appendChild(h('div', { 'class': 'dk-group' }, g[0]));
       g[1].forEach(function (x) {
         if ((x[0] === 'settings') && !isAdmin()) return;
-        var badge = x[0] === 'today' ? needs().length : x[0] === 'touches' ? dueTouches().length : x[0] === 'tasks' ? rows('task').filter(function (t) { return !t.done && t.due && t.due <= today() && low(t.owner || me()) === me(); }).length : 0;
+        var badge = x[0] === 'today' ? needs().length : x[0] === 'touches' ? dueTouches().length : x[0] === 'followups' ? followUps().length : x[0] === 'tasks' ? rows('task').filter(function (t) { return !t.done && t.due && t.due <= today() && low(t.owner || me()) === me(); }).length : 0;
         $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === x[0] ? 'page' : null, onclick: function () { go(x[0]); } }, h('span', { style: 'flex:1' }, x[1]), badge ? h('span', { 'class': 'nb', 'aria-label': badge + ' waiting' }, String(badge)) : null));
       });
     });
@@ -649,6 +650,62 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       return h('div', null, c, h('div', { 'class': 'grow' }, lnk(x.title, function () { openRecord('task', x.id); }), h('div', { 'class': 'small muted' }, [x.due ? (x.due < today() ? 'Overdue · ' : '') + fmtDate(x.due) : 'No date', nm('deal', x.deal) || nm('company', x.company)].filter(Boolean).join(' · '))), x.priority === 'High' ? h('span', { 'class': 'nb' }, 'High') : null);
     }));
   }
+  /* Item 649 · revenue follow-ups, read from the records: proposals gone quiet, new leads not yet answered, referral asks and win-backs. Dash never sends. */
+  var FU_MARK = { quote: 'Proposal follow-up', lead: 'Same-day answer', referral: 'Referral ask', winback: 'Win-back' };
+  function followUps() {
+    var t = today(), acts = rows('activity'), out = [];
+    var lastAct = function (f, id) { var ds = acts.filter(function (a) { return a[f] === id && a.date; }).map(function (a) { return a.date; }).sort(); return ds.length ? ds[ds.length - 1] : ''; };
+    var asked = function (co, mark, days) { return acts.some(function (a) { return a.company === co && String(a.subject || '').indexOf(mark) === 0 && a.date && daysBetween(a.date, t) <= days; }); };
+    var who = function (co) { var cs = rows('contact').filter(function (c) { return c.company === co && c.email && !c.stopped && c.consent !== 'No'; }); return cs.filter(function (c) { return c.decision; })[0] || cs[0] || null; };
+    var stopped = function (co) { var cs = rows('contact').filter(function (c) { return c.company === co; }); return cs.length > 0 && cs.every(function (c) { return c.stopped || c.consent === 'No'; }); };
+    rows('quote').filter(function (q) { return q.status === 'Sent' && q.sent_on && daysBetween(q.sent_on, t) >= 7; }).forEach(function (q) {
+      var la = [lastAct('deal', q.deal), lastAct('company', q.company)].sort().pop() || '';
+      if (la && la > q.sent_on) return; if (stopped(q.company)) return;
+      out.push({ k: 'quote', co: q.company, title: 'Quote ' + (q.number || '') + ' · ' + nm('company', q.company), s: 'sent ' + fmtDate(q.sent_on) + ' · ' + daysBetween(q.sent_on, t) + ' days with no reply logged', c: who(q.company), deal: q.deal });
+    });
+    rows('lead').filter(function (l) { return l.status === 'New'; }).forEach(function (l) {
+      var d = String(l.__c || '').slice(0, 10) || t; var age = daysBetween(d, t);
+      out.push({ k: 'lead', lead: l.id, title: (l.name || '(lead)') + (l.company_name ? ' · ' + l.company_name : ''), s: age ? 'came in ' + fmtDate(d) + ' · ' + age + ' day' + (age === 1 ? '' : 's') + ' unanswered' : 'came in today: answer today', late: age > 0, c: l.email ? { name: l.name, email: l.email } : null });
+    });
+    rows('company').forEach(function (co) {
+      if (stopped(co.id)) return;
+      var won = rows('deal').filter(function (d) { return d.company === co.id && d.stage === 'Won' && d.won_on; }).map(function (d) { return d.won_on; }).sort();
+      var open = rows('deal').some(function (d) { return d.company === co.id && isOpen(d); });
+      var lastWon = won.length ? won[won.length - 1] : '';
+      if (co.status === 'Customer' && lastWon && daysBetween(lastWon, t) >= 30 && !asked(co.id, FU_MARK.referral, 90)) out.push({ k: 'referral', co: co.id, title: co.name, s: 'won ' + fmtDate(lastWon) + ' · no referral ask in 90 days', c: who(co.id) });
+      var la = lastAct('company', co.id);
+      if (!open && (co.status === 'Former customer' || (co.status === 'Customer' && lastWon && daysBetween(lastWon, t) >= 365)) && (!la || daysBetween(la, t) >= 90) && !asked(co.id, FU_MARK.winback, 60)) out.push({ k: 'winback', co: co.id, title: co.name, s: (lastWon ? 'last won ' + fmtDate(lastWon) : 'former customer') + (la ? ' · last touch ' + fmtDate(la) : ' · no touch on record'), c: who(co.id) });
+    });
+    return out;
+  }
+  function fuDraft(x) {
+    var first = x.c && x.c.name ? String(x.c.name).split(' ')[0] : '';
+    var D = { quote: ['Following up on the quote', 'I wanted to check in on the quote I sent. Is there anything you need from me, or a question I can answer, to help you decide?'],
+      lead: ['Thanks for reaching out', 'Thank you for getting in touch. I would be glad to help. Is there a good time this week for a short call?'],
+      referral: ['A quick favour', 'It has been good working with you. If you know another business owner who could use the same help, I would be grateful for an introduction.'],
+      winback: ['Checking in', 'It has been a while since we worked together. I would like to hear how things are going and whether there is anything we can help with now.'] }[x.k];
+    return { subject: D[0], body: 'Hello' + (first ? ' ' + first : '') + ',\n\n' + D[1] + '\n\n' + memberName(me()) };
+  }
+  VIEWS.followups = function () {
+    title('Follow-ups', 'Revenue that slips after the work: proposals gone quiet, new leads, referral asks and win-backs');
+    $main.appendChild(note('Dash reads these from your quotes, leads, deals and activities each time you open this screen. Dash never sends: open the draft in your own mail program, send it, then press Log it. Contacts who asked to stop, or said no to email, are left out.'));
+    var list = followUps(), G = [['quote', 'Proposals gone quiet (7 days or more)'], ['lead', 'New leads to answer the same day'], ['referral', 'Referral asks due'], ['winback', 'Win-backs due']];
+    $main.appendChild(h('div', { 'class': 'kpis' }, G.map(function (g) { return kpi(g[1].split(' (')[0], String(list.filter(function (x) { return x.k === g[0]; }).length), ''); })));
+    G.forEach(function (g) {
+      var L = list.filter(function (x) { return x.k === g[0]; });
+      $main.appendChild(card(g[1], L.length ? L.map(function (x) {
+        var dr = fuDraft(x);
+        return h('div', { 'class': 'fu-row', style: 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line, #e3e5ec)' },
+          h('div', { style: 'min-width:220px;flex:1' }, h('b', null, x.title), h('div', { 'class': 'small muted' }, x.s + (x.c ? ' · to ' + (x.c.name || x.c.email) : ' · no contact who takes email'))),
+          h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' },
+            x.c && x.c.email ? h('a', { 'class': 'btn ghost small', href: 'mailto:' + x.c.email + '?subject=' + encodeURIComponent(dr.subject) + '&body=' + encodeURIComponent(dr.body) }, 'Open the draft') : null,
+            btn('Log it', function () {
+              if (x.k === 'lead') { var l = byId('lead', x.lead); if (l) saveRec(l, { status: 'Working' }).then(function () { return logActivity({ type: 'Email', subject: FU_MARK.lead + ': ' + (l.name || ''), outcome: 'Sent' }); }).then(function () { SH.toast('Logged. The lead moves to Working.'); render(); }); return; }
+              logActivity({ type: 'Email', subject: FU_MARK[x.k] + ': ' + nm('company', x.co), outcome: 'Sent', company: x.co, deal: x.deal || '' }).then(function () { SH.toast('Logged.'); render(); });
+            }, 'small')));
+      }) : h('p', { 'class': 'muted' }, 'None right now.')));
+    });
+  };
   function dueTouches() { var t = today(); return rows('enrollment').filter(function (e) { return e.status === 'Active' && e.next_due && e.next_due <= t && (!e.owner || low(e.owner) === me() || isAdmin()); }); }
   VIEWS.touches = function () {
     title('Touches due', 'One touch a week · you send it, then mark it sent');
