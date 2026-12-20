@@ -163,6 +163,46 @@
     }
     load(); return box;
   }
+  // ---- Item 648: Text alerts for Dash Ascend and Dash Publishing (the Chair's ruling, 20 Dec 2026). The number is kept in dash_sms through
+  // dash_sms_get and dash_sms_set (the Ascend admin or the house owner only); dash-api texts once a day, about 9 AM Eastern, when something waits.
+  function smsCard(o) {
+    var box = el('section', { 'class': 'c' }, [el('h2', { style: 'margin:0 0 8px;font-size:15px', text: 'Text alerts' }), el('p', { 'class': 'small muted', text: 'One short text a day, about 9 AM Eastern, when ' + o.what + '. Nothing is texted when nothing is waiting.' })]);
+    if (!o.client || !o.company) { box.appendChild(el('p', { 'class': 'small muted', text: 'Text alerts are kept once you sign in; the sample keeps none.' })); return box; }
+    var msg = el('div', { 'aria-live': 'polite' }); function say(t) { msg.textContent = t || ''; }
+    var ph = el('input', { type: 'tel', autocomplete: 'tel', placeholder: '(786) 972-1252', 'aria-label': 'Text this number', style: 'max-width:240px' });
+    var on = el('input', { type: 'checkbox', 'aria-label': 'Text alerts on' }); on.checked = true;
+    var save = el('button', { type: 'button', 'class': 'btn small', text: 'Save text alerts' }), test = el('button', { type: 'button', 'class': 'btn ghost small', text: 'Send me a test text' });
+    save.addEventListener('click', function () {
+      var d = ph.value.replace(/\D/g, '');
+      if (d && !(d.length === 10 || (d.length === 11 && d[0] === '1'))) return say('Use a US number: ten digits.');
+      save.disabled = true; say('Saving\u2026');
+      o.client.rpc('dash_sms_set', { p_product: o.product, p_company: o.company, p_to: ph.value.trim() || null, p_on: on.checked }).then(function (r) {
+        save.disabled = false; if (r.error) return say(/dash_sms_set|function/i.test(r.error.message) ? 'Text alerts switch on once the 036 database step is run.' : 'Not saved: ' + r.error.message);
+        say(''); toast(r.data && on.checked ? 'Text alerts are on for ' + r.data + '.' : 'Text alerts are off.');
+      });
+    });
+    test.addEventListener('click', function () {
+      test.disabled = true; say('Sending\u2026');
+      o.client.auth.getSession().then(function (r) {
+        var tok = r && r.data && r.data.session && r.data.session.access_token; if (!tok) throw new Error('Sign in again first.');
+        return fetch(o.api + '/api/notify', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ channel: 'dash-sms-test', company: o.company, product: o.product }) }).then(function (x) { return x.json().catch(function () { return {}; }); });
+      }).then(function (j) {
+        test.disabled = false;
+        if (j && j.ok) { say(''); toast('Test text sent.'); return; }
+        var e = String((j && j.error) || '');
+        say(/not_configured/.test(e) ? 'Text alerts switch on once the texting service is upgraded (the Chair\u2019s Twilio step).' : /no_number/.test(e) ? 'Save a number first.' : /owner_or_admin/.test(e) ? 'Only the admin or the owner sends a test text.' : 'Not sent: ' + (e || 'try again'));
+      }, function (e) { test.disabled = false; say(e && e.message ? e.message : 'Not sent: try again'); });
+    });
+    o.client.rpc('dash_sms_get', { p_product: o.product, p_company: o.company }).then(function (r) {
+      if (r.error) { save.disabled = true; test.disabled = true; return say(/dash_sms_get|function/i.test(r.error.message) ? 'Text alerts switch on once the 036 database step is run.' : r.error.message); }
+      var d = (r.data && r.data[0]) || {}; ph.value = d.sms_to || ''; on.checked = d.sms_on !== false;
+    });
+    var lab = el('label', { style: 'display:flex;gap:10px;align-items:center' }, [on, document.createTextNode('Text alerts on')]);
+    box.appendChild(el('div', { style: 'display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end' }, [el('div', {}, [el('label', { 'class': 'small muted', text: 'Text this number ' }), ph]), lab]));
+    box.appendChild(el('div', { style: 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap' }, [save, test]));
+    box.appendChild(msg);
+    return box;
+  }
   function clearAuth() {
     try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
     if (DOM) Object.keys(jar()).forEach(function (k) { var b = k.replace(/\.(n|\d+)$/, ''); if (/^sb-.*-auth-token/.test(b)) cDel(b); });
@@ -197,5 +237,5 @@
   }
 
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, sharedSignIn: !!DOM, version: '646' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, smsCard: smsCard, sharedSignIn: !!DOM, version: '648' };
 })();

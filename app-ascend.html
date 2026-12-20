@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=578">
-<script src="dash-shell.js?v=646"></script>
+<script src="dash-shell.js?v=648"></script>
 <style>
 /* Dash Ascend's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -983,6 +983,7 @@
     var sup = h('input', { type: 'checkbox', checked: S.company.support_access, 'aria-label': 'DashRite support access' }); sup.style.width = 'auto';
     sup.addEventListener('change', function () { S.company.support_access = sup.checked; act(S.store.setSupport(S.company.id, sup.checked), sup.checked ? 'DashRite support access is on.' : 'DashRite support access is off.'); });
     s.appendChild(card('DashRite support access', h('label', { style: 'display:flex;gap:10px;align-items:center;color:var(--ink)' }, sup, 'Let DashRite Advisory read our check-ins, goals, reviews and plans so it can coach our managers and run the scorecard reads.'), h('p', { 'class': 'small muted' }, 'Off by default. DashRite always sees the company name and the people list it set up. Survey answers stay anonymous either way.')));
+    if (SH.smsCard) s.appendChild(SH.smsCard({ client: S.store && S.store.sample ? null : window.__dashAuth, product: 'ascend', company: S.store && S.store.sample ? null : S.company.id, api: API, what: 'an HR date is overdue or due within a week' }));   /* Item 648 */
     var lg = card('Activity trail', h('p', { 'class': 'muted' }, 'Reading…')); s.appendChild(lg);
     S.store.log(S.company.id).then(function (rows) {
       clear(lg); lg.appendChild(h('h3', null, 'Activity trail (latest 100)'));
@@ -1196,6 +1197,7 @@ function succession() {
     var inst = window.__ascInstall ? h('button', { type: 'button', 'class': 'btn small', onclick: function () { var e = window.__ascInstall; window.__ascInstall = null; e.prompt(); } }, 'Install Dash Ascend on this device') : null;
     s.appendChild(card('Dash Ascend on your phone', h('p', { 'class': 'small' }, 'Dash Ascend installs like an app, with its own icon, and opens full screen.'), inst, h('ul', { 'class': 'small', style: 'padding-left:18px;margin:8px 0 0' }, h('li', null, 'iPhone: open this page in Safari, tap Share, then Add to Home Screen.'), h('li', null, 'Android: open this page in Chrome, tap the menu, then Install app.'), h('li', null, 'Sign in once on the phone with the same work email.'))));
     s.appendChild(pushCard());
+    var myFiles = ascFiles(S.me); if (myFiles) s.appendChild(myFiles);   /* Item 648: my own files */
     s.appendChild(card('Email reminders', h('label', { style: 'display:flex;gap:10px;align-items:center;color:var(--dk-ink)' }, rem, 'Email me reminders for my check-in, the monthly survey and reviews'), h('p', { 'class': 'small muted' }, ((S.company.settings || {}).emails ? 'Your company has reminders on.' : 'Your company has reminders off for now.') + ' Password resets always come by email.')));
     s.appendChild(card('Sign-in', h('div', { 'class': 'row', style: 'gap:8px' }, h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { S.store.signOut(); } }, S.store.sample ? 'Leave the sample' : 'Sign out here'), S.store.signOutAll ? h('button', { type: 'button', 'class': 'btn small ghost', onclick: function () { S.store.signOutAll(); } }, 'Sign out on every device') : null), h('p', { 'class': 'small muted' }, 'You sign in with your work email and your password.'))); var pc = pwCard(); if (pc) s.appendChild(pc);
     if (SH.appsCard) s.appendChild(card('Your Dash apps', h('p', { 'class': 'small muted' }, 'One sign-in opens every Dash app at its dashriteadvisory.com address: move between them from Dash apps at the top, with no new sign-in. Signing out of one signs you out of all of them in this browser.'), SH.appsCard('ascend')));   /* Item 645 */
@@ -1682,6 +1684,15 @@ function ooOpenCard(i) {
   }
 
   // A person's page: who they are, where they sit, and the records about them that this reader may read (the database decides).
+  // Item 648: files on a person's record (the Chair's ruling, 20 Dec 2026): the person, the managers above them and the admins; the
+  // database decides on every request (036), this only hides the card from those it would refuse.
+  function ascFiles(p) {
+    if (!SH.filesCard || !p || !S.me || !S.company) return null;
+    var mine = p.id === S.me.id, above = reportsOf(S.me.id, true).some(function (x) { return x.id === p.id; });
+    if (!(isAdmin() || mine || above)) return null;
+    var sample = S.store && S.store.sample, c = sample ? null : window.__dashAuth;
+    return SH.filesCard({ client: c, company: sample ? null : S.company.id, product: 'ascend', kind: 'person', id: p.id, canWrite: true, canRemove: isAdmin() });
+  }
   function personPage() {
     var p = personById(S.personId); if (!p) return home();
     var s = section(p.name, '');
@@ -1694,6 +1705,7 @@ function ooOpenCard(i) {
       s.appendChild(card('Work details', h('div', { 'class': 'row' }, field('Worker type', ewt), field('Schedule', esc_)), h('div', { 'class': 'row' }, field('Work mode', ewm), field('Start date', esd)), h('p', { 'class': 'small muted' }, 'Pay and birth dates are not kept in Dash Ascend.'), h('button', { type: 'button', 'class': 'btn small', onclick: function () { act(S.store.updatePerson(p.id, { worker_type: ewt.value, schedule: esc_.value || null, work_mode: ewm.value || null, start_date: esd.value || null }), 'Work details saved for ' + p.name + '.'); } }, 'Save work details for ' + p.name)));
     }
     var mineI = S.items.filter(function (i) { return i.person_id === p.id; });
+    var fc = ascFiles(p); if (fc) s.appendChild(fc);   /* Item 648 */
     var g = h('div', { 'class': 'g', style: 'margin-top:14px' });
     var gl = mineI.filter(function (i) { return i.kind === 'goal'; });
     if (has('momentum')) g.appendChild(card('Goals', gl.length ? h('div', null, gl.map(function (i) { return h('div', null, goalLine(i), statusPill(i.data.status)); })) : h('p', { 'class': 'muted' }, 'Empty, or not yours to read.')));

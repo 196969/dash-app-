@@ -824,3 +824,9 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Books home: "Dash family · financial opportunities" counts invoices and open deals that name each app, billed, paid and open. No figure is typed; none found reads as an honest zero.
 - gen_launchers.py writes the family cards with the live addresses for Raptor, Ascend and Books. apps.html and links.html carry "The four live standalones" and the four playbooks. The Word live links directory is rebuilt from links.html.
 - sweep/philosophy.js and sweep/i560.js read the Open the app row as nine links (eight family apps plus Publishing), four of them at their own addresses (Item 645).
+
+## Item 648 (20 Dec 2026): files and text alerts in Dash Ascend and Dash Publishing
+- The Chair's ruling, 5:35 PM ET: file attachments and text alerts as in Raptor and Books. Phone notifications and payment terms in Books stay on the roadmap. The in-house Ascend area and the Dash Ascend standalone are separate entities by design; the in-house Dash Raptor is the main driver.
+- Files: the dash-files bucket at <company or house>/<ascend|publishing>/<kind>/<record id>/<file>. dash_file_can_ap (dash-api 036) runs as the person asking, so a file is never wider than its record. Ascend: a person's record (that person, the managers above, the admins; the admin removes); Publishing: a title (owner, staff and its author add; the owner removes). Whoever added a file may remove it while they can see the record.
+- Text alerts: the number lives in dash_sms, read and written only through dash_sms_get and dash_sms_set (the Ascend admin, the house owner). The daily run texts Ascend for HR dates overdue or due within a week, Publishing for launch tasks overdue or due this week and licences ending within 30 days. Held until Twilio is upgraded.
+- DashShell.smsCard (kit 648) draws the card; sweep/i648.js proves both apps signed in, with axe on the four changed screens, and --plant must be caught.
