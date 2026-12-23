@@ -839,3 +839,7 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Dash Raptor standalone (649): Follow-ups reads quotes sent 7 days with no reply logged, New leads, referral asks 30 days after a win and win-backs from the records; contacts who asked to stop or said no to email are left out; Open the draft opens the person's own mail; Log it records the activity (a lead moves to Working). Today counts them.
 - Dash Publishing: Readers carries Reader list growth (newsletter and launch-team readers with an email, by title and by month; a title launching within 60 days with nobody on its list is named; new readers carry the date added). Series voice: one six-part voice sheet per series kept on its first book, each book checked against it, a launch within 30 days not yet checked named.
 - sweep/i649.js proves all of it by known answer; PLANT=1 must be caught.
+
+## Expense posted · Best Buy, 25 Nov 2026 (Chair's word, 22 Dec 2026)
+- `_exp218` now also carries the WD My Passport 2TB drive: $190.29, Dr 6310 / Cr 3000, paid on the Chair's Best Buy card. It posts once to the firm book (guarded by its reference) and never to a customer book. The audit line now names the card on the record, not one fixed card.
+- Known-answer test: 26 to 27 expenses, 6310 up 190.29, 3000 down 190.29, unchanged on reload, and the same on an existing book restored from file.
