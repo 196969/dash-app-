@@ -145,7 +145,6 @@ def homes(root, base=None, out=None):
         return json.loads(m.group(1)) if m else None
     tw, home, par = grab('DR_TWINS') or {}, grab('DR_HOME'), grab('DR_PARENT')
     if home is None or par is None: return ['homes: DR_HOME or DR_PARENT is missing from the app']
-    ret = grab('DR_RETIRED') or {}   # Item 554 Pass 2: retired seat addresses open the hub with the ruling; they are not screens inside it
     js = 'const o={' + ','.join(_method(src, m) for m in ('_navTree', '_x472Subs', '_x488Subs')) + '};const t=o._navTree({});const d=Object.assign({CEO:o._x472Subs()},o._x488Subs());process.stdout.write(JSON.stringify({t:t.map(g=>[g[0],g[1].map(x=>[x[0],x[1]])]),d:Object.fromEntries(Object.entries(d).map(([h,v])=>[h,v.map(x=>[x[0],x[2]])]))}))'
     r = subprocess.run(['node', '-e', js], capture_output=True, text=True)
     if r.returncode: return ['homes: sidebar could not be read']
@@ -163,7 +162,7 @@ def homes(root, base=None, out=None):
         except Exception: return v
     kc = _C(k for k, _ in tm); title = {k: _u(v) for k, v in tm if kc[k] == 1}
     for k in sorted(title):
-        if k in NOT_SCREENS or k in home or k in tw or k in ret: continue
+        if k in NOT_SCREENS or k in home or k in tw: continue
         if k not in par: faults.append('homes: screen has no home: ' + k)
     for k, v in par.items():
         if k in home: faults.append('homes: %s is in the sidebar and also has a parent' % k)
@@ -1119,8 +1118,8 @@ def books_plants(shard=None, names=False, only=None):
          ('arpdfnr', "if (e && /^PDF software/.test(String(e.merchant || '')) && Math.abs(Number(e.amount) - 19.99) < 0.005 && /^not recorded$/i.test(String(e.paid || '').trim())) { n++; return Object.assign({}, e, { paid: 'Owner-paid' }); }", "if (false) { n++; }", 'ar553: the PDF software charge reads'),   # plant 135 (paired: step 4 of #190 puts Not recorded back)
          ('araccform', "const months = Math.max(0, (n.getFullYear() - 2026) * 12 + n.getMonth() - 11);", "const months = Math.max(0, (n.getFullYear() - 2026) * 12 + n.getMonth() - 7);", 'ar553: the compliance accrual reads'),
          # Plants 137 to 142 (9 Dec 2026, reset 23 Dec 2026): the seven seats
-         ('frxnine', "_frxSeatIds() { return ['CRO', 'CMO', 'COO', 'CFO', 'CHRO', 'CTO', 'COS']; }", "_frxSeatIds() { return ['CEO', 'CRO', 'CMO', 'COO', 'CFO', 'CHRO', 'CTO', 'COS']; }", 'frx554: the seat registry reads'),   # plant 137: a retired seat comes back into the registry
-         ('frxcroback', "const retired554 = /^frx(ceo|cio|cpo|cso|clo)$/.test(view0)", "const retired554 = /^frx(cio|cpo|cso|clo)$/.test(view0)", 'frx554: the retired CEO address'),   # plant 138: the CEO address stops landing on the ruling
+         ('frxnine', "_frxSeatIds() { return ['CRO', 'CMO', 'COO', 'CFO', 'CHRO', 'CTO', 'COS']; }", "_frxSeatIds() { return ['CEO', 'CRO', 'CMO', 'COO', 'CFO', 'CHRO', 'CTO', 'COS']; }", 'frx554: the seat registry reads'),   # plant 137: a seat outside the seven comes back into the registry
+         ('frxcroback', "      frxcro: ['Dash Fractionals", "      frxceo: ['Dash Fractionals \\u00b7 CEO seat', 'x'],\n      frxcro: ['Dash Fractionals", 'frx554: the app still names frxceo'),   # plant 138: a seat outside the seven comes back into the titles
          ('frxciocold', "      CRO: [P('The pipeline has no coverage", "      CRO0: [P('The pipeline has no coverage", 'frx554: the CRO cold read carries'),   # plant 139: the CRO workspace loses its cold read
          ('frxlegal', '["Fractional Chief Human Resources Officer", "Monthly", "$2,700–$6,750 monthly"], ', '["Chief Legal Counsel seat, licensed attorney", "Monthly", "$4,000–$8,000 monthly"], ["Fractional Chief Human Resources Officer", "Monthly", "$2,700–$6,750 monthly"], ', 'frx554: the catalog still carries'),   # plant 141: the legal seat comes back into the catalog
          ('frxseven', "sec('The ' + SEATS.length + ' seats \\u00b7 '", "sec('The six seats \\u00b7 '", 'frx554: frxhub says'),

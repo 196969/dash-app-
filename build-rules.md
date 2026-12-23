@@ -849,6 +849,7 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - In-house Dash Raptor: `_frxSeatIds()` and SEATS carry COS; frxcos opens its own workspace with eight parts and its own cold read; the catalog, FRAC_CODES (21 codes), the payout policy and the titles read seven. The internal DashRite Chief of Staff role is a different record and is unchanged.
 - One seat, one price: the owner-led seat line at $1,500 to $4,500 a month is off the catalog, and the owner-led CFO line is a CFO-level finance review, so no fractional seat is quoted at two prices.
 - Dash Raptor standalone: Price list carries the unit "day"; the sample company holds the seven seats; DashRite's own company sees Dash Fractionals seats, which adds any seat missing from its price list at the client day rate and changes nothing already there. No other company sees that card.
+- Chair, 23 Dec 2026: seven seats and no others. Every trace of an earlier seat is out of the app: no address, title, workspace, cold read or note.
 - sweep/frx554.js reads the seven by known answer; sweep/i650.js proves the standalone, and PLANT=1 must be caught.
 
 ## Item 651 (23 Dec 2026): every 2027 gathering date to be determined
