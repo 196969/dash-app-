@@ -850,3 +850,9 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - One seat, one price: the owner-led seat line at $1,500 to $4,500 a month is off the catalog, and the owner-led CFO line is a CFO-level finance review, so no fractional seat is quoted at two prices.
 - Dash Raptor standalone: Price list carries the unit "day"; the sample company holds the seven seats; DashRite's own company sees Dash Fractionals seats, which adds any seat missing from its price list at the client day rate and changes nothing already there. No other company sees that card.
 - sweep/frx554.js reads the seven by known answer; sweep/i650.js proves the standalone, and PLANT=1 must be caught.
+
+## Item 651 (23 Dec 2026): every 2027 gathering date to be determined
+- The Chair's ruling, 23 Dec 2026: each Dash Mentorship gathering keeps its month and its date reads to be determined, the Virtual Kickoff Summit included. Fort Lauderdale is virtual and moves from February to January 2027.
+- app-mentorship.html: a gathering carries When (the month) and the two dates stay empty until they are set. Gatherings sort by the date when set and by the month until then, and Next gathering counts a month still to come. The 60-day go or no-go line and the calendar file read only a set date.
+- In-house Dash Raptor: the Sales tax nexus notes read the month; `_ruling1223g` brings a saved book's notes along once, only where they still read as seeded, and never in a customer book.
+- The website carries the same months. sweep/i651.js proves both by known answer, and PLANT=1 must be caught.
