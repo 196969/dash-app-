@@ -843,3 +843,10 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 ## Expense posted · Best Buy, 25 Nov 2026 (Chair's word, 22 Dec 2026)
 - `_exp218` now also carries the WD My Passport 2TB drive: $190.29, Dr 6310 / Cr 3000, paid on the Chair's Best Buy card. It posts once to the firm book (guarded by its reference) and never to a customer book. The audit line now names the card on the record, not one fixed card.
 - Known-answer test: 26 to 27 expenses, 6310 up 190.29, 3000 down 190.29, unchanged on reload, and the same on an existing book restored from file.
+
+## Item 650 (23 Dec 2026): the seventh Fractionals seat, Chief of Staff
+- The Chair's ruling, 23 Dec 2026: Dash Fractionals carries seven seats, CRO, CMO, COO, CFO, CHRO, CTO and Chief of Staff (COS), with a clear line between the Chief of Staff and the COO, at $1,250 a client day. The operator receives $1,000 (80/20). The approved extra hour follows the standing rule, day rate over eight rounded to $5: $155, operator $124.
+- In-house Dash Raptor: `_frxSeatIds()` and SEATS carry COS; frxcos opens its own workspace with eight parts and its own cold read; the catalog, FRAC_CODES (21 codes), the payout policy and the titles read seven. The internal DashRite Chief of Staff role is a different record and is unchanged.
+- One seat, one price: the owner-led seat line at $1,500 to $4,500 a month is off the catalog, and the owner-led CFO line is a CFO-level finance review, so no fractional seat is quoted at two prices.
+- Dash Raptor standalone: Price list carries the unit "day"; the sample company holds the seven seats; DashRite's own company sees Dash Fractionals seats, which adds any seat missing from its price list at the client day rate and changes nothing already there. No other company sees that card.
+- sweep/frx554.js reads the seven by known answer; sweep/i650.js proves the standalone, and PLANT=1 must be caught.

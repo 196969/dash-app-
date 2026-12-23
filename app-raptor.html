@@ -220,7 +220,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       F('close', 'Expected close', 'date'), F('owner', 'Owner', 'user'), F('next_step', 'Next step'), F('next_date', 'Next step date', 'date'), F('source', 'Source', 'source'), F('competitor', 'Competitor'), F('lost_reason', 'Lost reason', 'lost'), F('notes', 'Notes', 'textarea')],
     task: [F('title', 'Task'), F('due', 'Due', 'date'), F('owner', 'Owner', 'user'), F('priority', 'Priority', 'select', ['Normal', 'High', 'Low']), F('company', 'Company', 'ref:company'), F('contact', 'Contact', 'ref:contact'), F('deal', 'Deal', 'ref:deal'), F('done', 'Done', 'check'), F('notes', 'Notes', 'textarea')],
     activity: [F('type', 'Type', 'act'), F('subject', 'Subject'), F('date', 'Date', 'date'), F('outcome', 'Outcome', 'select', ['', 'Connected', 'Left a message', 'No answer', 'Meeting booked', 'Replied', 'Sent']), F('company', 'Company', 'ref:company'), F('contact', 'Contact', 'ref:contact'), F('deal', 'Deal', 'ref:deal'), F('body', 'What happened', 'textarea')],
-    product: [F('name', 'Product or service'), F('sku', 'Code'), F('price', 'Price ($)', 'number'), F('unit', 'Unit', 'select', ['each', 'month', 'year', 'hour', 'project']), F('active', 'On the price list', 'check'), F('notes', 'Description', 'textarea')],
+    product: [F('name', 'Product or service'), F('sku', 'Code'), F('price', 'Price ($)', 'number'), F('unit', 'Unit', 'select', ['each', 'day', 'month', 'year', 'hour', 'project']), F('active', 'On the price list', 'check'), F('notes', 'Description', 'textarea')],
     renewal: [F('company', 'Company', 'ref:company'), F('deal', 'From deal', 'ref:deal'), F('product', 'Product', 'ref:product'), F('value', 'Value ($)', 'number'), F('renews_on', 'Renews on', 'date'), F('status', 'Status', 'select', R_ST), F('owner', 'Owner', 'user'), F('notes', 'Notes', 'textarea')],
     sequence: [F('name', 'Sequence name'), F('goal', 'Goal'), F('active', 'Taking new people', 'check'), F('notes', 'Notes', 'textarea')]
   };
@@ -821,10 +821,27 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       note('To build a quote, open a deal, add its products, then press Build a quote.'),
       sortable(list, [['Quote', function (q) { return q.number; }], ['Company', function (q) { return nm('company', q.company); }], ['Deal', function (q) { return nm('deal', q.deal); }], ['Status', function (q) { return q.status; }], ['Total', function (q) { return money(quoteTotal(q)); }, quoteTotal], ['Valid until', function (q) { return fmtDate(q.valid_until); }, function (q) { return q.valid_until || ''; }]], 'quote', 'qt')]);
   };
+  /* Item 650 (23 Dec 2026): the seven Dash Fractionals seats, at the client day rate. Code, seat, day rate, overflow hour, days a month, what it owns. */
+  var FRX_SEATS = [
+    ['CRO', 'Fractional Chief Revenue Officer', 1600, 200, '4 to 8', 'Owns revenue: the sales process, the pipeline, the forecast and the close.'],
+    ['CMO', 'Fractional Chief Marketing Officer', 1350, 170, '3 to 6', 'Owns brand, message and demand.'],
+    ['COO', 'Fractional Chief Operating Officer', 1500, 190, '4 to 8', 'Owns the operating model, capacity and how the work gets done.'],
+    ['CFO', 'Fractional Chief Financial Officer', 1400, 175, '4 to 8', 'Owns cash, margin, controls and the reporting pack.'],
+    ['CHRO', 'Fractional Chief Human Resources Officer', 1350, 170, '2 to 5', 'Owns people, roles, capacity and culture.'],
+    ['CTO', 'Fractional Chief Technology Officer', 1600, 200, '3 to 6', 'Owns systems, data and the evidence behind every measure.'],
+    ['COS', 'Fractional Chief of Staff', 1250, 155, '3 to 6', 'Owns the owner\u2019s priorities, decisions and follow-through. Runs no department; how the work gets done stays with the COO.']];
+  function frxProduct(x) { return { name: x[1], sku: 'FR-' + x[0] + '-DAY', price: x[2], unit: 'day', active: true, notes: x[5] + ' ' + x[4] + ' days a month. Approved extra hours at $' + x[3] + ' (FR-' + x[0] + '-OVR). Three-month minimum.' }; }
+  function frxMissing() { var have = {}; rows('product').forEach(function (p) { have[String(p.sku || '').toUpperCase()] = 1; }); return FRX_SEATS.filter(function (x) { return !have['FR-' + x[0] + '-DAY']; }); }
+  function frxCard() {   /* DashRite's own company only: another company keeps its own price list */
+    if (S.demo || !can('product', 'write') || !/@dashriteadvisory\.com$/.test(me())) return null;
+    var miss = frxMissing(); if (!miss.length) return null;
+    return card('Dash Fractionals seats', h('p', { 'class': 'small muted' }, miss.length + ' of the seven seats are not on this price list yet: ' + miss.map(function (x) { return x[0]; }).join(', ') + '. Each is added at its client day rate; nothing already here changes.'),
+      btn('Add the missing seats', function () { frxMissing().reduce(function (p, x) { return p.then(function () { return addRec('product', frxProduct(x)); }); }, Promise.resolve()).then(function () { SH.toast('Seats added.'); render(); }); }));
+  }
   VIEWS.products = function () {
     title('Price list', 'What you sell, at what price');
     var list = rows('product').filter(function (p) { return matchQ(p, ['name', 'sku', 'notes']); });
-    add($main, [toolbar({ ph: 'Search the price list', redraw: render, add: can('product', 'write') ? ['New product', function () { newRecord('product'); }] : null, csv: function () { download('raptor-price-list.csv', exportRows('product')); } }),
+    add($main, [frxCard(), toolbar({ ph: 'Search the price list', redraw: render, add: can('product', 'write') ? ['New product', function () { newRecord('product'); }] : null, csv: function () { download('raptor-price-list.csv', exportRows('product')); } }),
       sortable(list, [['Product or service', function (p) { return p.name; }], ['Code', function (p) { return p.sku || ''; }], ['Price', function (p) { return money(p.price) + ' / ' + (p.unit || 'each'); }, function (p) { return num(p.price); }], ['On the list', function (p) { return p.active === false ? 'No' : 'Yes'; }]], 'product', 'pr')]);
   };
   VIEWS.renewals = function () {
@@ -1077,8 +1094,9 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   // ---------------------------------------------------------------- sample company (in this browser only)
   function seedSample(mk) {
     var t = today();
+    FRX_SEATS.forEach(function (x) { mk('product', frxProduct(x)); });
     var me0 = 'you@sample.example';
-    var p = [mk('product', { name: 'Business Health Assessment', sku: 'BHA', price: 2500, unit: 'project', active: true }), mk('product', { name: 'Fractional COO', sku: 'FCOO', price: 4500, unit: 'month', active: true }), mk('product', { name: 'Sales playbook build', sku: 'SPB', price: 6000, unit: 'project', active: true })];
+    var p = [mk('product', { name: 'Business Health Assessment', sku: 'BHA', price: 2500, unit: 'project', active: true }), mk('product', { name: 'Leadership coaching', sku: 'COACH', price: 4000, unit: 'project', active: true }), mk('product', { name: 'Sales playbook build', sku: 'SPB', price: 6000, unit: 'project', active: true })];
     var cos = [['Harbor Point Logistics', 'Logistics', 'Tampa', 'FL', 'A'], ['Bluewater Dental Group', 'Healthcare services', 'Orlando', 'FL', 'B'], ['Summit Ridge Builders', 'Construction', 'Atlanta', 'GA', 'A'], ['Prairie Fields Staffing', 'Staffing', 'Naperville', 'IL', 'B'], ['Lone Star Fleet Services', 'Transportation', 'Austin', 'TX', 'A']].map(function (c, i) {
       return mk('company', { name: c[0] + ' (sample)', industry: c[1], city: c[2], state: c[3], tier: c[4], status: i === 2 ? 'Customer' : 'Prospect', owner: me0, source: i % 2 ? 'Referral' : 'HOT Leads' });
     });
