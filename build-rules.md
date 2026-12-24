@@ -862,3 +862,7 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - The Chair's rulings, 23 and 24 Dec 2026: SOW days, Continuity and that month's approved overflow are paid together on the last business day of the service month; the statement closes by the 3rd of the following month; approved expenses, and any overflow still unpaid when the statement closes, are paid on the 25th.
 - FRAC_PAY carries the rule and the agreements as revised on 24 Dec 2026. `_ruling1224p` brings a saved firm book's payout policy along once, only where a line still reads as it was set, records it once in the audit log, and never touches a customer book. Dated audit lines stay as written.
 - The Now Hiring page and the News and Events entry on fixed pay dates carry the same rule. sweep/i652.js proves it on a new book and a saved book, and PLANT=1 must be caught.
+
+## Item 653 (24 Dec 2026): Interview Readiness prices read the 29 November list
+- The ruling, 23 Dec 2026 (Chair Requirements, Section AC, rule P13): the 29 November 2026 list is the only Interview Readiness price list. Foundation $600, Single Role $900, Active Search $2,700 ($3,300 with Foundation), Final Round Sprint $900, Leadership Team $3,000 per member with a three-member minimum.
+- In-house Dash Raptor: the Executive Search Campaign price list carries those five lines. Document 08 (Revision 4, 24 Dec 2026) reads the same. Prices stay in Dash only, never on the website.
