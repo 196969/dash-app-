@@ -857,3 +857,8 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - app-mentorship.html: a gathering carries When (the month) and the two dates stay empty until they are set. Gatherings sort by the date when set and by the month until then, and Next gathering counts a month still to come. The 60-day go or no-go line and the calendar file read only a set date.
 - In-house Dash Raptor: the Sales tax nexus notes read the month; `_ruling1223g` brings a saved book's notes along once, only where they still read as seeded, and never in a customer book.
 - The website carries the same months. sweep/i651.js proves both by known answer, and PLANT=1 must be caught.
+
+## Item 652 (24 Dec 2026): Dash Fractionals overflow is paid with the month's days
+- The Chair's rulings, 23 and 24 Dec 2026: SOW days, Continuity and that month's approved overflow are paid together on the last business day of the service month; the statement closes by the 3rd of the following month; approved expenses, and any overflow still unpaid when the statement closes, are paid on the 25th.
+- FRAC_PAY carries the rule and the agreements as revised on 24 Dec 2026. `_ruling1224p` brings a saved firm book's payout policy along once, only where a line still reads as it was set, records it once in the audit log, and never touches a customer book. Dated audit lines stay as written.
+- The Now Hiring page and the News and Events entry on fixed pay dates carry the same rule. sweep/i652.js proves it on a new book and a saved book, and PLANT=1 must be caught.
