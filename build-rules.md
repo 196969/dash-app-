@@ -872,3 +872,8 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Why it showed: the page looked for its own entry in manifest.json, and that file was last written for Item 638 without index.html. The page itself was current.
 - The page still reads its own bytes, because the per-screen bindings (Item 368) use that read. Whether the live file is the delivered one is proved by gate.py, not on screen.
 - sweep/ballot.js now works out the build from the page's bytes instead of reading the menu.
+
+## Item 655 (25 Dec 2026): the public service count reads 197 in Dash Raptor and on the website
+- The Chair's requirement, 23 Dec 2026: the public service count is 197. The Services page lists 197 services in 26 families; its headline still read 199, from before 9 Dec 2026, when two fractional seats came off the menu.
+- In-house Dash Raptor: the seven lines that quote the public menu (three deck notes, two service guide notes, the suite letter and the social accounts note) read 197. The internal priced catalog keeps its own count and is not the public number.
+- The website is the canon for the count: Home, Services, Brand and Where We Work read 197 from the same day.
