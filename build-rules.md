@@ -877,3 +877,8 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - The Chair's requirement, 23 Dec 2026: the public service count is 197. The Services page lists 197 services in 26 families; its headline still read 199, from before 9 Dec 2026, when two fractional seats came off the menu.
 - In-house Dash Raptor: the seven lines that quote the public menu (three deck notes, two service guide notes, the suite letter and the social accounts note) read 197. The internal priced catalog keeps its own count and is not the public number.
 - The website is the canon for the count: Home, Services, Brand and Where We Work read 197 from the same day.
+
+## Item 656 (25 Dec 2026): Interview Readiness names the seven executive seats
+- The Chair's approval, 25 Dec 2026: publish the seven-seat wording for the Executive Interview Readiness Program.
+- offering-interview-readiness.html and offerings-all.html, the "Who it serves" line: seven executive seats (CRO, CMO, COO, CFO, CHRO, CTO and Chief of Staff) and the leaders stepping up into them. It read "every seat on a senior executive team, from CEO and President to the functional heads, plus regional and district leaders".
+- The seven are the same as the Dash Fractionals seats on the website's Now Hiring page.
