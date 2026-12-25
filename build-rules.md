@@ -866,3 +866,9 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 ## Item 653 (24 Dec 2026): Interview Readiness prices read the 29 November list
 - The ruling, 23 Dec 2026 (Chair Requirements, Section AC, rule P13): the 29 November 2026 list is the only Interview Readiness price list. Foundation $600, Single Role $900, Active Search $2,700 ($3,300 with Foundation), Final Round Sprint $900, Leadership Team $3,000 per member with a three-member minimum.
 - In-house Dash Raptor: the Executive Search Campaign price list carries those five lines. Document 08 (Revision 4, 24 Dec 2026) reads the same. Prices stay in Dash only, never on the website.
+
+## Item 654 (25 Dec 2026): the build line is off the menu in Dash Raptor
+- The Chair's ruling, 25 Dec 2026: the line under the logo that read "Build ... no manifest beside this page" is removed from the in-house Dash Raptor. No build code, manifest wording or other technical note shows in the menu.
+- Why it showed: the page looked for its own entry in manifest.json, and that file was last written for Item 638 without index.html. The page itself was current.
+- The page still reads its own bytes, because the per-screen bindings (Item 368) use that read. Whether the live file is the delivered one is proved by gate.py, not on screen.
+- sweep/ballot.js now works out the build from the page's bytes instead of reading the menu.

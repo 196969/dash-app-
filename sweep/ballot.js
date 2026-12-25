@@ -20,7 +20,7 @@ const run=(p,a)=>p.evaluate(a=>window.DashBallot.run(a),a);
 await ctx.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){};window.print=()=>{};window.open=()=>null;");
 const {p,errs}=await open(ctx);if(!await p.evaluate(()=>!!window.DashBallot))throw new Error('window.DashBallot is missing from this build');
 if(!argv.includes('--probe')){if(opt('--book')){await restore(p,opt('--book'))}
-  const scr=await council(p);const r=await run(p,opt('--action'));r.screen=scr;r.build=await p.evaluate(()=>{const e=[...document.querySelectorAll('aside *')].find(x=>/^Build [0-9a-f]{8}/.test((x.textContent||'').trim()));return e?e.textContent.trim():null});
+  const scr=await council(p);const r=await run(p,opt('--action'));r.screen=scr;r.build=await p.evaluate(async()=>{try{const b=await(await fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'})).arrayBuffer();const d=await crypto.subtle.digest('SHA-256',b);return 'Build '+[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,8)}catch(e){return null}});
   r.pageErrors=errs.slice(0,3);fs.writeFileSync(OUT,JSON.stringify(r,null,1));
   console.log('ballot: '+(r.ran?(r.seats+' seats on "'+r.action+'" · agree '+r.tally.agree+' ('+r.tally.weightAgree+') · neutral '+r.tally.neutral+' ('+r.tally.weightNeutral+') · dissent '+r.tally.dissent+' ('+r.tally.weightDissent+') of '+r.tally.weightAll):r.reason));process.exit(r.ran?0:1);}
 // known answers

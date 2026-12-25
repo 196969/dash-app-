@@ -1,32 +1,20 @@
 {
   "branch": "branch",
   "files": {
-    "app-ascend.html": {
-      "sha256": "efd1ef88852a7879f43d0d7f8bc4babc36f6abdfc4add5f69a8afe51854a4bde",
-      "size": 296778
-    },
-    "app-publishing.html": {
-      "sha256": "34a75c0ce5f8cbc2ce4dc99bdd77765b515f6dd8dfc7fe01b4a37023c73a1e16",
-      "size": 156822
-    },
     "build-rules.md": {
-      "sha256": "aa824a8ece1ca0e9c7f8d9c7639aa793a60fd00ec3af176591acc6cf60f1900b",
-      "size": 118010
+      "sha256": "25c96006a2a6a3902ef88a5eddfc7f1c1a0d2fa53d3700d7b5b7169a3de26bed",
+      "size": 143868
     },
-    "playbooks/Dash-Ascend-Playbook.docx": {
-      "sha256": "629aa9be5ccccfcea9652f185ee0a8b25d179a2b698558586d9c2226c6b41a82",
-      "size": 512467
+    "index.html": {
+      "sha256": "9dd610d0440d27a9e7bbe6ff527347b7988cb035625d7a7f21e4458ddad86fcc",
+      "size": 10680307
     },
-    "playbooks/Dash-Publishing-Playbook.docx": {
-      "sha256": "aeff1a7914400f64b40ad8a5ecc324b33a85739de3e3e98c800156e05c5c9d1a",
-      "size": 475299
-    },
-    "sweep/i638.js": {
-      "sha256": "9e674ec0ce2cfe08da5b878aee49126aefbdcea76fd3e1e7a0a9aee74330a76d",
-      "size": 4672
+    "sweep/ballot.js": {
+      "sha256": "9f2e7bf3fed4779c84cbc1142e34ad07644d2641d1ac97ed38e49985d4f808d1",
+      "size": 6444
     }
   },
-  "pass": "Item 638",
+  "pass": "Item 654",
   "repo": "196969/dash-app-",
-  "written": "2026-12-19 16:57:32 UTC"
+  "written": "2026-12-25 12:46:28 UTC"
 }
