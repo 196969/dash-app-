@@ -2,19 +2,15 @@
   "branch": "branch",
   "files": {
     "build-rules.md": {
-      "sha256": "4a2dff086f68c575441551194cecd901a277cbd83c7c277e09da493add1c54c1",
-      "size": 145160
+      "sha256": "f6fa8a02d8e1b8558187700d4c6eaef3252834e901ae78d545ac893b6a3bdde6",
+      "size": 145699
     },
-    "offering-interview-readiness.html": {
-      "sha256": "b67dae4fb1c2c326b0df7c3222fbbbc1b6008e8dab177a8424d07e6495d4e00e",
-      "size": 1169890
-    },
-    "offerings-all.html": {
-      "sha256": "5611d348b639e407927f232253bf9224d3082e685cf670ec1fefe52476ce9770",
-      "size": 1198538
+    "index.html": {
+      "sha256": "05e064111335df731d7d8d95d0e40b709d3e74929928cd8f2150acedafff7c6a",
+      "size": 10680307
     }
   },
-  "pass": "Item 656",
+  "pass": "Item 657",
   "repo": "196969/dash-app-",
-  "written": "2026-12-25 21:31:18 UTC"
+  "written": "2026-12-25 21:33:00 UTC"
 }

@@ -882,3 +882,7 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - The Chair's approval, 25 Dec 2026: publish the seven-seat wording for the Executive Interview Readiness Program.
 - offering-interview-readiness.html and offerings-all.html, the "Who it serves" line: seven executive seats (CRO, CMO, COO, CFO, CHRO, CTO and Chief of Staff) and the leaders stepping up into them. It read "every seat on a senior executive team, from CEO and President to the functional heads, plus regional and district leaders".
 - The seven are the same as the Dash Fractionals seats on the website's Now Hiring page.
+
+## Item 657 (25 Dec 2026): Dash Mentorship reads ten seats in the family list
+- The one line in the in-house Dash Raptor that still read six mentoring seats now reads ten, matching the Dash Mentorship app, the website page and the Chair Requirements.
+- Read in the same pass: the seven Fractionals seats, their client and operator day and overflow rates, the monthly ranges, the 21 codes, accounts 4015, 4030 and 6305, and the pay dates all match the Fractionals Master Build Brief of 24 Dec 2026, here and in the Dash Raptor standalone.
