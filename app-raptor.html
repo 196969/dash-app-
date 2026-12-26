@@ -74,7 +74,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'crm', NAME = 'Dash Raptor', VERSION = '649';
+  var APP = 'crm', NAME = 'Dash Raptor', VERSION = '658';
   var PLAYBOOK = 'playbooks/Dash-Raptor-Playbook.docx';
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
@@ -384,6 +384,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
         isOpen(r) ? btn('Mark won', function () { saveRec(r, dealHistory('deal', r, Object.assign(strip(r), { stage: 'Won' }))).then(function (x) { SH.toast('Won. Well done.'); offerRenewal(x); }); }, 'small') : null,
         isOpen(r) ? btn('Mark lost', function () { lostDialog(r); }, 'ghost small') : null,
         btn('Build a quote', function () { quoteFor(r); }, 'ghost small')));
+      if (r.stage === 'Won') parts.push(projCard(r));   /* Item 658 */
       parts.push(lineItems(r));
       var qs = related('quote', 'deal', r.id);
       if (qs.length) parts.push(card('Quotes', miniTable(qs, [['Quote', function (q) { return q.number; }], ['Status', function (q) { return q.status; }], ['Total', function (q) { return money(quoteTotal(q)); }], ['Valid until', function (q) { return fmtDate(q.valid_until); }]], 'quote')));
@@ -441,11 +442,11 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       clear(box);
       var prods = rows('product').filter(function (p) { return p.active !== false; });
       var tb = h('tbody', null, lines.map(function (l, i) {
-        var q = inp({ type: 'number', value: l.qty, step: 'any', style: 'max-width:90px' }), pr = inp({ type: 'number', value: l.price, step: 'any', style: 'max-width:120px' });
+        var q = inp({ type: 'number', value: l.qty, step: 'any', style: 'max-width:90px', 'aria-label': 'Quantity of ' + l.name }), pr = inp({ type: 'number', value: l.price, step: 'any', style: 'max-width:120px', 'aria-label': 'Price of ' + l.name });
         q.addEventListener('change', function () { l.qty = num(q.value); draw(); }); pr.addEventListener('change', function () { l.price = num(pr.value); draw(); });
         return h('tr', null, h('td', null, l.name), h('td', null, q), h('td', null, pr), h('td', null, money(num(l.qty) * num(l.price))), h('td', { 'class': 'noprint' }, btn('Take off', function () { lines.splice(i, 1); draw(); }, 'ghost small')));
       }));
-      var pick = sel([['', 'Add from the price list…']].concat(prods.map(function (p) { return [p.id, p.name + ' · ' + money(p.price) + '/' + (p.unit || 'each')]; })), '');
+      var pick = sel([['', 'Add from the price list…']].concat(prods.map(function (p) { return [p.id, p.name + ' · ' + money(p.price) + '/' + (p.unit || 'each')]; })), '', { 'aria-label': 'Add from the price list' });
       pick.addEventListener('change', function () { var p = byId('product', pick.value); if (p) { lines.push({ product: p.id, name: p.name, qty: 1, price: num(p.price), unit: p.unit || 'each' }); draw(); } });
       add(box, [h('div', { 'class': 'tw' }, h('table', null, h('thead', null, h('tr', null, ['Item', 'Qty', 'Price', 'Line total', ''].map(function (x) { return h('th', null, x); }))), tb)),
         h('div', { 'class': 'row', style: 'margin-top:8px' }, pick, h('div', { style: 'flex:0 0 auto' }, h('b', null, 'Total ' + money(lineTotal(lines)))), h('div', { style: 'flex:0 0 auto' }, btn('Save lines and set the deal value', function () { saveRec(d, { lines: lines, value: lineTotal(lines) || d.value }).then(function () { SH.toast('Lines saved.'); refreshDrawer(); }); }, 'small'))),
@@ -534,6 +535,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     rows('deal').filter(function (d) { return isOpen(d) && mine(d) && (!d.next_step || (d.next_date && d.next_date < t)); }).forEach(function (d) { out.push({ w: 2, t: (d.next_step ? 'Next step is late: ' : 'No next step: ') + d.name, s: money(d.value) + ' · ' + d.stage, go: function () { openRecord('deal', d.id); } }); });
     rows('deal').filter(function (d) { return isOpen(d) && mine(d) && d.close && d.close < t; }).forEach(function (d) { out.push({ w: 2, t: 'Close date has passed: ' + d.name, s: 'was ' + fmtDate(d.close), go: function () { openRecord('deal', d.id); } }); });
     /* Item 649 */ (function () { var n = followUps().length; if (n) out.push({ w: 3, t: 'Revenue follow-ups waiting: ' + n, s: 'proposals gone quiet, new leads, referral asks and win-backs', go: function () { go('followups'); } }); })();
+    /* Item 658 */ projects().filter(function (d) { return mine({ owner: pj(d).lead || d.owner }) && d.proj && pjFlags(d).length; }).forEach(function (d) { out.push({ w: 2, t: 'Project needs a look: ' + d.name, s: pjFlags(d).join(' · '), go: function () { openRecord('deal', d.id); } }); });
     var stale = settings().stale || 14;
     rows('deal').filter(function (d) { if (!isOpen(d) || !mine(d)) return false; var l = lastTouch(related('activity', 'deal', d.id)) || String(d.__c || '').slice(0, 10); return l && daysBetween(l, t) > stale; }).forEach(function (d) { out.push({ w: 3, t: 'Gone quiet: ' + d.name, s: 'no touch logged in ' + stale + '+ days', go: function () { openRecord('deal', d.id); } }); });
     rows('quote').filter(function (q) { return q.status === 'Sent' && q.valid_until && q.valid_until < t; }).forEach(function (q) { out.push({ w: 2, t: 'Quote past its date: ' + q.number, s: nm('company', q.company), go: function () { openQuote(q); } }); });
@@ -554,6 +556,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   var NAV = [
     ['Work', [['today', 'Today'], ['touches', 'Touches due'], ['followups', 'Follow-ups'], ['tasks', 'Tasks']]],
     ['Sell', [['pipeline', 'Pipeline'], ['deals', 'Deals'], ['leads', 'Leads'], ['companies', 'Companies'], ['contacts', 'Contacts'], ['activities', 'Activities']]],
+    ['Deliver', [['projects', 'Projects']]],
     ['Grow', [['sequences', 'Sequences'], ['quotes', 'Quotes'], ['products', 'Price list'], ['renewals', 'Renewals']]],
     ['Know', [['forecast', 'Forecast'], ['reports', 'Reports']]],
     ['Run', [['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]
@@ -765,6 +768,78 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     if (st === 'Lost') return lostDialog(d);
     saveRec(d, dealHistory('deal', d, Object.assign(strip(d), { stage: st }))).then(function (x) { SH.toast(d.name + ' moved to ' + st + '.'); if (st === 'Won') offerRenewal(x); else render(); });
   }
+  /* Item 658 · Projects: the work behind a won deal. Kept on the deal itself as `proj` (status, dates, budget, spent, lead, steps), so the
+     customer, the value and the files stay in one place, a role that may change a deal may change its project, and nothing is copied. */
+  var PJ_ST = ['Not started', 'On track', 'At risk', 'On hold', 'Done'];
+  function pj(d) { return d && d.proj && typeof d.proj === 'object' ? d.proj : {}; }
+  function pjSteps(d) { var m = pj(d).steps; return Array.isArray(m) ? m : []; }
+  function pjStatus(d) { return PJ_ST.indexOf(pj(d).status) !== -1 ? pj(d).status : 'Not started'; }
+  function pjNext(d) { return pjSteps(d).filter(function (m) { return !m.done; }).sort(function (a, b) { return String(a.due || '9999').localeCompare(String(b.due || '9999')); })[0] || null; }
+  function pjPct(d) { var m = pjSteps(d); return m.length ? Math.round(100 * m.filter(function (x) { return x.done; }).length / m.length) : null; }
+  /* What Dash works out for itself: past its end date, a step past due, spend over budget. The person sets the status; Dash names the gap. */
+  function pjFlags(d) {
+    var p = pj(d), t = today(), out = []; if (pjStatus(d) === 'Done') return out;
+    if (p.end && p.end < t) out.push('Past its end date');
+    var late = pjSteps(d).filter(function (m) { return !m.done && m.due && m.due < t; }); if (late.length) out.push('Late: ' + late[0].name + (late.length > 1 ? ' and ' + (late.length - 1) + ' more' : ''));
+    if (num(p.budget) > 0 && num(p.spent) > num(p.budget)) out.push('Over budget by ' + money(num(p.spent) - num(p.budget)));
+    return out;
+  }
+  function projects() { return rows('deal').filter(function (d) { return d.stage === 'Won'; }); }
+  function pjSave(d, patch, say) { return saveRec(d, { proj: Object.assign({}, pj(d), patch) }).then(function (x) { if (say) SH.toast(say); return x; }); }
+  function projCard(d) {
+    var p = pj(d), ro = !can('deal', 'write');
+    var st = sel(PJ_ST, pjStatus(d)), s0 = inp({ type: 'date', value: p.start || '' }), e0 = inp({ type: 'date', value: p.end || '' }), b0 = inp({ type: 'number', step: 'any', min: '0', value: p.budget == null ? '' : p.budget }), sp = inp({ type: 'number', step: 'any', min: '0', value: p.spent == null ? '' : p.spent });
+    var ld = control(F('lead', 'Lead', 'user'), p.lead || d.owner || ''), msg = h('div', { 'aria-live': 'polite' });
+    ld.removeAttribute('data-k');
+    var steps = pjSteps(d), nm0 = inp({ placeholder: 'Kickoff call held' }), du = inp({ type: 'date' });
+    var list = steps.length ? h('div', { 'class': 'list' }, steps.map(function (m, i) {
+      var c = h('input', { type: 'checkbox', checked: !!m.done, disabled: ro ? true : null, 'aria-label': 'Done: ' + m.name });
+      c.addEventListener('change', function () { pjSave(d, { steps: steps.map(function (x, k) { return k === i ? Object.assign({}, x, { done: c.checked, done_on: c.checked ? today() : '' }) : x; }) }, c.checked ? 'Step done.' : 'Step opened again.').then(function () { refreshDrawer(); render(); }); });
+      return h('div', null, c, h('div', { 'class': 'grow' }, m.name, h('div', { 'class': 'small muted' }, m.done ? 'Done' + (m.done_on ? ' ' + fmtDate(m.done_on) : '') : m.due ? (m.due < today() ? 'Late \u00b7 ' : '') + fmtDate(m.due) : 'No date')), ro ? null : btn('Take off', function () { pjSave(d, { steps: steps.filter(function (x, k) { return k !== i; }) }, 'Step taken off.').then(function () { refreshDrawer(); render(); }); }, 'ghost small'));
+    })) : h('p', { 'class': 'muted' }, 'No steps yet. Add the first milestone below.');
+    var save = function () {
+      if (s0.value && e0.value && e0.value < s0.value) { showErr(msg, 'The end date is before the start date.'); return; }
+      if (num(b0.value) < 0 || num(sp.value) < 0) { showErr(msg, 'Budget and spent cannot be below zero.'); return; }
+      if (st.value === 'Done' && steps.some(function (m) { return !m.done; })) { showErr(msg, 'Some steps are still open. Tick them, or take them off, before you mark the project done.'); return; }
+      pjSave(d, { status: st.value, start: s0.value, end: e0.value, budget: b0.value === '' ? '' : num(b0.value), spent: sp.value === '' ? '' : num(sp.value), lead: ld.value, done_on: st.value === 'Done' ? (p.done_on || today()) : '' }, 'Project saved.').then(function () { refreshDrawer(); render(); });
+    };
+    var fl = pjFlags(d);
+    return card('Project', fl.length ? note(fl.join(' \u00b7 '), true) : null,
+      h('div', { 'class': 'fgrid' }, field('Status', st), field('Lead', ld), field('Start', s0), field('End', e0), field('Budget ($)', b0), field('Spent so far ($)', sp)),
+      ro ? null : h('div', { style: 'margin:10px 0 14px' }, btn('Save the project', save, 'small')), msg,
+      h('b', null, 'Steps' + (steps.length ? ' \u00b7 ' + pjPct(d) + '% done' : '')), list,
+      ro ? null : h('div', { 'class': 'fgrid', style: 'margin-top:10px' }, field('Next step', nm0), field('Due', du)),
+      ro ? null : h('div', { style: 'margin-top:8px' }, btn('Add the step', function () { if (!nm0.value.trim()) { showErr(msg, 'Name the step first.'); return; } pjSave(d, { steps: steps.concat([{ name: nm0.value.trim(), due: du.value, done: false }]) }, 'Step added.').then(function () { refreshDrawer(); render(); }); }, 'ghost small')));
+  }
+  VIEWS.projects = function () {
+    title('Projects', 'Every deal you win, from the kickoff to the last step');
+    var all = projects(), hide = S.filters['pj.done'] !== 'all';
+    var q = all.filter(function (d) { return ownerOk({ owner: pj(d).lead || d.owner }, 'pj.owner') && matchQ(d, ['name', function (x) { return nm('company', x.company); }]); });
+    var live = q.filter(function (d) { return pjStatus(d) !== 'Done'; }), flagged = live.filter(function (d) { return pjFlags(d).length; });
+    var bud = live.filter(function (d) { return num(pj(d).budget) > 0; }), soon = live.filter(function (d) { var n = pjNext(d); return n && n.due && n.due >= today() && daysBetween(today(), n.due) <= 7; });
+    var show = sel([['open', 'Hide finished work over 30 days old'], ['all', 'Show everything']], hide ? 'open' : 'all', { 'aria-label': 'Finished work' }); show.addEventListener('change', function () { S.filters['pj.done'] = show.value; render(); });
+    add($main, [h('div', { 'class': 'kpis' }, kpi('Work in hand', live.length, money(sum(live, 'value')) + ' won'), kpi('Needs a look', flagged.length, 'late or over budget'), kpi('Steps due in 7 days', soon.length), kpi('Budget used', bud.length ? Math.round(100 * bud.reduce(function (a, d) { return a + num(pj(d).spent); }, 0) / bud.reduce(function (a, d) { return a + num(pj(d).budget); }, 0)) + '%' : 'Blind', bud.length ? bud.length + ' of ' + live.length + ' carry a budget' : 'until a project carries a budget')),
+      toolbar({ ph: 'Search projects', redraw: render, extra: [show, ownerSel('pj.owner')], csv: function () { download('raptor-projects.csv', [['Project', 'Company', 'Status', 'Lead', 'Start', 'End', 'Won value', 'Budget', 'Spent', 'Steps done', 'Steps', 'Next step', 'Next step due', 'Needs a look']].concat(q.map(function (d) { var p = pj(d), n = pjNext(d), m = pjSteps(d); return [d.name, nm('company', d.company), pjStatus(d), memberName(p.lead || d.owner), p.start || '', p.end || '', d.value || '', p.budget == null ? '' : p.budget, p.spent == null ? '' : p.spent, m.filter(function (x) { return x.done; }).length, m.length, n ? n.name : '', n ? n.due || '' : '', pjFlags(d).join('; ')]; }))); } })]);
+    if (!all.length) { $main.appendChild(card('No projects yet', h('p', { 'class': 'muted' }, 'Mark a deal won and its project appears here on its own.'), btn('Open Pipeline', function () { go('pipeline'); }, 'ghost small'))); return; }
+    var board = h('div', { 'class': 'board' });
+    PJ_ST.forEach(function (st) {
+      var list = q.filter(function (d) { return pjStatus(d) === st && !(hide && st === 'Done' && pj(d).done_on && daysBetween(pj(d).done_on, today()) > 30); }).sort(function (a, b) { return String(pj(a).end || '9999').localeCompare(String(pj(b).end || '9999')); });
+      var cards = h('div', { 'class': 'cards' });
+      list.forEach(function (d) {
+        var p = pj(d), n = pjNext(d), fl = pjFlags(d), pc = pjPct(d);
+        cards.appendChild(h('div', { 'class': 'card2' + (fl.length ? ' late' : ''), tabindex: '0', role: 'button', style: 'cursor:pointer;text-wrap:balance', onclick: function () { openRecord('deal', d.id); }, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecord('deal', d.id); } } },
+          h('b', null, d.name), h('div', { 'class': 'm' }, [nm('company', d.company), memberName(p.lead || d.owner)].filter(Boolean).join(' \u00b7 ')),
+          h('div', null, money(d.value) + (p.end ? ' \u00b7 ends ' + fmtDate(p.end) : ' \u00b7 no end date')),
+          num(p.budget) > 0 ? h('div', { 'class': 'm' }, 'Budget ' + money(p.budget) + ' \u00b7 spent ' + money(p.spent)) : null,
+          h('div', { 'class': 'm' }, n ? 'Next: ' + n.name + (n.due ? ' \u00b7 ' + fmtDate(n.due) : '') : pc === 100 ? 'All steps done' : 'No next step'),
+          pc != null ? h('div', { style: 'height:5px;border-radius:3px;background:var(--dk-line);margin-top:7px;overflow:hidden', role: 'img', 'aria-label': pc + '% of steps done' }, h('i', { style: 'display:block;height:100%;width:' + pc + '%;background:var(--dk-accent,#3051A2)' })) : null,
+          fl.length ? h('div', { 'class': 'small bad', style: 'margin-top:6px' }, fl.join(' \u00b7 ')) : null));
+      });
+      board.appendChild(h('div', { 'class': 'col', style: 'flex:1 0 190px', role: 'region', 'aria-label': st }, h('h3', null, h('span', null, st), h('span', { 'class': 'muted' }, String(list.length))), h('div', { 'class': 'sum' }, money(sum(list, 'value')) + ' won'), cards));
+    });
+    $main.appendChild(board);
+    $main.appendChild(h('p', { 'class': 'small muted' }, 'Open a card to set its status, dates, budget and steps. Spent is typed by your team; Dash Books keeps the real ledger.'));
+  };
   VIEWS.deals = function () {
     title('Deals', 'Every opportunity, open and closed');
     var stF = S.filters['deals.stage'] || 'open';
@@ -1059,7 +1134,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       card('Sign-in', h('p', { 'class': 'small muted' }, 'Sign out here ends this browser\u2019s sign-in for every Dash app. Sign out on every device also ends it on your phone and any other computer.'), h('div', { 'class': 'row', style: 'gap:8px' }, h('div', { style: 'flex:0 0 auto' }, btn(S.demo ? 'Leave the sample' : 'Sign out here', signOut, 'ghost small')), h('div', { style: 'flex:0 0 auto' }, everywhere))),
       card('This device', h('p', { 'class': 'small muted' }, 'Install Dash Raptor as an app: in Chrome or Edge, the install icon in the address bar; on an iPhone, Share then Add to Home Screen. Your records live in the cloud, so any device you sign in on reads the same book.'))]);
   };
-  var GLOSSARY = [
+  var GLOSSARY = [['Project', 'The work behind a won deal: status, lead, dates, budget and steps, kept on the deal itself.'], 
     ['Lead', 'A name not yet qualified. Convert it once it fits: Dash Raptor makes the company, the contact and a first deal.'],
     ['Company', 'An account: a prospect, a customer, a partner or a former customer.'],
     ['Contact', 'A person at a company. Consent records whether they agreed to email; Asked to stop is permanent.'],
@@ -1086,6 +1161,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       card('Glossary', h('div', { 'class': 'tw' }, h('table', null, h('tbody', null, GLOSSARY.map(function (g) { return h('tr', null, h('th', { scope: 'row', style: 'width:180px' }, g[0]), h('td', null, g[1])); }))))),
       card('How to', h('details', null, h('summary', null, 'Work your day'), h('ol', { 'class': 'small' }, h('li', null, 'Open Today and clear Needs you from the top.'), h('li', null, 'Open Touches due: send each from your mail program, then press Sent.'), h('li', null, 'On Pipeline, move each deal you worked and set its next step.'))),
         h('details', null, h('summary', null, 'Win a deal'), h('ol', { 'class': 'small' }, h('li', null, 'Open the deal, add its products under Products on this deal, and save the lines.'), h('li', null, 'Press Build a quote, set the status to Sent once it goes out.'), h('li', null, 'When it is accepted, mark it Accepted: Dash Raptor offers to mark the deal won and add a renewal a year out.'))),
+        h('details', null, h('summary', null, 'Run the work you won'), h('ol', { 'class': 'small' }, h('li', null, 'Mark the deal won. Its project appears on Projects on its own.'), h('li', null, 'Open the card: set the status, the lead, the dates and the budget, then add the steps.'), h('li', null, 'Tick each step as it is done. Today names a project that is late, past its end date or over budget.'))),
         h('details', null, h('summary', null, 'Bring in your book'), h('ol', { 'class': 'small' }, h('li', null, 'Export companies and contacts from your old system as CSV.'), h('li', null, 'Import and export: pick what the file holds, choose the file, read the preview, then Add.'), h('li', null, 'Check Possible duplicates and merge any it finds.'))),
         h('details', null, h('summary', null, 'Add your team'), h('ol', { 'class': 'small' }, h('li', null, 'Team: enter their email, name and role, then Invite.'), h('li', null, 'Send them this address. They choose First time here? Create your password.'), h('li', null, 'Their records and yours are one book; the role decides what they can change.'))))]);
     if (SH.appsCard) $main.appendChild(card('The Dash apps', h('p', { 'class': 'small muted' }, 'One sign-in opens each of them; Dash apps at the top moves between them.'), SH.appsCard('raptor')));   /* Item 645 */
@@ -1103,7 +1179,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     var people = [['Dana Whitfield', 'Owner'], ['Marcus Bell', 'President'], ['Elena Ortiz', 'CEO'], ['Grant Holloway', 'Founder'], ['Priya Raman', 'COO']];
     var ct = cos.map(function (c, i) { return mk('contact', { name: people[i][0], title: people[i][1], company: c.id, email: people[i][0].toLowerCase().replace(/ /g, '.') + '@sample.example', phone: '(555) 010-01' + pad(i), consent: 'Unknown', owner: me0, decision: true }); });
     var deals = [[0, 'Lead in', 2500, 20, 'Discovery call', 1], [1, 'Qualified', 9000, 35, 'Send the assessment outline', -2], [2, 'Won', 13500, -10, '', 0], [3, 'Proposal sent', 18000, 12, 'Follow up on the proposal', 3], [4, 'Negotiation', 27000, 6, 'Agree the start date', 2]].map(function (d, i) {
-      return mk('deal', { name: cos[d[0]].name.replace(' (sample)', '') + ' · ' + (i === 4 ? 'Fractional COO' : 'Assessment'), company: cos[d[0]].id, contact: ct[d[0]].id, value: d[2], stage: d[1], close: addDays(t, d[3]), owner: me0, next_step: d[4], next_date: d[4] ? addDays(t, d[5]) : '', source: cos[d[0]].source, hist: [[d[1], addDays(t, -20)]], won_on: d[1] === 'Won' ? addDays(t, -10) : undefined, lines: [{ product: p[0].id, name: p[0].name, qty: 1, price: 2500 }], __c: addDays(t, -40) + 'T12:00:00Z' });
+      return mk('deal', { name: cos[d[0]].name.replace(' (sample)', '') + ' · ' + (i === 4 ? 'Fractional COO' : 'Assessment'), company: cos[d[0]].id, contact: ct[d[0]].id, value: d[2], stage: d[1], close: addDays(t, d[3]), owner: me0, next_step: d[4], next_date: d[4] ? addDays(t, d[5]) : '', source: cos[d[0]].source, hist: [[d[1], addDays(t, -20)]], won_on: d[1] === 'Won' ? addDays(t, -10) : undefined, lines: [{ product: p[0].id, name: p[0].name, qty: 1, price: 2500 }], __c: addDays(t, -40) + 'T12:00:00Z', proj: d[1] === 'Won' ? { status: 'On track', start: addDays(t, -8), end: addDays(t, 30), budget: 6000, spent: 2100, lead: me0, steps: [{ name: 'Kickoff call held', due: addDays(t, -7), done: true, done_on: addDays(t, -7) }, { name: 'First findings to the owner', due: addDays(t, 5), done: false }, { name: 'Final report and handover', due: addDays(t, 28), done: false }] } : undefined });
     });
     mk('task', { title: 'Prepare the discovery questions', due: t, owner: me0, priority: 'High', deal: deals[0].id, company: cos[0].id, done: false });
     mk('task', { title: 'Check references for the proposal', due: addDays(t, -1), owner: me0, priority: 'Normal', deal: deals[3].id, done: false });

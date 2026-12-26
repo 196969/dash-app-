@@ -14,6 +14,34 @@
    No price appears here or on the website: the member tiers and mentor rates live in Dash Raptor. The Dash Executive Leader Program moved
    to Dash Learning and Development. Records: dash-api 014_dash_items.sql with 015_mentorship.sql. Founders 72: principles and ballot. */
 (function () {
+  /* Item 658 · READING LIST start (the same list in Dash Ascend and Dash Mentorship; sweep/i658.js compares the two) */
+  var READING = [
+    ['You have just taken over a team', [
+      ['The First 90 Days', 'Michael D. Watkins', 'Name the kind of situation you inherited before you change anything in it.'],
+      ['The Effective Executive', 'Peter F. Drucker', 'Track where your hours really go for two weeks, then cut the lowest-value block.']]],
+    ['The habits that got you here are slowing you down', [
+      ['What Got You Here Won\u2019t Get You There', 'Marshall Goldsmith with Mark Reiter', 'Ask three people for one habit to drop. Say thank you and nothing else.'],
+      ['Multipliers', 'Liz Wiseman', 'For one full meeting, ask questions only. Let the team reach the answer.']]],
+    ['You need to coach more and tell less', [
+      ['The Coaching Habit', 'Michael Bungay Stanier', 'Hold your advice for the first ten minutes of the next one-to-one.'],
+      ['Turn the Ship Around!', 'L. David Marquet', 'Pass one decision this week to the person closest to the facts.']]],
+    ['A hard conversation is waiting', [
+      ['Crucial Conversations', 'Joseph Grenny, Kerry Patterson, Ron McMillan, Al Switzler and Emily Gregory', 'Open with what you both want, then say where you see it differently.'],
+      ['Thanks for the Feedback', 'Douglas Stone and Sheila Heen', 'Work on how you take feedback before you work on how you give it.']]],
+    ['People are holding back or not pulling together', [
+      ['The Fearless Organization', 'Amy C. Edmondson', 'Thank the next person who brings you a problem, before you fix it.'],
+      ['The Five Dysfunctions of a Team', 'Patrick Lencioni', 'Settle trust first. Most other team problems sit on top of it.']]],
+    ['You need results from people who do not report to you', [
+      ['Influence Without Authority', 'Allan R. Cohen and David L. Bradford', 'Find out what the other person is measured on, and start your request there.'],
+      ['Managing Up', 'Melody Wilding', 'Agree with your own manager on the two or three results that matter most this quarter.']]],
+    ['Your goals are clear and the path is not', [
+      ['Good Strategy Bad Strategy', 'Richard Rumelt', 'Write the real obstacle in one sentence before you list a single action.'],
+      ['The So What Strategy', 'Davina Stanley and Gerard Castles', 'Put the decision you want in the first line, and the reasons under it.']]],
+    ['Everything on your list feels urgent', [
+      ['Essentialism', 'Greg McKeown', 'Say no to one good request this week, so one great one gets done.'],
+      ['Deep Work', 'Cal Newport', 'Block ninety minutes tomorrow with no phone and no inbox.']]]
+  ];
+  /* Item 658 · READING LIST end */
   var SEATS = ["AI and Automation", "Operations and Process Excellence", "Growth, Scaling and Entrepreneurship", "Sales and Revenue", "Marketing, Brand and Visibility", "Finance, Capital and Tax", "Leadership and Executive Coaching", "Health, Longevity and Wellness", "Mindset, Relationships and Resilience", "Human Resources and People Operations"];
   var STATUS_M = ['Candidate', 'Active', 'Featured', 'Paused', 'Left'];
   function K(label, plural, fields, list, extra) { return Object.assign({ label: label, plural: plural, fields: fields, list: list }, extra || {}); }
@@ -49,6 +77,10 @@
     },
     rules: { pbpath: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager'], ['owner', 'admin']], buddy: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager'], ['owner', 'admin']], slot: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager'], ['owner', 'admin']], mgoal: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager'], ['owner', 'admin']], mfeedback: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager', 'member'], ['owner', 'admin']], seat: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin'], ['owner']], mentor: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin'], ['owner']], candidate: [['owner', 'admin'], ['owner', 'admin'], ['owner', 'admin']], mmember: [['owner', 'admin', 'manager'], ['owner', 'admin'], ['owner']], pairing: [['owner', 'admin', 'manager'], ['owner', 'admin'], ['owner']], session: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin', 'manager'], ['owner', 'admin']], post: [['owner', 'admin', 'manager'], ['owner', 'admin', 'manager'], ['owner', 'admin']], event: [['owner', 'admin', 'manager', 'member'], ['owner', 'admin'], ['owner']], registration: [['owner', 'admin'], ['owner', 'admin'], ['owner', 'admin']], certificate: [['owner', 'admin', 'manager'], ['owner'], ['owner']], feature: [['owner', 'admin'], ['owner', 'admin'], ['owner']], decision: [['owner', 'admin', 'manager'], ['owner', 'admin'], ['owner']], mirror: [['owner', 'admin'], ['owner', 'admin'], ['owner']] },
     screens: {
+      /* Item 658 */ reading: { title: 'Reading list', sub: 'Good books for a mentor or a member, by what they are facing, with one thing to try before the next session.', view: function (m, s, a) {
+        var el = a.el; m.appendChild(el('p', { cls: 'muted', text: 'Two books for each moment. The \u201cTry this\u201d lines are ours, not the authors\u2019.' }));
+        m.appendChild(el('div', { cls: 'g', 'data-reading': '1', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));text-wrap:balance' }, READING.map(function (r) { return el('div', { cls: 'c' }, [el('h2', { text: r[0], style: 'margin-top:0' })].concat(r[1].map(function (b) { return el('div', { style: 'margin:10px 0' }, [el('div', null, [el('b', { text: b[0] }), el('span', { cls: 'muted', text: ' by ' + b[1] })]), el('div', { text: 'Try this: ' + b[2] })]); }))); })));
+      } },
       pbpaths: { title: 'Playbook paths', sub: 'Each method a mentor teaches and its path to money: run it yourself, hand it to a subcontractor, or sell it as a course, template or licence.', kind: 'pbpath' },
       buddies: { title: 'New-hire buddies', sub: 'A buddy for every new hire’s first weeks. People hired in Dash Ascend arrive here.', kind: 'buddy' },
       slots: { title: 'Mentor availability', sub: 'Open times each mentor offers, so a member books the next session without a back-and-forth.', kind: 'slot' },
@@ -78,7 +110,7 @@
         m.appendChild(el('div', { cls: 'tw' }, el('table', null, [el('thead', null, el('tr', null, ['Seat', 'Mentors', 'Members', 'Open places'].map(function (h) { return el('th', { text: h }); }))), el('tbody', null, SEATS.map(function (n) { var mm = men.filter(function (x) { return x.seat === n; }); var cap = mm.reduce(function (s2, x) { return s2 + (a.num(x.cap) || 3); }, 0), used = a.rows('pairing').filter(function (p) { return p.seat === n && ['Approved by the Chair', 'Active'].indexOf(p.status) >= 0; }).length; return el('tr', null, [el('td', { text: n }), el('td', { text: String(mm.length) }), el('td', { text: String(mem.filter(function (x) { return x.seat === n; }).length) }), el('td', { text: mm.length ? String(Math.max(0, cap - used)) : 'No mentor yet' })]); }))])));
       } }
     },
-    rail: [['Today', ['today', 'report']], ['The program', ['seats', 'mentors', 'members', 'matches', 'sessions', 'buddies']], ['Together', ['space', 'events', 'regs']], ['Recognition', ['certs', 'features']], ['Governance', ['candidates', 'decisions', 'mirror']], ['Results', ['goals', 'feedback', 'slots']], ['Playbooks', ['pbpaths']]],
+    rail: [['Today', ['today', 'report']], ['The program', ['seats', 'mentors', 'members', 'matches', 'sessions', 'buddies']], ['Together', ['space', 'events', 'regs']], ['Recognition', ['certs', 'features']], ['Governance', ['candidates', 'decisions', 'mirror']], ['Results', ['goals', 'feedback', 'slots']], ['Playbooks', ['pbpaths', 'reading']]],
     needs: function (a) {
       var t = a.today(), out = [];
       /* Item 649 */ a.rows('pbpath').forEach(function (x) { if (!a.has(x.proof)) out.push({ t: 'Playbook with no client results behind it: ' + x.name, go: 'rec/pbpath/' + x.id, soft: true }); else if (x.path === 'Sell it as a course, template or licence' && !a.has(x.price)) out.push({ t: 'Playbook for sale with no price: ' + x.name, go: 'rec/pbpath/' + x.id, soft: true }); });
