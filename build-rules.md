@@ -897,3 +897,10 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Dash Raptor standalone (658): Projects, one card for each won deal. The project is kept on the deal (proj: status, lead, dates, budget, spent, steps), so no record kind and no database step were added. Done is refused while a step is open. Today names a project that is late, past its end date or over budget.
 - Dash Mentorship: Reading list, the same list as in Dash Ascend; sweep/i658.js fails if the two differ.
 - sweep/i658.js proves all of it by known answer, and PLANT=1 must be caught.
+
+## Item 659 (26 Dec 2026): the playbooks people download inside Dash Ascend and Dash Raptor
+- The Chair's yes, 26 Dec 2026, 11:49 AM ET: replace the 20 December editions that Help hands out. The file names stay the same, so no link changes.
+- playbooks/Dash-Ascend-Playbook.docx: 26 December 2026 edition, 56 pages, 42 screens plus Glossary & links. The cover speaks to everyone in the company, not to the Chair.
+- playbooks/Dash-Raptor-Playbook.docx: 26 December 2026 edition, 29 pages, the 22 screens of the live app only. It carries nothing of the in-house Dash Raptor and no HOT Leads guide; the 225-page Dash Raptor Playbook stays with the Chair and is never put in this folder.
+- These two files are public by address, so no price, no Founders wording and no client name goes in them. The page that hands out each file names its edition and page count; change both together.
+- sw.js (v232): files under playbooks/ are never kept in the browser's saved copy, so the next download is always the newest edition.
