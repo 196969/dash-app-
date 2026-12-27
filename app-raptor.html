@@ -45,6 +45,17 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
 .hbar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.hbar .l{flex:0 0 150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbar .b{flex:1 1 auto;height:12px;background:var(--dk-surface-2);border:1px solid var(--dk-line);border-radius:999px;overflow:hidden}.hbar .b i{display:block;height:100%;background:linear-gradient(90deg,var(--dk-primary),var(--dk-cyan))}.hbar .v{flex:0 0 110px;text-align:right;color:var(--dk-soft)}
 .quote{background:#fff;color:#0F1B2D;border:1px solid #DCE3ED;border-radius:10px;padding:28px}.quote h2{color:#0F1B2D}.quote td,.quote th{color:#0F1B2D;background:#fff}
 .upd{font-size:12px;color:var(--dk-soft)}
+/* Item 660 · project charts. Red is kept for trouble; a finished project is never red. */
+.gx{position:relative;margin-top:4px}.gx .ax{position:relative;height:18px;margin-left:250px;font-size:11px;color:var(--dk-soft)}.gx .ax span{position:absolute;top:0;white-space:nowrap}
+.gr{all:unset;box-sizing:border-box;display:flex;align-items:center;width:100%;min-height:34px;cursor:pointer;border-top:1px solid var(--dk-line);font-size:13px}.gr:hover .gl b{color:var(--dk-link)}.gr:focus-visible{outline:2px solid var(--dk-focus);outline-offset:-2px;border-radius:6px}
+.gr .gl{flex:0 0 250px;min-width:0;padding-right:10px}.gr .gl b,.gr .gl small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr .gl b{font-weight:600}.gr .gl small{color:var(--dk-soft);font-size:11.5px}
+.gr .gt{position:relative;flex:1 1 auto;height:16px}.gb{position:absolute;top:0;height:16px;border-radius:5px;overflow:hidden;box-sizing:border-box;min-width:5px;background:color-mix(in srgb,var(--pc) 34%,transparent);border:1px solid var(--pc)}.gb i{display:block;height:100%;background:var(--pc)}
+.gb.late{box-shadow:0 0 0 2px var(--dk-red)}.gx .now{position:absolute;top:16px;bottom:0;border-left:2px dashed var(--dk-ink);opacity:.55;pointer-events:none}
+.st-Not-started{--pc:#7A8799}.st-On-track{--pc:#1E8E5A}.st-At-risk{--pc:#C98A00}.st-On-hold{--pc:#7B5EA7}.st-Done{--pc:#2F6FD0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--dk-soft);margin-top:10px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--pc);margin-right:6px;vertical-align:-1px}
+.stk{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--dk-line)}.stk i{display:block;height:100%;background:var(--pc)}
+.bv{margin:10px 0}.bv .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px}.bv .o{position:relative;height:12px;border-radius:999px;background:var(--dk-surface-2);border:1px solid var(--dk-line);margin-top:4px;overflow:hidden}.bv .o i{position:absolute;left:0;top:0;bottom:0;background:#2F6FD0}.bv .o i.x{background:var(--dk-red)}.bv .o u{position:absolute;top:0;bottom:0;border-left:2px solid var(--dk-ink)}
+@media (max-width:640px){.gx .ax{margin-left:112px}.gr .gl{flex-basis:112px}.gx .ax span.mid{display:none}}
 .nb{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:#B00017;color:#fff;font-size:11px;font-weight:700;text-align:center}
 @media print{.dk-rail,.dk-top,.dk-foot,#demoNote,.noprint{display:none!important}.dk-app{display:block}.drawer{position:static;background:none}.drawer>section{width:auto;height:auto;box-shadow:none;padding:0}}
 @media (max-width:860px){.who .me>div{display:none}.who{flex-wrap:wrap}.dk-top .dk-tools{order:3;width:100%}.col{flex-basis:230px}.hbar .l{flex-basis:96px}.hbar .v{flex-basis:80px}}
@@ -74,7 +85,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'crm', NAME = 'Dash Raptor', VERSION = '658';
+  var APP = 'crm', NAME = 'Dash Raptor', VERSION = '660';
   var PLAYBOOK = 'playbooks/Dash-Raptor-Playbook.docx';
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
@@ -811,6 +822,42 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       ro ? null : h('div', { 'class': 'fgrid', style: 'margin-top:10px' }, field('Next step', nm0), field('Due', du)),
       ro ? null : h('div', { style: 'margin-top:8px' }, btn('Add the step', function () { if (!nm0.value.trim()) { showErr(msg, 'Name the step first.'); return; } pjSave(d, { steps: steps.concat([{ name: nm0.value.trim(), due: du.value, done: false }]) }, 'Step added.').then(function () { refreshDrawer(); render(); }); }, 'ghost small')));
   }
+  /* Item 660 · the project charts: the same projects as the board, drawn. Nothing is stored and nothing is guessed: a project with no
+     dates is named under the timeline, and one with no budget or no steps is counted, never drawn as zero. */
+  function pjTone(st) { return 'st-' + st.replace(/ /g, '-'); }
+  function projCharts(list) {
+    var t = today(), box = h('div', { 'class': 'pjx' }), open = function (d) { return function () { openRecord('deal', d.id); }; };
+    if (!list.length) return card('Nothing to draw', h('p', { 'class': 'muted' }, 'No project matches these filters.'));
+    var cnt = PJ_ST.map(function (st) { return [st, list.filter(function (d) { return pjStatus(d) === st; }).length]; }).filter(function (x) { return x[1]; });
+    var st = card('Where the projects stand', h('div', { 'class': 'stk', role: 'img', 'aria-label': cnt.map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') }, cnt.map(function (x) { return h('i', { 'class': pjTone(x[0]), style: 'width:' + (100 * x[1] / list.length) + '%' }); })),
+      h('div', { 'class': 'lg' }, cnt.map(function (x) { return h('span', { 'class': pjTone(x[0]) }, h('i'), x[0] + ' ' + x[1] + ' (' + Math.round(100 * x[1] / list.length) + '%)'); })));
+    var dated = list.filter(function (d) { return pj(d).start && pj(d).end && pj(d).end >= pj(d).start; }).sort(function (a, b) { return String(pj(a).start).localeCompare(String(pj(b).start)); });
+    var un = list.filter(function (d) { return dated.indexOf(d) === -1; }), tl;
+    if (dated.length) {
+      var lo = dated.reduce(function (m, d) { return pj(d).start < m ? pj(d).start : m; }, t), hi = dated.reduce(function (m, d) { return pj(d).end > m ? pj(d).end : m; }, t);
+      var span = Math.max(1, daysBetween(lo, hi)), at = function (x) { return 100 * daysBetween(lo, x) / span; };
+      var mid = addDays(lo, Math.round(span / 2));
+      tl = h('div', { 'class': 'gx' }, h('div', { 'class': 'ax', 'aria-hidden': 'true' }, h('span', { style: 'left:0' }, fmtDate(lo)), h('span', { 'class': 'mid', style: 'left:50%;transform:translateX(-50%)' }, fmtDate(mid)), h('span', { style: 'right:0' }, fmtDate(hi))),
+        dated.map(function (d) { var p = pj(d), pc = pjPct(d), fl = pjFlags(d), s = pjStatus(d), a = at(p.start), w = Math.max(0.8, at(p.end) - a);
+          return h('button', { type: 'button', 'class': 'gr', onclick: open(d), 'aria-label': d.name + ', ' + s + ', ' + fmtDate(p.start) + ' to ' + fmtDate(p.end) + (pc == null ? '' : ', ' + pc + '% of steps done') + (fl.length ? ', ' + fl.join(', ') : '') },
+            h('span', { 'class': 'gl' }, h('b', null, d.name), h('small', null, s + (pc == null ? '' : ' \u00b7 ' + pc + '%'))), h('span', { 'class': 'gt' }, h('span', { 'class': 'gb ' + pjTone(s) + (fl.length ? ' late' : ''), style: 'left:' + a + '%;width:' + Math.min(w, 100 - a) + '%' }, h('i', { style: 'width:' + (s === 'Done' ? 100 : pc || 0) + '%' })))); }),
+        h('span', { 'class': 'now', 'aria-hidden': 'true', 'data-now': String(at(t)) }));
+    }
+    var tc = card('Timeline', tl || h('p', { 'class': 'muted' }, 'No project has both a start and an end date yet. Open one and set them.'),
+      tl ? h('div', { 'class': 'lg' }, h('span', null, 'Dashed line: today'), h('span', null, 'Solid part: steps done'), h('span', null, 'Red outline: late or over budget')) : null,
+      un.length ? h('p', { 'class': 'small muted' }, 'Needs both dates: ', un.map(function (d, i) { return h('span', null, i ? ', ' : '', lnk(d.name, open(d))); })) : null);
+    var bud = list.filter(function (d) { return num(pj(d).budget) > 0; }).sort(function (a, b) { return num(pj(b).spent) / num(pj(b).budget) - num(pj(a).spent) / num(pj(a).budget); });
+    var bc = card('Budget against spent', bud.length ? bud.map(function (d) { var b = num(pj(d).budget), s = num(pj(d).spent), mx = Math.max(b, s), over = s > b;
+      return h('div', { 'class': 'bv', role: 'img', 'aria-label': d.name + ': spent ' + money(s) + ' of ' + money(b) }, h('div', { 'class': 't' }, h('b', null, d.name), h('span', { 'class': over ? 'bad' : 'muted' }, money(s) + ' of ' + money(b) + ' \u00b7 ' + Math.round(100 * s / b) + '%')), h('div', { 'class': 'o' }, h('i', { style: 'width:' + (100 * Math.min(s, b) / mx) + '%' }), over ? h('i', { 'class': 'x', style: 'left:' + (100 * b / mx) + '%;width:' + (100 * (s - b) / mx) + '%' }) : null, over ? h('u', { style: 'left:' + (100 * b / mx) + '%' }) : null)); }) : h('p', { 'class': 'muted' }, 'Blind until a project carries a budget.'),
+      bud.length && bud.length < list.length ? h('p', { 'class': 'small muted' }, (list.length - bud.length) + ' of ' + list.length + ' carry no budget and are not drawn.') : null);
+    var stp = list.filter(function (d) { return pjPct(d) != null; }).sort(function (a, b) { return pjPct(b) - pjPct(a); });
+    var pcx = card('Steps done', stp.length ? h('div', null, stp.map(function (d) { var v = pjPct(d), m = pjSteps(d); return h('div', { 'class': 'hbar' }, h('span', { 'class': 'l', title: d.name }, d.name), h('span', { 'class': 'b' }, h('i', { style: 'width:' + v + '%' })), h('span', { 'class': 'v' }, v + '% \u00b7 ' + m.filter(function (x) { return x.done; }).length + ' of ' + m.length)); })) : h('p', { 'class': 'muted' }, 'Blind until a project has steps.'),
+      stp.length && stp.length < list.length ? h('p', { 'class': 'small muted' }, (list.length - stp.length) + ' of ' + list.length + ' have no steps and are not drawn.') : null);
+    add(box, [st, h('div', { style: 'height:12px' }), tc, h('div', { style: 'height:12px' }), h('div', { 'class': 'g' }, bc, pcx)]);
+    /* the today line sits over the bars, clear of the names */
+    var ln = box.querySelector('.now'); if (ln) { var set = function () { var g = box.querySelector('.gt'); if (!g || !g.offsetWidth) return; var o = g.parentElement.parentElement.getBoundingClientRect(), r = g.getBoundingClientRect(); ln.style.left = (r.left - o.left + r.width * parseFloat(ln.getAttribute('data-now')) / 100) + 'px'; }; requestAnimationFrame(set); if (window.ResizeObserver) new ResizeObserver(set).observe(box); }
+    return box;
+  }
   VIEWS.projects = function () {
     title('Projects', 'Every deal you win, from the kickoff to the last step');
     var all = projects(), hide = S.filters['pj.done'] !== 'all';
@@ -818,9 +865,11 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     var live = q.filter(function (d) { return pjStatus(d) !== 'Done'; }), flagged = live.filter(function (d) { return pjFlags(d).length; });
     var bud = live.filter(function (d) { return num(pj(d).budget) > 0; }), soon = live.filter(function (d) { var n = pjNext(d); return n && n.due && n.due >= today() && daysBetween(today(), n.due) <= 7; });
     var show = sel([['open', 'Hide finished work over 30 days old'], ['all', 'Show everything']], hide ? 'open' : 'all', { 'aria-label': 'Finished work' }); show.addEventListener('change', function () { S.filters['pj.done'] = show.value; render(); });
-    add($main, [h('div', { 'class': 'kpis' }, kpi('Work in hand', live.length, money(sum(live, 'value')) + ' won'), kpi('Needs a look', flagged.length, 'late or over budget'), kpi('Steps due in 7 days', soon.length), kpi('Budget used', bud.length ? Math.round(100 * bud.reduce(function (a, d) { return a + num(pj(d).spent); }, 0) / bud.reduce(function (a, d) { return a + num(pj(d).budget); }, 0)) + '%' : 'Blind', bud.length ? bud.length + ' of ' + live.length + ' carry a budget' : 'until a project carries a budget')),
+    var charts = S.filters['pj.view'] === 'charts';
+    add($main, [h('div', { 'class': 'tabs2', role: 'group', 'aria-label': 'How to show the projects' }, [['board', 'Board'], ['charts', 'Charts']].map(function (x) { return h('button', { type: 'button', 'aria-pressed': String((x[0] === 'charts') === charts), onclick: function () { S.filters['pj.view'] = x[0]; render(); } }, x[1]); })), h('div', { 'class': 'kpis' }, kpi('Work in hand', live.length, money(sum(live, 'value')) + ' won'), kpi('Needs a look', flagged.length, 'late or over budget'), kpi('Steps due in 7 days', soon.length), kpi('Budget used', bud.length ? Math.round(100 * bud.reduce(function (a, d) { return a + num(pj(d).spent); }, 0) / bud.reduce(function (a, d) { return a + num(pj(d).budget); }, 0)) + '%' : 'Blind', bud.length ? bud.length + ' of ' + live.length + ' carry a budget' : 'until a project carries a budget')),
       toolbar({ ph: 'Search projects', redraw: render, extra: [show, ownerSel('pj.owner')], csv: function () { download('raptor-projects.csv', [['Project', 'Company', 'Status', 'Lead', 'Start', 'End', 'Won value', 'Budget', 'Spent', 'Steps done', 'Steps', 'Next step', 'Next step due', 'Needs a look']].concat(q.map(function (d) { var p = pj(d), n = pjNext(d), m = pjSteps(d); return [d.name, nm('company', d.company), pjStatus(d), memberName(p.lead || d.owner), p.start || '', p.end || '', d.value || '', p.budget == null ? '' : p.budget, p.spent == null ? '' : p.spent, m.filter(function (x) { return x.done; }).length, m.length, n ? n.name : '', n ? n.due || '' : '', pjFlags(d).join('; ')]; }))); } })]);
     if (!all.length) { $main.appendChild(card('No projects yet', h('p', { 'class': 'muted' }, 'Mark a deal won and its project appears here on its own.'), btn('Open Pipeline', function () { go('pipeline'); }, 'ghost small'))); return; }
+    if (charts) { $main.appendChild(projCharts(q.filter(function (d) { return !(hide && pjStatus(d) === 'Done' && pj(d).done_on && daysBetween(pj(d).done_on, today()) > 30); }))); return; }
     var board = h('div', { 'class': 'board' });
     PJ_ST.forEach(function (st) {
       var list = q.filter(function (d) { return pjStatus(d) === st && !(hide && st === 'Done' && pj(d).done_on && daysBetween(pj(d).done_on, today()) > 30); }).sort(function (a, b) { return String(pj(a).end || '9999').localeCompare(String(pj(b).end || '9999')); });
@@ -1161,7 +1210,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       card('Glossary', h('div', { 'class': 'tw' }, h('table', null, h('tbody', null, GLOSSARY.map(function (g) { return h('tr', null, h('th', { scope: 'row', style: 'width:180px' }, g[0]), h('td', null, g[1])); }))))),
       card('How to', h('details', null, h('summary', null, 'Work your day'), h('ol', { 'class': 'small' }, h('li', null, 'Open Today and clear Needs you from the top.'), h('li', null, 'Open Touches due: send each from your mail program, then press Sent.'), h('li', null, 'On Pipeline, move each deal you worked and set its next step.'))),
         h('details', null, h('summary', null, 'Win a deal'), h('ol', { 'class': 'small' }, h('li', null, 'Open the deal, add its products under Products on this deal, and save the lines.'), h('li', null, 'Press Build a quote, set the status to Sent once it goes out.'), h('li', null, 'When it is accepted, mark it Accepted: Dash Raptor offers to mark the deal won and add a renewal a year out.'))),
-        h('details', null, h('summary', null, 'Run the work you won'), h('ol', { 'class': 'small' }, h('li', null, 'Mark the deal won. Its project appears on Projects on its own.'), h('li', null, 'Open the card: set the status, the lead, the dates and the budget, then add the steps.'), h('li', null, 'Tick each step as it is done. Today names a project that is late, past its end date or over budget.'))),
+        h('details', null, h('summary', null, 'Run the work you won'), h('ol', { 'class': 'small' }, h('li', null, 'Mark the deal won. Its project appears on Projects on its own.'), h('li', null, 'Open the card: set the status, the lead, the dates and the budget, then add the steps.'), h('li', null, 'Tick each step as it is done. Today names a project that is late, past its end date or over budget.'), h('li', null, 'Press Charts for the timeline, the status mix, budget against spent and steps done.'))),
         h('details', null, h('summary', null, 'Bring in your book'), h('ol', { 'class': 'small' }, h('li', null, 'Export companies and contacts from your old system as CSV.'), h('li', null, 'Import and export: pick what the file holds, choose the file, read the preview, then Add.'), h('li', null, 'Check Possible duplicates and merge any it finds.'))),
         h('details', null, h('summary', null, 'Add your team'), h('ol', { 'class': 'small' }, h('li', null, 'Team: enter their email, name and role, then Invite.'), h('li', null, 'Send them this address. They choose First time here? Create your password.'), h('li', null, 'Their records and yours are one book; the role decides what they can change.'))))]);
     if (SH.appsCard) $main.appendChild(card('The Dash apps', h('p', { 'class': 'small muted' }, 'One sign-in opens each of them; Dash apps at the top moves between them.'), SH.appsCard('raptor')));   /* Item 645 */

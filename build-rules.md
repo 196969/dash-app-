@@ -904,3 +904,13 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - playbooks/Dash-Raptor-Playbook.docx: 26 December 2026 edition, 29 pages, the 22 screens of the live app only. It carries nothing of the in-house Dash Raptor and no HOT Leads guide; the 225-page Dash Raptor Playbook stays with the Chair and is never put in this folder.
 - These two files are public by address, so no price, no Founders wording and no client name goes in them. The page that hands out each file names its edition and page count; change both together.
 - sw.js (v232): files under playbooks/ are never kept in the browser's saved copy, so the next download is always the newest edition.
+
+## Item 660 (26 Dec 2026): project charts, the operations ladder, seats by company size, more leader tools and session topics
+- The Chair's ruling, 26 Dec 2026, 8:58 PM ET: build all six recommendations from his review of three published sheets on project dashboards, operations and fractional work by company size. DashRite's own words and layout; nothing is copied and no source is named. Red marks trouble only, never finished work. Acquisition support is left out because it is not sold yet. No price or rate is shown.
+- Dash Raptor standalone (660): Projects has Board and Charts. The charts read the same projects: where they stand, a timeline with today marked, budget against spent, and steps done. A project with no dates, budget or steps is named or counted, never drawn as zero. Nothing new is stored.
+- In-house Dash Raptor: Delivery › Operations ladder (opslad) puts each process on one of five steps from five yes-or-no answers. A step counts only when every step below it is met (Component.opsStep). Under three processes the score stays Blind.
+- In-house Dash Raptor: Sales › Seats by company size (seatsize), read-only: seven seats at under $10 million, $10 to $50 million and $50 to $150 million. The text is Component.SEAT_GUIDE; the one-page Word sheet and the website page are made from the same text, so change all three together.
+- Dash Ascend, Leader library: what to hand over, sort your week (kept in that browser only, never written to the database), between hovering and disappearing, seven meetings, lead a change.
+- Dash Mentorship: Session topics, ten 30-minute sessions under Playbooks.
+- The in-app playbooks for Dash Raptor and Dash Ascend carry the new screens. The website page and the LinkedIn posts wait for the Chair's approval.
+- sweep/i660.js proves all of it by known answer, and PLANT=1 must be caught. The menu now lists 401 screens.
