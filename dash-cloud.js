@@ -8,6 +8,7 @@
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
   var ORG = 'dash.cloud.org', PREV = 'dash.cloud.prevBook';
   var host = null, client = null, org = null, timer = null, paused = false;
+  var tie = null, tieBox = null;   /* Item 661 · the Dash Books link, dash-tie.js */
 
   function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in (attrs || {})) { if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -27,6 +28,7 @@
     ui.box.appendChild(el('div', { style: 'font-weight:600;font-size:15px;margin:2px 0 6px;' }, title)); parts.forEach(function (p) { ui.box.appendChild(p); });
     ui.msg = el('div', { role: 'status', style: 'margin-top:8px;min-height:1em;font-size:12.5px;opacity:.9;' }); ui.box.appendChild(ui.msg);
     var legal = el('div', { style: 'margin-top:6px;font-size:11.5px;opacity:.75;' }); legal.appendChild(el('a', { href: 'terms.html', style: 'color:#6fb4ff;' }, 'Terms')); legal.appendChild(document.createTextNode(' · ')); legal.appendChild(el('a', { href: 'privacy.html', style: 'color:#6fb4ff;' }, 'Privacy')); ui.box.appendChild(legal);
+    if (tieBox) ui.box.insertBefore(tieBox, ui.box.children[2] || null);
   }
   function note(t, bad) { if (ui.msg) { ui.msg.textContent = t; ui.msg.style.color = bad ? '#ff8a8a' : '#c3c6d4'; } }
   function button(label, fn, pri) { var b = el('button', { type: 'button', style: 'margin:6px 8px 0 0;padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;border:1px solid ' + (pri ? '#e0304a' : '#243b66') + ';background:' + (pri ? 'linear-gradient(135deg,#c8102e,#e0304a)' : 'transparent') + ';color:#fff;' }, label); b.addEventListener('click', fn); return b; }
@@ -50,11 +52,36 @@
       var email = (inp.value || '').trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note('Enter a valid email address.', true); return; }
       go.disabled = true; client.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } }).then(function (r) { go.disabled = false; note(r && r.error ? 'Could not send the link: ' + r.error.message : 'Check your email for the sign-in link. It opens Dash signed in.', !!(r && r.error)); });
     }, true);
-    paint('Sign in to share the book with your firm', [el('div', {}, 'Your book stays in this browser until you sign in and move it into your firm.'), lab, go]);
+    /* Item 661 · the same email and password as Dash Books; signing in here also links this book to Dash Books, QuickBooks and Dash Brain */
+    var plab = el('label', { style: 'display:block;font-size:12.5px;margin-top:6px;' }, 'Password'), pw = el('input', { type: 'password', autocomplete: 'current-password', style: inp.style.cssText }); plab.appendChild(pw);
+    var ins = button('Sign in', function () { var email = (inp.value || '').trim(); if (!email || !pw.value) { note('Enter your email and password.', true); return; } ins.disabled = true; note('Signing in\u2026');
+      client.auth.signInWithPassword({ email: email, password: pw.value }).then(function (r) { ins.disabled = false; pw.value = ''; if (r && r.error) { note(/confirm/i.test(r.error.message) ? 'Confirm your email first, then sign in.' : 'That email and password do not match.', true); return; } signedIn(r.data.session); }, function () { ins.disabled = false; note('Sign-in could not be checked just now. Try again in a minute.', true); }); }, true);
+    pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') ins.click(); }); go.style.background = 'transparent'; go.style.borderColor = '#243b66';
+    paint('Sign in', [el('div', {}, 'Use your Dash Books email and password. It links this book with Dash Books, QuickBooks and Dash Brain.'), lab, plab, ins, go]);
+  }
+
+  /* ---- Item 661 · the link. The first time it says what it will do and waits for the button; after that it runs by itself while Dash Raptor is open. */
+  function tieStart() {
+    if (tie || !host.tie) return; tieBox = el('div', { style: 'border:1px solid #243b66;border-radius:10px;padding:10px 12px;margin:6px 0 10px;' });
+    var line = function (t) { return el('div', { style: 'font-size:12.5px;margin-top:3px;' }, t); }, head = function (t) { tieBox.innerHTML = ''; tieBox.appendChild(el('div', { style: 'font-weight:600;' }, t)); };
+    var show = function (S, e) { if (e) { head('Dash Books link: not reached'); tieBox.appendChild(line(e.message || String(e))); }
+      else { var off = S.noteCount || S.refused; head('Dash Books link: ' + (off ? 'something to look at' : 'in step')); tieBox.appendChild(line('Expenses this year: Dash Raptor $' + S.raptor.toFixed(2) + ', Dash Books $' + S.expenses.toFixed(2) + (S.qbo ? ', QuickBooks $' + S.qbo.expenses.toFixed(2) : '')));
+        tieBox.appendChild(line(S.qbo ? 'QuickBooks: ' + S.waiting + ' waiting, ' + S.refused + ' refused' : 'QuickBooks: not connected. Connect it once in Dash Books, under QuickBooks mirror.')); S.notes.slice(0, 4).forEach(function (n) { tieBox.appendChild(line('\u2022 ' + n)); }); tieBox.appendChild(line('Checked ' + new Date(S.at).toLocaleTimeString('en-US') + '.')); }
+      tieBox.appendChild(button('Check now', function () { tie.run(); })); };
+    loadScript('dash-tie.js?v=661').then(function () {
+      tie = new window.DashTie.Runner(client, host, API, show);
+      return tie.find().then(function (ok) {
+        if (!ok) { tie = null; tieBox = null; return; }
+        if (((host.getBook() || {}).connectors || {}).booksLink) { head('Dash Books link: checking\u2026'); if (ui.box.children[2] !== tieBox) ui.box.insertBefore(tieBox, ui.box.children[2] || null); tie.start(); return; }
+        return tie.look().then(function (L) { var p = L.p; head('Link this book with Dash Books');
+          tieBox.appendChild(line(p.markExp.length + p.markInv.length + ' record(s) are already in both and are only joined.')); tieBox.appendChild(line('To add in Dash Books: ' + p.addReceipt.length + ' expense(s), ' + p.addInvoice.length + ' invoice(s), ' + p.addPayment.length + ' payment(s).')); tieBox.appendChild(line('To post in Dash Raptor: ' + p.postExp.length + ' expense(s).'));
+          p.notes.slice(0, 4).forEach(function (n) { tieBox.appendChild(line('\u2022 ' + n)); }); var b = button('Link them', function () { b.disabled = true; tie.start(); }, true); tieBox.appendChild(b); ui.box.insertBefore(tieBox, ui.box.children[2] || null); });
+      });
+    }).catch(function (e) { if (tieBox) show(null, e); });
   }
 
   function signedIn(session) {
-    var email = (session.user && session.user.email) || 'your account';
+    var email = (session.user && session.user.email) || 'your account'; tieStart();
     return client.from('organisations').select('id,name').order('created_at').then(function (r) {
       if (r.error) { paint('Signed in as ' + email, [el('div', {}, 'Could not read your firms: ' + r.error.message)]); return; }
       var firms = r.data || []; var keep = ls(ORG); var pick = firms.find(function (f) { return f.id === keep; });
@@ -107,7 +134,7 @@
       });
     }, 5000); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
-  function signOut() { stop(); client.auth.signOut().then(function () { ls(ORG, null); ui.btn.textContent = 'Firm account'; signedOut(); }); }
+  function signOut() { stop(); if (tie) tie.stop(); tie = null; tieBox = null; client.auth.signOut().then(function () { ls(ORG, null); ui.btn.textContent = 'Firm account'; signedOut(); }); }
 
   window.DashCloud = { start: start };
 })();

@@ -914,3 +914,13 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Dash Mentorship: Session topics, ten 30-minute sessions under Playbooks.
 - The in-app playbooks for Dash Raptor and Dash Ascend carry the new screens. The website page and the LinkedIn posts wait for the Chair's approval.
 - sweep/i660.js proves all of it by known answer, and PLANT=1 must be caught. The menu now lists 401 screens.
+
+## Item 661 (28 Dec 2026): Dash Raptor, Dash Books, QuickBooks and Dash Brain linked
+- The Chair's ruling, 28 Dec 2026, 7:27 AM ET: build the six Dash Books fixes and the automatic link.
+- dash-tie.js holds the link and is loaded by dash-cloud.js after a sign-in under Firm account (the Dash Books email and password). DashTie.plan is pure and decides everything; the Runner writes one record at a time with the signed-in person's own access. The first time it says what it will do and waits for Link them; after that it runs each minute while the tab is showing.
+- An expense in Dash Raptor becomes a receipt in Dash Books, and a receipt entered in Dash Books is posted in Dash Raptor. Invoices, their status and payments go from Dash Raptor to Dash Books; an invoice raised in Dash Books is counted, not copied back. The other side's id is kept in dbk. What both already hold is joined by day and amount. A record that differs is listed, never overwritten, and nothing is deleted.
+- Dash Brain reads connectors.booksLink as one more signal, bookslink (_brnLink). Not signed in, not connected, or older than seven days reads unmeasured, never clear.
+- Dash Books (661): a card is debt, not cash; profit reads on the accrual basis until bank lines are in; a month with no bank lines is not done; a receipt with Paid from posts itself; an import compares every column of a dated record; QuickBooks mirror compares the year, and a known difference is kept with its reason.
+- QuickBooks: an account matches by number, then exact name, or the record is refused. Receipts and journal entries go over as journal entries. What DashRite had already entered by hand is marked baseline by 039 and is never copied.
+- _ruling661 brings 4055, the 25 Nov 2026 expense and the technology list to current, once.
+- sweep/i661.js proves it by known answer with a fake Dash Core, and PLANT=1 must be caught. sw.js is v233.
