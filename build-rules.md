@@ -924,3 +924,8 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - QuickBooks: an account matches by number, then exact name, or the record is refused. Receipts and journal entries go over as journal entries. What DashRite had already entered by hand is marked baseline by 039 and is never copied.
 - _ruling661 brings 4055, the 25 Nov 2026 expense and the technology list to current, once.
 - sweep/i661.js proves it by known answer with a fake Dash Core, and PLANT=1 must be caught. sw.js is v233.
+
+## Item 662 (28 Dec 2026): two tabs on one book
+- A save that changes nothing writes nothing. Before this, a tab rewrote the book as it opened, so opening a second tab stopped the first from saving.
+- Another tab saving the same content is not a newer book. A tab still refuses to write over a book whose content is newer, and says so.
+- sweep/staletab.js waits for each tab's own opening saves to end, never for a fixed time, and reads that opening a second tab leaves the first able to save. The control plants an unchanged rewrite (staleopen) and must catch it.
