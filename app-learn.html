@@ -56,7 +56,7 @@
       classes: { title: 'Live sessions', sub: 'Classes and workshops led by a person, with who attended.', kind: 'lclass' },
       skills: { title: 'Skills matrix', sub: 'Who can do what, at what level, and when it was last checked.', kind: 'skill' },
       /* Item 663 · four manager classes in our own words; adding one makes a course, its lessons and one quiz question */
-      starters: { title: 'Starter classes', sub: 'Four classes for managers, ready to add to your courses and make your own. Have your employment attorney read HR 101 and Respect at Work before you teach them.', view: function (m, s, a) {
+      starters: { title: 'Starter classes', sub: 'Four classes for managers, ready to add to your courses and make your own. Have your employment attorney read HR 101 and Respect at Work before you teach them.', roles: ['owner', 'admin', 'manager'], view: function (m, s, a) {
         var el = a.el; m.appendChild(el('p', { cls: 'muted', text: 'Some states set their own rules for harassment-prevention training: how long, who, and how often. Check yours before you count a class toward one.' }));
         m.appendChild(el('div', { cls: 'g', 'data-starters': '1', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));text-wrap:pretty' }, STARTERS.map(function (c) {
           var have = a.rows('course').some(function (x) { return String(x.name || '').trim().toLowerCase() === c[0].toLowerCase(); }), say = el('p', { cls: 'muted', role: 'status', style: 'margin:8px 0 0', text: have ? 'Already in your courses.' : '' });

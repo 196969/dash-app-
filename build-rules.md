@@ -941,3 +941,4 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - The HR risk check questions are the same as the website's hr-check.html. Change both together.
 - The federal EEO-1 report ends on 9 Feb 2027 (EEOC rule adopted 8 Dec 2026). Do not list it as a duty again.
 - sweep/i663.js proves all of it by known answer, and PLANT=1 must be caught. The menu now lists 407 screens. sw.js is v235.
+- Starter classes show to owners, admins and managers. Yearly people dates show to everyone in the company, and never to a guest.
