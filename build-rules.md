@@ -929,3 +929,15 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - A save that changes nothing writes nothing. Before this, a tab rewrote the book as it opened, so opening a second tab stopped the first from saving.
 - Another tab saving the same content is not a newer book. A tab still refuses to write over a book whose content is newer, and says so.
 - sweep/staletab.js waits for each tab's own opening saves to end, never for a fixed time, and reads that opening a second tab leaves the first able to save. The control plants an unchanged rewrite (staleopen) and must catch it.
+
+## Item 663 (31 Dec 2026): People & HR across Dash, and the public count at 209
+- The Chair's ruling, 31 Dec 2026, 11:31 AM ET: build all five areas of the People & HR plan, with the count at 209. Twelve services in one family, the 27th. The search fee and its six-month re-run stay; there is no 12-month guarantee. DashRite's own words; no source is copied or named in the product.
+- In-house Dash Raptor, Executive Recruiting: HR audit (hraudit), Client compliance dates (hrcal), Recruiting hours (hrhours), Role benchmarks (hrbench). Legal, CEPO: Employee relations log (hrcase). Performance: Strategy map (stratmap). All six are x473 registers read by Component.X663.
+- The audit counts a yes in full and a partly at half, over what was looked at. Under twenty questions it is Blind. It never says a client is compliant. The employee relations log holds a case number, never a name or a health detail.
+- The catalog carries People & HR with proposed prices. They are not quoted until the Chair rules, and they show nowhere public and in no standalone.
+- _ruling663 adds twelve people forms to the template library once, in the firm book only. The library now has a date to look again.
+- The website is the canon for the count: 209 services, 27 families. The suite deck, service guide and suite letter still list 197, so Dash points to the website for the full list and says what each file holds. Bring those files to 209 before changing that wording.
+- Standalones: Dash Ascend, Leader library: HR risk check (kept nowhere), role benchmark, case notes. Dash Raptor (663), Projects: six ready-made step sets. Dash Books (663): Hours to an invoice, which opens a draft and stores nothing. Dash Learning and Development: Starter classes. Dash Legal: Yearly people dates, nine general federal dates with official sources read on 31 Dec 2026; the next date is worked out. Dash Client Portal: the twelve services on the request list. Dash Mentorship: twelve session topics. No record kind and no database step was added.
+- The HR risk check questions are the same as the website's hr-check.html. Change both together.
+- The federal EEO-1 report ends on 9 Feb 2027 (EEOC rule adopted 8 Dec 2026). Do not list it as a duty again.
+- sweep/i663.js proves all of it by known answer, and PLANT=1 must be caught. The menu now lists 407 screens. sw.js is v235.

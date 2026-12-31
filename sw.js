@@ -2,7 +2,7 @@
    replaces the cached copy when online; cached shell served only when offline.
    Same-origin GET requests only. Registered from index.html; unsupported
    browsers and file:// skip registration silently. */
-const CACHE = 'dash-shell-v234';
+const CACHE = 'dash-shell-v235';
 const SHELL = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', (e) => {
