@@ -989,3 +989,11 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - The council guides the work: finding gaps, recommendations and enhancements. Its name appears in no standalone, no software screen, no playbook and no other content. It lives only in its own folder.
 - A finding goes into the product as the improvement itself, never as a credit, a sign-off line, a footer or a "reviewed by" heading.
 - Every new screen, page, document and release note is searched for the name before it ships.
+
+## Item 669 · Bookings come in by hand from the Microsoft Bookings log, and every booking link opens a real page
+- Clients book at dashriteadvisory.com/book. Dash does not sign in to Microsoft and sends nothing. The owner pastes the bookings log on the Bookings screen, reads what will change, and presses Add.
+- One line per booking ID, and its latest event wins. A booking already in Dash is never added twice. Only an open booking can be moved or cancelled this way; a completed booking or a no-show is left alone.
+- A row that cannot be read is left out and the reason is shown. Nothing is guessed.
+- A service keeps its length as `mins`. A new booking saves that length, never zero.
+- No screen or message may link to an address that has no page behind it.
+- sweep/i669.js proves it by known answer, and PLANT=1 must be caught.
