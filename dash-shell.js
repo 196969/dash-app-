@@ -253,6 +253,8 @@
     ascend: ['Handbook and policies', 'Job descriptions', 'Forms', 'Reports'], learn: ['Course materials', 'Procedures', 'Handouts', 'Certificates'], mentor: ['Agreements', 'Session guides', 'Gathering materials', 'Photographs with consent'], publishing: ['Covers', 'Manuscripts', 'Contracts', 'Marketing'] };
   var WHO = ['Everyone on staff', 'Leaders', 'Owner and admins', 'Owner only'];
   // o: client, company, product, seat (4 owner, 3 admin, 2 leader, 1 staff), kinds (kind to words), open(kind, id)
+  /* starter folders that hold money, signatures or people's records open narrower than the rest; the owner can change any of them */
+  var CLOSED = { 'Statements': 'Owner and admins', 'Tax and CPA': 'Owner and admins', 'Transactions': 'Owner and admins', 'Signed agreements': 'Leaders', 'Signed contracts': 'Leaders', 'Agreements': 'Leaders', 'Contracts': 'Leaders', 'Certificates': 'Leaders', 'Reports': 'Leaders' };
   function filesScreen(o) {
     var wrap = el('div'), msg = el('div', { 'aria-live': 'polite' }), left = el('section', { 'class': 'c' }), right = el('div'), below = el('section', { 'class': 'c', style: 'margin-top:14px' });
     function say(t) { msg.textContent = t || ''; } function B(t, fn, cls) { return el('button', { type: 'button', 'class': 'btn small' + (cls ? ' ' + cls : ''), text: t, onclick: fn }); }
@@ -274,7 +276,7 @@
         var nm = el('input', { type: 'text', maxlength: '80', placeholder: 'For example, Client documents', 'aria-label': 'Folder name' }), wh = el('select', { 'aria-label': 'Who opens it' }, WHO.filter(function (w, i) { return o.seat >= [1, 2, 3, 4][i]; }).map(function (w) { return el('option', { value: w, text: w }); }));
         left.appendChild(el('details', { style: 'margin-top:8px' }, [el('summary', { text: 'Add a folder' }), el('div', { style: 'display:grid;gap:8px;margin-top:8px' }, [nm, wh, B('Add folder', function () { if (!nm.value.trim()) return say('Give the folder a name.'); add([{ name: nm.value.trim(), who: wh.value }]); })])]));
         var miss = STARTERS[o.product].filter(function (s) { return !folders.some(function (f) { return f.name.toLowerCase() === s.toLowerCase(); }); });
-        if (!folders.length) left.appendChild(el('div', { style: 'margin-top:8px' }, [B('Add the starter folders', function () { add(miss.map(function (s) { return { name: s }; })); })]));
+        if (!folders.length) left.appendChild(el('div', { style: 'margin-top:8px' }, [B('Add the starter folders', function () { add(miss.map(function (s) { var w = CLOSED[s]; return w && o.seat >= WHO.indexOf(w) + 1 ? { name: s, who: w } : { name: s }; })); })]));
       }
       var f = folders.filter(function (x) { return x.id === at; })[0];
       if (f) {
@@ -333,5 +335,5 @@
   }
 
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, smsCard: smsCard, filesScreen: filesScreen, familyCard: familyCard, pulse: pulse, getLatest: getLatest, playbookUrl: playbookUrl, sharedSignIn: !!DOM, version: '667' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, smsCard: smsCard, filesScreen: filesScreen, familyCard: familyCard, pulse: pulse, getLatest: getLatest, playbookUrl: playbookUrl, sharedSignIn: !!DOM, version: '668' };
 })();
