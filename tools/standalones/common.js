@@ -123,6 +123,8 @@
     })));
     ownerCards();
   };
+  /* Item 667: working folders, and what waits in the other Dash apps */
+  VIEWS.files = function () { title('Files', 'Your working folders, and every file kept on a record'); if (SH.filesScreen) $main.appendChild(SH.filesScreen({ client: S.demo ? null : S.client, company: S.demo ? null : (S.company && S.company.id), product: APP, seat: { owner: 4, admin: 3, manager: 2, member: 1 }[role()] || 0, kinds: Object.keys(KIND).reduce(function (o, k) { o[k] = KIND[k].one.charAt(0).toUpperCase() + KIND[k].one.slice(1); return o; }, {}), open: function (k, id) { openRecord(k, id); } })); };
   VIEWS.help = function () {
     title('Help', 'How to, the words used here, and who to ask');
     add($main, [grid(card('The playbook', muted('Every screen, what it is for and how to use it, step by step.'), HASBOOK ? h('a', { 'class': 'btn', href: PLAYBOOK, download: '', 'data-playbook': '1' }, 'Download the playbook (Word)') : h('p', null, h('b', null, 'Not set. '), 'The playbook is added here when this edition is final.')),

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=665"></script>
+<script src="dash-shell.js?v=667"></script>
 <style>
 /* Dash Raptor's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -85,7 +85,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'crm', NAME = 'Dash Raptor', VERSION = '660';
+  var APP = 'crm', NAME = 'Dash Raptor', VERSION = '667';
   var PLAYBOOK = 'playbooks/Dash-Raptor-Playbook.docx';
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
@@ -570,14 +570,14 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     ['Deliver', [['projects', 'Projects']]],
     ['Grow', [['sequences', 'Sequences'], ['quotes', 'Quotes'], ['products', 'Price list'], ['renewals', 'Renewals']]],
     ['Know', [['forecast', 'Forecast'], ['reports', 'Reports']]],
-    ['Run', [['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]
+    ['Run', [['files', 'Files'], ['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]
   ];
   function navDraw() {
     clear($nav);
     NAV.forEach(function (g) {
       $nav.appendChild(h('div', { 'class': 'dk-group' }, g[0]));
       g[1].forEach(function (x) {
-        if ((x[0] === 'settings') && !isAdmin()) return;
+        if ((x[0] === 'settings') && !isAdmin()) return; if (x[0] === 'files' && role() === 'guest') return;
         var badge = x[0] === 'today' ? needs().length : x[0] === 'touches' ? dueTouches().length : x[0] === 'followups' ? followUps().length : x[0] === 'tasks' ? rows('task').filter(function (t) { return !t.done && t.due && t.due <= today() && low(t.owner || me()) === me(); }).length : 0;
         $nav.appendChild(h('button', { type: 'button', 'aria-current': S.view === x[0] ? 'page' : null, onclick: function () { go(x[0]); } }, h('span', { style: 'flex:1' }, x[1]), badge ? h('span', { 'class': 'nb', 'aria-label': badge + ' waiting' }, String(badge)) : null));
       });
@@ -1203,6 +1203,9 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     ['Blind', 'Shown when there is not yet enough data for a number to be honest, with what is missing.'],
     ['HOT Leads', 'DashRite\u2019s owner-verified prospect research; a company handed over arrives in Companies, marked HOT Leads.']
   ];
+  /* Item 667: working folders, and what waits in the other Dash apps */
+  VIEWS.files = function () { title('Files', 'Your working folders, and every file kept on a record'); if (SH.filesScreen) $main.appendChild(SH.filesScreen({ client: S.demo ? null : S.client, company: S.demo ? null : (S.company && S.company.id), product: APP, seat: { owner: 4, admin: 3, manager: 2, member: 1 }[role()] || 0, kinds: Object.keys(KIND).reduce(function (o, k) { o[k] = KIND[k].one.charAt(0).toUpperCase() + KIND[k].one.slice(1); return o; }, {}), open: function (k, id) { openRecord(k, id); } })); };
+  (function () { var t0 = VIEWS.today; VIEWS.today = function () { t0(); if (!S.demo && role() === 'owner' && SH.familyCard) $main.appendChild(SH.familyCard({ client: S.client, current: 'raptor' })); }; })();
   VIEWS.help = function () {
     title('Help', 'Glossary, how-tos and links');
     add($main, [h('div', { 'class': 'g' },

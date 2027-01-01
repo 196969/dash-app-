@@ -105,7 +105,7 @@ for k in (sys.argv[1:] or list(APPS)):
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = '{k}', NAME = '{N}', VERSION = '665', PLAYBOOK = 'playbooks/{a['pb']}', HASBOOK = {'true' if book else 'false'};
+  var APP = '{k}', NAME = '{N}', VERSION = '667', PLAYBOOK = 'playbooks/{a['pb']}', HASBOOK = {'true' if book else 'false'};
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || {{ csv: function () {{}}, toast: function () {{}}, updates: function () {{}}, palette: function () {{}}, themeButton: function () {{ return null; }} }};
   // Who may read, write and remove each kind: the same lines the database holds, used by the sample only.

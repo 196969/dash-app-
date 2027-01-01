@@ -974,3 +974,13 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Dash Ascend stopped at Admin. Script 042 gave it Owner, above Admin. Only an owner makes, changes or removes an owner. In DashRite's own companies the Chair's seat cannot be lowered, switched off or removed by anyone.
 - Every new app's database script ends with `select * from public.dash_chair_seats();` and every line must read Owner.
 - sweep/i666.js proves it by known answer, and PLANT=1 must be caught.
+
+## Item 667 · Every Dash app connected, with its own folders, playbook and update button (the Chair's order, 1 Jan 2027)
+- `dash_family_pulse` (043) is the one reading across the apps: counts and totals only, for the owner of each company, never a name, a note, a score or a word of a concern. Every new app adds its line to `dash_pulse_app` and to i667.
+- Every app page carries Files (working folders, and every file kept on a record), Playbook and Update. All three live in `dash-shell.js`, so a new app gets them by loading the shell.
+- A folder is open to everyone in the company, to managers and up, or to the owner only. The database decides; the page never does.
+- The reading travels one way, app to main Dash Raptor, and is then one signal per app in Dash Brain and one answer in Second Seat. Signed out, it says it is not measured. It never shows a guess or a zero in place of a reading.
+- QuickBooks stays a one-way copy of Dash Books. Nothing in Item 667 writes to it.
+- When `dash-shell.js` changes, its `?v=` on every `app-*.html` page and the cache name in `sw.js` change in the same commit.
+- `node_modules/` is installed by the sweep and is not kept in the repository.
+- sweep/i667.js proves it by known answer, and PLANT=1 must be caught.

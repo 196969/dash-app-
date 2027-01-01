@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=665"></script>
+<script src="dash-shell.js?v=667"></script>
 <style>
 /* Dash Legal's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -78,7 +78,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'legal', NAME = 'Dash Legal', VERSION = '665', PLAYBOOK = 'playbooks/Dash-Legal-Playbook.docx', HASBOOK = true;
+  var APP = 'legal', NAME = 'Dash Legal', VERSION = '667', PLAYBOOK = 'playbooks/Dash-Legal-Playbook.docx', HASBOOK = true;
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
   // Who may read, write and remove each kind: the same lines the database holds, used by the sample only.
@@ -296,7 +296,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     if (!S.store) return;
     navDraw(); whoDraw(); clear($main);
     if (!VIEWS[S.view] || !allowed(S.view)) S.view = 'today';
-    VIEWS[S.view]();
+    VIEWS[S.view](); if (S.view === 'today' && !S.demo && role() === 'owner' && SH.familyCard) $main.appendChild(SH.familyCard({ client: S.client, current: MENU }));   /* Item 667 */
   }
   function whoDraw() {
     clear($who); clear($tools);
@@ -592,6 +592,8 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     })));
     ownerCards();
   };
+  /* Item 667: working folders, and what waits in the other Dash apps */
+  VIEWS.files = function () { title('Files', 'Your working folders, and every file kept on a record'); if (SH.filesScreen) $main.appendChild(SH.filesScreen({ client: S.demo ? null : S.client, company: S.demo ? null : (S.company && S.company.id), product: APP, seat: { owner: 4, admin: 3, manager: 2, member: 1 }[role()] || 0, kinds: Object.keys(KIND).reduce(function (o, k) { o[k] = KIND[k].one.charAt(0).toUpperCase() + KIND[k].one.slice(1); return o; }, {}), open: function (k, id) { openRecord(k, id); } })); };
   VIEWS.help = function () {
     title('Help', 'How to, the words used here, and who to ask');
     add($main, [grid(card('The playbook', muted('Every screen, what it is for and how to use it, step by step.'), HASBOOK ? h('a', { 'class': 'btn', href: PLAYBOOK, download: '', 'data-playbook': '1' }, 'Download the playbook (Word)') : h('p', null, h('b', null, 'Not set. '), 'The playbook is added here when this edition is final.')),
@@ -888,8 +890,8 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   };
 
   // ---------------------------------------------------------------- the screens
-  var NAV = [['Work', [['today', 'Today'], ['radar', 'Renewal radar'], ['calendar', 'Calendar']]], ['Contracts', [['contracts', 'Contracts'], ['readthrough', 'Before you sign'], ['approvals', 'Approvals'], ['signatures', 'Signatures'], ['obligations', 'Obligations'], ['templates', 'Templates'], ['clauses', 'Clause library']]], ['Dates', [['compliance', 'Compliance dates'], ['peopledates', 'Yearly people dates'], ['licenses', 'Licenses and permits'], ['insurance', 'Insurance']]], ['The company', [['entities', 'Entities'], ['ownership', 'Ownership register'], ['resolutions', 'Resolutions and minutes'], ['ip', 'Trademarks and IP']]], ['Risk', [['matters', 'Disputes and claims'], ['privreq', 'Privacy requests'], ['gates', 'Legal gate'], ['memos', 'Questions for counsel'], ['counsel', 'Counsel of record']]], ['States', [['coverage', 'State by state'], ['statelines', 'State requirements']]], ['People', [['cepo', 'People charter'], ['workforce', 'Workforce plan'], ['hrplan', 'HR plan'], ['policysteps', 'Policy formulation'], ['empdocs', 'Employment documents'], ['classify', 'Contractor checks'], ['succession', 'Succession plan'], ['raci', 'RACI and DACI']]], ['Know', [['reports', 'Reports']]], ['Run', [['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]];
-  var ACCESS = { ownership: MGR, resolutions: MGR, matters: MGR, privreq: MGR, gates: MGR, memos: ADM, counsel: ADM, coverage: MGR, statelines: MGR, cepo: MGR, workforce: MGR, hrplan: MGR, policysteps: MGR, empdocs: ADM, classify: ADM, succession: ADM, reports: MGR, settings: ADM };
+  var NAV = [['Work', [['today', 'Today'], ['radar', 'Renewal radar'], ['calendar', 'Calendar']]], ['Contracts', [['contracts', 'Contracts'], ['readthrough', 'Before you sign'], ['approvals', 'Approvals'], ['signatures', 'Signatures'], ['obligations', 'Obligations'], ['templates', 'Templates'], ['clauses', 'Clause library']]], ['Dates', [['compliance', 'Compliance dates'], ['peopledates', 'Yearly people dates'], ['licenses', 'Licenses and permits'], ['insurance', 'Insurance']]], ['The company', [['entities', 'Entities'], ['ownership', 'Ownership register'], ['resolutions', 'Resolutions and minutes'], ['ip', 'Trademarks and IP']]], ['Risk', [['matters', 'Disputes and claims'], ['privreq', 'Privacy requests'], ['gates', 'Legal gate'], ['memos', 'Questions for counsel'], ['counsel', 'Counsel of record']]], ['States', [['coverage', 'State by state'], ['statelines', 'State requirements']]], ['People', [['cepo', 'People charter'], ['workforce', 'Workforce plan'], ['hrplan', 'HR plan'], ['policysteps', 'Policy formulation'], ['empdocs', 'Employment documents'], ['classify', 'Contractor checks'], ['succession', 'Succession plan'], ['raci', 'RACI and DACI']]], ['Know', [['reports', 'Reports']]], ['Run', [['files', 'Files'], ['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]];
+  var ACCESS = { files: ['owner', 'admin', 'manager', 'member'], ownership: MGR, resolutions: MGR, matters: MGR, privreq: MGR, gates: MGR, memos: ADM, counsel: ADM, coverage: MGR, statelines: MGR, cepo: MGR, workforce: MGR, hrplan: MGR, policysteps: MGR, empdocs: ADM, classify: ADM, succession: ADM, reports: MGR, settings: ADM };
   NAV.forEach(function (g) { g[1].forEach(function (x) { if (!ACCESS[x[0]] && GUESTOK.indexOf(x[0]) === -1) ACCESS[x[0]] = ALLR; }); });
   var BADGE = { today: function () { return needs().length; }, approvals: function () { return rows('approval').filter(function (x) { return x.decision === 'Waiting'; }).length; }, signatures: function () { return rows('signature').filter(function (x) { return x.status === 'Requested'; }).length; }, memos: function () { return isAdmin() ? rows('memo').filter(function (x) { return x.who === 'Needs counsel' && !x.closed; }).length : 0; } };
   var START = [['Add the company itself: its legal name, state and annual report date', 'entities', function () { return rows('entity').length > 0; }], ['Add your contracts with their end dates and notice', 'contracts', function () { return rows('contract').some(function (c) { return c.end; }); }], ['Name your attorney', 'counsel', function () { return rows('counsel').some(function (c) { return c.status === 'Engaged'; }); }], ['Add your insurance and licenses', 'insurance', function () { return rows('insurance').length > 0 && rows('license').length > 0; }], ['Put the yearly people dates on your calendar', 'peopledates', function () { return rows('compliance').length > 0; }], ['Open the first state', 'coverage', function () { return rows('stateline').length > 0; }], ['Set the amount that needs approval', 'settings', function () { return !!settings().t_value; }]];

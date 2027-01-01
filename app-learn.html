@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=665"></script>
+<script src="dash-shell.js?v=667"></script>
 <style>
 /* Dash Learning and Development's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -78,7 +78,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'learn', NAME = 'Dash Learning and Development', VERSION = '665', PLAYBOOK = 'playbooks/Dash-Learning-and-Development-Playbook.docx', HASBOOK = true;
+  var APP = 'learn', NAME = 'Dash Learning and Development', VERSION = '667', PLAYBOOK = 'playbooks/Dash-Learning-and-Development-Playbook.docx', HASBOOK = true;
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
   // Who may read, write and remove each kind: the same lines the database holds, used by the sample only.
@@ -296,7 +296,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     if (!S.store) return;
     navDraw(); whoDraw(); clear($main);
     if (!VIEWS[S.view] || !allowed(S.view)) S.view = 'today';
-    VIEWS[S.view]();
+    VIEWS[S.view](); if (S.view === 'today' && !S.demo && role() === 'owner' && SH.familyCard) $main.appendChild(SH.familyCard({ client: S.client, current: MENU }));   /* Item 667 */
   }
   function whoDraw() {
     clear($who); clear($tools);
@@ -592,6 +592,8 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     })));
     ownerCards();
   };
+  /* Item 667: working folders, and what waits in the other Dash apps */
+  VIEWS.files = function () { title('Files', 'Your working folders, and every file kept on a record'); if (SH.filesScreen) $main.appendChild(SH.filesScreen({ client: S.demo ? null : S.client, company: S.demo ? null : (S.company && S.company.id), product: APP, seat: { owner: 4, admin: 3, manager: 2, member: 1 }[role()] || 0, kinds: Object.keys(KIND).reduce(function (o, k) { o[k] = KIND[k].one.charAt(0).toUpperCase() + KIND[k].one.slice(1); return o; }, {}), open: function (k, id) { openRecord(k, id); } })); };
   VIEWS.help = function () {
     title('Help', 'How to, the words used here, and who to ask');
     add($main, [grid(card('The playbook', muted('Every screen, what it is for and how to use it, step by step.'), HASBOOK ? h('a', { 'class': 'btn', href: PLAYBOOK, download: '', 'data-playbook': '1' }, 'Download the playbook (Word)') : h('p', null, h('b', null, 'Not set. '), 'The playbook is added here when this edition is final.')),
@@ -887,8 +889,8 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   function sampleGrade(c, qs, ans) { var ok = qs.filter(function (q) { return ans[q.id] === q.right; }).length, sc = qs.length ? Math.round(100 * ok / qs.length) : null, mark = num(c.pass) || num(settings().pass) || 80, p = !qs.length || sc >= mark; return (qs.length ? S.store.add('attempt', { person: memberName(me()), email: me(), course: c.id, date: today(), score: sc, right: ok, of: qs.length, passed: p }) : Promise.resolve()).then(function () { return p ? S.store.add('completion', { person: memberName(me()), email: me(), course: c.id, date: today(), score: sc, basis: qs.length ? 'Lessons finished and quiz passed' : 'Lessons finished' }) : null; }).then(function () { if (p) S.kinds.required = (S.kinds.required || []).map(function (r) { return r.course === c.id && low(r.email) === me() && !r.done ? Object.assign({}, r, { done: today() }) : r; }); return { passed: p, score: sc, mark: mark, results: qs.map(function (q) { var g = ans[q.id] === q.right; return { id: q.id, ok: g, why: g ? q.why : null }; }) }; }); }
 
   // ---------------------------------------------------------------- the screens
-  var NAV = [['Work', [['today', 'Today'], ['my', 'My learning'], ['catalog', 'Course catalog'], ['calendar', 'Calendar']]], ['Teach', [['courses', 'Courses'], ['lessons', 'Lessons'], ['quizzes', 'Quiz questions'], ['paths', 'Learning paths'], ['starters', 'Starter classes'], ['classes', 'Live sessions']]], ['Track', [['assigned', 'Assignments'], ['done', 'Completions'], ['tries', 'Quiz tries'], ['certs', 'Certificates'], ['checks', 'On-the-job checks']]], ['Required', [['required', 'Required training'], ['outcerts', 'Outside certifications'], ['procs', 'Procedures'], ['signed', 'Read and signed']]], ['Develop', [['skills', 'Skills'], ['tna', 'Training needs'], ['devpaths', 'Development plans'], ['leaders', 'Executive Leader Program'], ['requests', 'Training requests']]], ['Methods', [['runbooks', 'Repeat-job runbooks'], ['pbpaths', 'Playbook paths']]], ['Know', [['reports', 'Reports']]], ['Run', [['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]];
-  var ACCESS = { lessons: MGR, quizzes: MGR, starters: MGR, assigned: MGR, tries: MGR, checks: MGR, tna: MGR, pbpaths: MGR, reports: MGR, courses: MGR, done: MGR, signed: MGR, settings: ['owner', 'admin'] };
+  var NAV = [['Work', [['today', 'Today'], ['my', 'My learning'], ['catalog', 'Course catalog'], ['calendar', 'Calendar']]], ['Teach', [['courses', 'Courses'], ['lessons', 'Lessons'], ['quizzes', 'Quiz questions'], ['paths', 'Learning paths'], ['starters', 'Starter classes'], ['classes', 'Live sessions']]], ['Track', [['assigned', 'Assignments'], ['done', 'Completions'], ['tries', 'Quiz tries'], ['certs', 'Certificates'], ['checks', 'On-the-job checks']]], ['Required', [['required', 'Required training'], ['outcerts', 'Outside certifications'], ['procs', 'Procedures'], ['signed', 'Read and signed']]], ['Develop', [['skills', 'Skills'], ['tna', 'Training needs'], ['devpaths', 'Development plans'], ['leaders', 'Executive Leader Program'], ['requests', 'Training requests']]], ['Methods', [['runbooks', 'Repeat-job runbooks'], ['pbpaths', 'Playbook paths']]], ['Know', [['reports', 'Reports']]], ['Run', [['files', 'Files'], ['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]];
+  var ACCESS = { files: ['owner', 'admin', 'manager', 'member'], lessons: MGR, quizzes: MGR, starters: MGR, assigned: MGR, tries: MGR, checks: MGR, tna: MGR, pbpaths: MGR, reports: MGR, courses: MGR, done: MGR, signed: MGR, settings: ['owner', 'admin'] };
   var BADGE = { today: function () { return needs().length; }, my: function () { return myDue().length; }, requests: function () { return isMgr() ? rows('trequest').filter(function (x) { return (x.status || 'Asked') === 'Asked'; }).length : 0; }, checks: function () { return checkDue().length; } };
   function myDue() { return rows('assignment').filter(function (a) { return low(a.email) === me() && !aDone(a); }).concat(rows('required').filter(function (r) { return low(r.email) === me() && !r.done && daysBetween(today(), r.due || '2999-01-01') <= 90; })).sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); }); }
   var START = [['Write your first course, or add a starter class', 'starters', function () { return rows('course').length > 0; }], ['Put a lesson and a question in it', 'lessons', function () { return rows('lesson').length > 0 && rows('quiz').length > 0; }], ['Build the path for new starters', 'paths', function () { return rows('path').some(function (p) { return (p.ids || []).length; }); }], ['Add your people', 'team', function () { return S.members.length > 1; }], ['Assign the first training', 'assigned', function () { return rows('assignment').length > 0; }], ['Add a procedure everyone signs', 'procs', function () { return rows('procedure').some(function (p) { return p.mustSign; }); }], ['Set your targets and pass mark', 'settings', function () { return rows('setting').length > 0; }]];

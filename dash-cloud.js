@@ -8,6 +8,7 @@
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
   var ORG = 'dash.cloud.org', PREV = 'dash.cloud.prevBook';
   var host = null, client = null, org = null, timer = null, paused = false;
+  var fam = null;   /* Item 667 · one reading of the eight standalones, dash-family.js */
   var tie = null, tieBox = null;   /* Item 661 · the Dash Books link, dash-tie.js */
 
   function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in (attrs || {})) { if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; }
@@ -60,6 +61,8 @@
     paint('Sign in', [el('div', {}, 'Use your Dash Books email and password. It links this book with Dash Books, QuickBooks and Dash Brain.'), lab, plab, ins, go]);
   }
 
+  function famStart() { if (fam || !host.family) return; loadScript('dash-family.js?v=667').then(function () { if (fam || !client) return; fam = new window.DashFamily.Runner(client, host); fam.start(); }).catch(function () {}); }
+
   /* ---- Item 661 · the link. The first time it says what it will do and waits for the button; after that it runs by itself while Dash Raptor is open. */
   function tieStart() {
     if (tie || !host.tie) return; tieBox = el('div', { style: 'border:1px solid #243b66;border-radius:10px;padding:10px 12px;margin:6px 0 10px;' });
@@ -81,7 +84,7 @@
   }
 
   function signedIn(session) {
-    var email = (session.user && session.user.email) || 'your account'; tieStart();
+    var email = (session.user && session.user.email) || 'your account'; tieStart(); famStart();
     return client.from('organisations').select('id,name').order('created_at').then(function (r) {
       if (r.error) { paint('Signed in as ' + email, [el('div', {}, 'Could not read your firms: ' + r.error.message)]); return; }
       var firms = r.data || []; var keep = ls(ORG); var pick = firms.find(function (f) { return f.id === keep; });
@@ -134,7 +137,7 @@
       });
     }, 5000); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
-  function signOut() { stop(); if (tie) tie.stop(); tie = null; tieBox = null; client.auth.signOut().then(function () { ls(ORG, null); ui.btn.textContent = 'Firm account'; signedOut(); }); }
+  function signOut() { stop(); if (fam) fam.stop(); fam = null; if (tie) tie.stop(); tie = null; tieBox = null; client.auth.signOut().then(function () { ls(ORG, null); ui.btn.textContent = 'Firm account'; signedOut(); }); }
 
   window.DashCloud = { start: start };
 })();

@@ -72,7 +72,7 @@ eng.append("""  function readout(kind, r) { return h('div', { 'class': 'tw' }, h
   }""")
 eng.append(L(419,420))
 nav=L(575,588)
-nav=nav.replace("if ((x[0] === 'settings') && !isAdmin()) return;","if (!allowed(x[0])) return;")
+nav=nav.replace("if ((x[0] === 'settings') && !isAdmin()) return; if (x[0] === 'files' && role() === 'guest') return;","if (!allowed(x[0])) return;")
 nav=re.sub(r"var badge = .*?;\n","var badge = BADGE[x[0]] ? BADGE[x[0]]() : 0;\n",nav,count=1)
 nav=nav.replace("store('raptor.view', v)","store(APP + '.view', v)")
 nav=nav.replace("function navDraw() {\n    clear($nav);\n    NAV.forEach(function (g) {\n","function allowed(v) { var r = ACCESS[v]; return !r || r.indexOf(role()) !== -1; }\n  function navDraw() {\n    clear($nav);\n    NAV.forEach(function (g) {\n      if (!g[1].some(function (x) { return allowed(x[0]); })) return;\n")
@@ -82,7 +82,7 @@ eng.append("""  function render() {
     if (!S.store) return;
     navDraw(); whoDraw(); clear($main);
     if (!VIEWS[S.view] || !allowed(S.view)) S.view = 'today';
-    VIEWS[S.view]();
+    VIEWS[S.view](); if (S.view === 'today' && !S.demo && role() === 'owner' && SH.familyCard) $main.appendChild(SH.familyCard({ client: S.client, current: MENU }));   /* Item 667 */
   }""")
 who=L(595,602).replace("SH.appsMenu('raptor')","SH.appsMenu(MENU)")
 who=who.replace("btn(S.demo ? 'Leave the sample' : 'Sign out', signOut, 'ghost small')]","btn(S.demo ? 'Leave the sample' : 'Sign out', signOut, 'ghost small')]")
@@ -94,9 +94,9 @@ eng.append("  var VIEWS = {};\n"+L(996,996))
 mem=L(1081,1084); eng.append(mem)
 sv=L(1126,1187)
 eng.append(sv)
-eng.append(L(1249,1314)); si=L(1315,1325); eng.append("/*SIGNIN*/")
-eng.append(L(1331,1352)); eng.append(L(1353,1380)); eng.append(L(1381,1384))
+eng.append(L(1252,1317)); si=L(1318,1328); eng.append("/*SIGNIN*/")
+eng.append(L(1334,1355)); eng.append(L(1356,1383)); eng.append(L(1384,1387))
 t='\n'.join(eng)
 open('/home/claude/i664/eng_raw.js','w').write(t)
-print(len(t)); print(R[1079][:60],'|',R[1085][:60],'|',R[1330][:60],'|',R[1379][:80],'|',R[1383][:60])
+print(len(t)); print(R[1079][:60],'|',R[1085][:60],'|',R[1333][:60],'|',R[1382][:80],'|',R[1386][:60])
 for m in re.finditer(r"[Rr]aptor|'pipeline'|openStages|dealHist",t): print(t[max(0,m.start()-60):m.end()+50].replace('\n',' '))

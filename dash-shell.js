@@ -220,6 +220,93 @@
     ['growth', 'Dash Growth', 'Prospects, cadences and campaigns', 'https://growth.dashriteadvisory.com/'],   // Item 665
     ['legal', 'Dash Legal', 'Contracts, dates and counsel', 'https://legal.dashriteadvisory.com/']
   ];
+
+  // ---- Item 667: the family connected (the Chair's order, 1 Jan 2027). The owner's one reading of every app, working folders, the playbook and
+  // the newest version, the same in all eight. Counts and totals only cross from one app to another: never a name or a note.
+  var NAMES = { crm: 'raptor', books: 'books', growth: 'growth', legal: 'legal', ascend: 'ascend', learn: 'learn', mentor: 'mentor', publishing: 'publishing' };
+  var PB = { raptor: 'Dash-Raptor-Playbook.docx', books: 'Dash-Books-Playbook.docx', growth: 'Dash-Growth-Playbook.docx', legal: 'Dash-Legal-Playbook.docx', ascend: 'Dash-Ascend-Playbook.docx', learn: 'Dash-Learning-and-Development-Playbook.docx', mentor: 'Dash-Mentorship-Playbook.docx', publishing: 'Dash-Publishing-Playbook.docx' };
+  function playbookUrl(id) { return (id === 'ascend' ? 'https://196969.github.io/dash-app-/' : '') + 'playbooks/' + PB[id]; }   /* each address serves its own playbook; Dash Ascend's comes from the build */
+  function appOf(id) { return APPS.filter(function (a) { return a[0] === id; })[0]; }
+  var pulseAt = 0, pulseKept = null;
+  function pulse(client, fresh) {
+    if (!client || !client.rpc) return Promise.resolve(null);
+    if (!fresh && pulseKept && Date.now() - pulseAt < 60000) return Promise.resolve(pulseKept);
+    return Promise.resolve(client.rpc('dash_family_pulse', {})).then(function (r) { if (!r || r.error || !r.data || !r.data.apps) return null; pulseKept = r.data; pulseAt = Date.now(); return pulseKept; }, function () { return null; });
+  }
+  function waiting(a) { return (a.late || []).concat(a.soon || []); }
+  function familyCard(o) {   /* for the owner: what waits in the other apps, on Today */
+    var box = el('section', { 'class': 'c', 'data-family': '1', hidden: 'hidden', style: 'margin-top:14px' });
+    pulse(o.client).then(function (P) {
+      var l = P ? P.apps.filter(function (a) { return NAMES[a.app] && NAMES[a.app] !== o.current; }) : []; if (!l.length) return;
+      box.appendChild(el('h2', { style: 'margin:0 0 4px;font-size:15px', text: 'Across your Dash apps' })); box.appendChild(el('p', { 'class': 'small muted', style: 'margin:0 0 8px', text: 'What is waiting in the others. Counts only.' }));
+      var many = {}; l.forEach(function (a) { many[a.app] = (many[a.app] || 0) + 1; });
+      l.forEach(function (a) {
+        var ap = appOf(NAMES[a.app]), w = waiting(a), f = (a.figures || []).map(function (x) { return x[0] + ' ' + x[1]; }).join(' \u00b7 ');
+        box.appendChild(el('div', { style: 'padding:7px 0;border-top:1px solid var(--line,#2b3a5a)' }, [el('a', { href: ap[3], style: 'font-weight:600', text: ap[1] + (many[a.app] > 1 ? ', ' + a.company : '') }), el('div', { 'class': 'small', text: w.length ? w.join('; ') : 'Nothing waiting' }), el('div', { 'class': 'small muted', text: f })]));
+      });
+      box.removeAttribute('hidden');
+    });
+    return box;
+  }
+
+  var STARTERS = { crm: ['Proposals and quotes', 'Signed agreements', 'Client documents', 'Sales materials'], books: ['Statements', 'Receipts', 'Tax and CPA', 'Insurance'], growth: ['Campaign files', 'Sales materials', 'Brand files', 'Transactions'], legal: ['Signed contracts', 'Templates', 'Filings and certificates', 'Insurance'],
+    ascend: ['Handbook and policies', 'Job descriptions', 'Forms', 'Reports'], learn: ['Course materials', 'Procedures', 'Handouts', 'Certificates'], mentor: ['Agreements', 'Session guides', 'Gathering materials', 'Photographs with consent'], publishing: ['Covers', 'Manuscripts', 'Contracts', 'Marketing'] };
+  var WHO = ['Everyone on staff', 'Leaders', 'Owner and admins', 'Owner only'];
+  // o: client, company, product, seat (4 owner, 3 admin, 2 leader, 1 staff), kinds (kind to words), open(kind, id)
+  function filesScreen(o) {
+    var wrap = el('div'), msg = el('div', { 'aria-live': 'polite' }), left = el('section', { 'class': 'c' }), right = el('div'), below = el('section', { 'class': 'c', style: 'margin-top:14px' });
+    function say(t) { msg.textContent = t || ''; } function B(t, fn, cls) { return el('button', { type: 'button', 'class': 'btn small' + (cls ? ' ' + cls : ''), text: t, onclick: fn }); }
+    if (!o.client || !o.company) { wrap.appendChild(el('section', { 'class': 'c' }, [el('h2', { style: 'margin:0 0 8px;font-size:15px', text: 'Folders' }), el('p', { text: 'Folders hold the documents your company works from: ' + STARTERS[o.product].join(', ') + '.' }), el('p', { 'class': 'small muted', text: 'Files are kept once you sign in; the sample keeps none.' })])); return wrap; }
+    var folders = [], files = [], at = null, rest = o.company + '/' + o.product + '/';
+    function load() {
+      return Promise.all([Promise.resolve(o.client.from('dash_folders').select('id,name,who').eq('company', o.company).eq('product', o.product).order('name')), Promise.resolve(o.client.rpc('dash_files_list', { c: o.company, p: o.product }))]).then(function (r) {
+        if (r[0].error || r[1].error) { var e = r[0].error || r[1].error; clearE(left); left.appendChild(el('p', { text: /dash_folders|dash_files_list|schema cache/i.test(e.message) ? 'Folders switch on once the 043 database step is run.' : 'Files could not be read: ' + e.message })); return; }
+        folders = r[0].data || []; files = r[1].data || []; if (at && !folders.some(function (f) { return f.id === at; })) at = null; if (!at && folders[0]) at = folders[0].id; draw();
+      }, function () { say('Files could not be read just now.'); });
+    }
+    function clearE(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+    function add(list) { return list.reduce(function (p, n) { return p.then(function () { return Promise.resolve(o.client.from('dash_folders').insert(Object.assign({ company: o.company, product: o.product }, n)).select('id')).then(function (r) { if (r.error) throw r.error; if (list.length === 1 && r.data && r.data[0]) at = r.data[0].id; }); }); }, Promise.resolve()).then(function () { say(''); toast(list.length > 1 ? list.length + ' folders added.' : 'Folder added.'); load(); }, function (e) { say(/duplicate/i.test(e.message) ? 'There is already a folder with that name.' : 'Not added: ' + e.message); load(); }); }
+    function draw() {
+      clearE(left); clearE(right); clearE(below); left.appendChild(el('h2', { style: 'margin:0 0 8px;font-size:15px', text: 'Folders' }));
+      if (!folders.length) left.appendChild(el('p', { 'class': 'muted', text: 'Empty. No folder yet.' }));
+      folders.forEach(function (f) { var n = files.filter(function (x) { return x.path.indexOf(rest + 'fld/' + f.id + '/') === 0; }).length; left.appendChild(el('button', { type: 'button', 'class': 'btn ghost small', 'aria-pressed': f.id === at ? 'true' : 'false', style: 'display:block;width:100%;text-align:left;margin-bottom:6px' + (f.id === at ? ';outline:2px solid #1C88F9' : ''), onclick: function () { at = f.id; draw(); } }, [f.name + ' (' + n + ')', el('span', { 'class': 'small muted', style: 'display:block', text: f.who })])); });
+      if (o.seat >= 2) {
+        var nm = el('input', { type: 'text', maxlength: '80', placeholder: 'For example, Client documents', 'aria-label': 'Folder name' }), wh = el('select', { 'aria-label': 'Who opens it' }, WHO.filter(function (w, i) { return o.seat >= [1, 2, 3, 4][i]; }).map(function (w) { return el('option', { value: w, text: w }); }));
+        left.appendChild(el('details', { style: 'margin-top:8px' }, [el('summary', { text: 'Add a folder' }), el('div', { style: 'display:grid;gap:8px;margin-top:8px' }, [nm, wh, B('Add folder', function () { if (!nm.value.trim()) return say('Give the folder a name.'); add([{ name: nm.value.trim(), who: wh.value }]); })])]));
+        var miss = STARTERS[o.product].filter(function (s) { return !folders.some(function (f) { return f.name.toLowerCase() === s.toLowerCase(); }); });
+        if (!folders.length) left.appendChild(el('div', { style: 'margin-top:8px' }, [B('Add the starter folders', function () { add(miss.map(function (s) { return { name: s }; })); })]));
+      }
+      var f = folders.filter(function (x) { return x.id === at; })[0];
+      if (f) {
+        right.appendChild(el('h2', { style: 'margin:0 0 8px;font-size:15px', text: f.name })); right.appendChild(filesCard({ client: o.client, company: o.company, product: o.product, kind: 'fld', id: f.id, canWrite: true, canRemove: o.seat >= 2 }));
+        if (o.seat >= 3) {
+          var rn = el('input', { type: 'text', maxlength: '80', value: f.name, 'aria-label': 'Rename ' + f.name }), rw = el('select', { 'aria-label': 'Who opens ' + f.name }, WHO.filter(function (w, i) { return o.seat >= [1, 2, 3, 4][i]; }).map(function (w) { return el('option', { value: w, text: w, selected: w === f.who ? 'selected' : null }); }));
+          right.appendChild(el('details', { style: 'margin-top:8px' }, [el('summary', { text: 'Change this folder' }), el('div', { style: 'display:grid;gap:8px;margin-top:8px;max-width:360px' }, [rn, rw, el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, [B('Save folder', function () { Promise.resolve(o.client.from('dash_folders').update({ name: rn.value.trim() || f.name, who: rw.value }).eq('id', f.id).select('id')).then(function (r) { if (r.error || !r.data || !r.data.length) return say('Not saved' + (r.error ? ': ' + r.error.message : '.')); toast('Saved.'); load(); }); }),
+            B('Remove if empty', function () { Promise.resolve(o.client.from('dash_folders').delete().eq('id', f.id).select('id')).then(function (r) { if (r.error || !r.data || !r.data.length) return say('A folder with a file in it is kept. Remove its files first.'); toast('Folder removed.'); load(); }); }, 'ghost')])])]));
+        }
+      }
+      var on = files.filter(function (x) { return x.path.indexOf(rest + 'fld/') !== 0; }); below.appendChild(el('h2', { style: 'margin:0 0 8px;font-size:15px', text: 'Files on records (' + on.length + ')' }));
+      if (!on.length) { below.appendChild(el('p', { 'class': 'muted', text: 'Empty. Open any record to add a file to it; it shows here too.' })); return; }
+      var tb = el('tbody'); on.forEach(function (x) { var q = x.path.split('/'); tb.appendChild(el('tr', {}, [el('td', { text: q[4].replace(/^\d+-/, '') }), el('td', {}, [o.open ? el('button', { type: 'button', 'class': 'lnk', text: (o.kinds && o.kinds[q[2]]) || q[2], onclick: function () { o.open(q[2], q[3]); } }) : ((o.kinds && o.kinds[q[2]]) || q[2])]), el('td', { text: fsize(x.size) }), el('td', { text: String(x.at || '').slice(0, 10) }),
+        el('td', {}, [B('Open', function () { o.client.storage.from('dash-files').createSignedUrl(x.path, 120).then(function (y) { if (y.error || !y.data) return say('Could not open it.'); window.open(y.data.signedUrl, '_blank', 'noopener'); }); }, 'ghost')])])); });
+      below.appendChild(el('div', { 'class': 'tw' }, [el('table', { 'aria-label': 'Files on records' }, [el('thead', {}, [el('tr', {}, ['File', 'On', 'Size', 'Added', ''].map(function (t) { return el('th', { scope: 'col', text: t }); }))]), tb])]));
+    }
+    left.appendChild(el('p', { 'class': 'muted', text: 'Reading\u2026' })); wrap.appendChild(msg); wrap.appendChild(el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start' }, [left, right])); wrap.appendChild(below); load(); return wrap;
+  }
+
+  // ---- the newest version: compares this page and its helper with what is published, and loads the new one only if it differs
+  function digest(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }); }
+  function published() { var page = location.href.split('#')[0].split('?')[0]; return Promise.all([page, new URL('dash-shell.js', page).href].map(function (u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('offline'); return r.text(); }); })).then(function (t) { return digest(t[0].split('<script').filter(function (x) { return x.indexOf('cdn-cgi') === -1; }).join('<script') .replace(/\s+$/, '') + t[1])   /* the address service adds a small script of its own that differs on every read */; }); }
+  var loadedAs = null; if (window.crypto && crypto.subtle && /^https?:/.test(location.protocol)) setTimeout(function () { published().then(function (d) { loadedAs = loadedAs || d; }, function () {}); }, 4000);
+  function getLatest(btn) {
+    if (btn) btn.disabled = true;
+    return published().then(function (d) {
+      if (btn) btn.disabled = false;
+      if (loadedAs && d === loadedAs) { toast('You have the newest version. Checked ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '.'); return 'same'; }
+      if (!loadedAs) { loadedAs = d; toast('You have the newest version.'); return 'same'; }
+      toast('A newer version is ready.', { label: 'Load it', run: function () { var go = function () { location.reload(); }; try { caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^dash-shell-/.test(x); }).map(function (x) { return caches.delete(x); })); }).then(go, go); } catch (e) { go(); } } }); return 'newer';
+    }, function () { if (btn) btn.disabled = false; toast('Could not check just now. You may be offline.'); return 'offline'; });
+  }
   function appsMenu(current) {
     var wrap = el('div', { 'class': 'dk-apps' }), open = false;
     var b = el('button', { type: 'button', 'class': 'dk-iconbtn', 'aria-haspopup': 'true', 'aria-expanded': 'false', text: 'Dash apps' });
@@ -232,8 +319,13 @@
     b.addEventListener('click', function (e) { e.stopPropagation(); set(!open); });
     list.addEventListener('keydown', function (e) { var it = [].slice.call(list.querySelectorAll('a')), i = it.indexOf(document.activeElement); if (e.key === 'Escape') { set(false); b.focus(); } else if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); } });
     document.addEventListener('click', function (e) { if (open && !wrap.contains(e.target)) set(false); });
+    if (PB[current]) {   /* Item 667: the playbook and the newest version, in the bar where there is room and always in the menu */
+      var pbk = el('a', { 'class': 'dk-iconbtn dk-wide', href: playbookUrl(current), download: '', 'data-pb': '1', title: 'Download this app\u2019s playbook, a Word file' }, ['Playbook']), upb = el('button', { type: 'button', 'class': 'dk-iconbtn dk-wide', 'data-upd': '1', title: 'Check for a newer version of this app', text: 'Update' }); upb.addEventListener('click', function () { getLatest(upb); });
+      wrap.appendChild(pbk); wrap.appendChild(upb);
+      list.appendChild(el('div', { 'class': 'dk-apps-foot' }, [el('a', { href: playbookUrl(current), download: '', role: 'menuitem' }, [el('b', { text: 'Playbook' }), el('span', { text: 'Every screen, step by step' })]), el('a', { href: '#', role: 'menuitem', onclick: function (e) { e.preventDefault(); set(false); getLatest(); } }, [el('b', { text: 'Update' }), el('span', { text: 'Check for a newer version' })])]));
+    }
     wrap.appendChild(b); wrap.appendChild(list);
-    if (!document.getElementById('dkAppsCss')) document.head.appendChild(el('style', { id: 'dkAppsCss', text: '.dk-apps{position:relative;display:inline-block}.dk-apps-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:250px;background:var(--surface,#14213a);color:var(--ink,#eef3ff);border:1px solid var(--line,#2b3a5a);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)}.dk-apps-menu a{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none}.dk-apps-menu a:hover,.dk-apps-menu a:focus{background:rgba(127,150,200,.18);outline:none}.dk-apps-menu a.here{box-shadow:inset 3px 0 0 #f5b301}.dk-apps-menu span{font-size:12px;opacity:.8}' }));
+    if (!document.getElementById('dkAppsCss')) document.head.appendChild(el('style', { id: 'dkAppsCss', text: '.dk-apps{position:relative;display:inline-flex;gap:8px;align-items:center}.dk-apps a.dk-iconbtn{text-decoration:none;display:inline-flex;align-items:center;font-size:inherit;color:inherit;white-space:nowrap}#who{margin-left:auto}.dk-apps-foot{border-top:1px solid var(--line,#2b3a5a);margin-top:6px;padding-top:6px}@media (max-width:1100px){.dk-apps a.dk-wide,.dk-apps button.dk-wide{display:none}}.dk-apps-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:250px;background:var(--surface,#14213a);color:var(--ink,#eef3ff);border:1px solid var(--line,#2b3a5a);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)}.dk-apps-menu a{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none}.dk-apps-menu a:hover,.dk-apps-menu a:focus{background:rgba(127,150,200,.18);outline:none}.dk-apps-menu a.here{box-shadow:inset 3px 0 0 #f5b301}.dk-apps-menu span{font-size:12px;opacity:.8}' }));
     return wrap;
   }
   function appsCard(current, mk) {   /* the same list as a block of links, for My account */
@@ -241,5 +333,5 @@
   }
 
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, smsCard: smsCard, sharedSignIn: !!DOM, version: '665' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, smsCard: smsCard, filesScreen: filesScreen, familyCard: familyCard, pulse: pulse, getLatest: getLatest, playbookUrl: playbookUrl, sharedSignIn: !!DOM, version: '667' };
 })();

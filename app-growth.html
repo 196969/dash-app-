@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=665"></script>
+<script src="dash-shell.js?v=667"></script>
 <style>
 /* Dash Growth's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -78,7 +78,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'growth', NAME = 'Dash Growth', VERSION = '665', PLAYBOOK = 'playbooks/Dash-Growth-Playbook.docx', HASBOOK = true;
+  var APP = 'growth', NAME = 'Dash Growth', VERSION = '667', PLAYBOOK = 'playbooks/Dash-Growth-Playbook.docx', HASBOOK = true;
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
   // Who may read, write and remove each kind: the same lines the database holds, used by the sample only.
@@ -296,7 +296,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     if (!S.store) return;
     navDraw(); whoDraw(); clear($main);
     if (!VIEWS[S.view] || !allowed(S.view)) S.view = 'today';
-    VIEWS[S.view]();
+    VIEWS[S.view](); if (S.view === 'today' && !S.demo && role() === 'owner' && SH.familyCard) $main.appendChild(SH.familyCard({ client: S.client, current: MENU }));   /* Item 667 */
   }
   function whoDraw() {
     clear($who); clear($tools);
@@ -592,6 +592,8 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     })));
     ownerCards();
   };
+  /* Item 667: working folders, and what waits in the other Dash apps */
+  VIEWS.files = function () { title('Files', 'Your working folders, and every file kept on a record'); if (SH.filesScreen) $main.appendChild(SH.filesScreen({ client: S.demo ? null : S.client, company: S.demo ? null : (S.company && S.company.id), product: APP, seat: { owner: 4, admin: 3, manager: 2, member: 1 }[role()] || 0, kinds: Object.keys(KIND).reduce(function (o, k) { o[k] = KIND[k].one.charAt(0).toUpperCase() + KIND[k].one.slice(1); return o; }, {}), open: function (k, id) { openRecord(k, id); } })); };
   VIEWS.help = function () {
     title('Help', 'How to, the words used here, and who to ask');
     add($main, [grid(card('The playbook', muted('Every screen, what it is for and how to use it, step by step.'), HASBOOK ? h('a', { 'class': 'btn', href: PLAYBOOK, download: '', 'data-playbook': '1' }, 'Download the playbook (Word)') : h('p', null, h('b', null, 'Not set. '), 'The playbook is added here when this edition is final.')),
@@ -886,8 +888,8 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   var HUNDRED = [[1, 'Tell every employee in person, with the owner in the room'], [3, 'Call the ten largest customers'], [5, 'Confirm payroll, benefits and insurance run without a gap'], [7, 'Meet every supplier the work depends on'], [14, 'Put both sets of books on one month-end date'], [21, 'Name who decides what, in writing'], [30, 'Hold the first joint review: cash, work in hand, people at risk'], [45, 'Move to one system for customers and jobs'], [60, 'Agree what stays separate, and say so'], [100, 'Read the numbers against the reasons for the deal']];
 
   // ---------------------------------------------------------------- the screens
-  var NAV = [['Work', [['today', 'Today'], ['worklist', 'Who to reach today'], ['calendar', 'Calendar']]], ['Find', [['accounts', 'Target accounts'], ['prospects', 'Prospects'], ['markets', 'Markets and territories'], ['hot', 'HOT Leads activity']]], ['Reach', [['cadences', 'Outreach cadences'], ['starters', 'Starter cadences'], ['touches', 'Touches'], ['templates', 'Message templates'], ['dnc', 'Do-not-contact list']]], ['Meet', [['events', 'Networking'], ['referrals', 'Referrals']]], ['Market', [['campaigns', 'Campaigns'], ['content', 'Content calendar'], ['offers', 'Offer ladder'], ['followups', 'Revenue follow-ups']]], ['Hire', [['hirecamps', 'Recruiting campaigns'], ['applicants', 'Applicants']]], ['Acquisitions and exits', [['tx', 'Transactions'], ['room', 'Data room'], ['questions', 'Buyer questions'], ['ndas', 'Confidentiality'], ['integrate', '100-day integration']]], ['Know', [['funnel', 'Funnel'], ['reports', 'Reports']]], ['Run', [['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]];
-  var ACCESS = { applicants: MGR, tx: MGR, ndas: MGR, integrate: MGR, room: MGR.concat(['guest']), questions: MGR.concat(['guest']), starters: MGR, settings: ['owner', 'admin'] };
+  var NAV = [['Work', [['today', 'Today'], ['worklist', 'Who to reach today'], ['calendar', 'Calendar']]], ['Find', [['accounts', 'Target accounts'], ['prospects', 'Prospects'], ['markets', 'Markets and territories'], ['hot', 'HOT Leads activity']]], ['Reach', [['cadences', 'Outreach cadences'], ['starters', 'Starter cadences'], ['touches', 'Touches'], ['templates', 'Message templates'], ['dnc', 'Do-not-contact list']]], ['Meet', [['events', 'Networking'], ['referrals', 'Referrals']]], ['Market', [['campaigns', 'Campaigns'], ['content', 'Content calendar'], ['offers', 'Offer ladder'], ['followups', 'Revenue follow-ups']]], ['Hire', [['hirecamps', 'Recruiting campaigns'], ['applicants', 'Applicants']]], ['Acquisitions and exits', [['tx', 'Transactions'], ['room', 'Data room'], ['questions', 'Buyer questions'], ['ndas', 'Confidentiality'], ['integrate', '100-day integration']]], ['Know', [['funnel', 'Funnel'], ['reports', 'Reports']]], ['Run', [['files', 'Files'], ['import', 'Import and export'], ['team', 'Team'], ['settings', 'Settings'], ['account', 'My account'], ['help', 'Help']]]];
+  var ACCESS = { files: ['owner', 'admin', 'manager', 'member'], applicants: MGR, tx: MGR, ndas: MGR, integrate: MGR, room: MGR.concat(['guest']), questions: MGR.concat(['guest']), starters: MGR, settings: ['owner', 'admin'] };
   NAV.forEach(function (g) { g[1].forEach(function (x) { if (!ACCESS[x[0]] && GUESTOK.indexOf(x[0]) === -1) ACCESS[x[0]] = ALLR; }); });
   var BADGE = { today: function () { return needs().length; }, worklist: function () { return dueNow().length; }, questions: function () { return isMgr() ? rows('question').filter(function (q) { return (q.status || 'Open') === 'Open'; }).length : 0; } };
   var START = [['Say who your ideal client is, and set your targets', 'settings', function () { return !!settings().icp; }], ['Add or import the companies you want', 'accounts', function () { return rows('account').length > 0; }], ['Add the people in them, and verify each one', 'prospects', function () { return rows('prospect').some(verifiedOk); }], ['Write a cadence, or add a starter', 'starters', function () { return rows('sequence').length > 0; }], ['Put your first prospects on it', 'prospects', function () { return rows('prospect').some(function (p) { return p.sequence; }); }], ['Log the first touch', 'worklist', function () { return rows('touch').length > 0; }]];

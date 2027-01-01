@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=665"></script>
+<script src="dash-shell.js?v=667"></script>
 <style>
 /* Dash Books' own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -76,7 +76,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'books', NAME = 'Dash Books', VERSION = '661';
+  var APP = 'books', NAME = 'Dash Books', VERSION = '667';
   var PLAYBOOK = 'playbooks/Dash-Books-Playbook.docx';
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
@@ -467,9 +467,9 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     ['Payroll', [['payroll', 'People on payroll', 'employee'], ['bands', 'Pay bands', 'payband'], ['time', 'Time', 'timesheet'], ['register', 'Payroll register', 'payrun'], ['c1099', '1099 totals', 'supplier'], ['paychanges', 'Pay changes', 'paychange'], ['finalpay', 'Final pay', 'finalpay']]],
     ['Stock', [['stock', 'Inventory', 'item']]],
     ['QuickBooks', [['mirror', 'QuickBooks mirror', 'qbomirror']]],
-    ['Run', [['import', 'Import and export', null], ['team', 'Team', null], ['settings', 'Settings', null], ['account', 'My account', null], ['help', 'Help', null]]]
+    ['Run', [['files', 'Files', null], ['import', 'Import and export', null], ['team', 'Team', null], ['settings', 'Settings', null], ['account', 'My account', null], ['help', 'Help', null]]]
   ];
-  function shown(x) { if (x[0] === 'settings') return isAdmin(); return !x[2] || can(x[2], 'read'); }
+  function shown(x) { if (x[0] === 'settings') return isAdmin(); if (x[0] === 'files') return role() !== 'guest'; return !x[2] || can(x[2], 'read'); }
   function navDraw() {
     clear($nav);
     var n = needs().length;
@@ -965,6 +965,9 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     ['QuickBooks mirror', 'A one-way copy of invoices, payments, bills and suppliers into QuickBooks Online. Never for Dash Publishing LLC.'],
     ['Blind', 'Shown when there is not yet enough data for a figure to be honest, with what is missing.']
   ];
+  /* Item 667: working folders, and what waits in the other Dash apps */
+  VIEWS.files = function () { title('Files', 'Your working folders, and every file kept on a record'); if (SH.filesScreen) $main.appendChild(SH.filesScreen({ client: S.demo ? null : S.client, company: S.demo ? null : (S.company && S.company.id), product: APP, seat: { owner: 4, admin: 3, manager: 2, member: 1 }[role()] || 0, kinds: Object.keys(BK).reduce(function (o, k) { o[k] = BK[k].one.charAt(0).toUpperCase() + BK[k].one.slice(1); return o; }, {}), open: function (k, id) { openRecord(k, id); } })); };
+  (function () { var t0 = VIEWS.today; VIEWS.today = function () { t0(); if (!S.demo && role() === 'owner' && SH.familyCard) $main.appendChild(SH.familyCard({ client: S.client, current: 'books' })); }; })();
   VIEWS.help = function () {
     title('Help', 'Glossary, how-tos and links');
     add($main, [h('div', { 'class': 'g' },
