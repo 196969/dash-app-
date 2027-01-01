@@ -1,7 +1,7 @@
 {
- "item": "Item 600",
+ "item": "Item 664",
  "source": "Item 600 re-measure of the code each sellable app ships, 14 December 2026 (supersedes the Item 476 matrix of 27 November 2026)",
- "asOf": "2026-12-14",
+ "asOf": "2027-01-01",
  "rule": "Coverage = (built cells whose code is found live + half of partial cells whose code is found live) / all cells. A cell marked built or partial whose code is not found reads red. A cell marked none is not built and makes no claim: it reads grey and counts as zero.",
  "standalones": [
   {
@@ -883,10 +883,10 @@
    "cap": "Interactive dashboard and charts",
    "core": false,
    "status": "partial",
-   "how": "Home shows what needs you and the figures that matter; no charts yet",
+   "how": "Today and Reports show what needs you and the figures that matter; no charts",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "What needs you, and the figures that matter."
+    "file": "app-learn.html",
+    "needle": "Needs you"
    }
   },
   {
@@ -894,24 +894,28 @@
    "cap": "Targets with on-track and behind status",
    "core": false,
    "status": "none",
-   "how": "Not built: the shared app engine has no targets yet"
+   "how": "Not built"
   },
   {
    "s": "learn",
    "cap": "Excel workbook export",
    "core": false,
-   "status": "none",
-   "how": "Not built: exports are CSV, not an .xlsx workbook"
+   "status": "built",
+   "how": "Every list and report exports a real .xlsx workbook",
+   "probe": {
+    "file": "app-learn.html",
+    "needle": "function xlsx("
+   }
   },
   {
    "s": "learn",
    "cap": "CSV import and export",
    "core": false,
    "status": "built",
-   "how": "Import CSV and Export CSV on every list",
+   "how": "Import and export screen; CSV in, CSV and Excel out",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Export CSV"
+    "file": "app-learn.html",
+    "needle": "'Import and export'"
    }
   },
   {
@@ -919,10 +923,10 @@
    "cap": "Print report",
    "core": false,
    "status": "built",
-   "how": "Print button with a print layout",
+   "how": "Print or save as PDF",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "'Print'"
+    "file": "app-learn.html",
+    "needle": "'Print or save as PDF'"
    }
   },
   {
@@ -930,9 +934,9 @@
    "cap": "Alerts: what needs you",
    "core": false,
    "status": "built",
-   "how": "Needs you list on the home",
+   "how": "Needs you list on Today; text alerts carry counts only and wait for the Chair",
    "probe": {
-    "file": "dash-product.js",
+    "file": "app-learn.html",
     "needle": "Needs you"
    }
   },
@@ -940,11 +944,11 @@
    "s": "learn",
    "cap": "Sample data and setup wizard",
    "core": false,
-   "status": "partial",
-   "how": "Sample company to look around first; a trial starts from the company name, with no step-by-step wizard",
+   "status": "built",
+   "how": "Sample company in every role, and Set up, step by step",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Sample company"
+    "file": "app-learn.html",
+    "needle": "'Set up, step by step ("
    }
   },
   {
@@ -952,32 +956,28 @@
    "cap": "Courses, quizzes, learning paths, certifications and development paths",
    "core": true,
    "status": "built",
-   "how": "Built on the shared app engine (Item 586 onward)",
+   "how": "Rebuilt as a standalone in Item 664",
    "probe": {
     "file": "app-learn.html",
-    "needle": "K('Learning path'"
+    "needle": "['starters', 'Starter classes']"
    }
   },
   {
    "s": "learn",
    "cap": "Price and a way to buy",
    "core": false,
-   "status": "partial",
-   "how": "Free trial and checkout are coded; Stripe prices are still to be set by the Chair",
-   "probe": {
-    "file": "dash-product.js",
-    "needle": "/api/billing/checkout"
-   }
+   "status": "none",
+   "how": "No price and no buy step on the page; prices and invoices stay in the Dash Raptor"
   },
   {
    "s": "learn",
    "cap": "Works on a phone",
    "core": false,
-   "status": "partial",
-   "how": "Phone layout rules down to 420 px; no installable app",
+   "status": "built",
+   "how": "Checked at 390 px on every screen, with an install manifest",
    "probe": {
-    "file": "dash-product.css",
-    "needle": "@media (max-width:420px)"
+    "file": "app-learn.html",
+    "needle": "rel=\"manifest\""
    }
   },
   {
@@ -992,10 +992,10 @@
    "cap": "Accounts and cloud sync",
    "core": false,
    "status": "partial",
-   "how": "Email sign-in and records on Dash Core are coded; reads the sample until sign-in is switched on",
+   "how": "Password sign-in and records on Dash Core are built; not yet opened at its own address",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Email me a sign-in link"
+    "file": "app-learn.html",
+    "needle": "signInWithPassword"
    }
   },
   {
@@ -1003,10 +1003,10 @@
    "cap": "Multi-user and permissions",
    "core": false,
    "status": "partial",
-   "how": "Invites and per-role read, write and remove rules are coded; live once sign-in is switched on",
+   "how": "Team, roles and per-record rules are built; live once step 040 is run",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Your role cannot add "
+    "file": "app-learn.html",
+    "needle": "['team', 'Team']"
    }
   },
   {
@@ -1014,17 +1014,17 @@
    "cap": "Integrations: bank, email, payments",
    "core": false,
    "status": "server",
-   "how": "Links between Dash apps are built; bank and email providers need a server and each provider’s agreement"
+   "how": "Links between Dash apps are built; payments and email providers need a server and each provider’s agreement"
   },
   {
    "s": "mentorship",
    "cap": "Interactive dashboard and charts",
    "core": false,
    "status": "partial",
-   "how": "Home shows what needs you and the figures that matter; no charts yet",
+   "how": "Today and Reports show what needs you and the figures that matter; no charts",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "What needs you, and the figures that matter."
+    "file": "app-mentorship.html",
+    "needle": "Needs you"
    }
   },
   {
@@ -1032,24 +1032,28 @@
    "cap": "Targets with on-track and behind status",
    "core": false,
    "status": "none",
-   "how": "Not built: the shared app engine has no targets yet"
+   "how": "Not built"
   },
   {
    "s": "mentorship",
    "cap": "Excel workbook export",
    "core": false,
-   "status": "none",
-   "how": "Not built: exports are CSV, not an .xlsx workbook"
+   "status": "built",
+   "how": "Every list and report exports a real .xlsx workbook",
+   "probe": {
+    "file": "app-mentorship.html",
+    "needle": "function xlsx("
+   }
   },
   {
    "s": "mentorship",
    "cap": "CSV import and export",
    "core": false,
    "status": "built",
-   "how": "Import CSV and Export CSV on every list",
+   "how": "Import and export screen; CSV in, CSV and Excel out",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Export CSV"
+    "file": "app-mentorship.html",
+    "needle": "'Import and export'"
    }
   },
   {
@@ -1057,10 +1061,10 @@
    "cap": "Print report",
    "core": false,
    "status": "built",
-   "how": "Print button with a print layout",
+   "how": "Print or save as PDF",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "'Print'"
+    "file": "app-mentorship.html",
+    "needle": "'Print or save as PDF'"
    }
   },
   {
@@ -1068,9 +1072,9 @@
    "cap": "Alerts: what needs you",
    "core": false,
    "status": "built",
-   "how": "Needs you list on the home",
+   "how": "Needs you list on Today; text alerts carry counts only and wait for the Chair",
    "probe": {
-    "file": "dash-product.js",
+    "file": "app-mentorship.html",
     "needle": "Needs you"
    }
   },
@@ -1078,11 +1082,11 @@
    "s": "mentorship",
    "cap": "Sample data and setup wizard",
    "core": false,
-   "status": "partial",
-   "how": "Sample company to look around first; a trial starts from the company name, with no step-by-step wizard",
+   "status": "built",
+   "how": "Sample company in every role, and Set up, step by step",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Sample company"
+    "file": "app-mentorship.html",
+    "needle": "'Set up, step by step ("
    }
   },
   {
@@ -1090,10 +1094,10 @@
    "cap": "Matches, sessions, measured goals, gatherings and certificates",
    "core": true,
    "status": "built",
-   "how": "Built on the shared app engine (Item 586 onward)",
+   "how": "Rebuilt as a standalone in Item 664",
    "probe": {
     "file": "app-mentorship.html",
-    "needle": "K('Measured goal'"
+    "needle": "['matches', "
    }
   },
   {
@@ -1101,17 +1105,17 @@
    "cap": "Price and a way to buy",
    "core": false,
    "status": "none",
-   "how": "By invitation only; Mentorship prices stay in the Dash Raptor and are never public"
+   "how": "No price and no buy step on the page; prices and invoices stay in the Dash Raptor"
   },
   {
    "s": "mentorship",
    "cap": "Works on a phone",
    "core": false,
-   "status": "partial",
-   "how": "Phone layout rules down to 420 px; no installable app",
+   "status": "built",
+   "how": "Checked at 390 px on every screen, with an install manifest",
    "probe": {
-    "file": "dash-product.css",
-    "needle": "@media (max-width:420px)"
+    "file": "app-mentorship.html",
+    "needle": "rel=\"manifest\""
    }
   },
   {
@@ -1126,10 +1130,10 @@
    "cap": "Accounts and cloud sync",
    "core": false,
    "status": "partial",
-   "how": "Email sign-in and records on Dash Core are coded; reads the sample until sign-in is switched on",
+   "how": "Password sign-in and records on Dash Core are built; not yet opened at its own address",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Email me a sign-in link"
+    "file": "app-mentorship.html",
+    "needle": "signInWithPassword"
    }
   },
   {
@@ -1137,10 +1141,10 @@
    "cap": "Multi-user and permissions",
    "core": false,
    "status": "partial",
-   "how": "Invites and per-role read, write and remove rules are coded; live once sign-in is switched on",
+   "how": "Team, roles and per-record rules are built; live once step 040 is run",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Your role cannot add "
+    "file": "app-mentorship.html",
+    "needle": "['team', 'Team']"
    }
   },
   {
@@ -1148,7 +1152,7 @@
    "cap": "Integrations: bank, email, payments",
    "core": false,
    "status": "server",
-   "how": "Links between Dash apps are built; bank and email providers need a server and each provider’s agreement"
+   "how": "Links between Dash apps are built; payments and email providers need a server and each provider’s agreement"
   }
  ],
  "retired": [
@@ -1183,5 +1187,5 @@
    "now": "merged by the Chair’s 13 Dec 2026 family ruling"
   }
  ],
- "note": "Item 600 (14 Dec 2026): the eight sellable apps of the Dash family; Command, Operations, People, Deals and Systems were merged on 13 Dec 2026 and now sit under retired. History: Item 529 (1 Dec 2026): Dash Mentorship added as the eleventh standalone; its price row is partial, as its page shows no buy step."
+ "note": "Item 664 (1 Jan 2027): Dash Learning and Development and Dash Mentorship re-measured as standalones. Item 600 (14 Dec 2026): the eight sellable apps of the Dash family; Command, Operations, People, Deals and Systems were merged on 13 Dec 2026 and now sit under retired. History: Item 529 (1 Dec 2026): Dash Mentorship added as the eleventh standalone; its price row is partial, as its page shows no buy step."
 }

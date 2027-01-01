@@ -942,3 +942,15 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - The federal EEO-1 report ends on 9 Feb 2027 (EEOC rule adopted 8 Dec 2026). Do not list it as a duty again.
 - sweep/i663.js proves all of it by known answer, and PLANT=1 must be caught. The menu now lists 407 screens. sw.js is v236.
 - Starter classes show to owners, admins and managers. Yearly people dates show to everyone in the company, and never to a guest.
+
+## Item 664 (1 Jan 2027): Dash Learning and Development and Dash Mentorship stand alone
+- The Chair's ruling, 1 Jan 2027, 8:21 AM ET, and his word to finalize, 9:08 AM ET: both apps are built in the image of the standalones already live, each on its own address.
+- app-learn.html (32 screens) and app-mentorship.html (37 screens) are BUILT, never edited by hand. Change tools/standalones/common.js, learn.js or mentor.js, then run slice.py and build.py. The frame comes from app-raptor.html.
+- Database step 040 must be run before anyone signs in. It decides who reads which record: a learner reads only their own scores, and a session note is read only by the people in that pairing and the owner. A screen that hides a record is never the protection; the row rule is.
+- Quiz answers never reach a learner. The database grades, and it alone writes a completion.
+- A role covers every Dash app a company holds. So Dash Mentorship runs as its own company, never inside DashRite Advisory LLC, and an outside learner gets their own company.
+- The Executive Leader Program's records live in Dash Learning and Development.
+- No price shows in either app. Learning and Development posts to 4075 and Mentorship to 4040, in-house.
+- Nobody can accept the member agreement or the recording consent until the links to the texts counsel has read are in Settings.
+- Addresses: learn.dashriteadvisory.com and mentorship.dashriteadvisory.com. The older mentor. address still answers.
+- sweep/i664.js proves both by known answer, and PLANT=1 must be caught. The capability register is re-measured for both. sw.js is v238.

@@ -107,7 +107,7 @@ for k in (sys.argv[1:] or list(APPS)):
     if 'var JUMP' not in dom: dom+="\n  var JUMP = ['course', 'path', 'procedure', 'lclass', 'runbook'];\n"
     out=head+'\n'+body+'\n<script>\n'+js+eng+'\n'+vs+'\n'+dom+tail+'</script>\n</body></html>\n'
     open(W+'out/'+a['file'],'w').write(out)
-    man=json.loads(open(A+'app-raptor.webmanifest').read()); man.update(id=a['file'],name=N+' — DashRite Advisory',short_name=N if k=='mentor' else 'Dash Learning',description=a['desc'],start_url=a['file'])
+    man=json.loads(open(A+'app-raptor.webmanifest').read()); man.update(id=a['file'],name=N+' — DashRite Advisory',short_name=N,description=a['desc'],start_url=a['file'])
     open(W+'out/'+a['file'].replace('.html','.webmanifest'),'w').write(json.dumps(man,indent=1,ensure_ascii=False)+'\n')
     sc=re.findall(r'<script>\n(.*?)</script>',out,re.S)[-1]; open('/tmp/x.js','w').write(sc)
     r=subprocess.run(['node','--check','/tmp/x.js'],capture_output=True,text=True); print(k,len(out),'raptor left:',len(re.findall('[Rr]aptor',out)),r.stderr[:600] or 'syntax ok')
