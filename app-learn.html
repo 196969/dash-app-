@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Dash Learning and Development — DashRite Advisory LLC</title>
+<script>/* Item 645: this app lives at its own address; the old GitHub address forwards there, keeping a sign-in link's token */if(location.hostname==='196969.github.io')location.replace('https://learn.dashriteadvisory.com/'+location.search+location.hash);</script>
 <link rel="manifest" href="app-learn.webmanifest">
 <meta name="theme-color" content="#0D1625">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dash-mono-192.png">
@@ -8,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="dash-theme.css?v=642">
-<script src="dash-shell.js?v=646"></script>
+<script src="dash-shell.js?v=664"></script>
 <style>
 /* Dash Learning and Development's own pieces on top of the kit (dash-theme.css) */
 .sr{position:absolute;left:-9999px;top:0}.sr:focus{left:12px;top:12px;z-index:90;background:#fff;color:#0D1625;padding:8px 12px;border-radius:8px}
@@ -77,7 +78,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = 'learn', NAME = 'Dash Learning and Development', VERSION = '664', PLAYBOOK = 'playbooks/Dash-Learning-and-Development-Playbook.docx', HASBOOK = false;
+  var APP = 'learn', NAME = 'Dash Learning and Development', VERSION = '664', PLAYBOOK = 'playbooks/Dash-Learning-and-Development-Playbook.docx', HASBOOK = true;
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || { csv: function () {}, toast: function () {}, updates: function () {}, palette: function () {}, themeButton: function () { return null; } };
   // Who may read, write and remove each kind: the same lines the database holds, used by the sample only.

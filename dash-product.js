@@ -14,7 +14,7 @@
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
   var ROLES = ['owner', 'admin', 'manager', 'member', 'guest'];
   var PRODUCTS = { crm: 'Dash Raptor', ascend: 'Dash Ascend', books: 'Dash Books', legal: 'Dash Legal', portal: 'Dash Client Portal', learn: 'Dash Learning and Development', mentor: 'Dash Mentorship' };
-  var ORIGIN = function (p) { return p === 'ascend' ? 'https://ascend.dashriteadvisory.com/' : 'https://' + p + '.dashriteadvisory.com/'; };
+  var ORIGIN = function (p) { return p === 'mentor' ? 'https://mentorship.dashriteadvisory.com/' : p === 'ascend' ? 'https://ascend.dashriteadvisory.com/' : 'https://' + p + '.dashriteadvisory.com/'; };
 
   function el(tag, a, kids) {
     var e = document.createElement(tag);

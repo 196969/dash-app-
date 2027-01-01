@@ -54,7 +54,7 @@ for k in (sys.argv[1:] or list(APPS)):
     if not os.path.exists(W+a['js']): continue
     N=a['name']; book=os.path.exists(A+'playbooks/'+a['pb'])
     head='\n'.join(R[0:62])
-    head=head.replace(R[1]+'\n','')  # the GitHub address keeps serving until the own address answers
+    head=head.replace('raptor.dashriteadvisory.com',a['host']+'.dashriteadvisory.com')  # the GitHub address forwards to the app's own address, as the other standalones do
     head=re.sub(r'<title>.*?</title>','<title>'+N+' — DashRite Advisory LLC</title>',head)
     head=head.replace('app-raptor.webmanifest',a['file'].replace('.html','.webmanifest')).replace("/* Dash Raptor's own pieces","/* "+N+"'s own pieces")
     head=re.sub(r'<meta name="description" content=".*?">','<meta name="description" content="'+a['desc']+'">',head)

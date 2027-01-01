@@ -214,7 +214,9 @@
     ['ascend', 'Dash Ascend', 'People and performance', 'https://ascend.dashriteadvisory.com/'],
     ['raptor', 'Dash Raptor', 'The CRM', 'https://raptor.dashriteadvisory.com/'],
     ['books', 'Dash Books', 'The books of record', 'https://books.dashriteadvisory.com/'],
-    ['publishing', 'Dash Publishing', 'Dash Publishing LLC', 'https://publishing.dashriteadvisory.com/']
+    ['publishing', 'Dash Publishing', 'Dash Publishing LLC', 'https://publishing.dashriteadvisory.com/'],
+    ['learn', 'Dash Learning and Development', 'Training, skills and required courses', 'https://learn.dashriteadvisory.com/'],   // Item 664
+    ['mentor', 'Dash Mentorship', 'The mentoring program', 'https://mentorship.dashriteadvisory.com/']
   ];
   function appsMenu(current) {
     var wrap = el('div', { 'class': 'dk-apps' }), open = false;
@@ -237,5 +239,5 @@
   }
 
   theme();
-  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, smsCard: smsCard, sharedSignIn: !!DOM, version: '648' };
+  window.DashShell = { theme: theme, themeButton: themeButton, palette: palette, openPalette: openPalette, toast: toast, updates: updates, csv: csv, ics: ics, print: print, authStorage: authStorage, clearAuth: clearAuth, appsMenu: appsMenu, appsCard: appsCard, apps: APPS, rememberEmail: rememberEmail, lastEmail: lastEmail, filesCard: filesCard, smsCard: smsCard, sharedSignIn: !!DOM, version: '664' };
 })();

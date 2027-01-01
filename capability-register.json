@@ -882,11 +882,11 @@
    "s": "learn",
    "cap": "Interactive dashboard and charts",
    "core": false,
-   "status": "partial",
-   "how": "Today and Reports show what needs you and the figures that matter; no charts",
+   "status": "built",
+   "how": "Figures, bars and a twelve-month trend on Today and Reports",
    "probe": {
     "file": "app-learn.html",
-    "needle": "Needs you"
+    "needle": "function trend("
    }
   },
   {
@@ -991,8 +991,8 @@
    "s": "learn",
    "cap": "Accounts and cloud sync",
    "core": false,
-   "status": "partial",
-   "how": "Password sign-in and records on Dash Core are built; not yet opened at its own address",
+   "status": "built",
+   "how": "Password sign-in and records on Dash Core, opened live at its own address on 1 January 2027",
    "probe": {
     "file": "app-learn.html",
     "needle": "signInWithPassword"
@@ -1002,8 +1002,8 @@
    "s": "learn",
    "cap": "Multi-user and permissions",
    "core": false,
-   "status": "partial",
-   "how": "Team, roles and per-record rules are built; live once step 040 is run",
+   "status": "built",
+   "how": "Team, roles and per-record rules, enforced by the database since step 040 ran on 1 January 2027",
    "probe": {
     "file": "app-learn.html",
     "needle": "['team', 'Team']"
@@ -1020,11 +1020,11 @@
    "s": "mentorship",
    "cap": "Interactive dashboard and charts",
    "core": false,
-   "status": "partial",
-   "how": "Today and Reports show what needs you and the figures that matter; no charts",
+   "status": "built",
+   "how": "Figures, bars and a twelve-month trend on Today and Reports",
    "probe": {
     "file": "app-mentorship.html",
-    "needle": "Needs you"
+    "needle": "function trend("
    }
   },
   {
@@ -1129,8 +1129,8 @@
    "s": "mentorship",
    "cap": "Accounts and cloud sync",
    "core": false,
-   "status": "partial",
-   "how": "Password sign-in and records on Dash Core are built; not yet opened at its own address",
+   "status": "built",
+   "how": "Password sign-in and records on Dash Core, opened live at its own address on 1 January 2027",
    "probe": {
     "file": "app-mentorship.html",
     "needle": "signInWithPassword"
@@ -1140,8 +1140,8 @@
    "s": "mentorship",
    "cap": "Multi-user and permissions",
    "core": false,
-   "status": "partial",
-   "how": "Team, roles and per-record rules are built; live once step 040 is run",
+   "status": "built",
+   "how": "Team, roles and per-record rules, enforced by the database since step 040 ran on 1 January 2027",
    "probe": {
     "file": "app-mentorship.html",
     "needle": "['team', 'Team']"

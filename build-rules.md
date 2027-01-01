@@ -954,3 +954,7 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Nobody can accept the member agreement or the recording consent until the links to the texts counsel has read are in Settings.
 - Addresses: learn.dashriteadvisory.com and mentorship.dashriteadvisory.com. The older mentor. address still answers.
 - sweep/i664.js proves both by known answer, and PLANT=1 must be caught. The capability register is re-measured for both. sw.js is v238.
+- Live on 1 Jan 2027, 9:28 AM ET. The Chair ran step 040 and saved the sign-in addresses; the address Worker and both domains went on by his word. The old GitHub addresses forward to the new ones.
+- There are six live standalones. Every list of them reads from three places: APPS in dash-shell.js (version 664), _dashFamily() in the in-house Dash Raptor, and apps.html with links.html. Change all three together.
+- The two playbooks are 1 Jan 2027 editions, built from the live apps. Help offers the playbook whenever its file is in playbooks/.
+- The Worker can only be changed from its live code: read it, change it, compare it with workers/dash-products-worker.js, then put it back.
