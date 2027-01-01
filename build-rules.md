@@ -997,3 +997,9 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - A service keeps its length as `mins`. A new booking saves that length, never zero.
 - No screen or message may link to an address that has no page behind it.
 - sweep/i669.js proves it by known answer, and PLANT=1 must be caught.
+
+## Item 670 · Bookkeeping is part of Dash Books (the Chair's ruling, 1 Jan 2027, 6:25 PM ET)
+- There is no separate bookkeeping app, area, heading, folder or standalone. The ledger and close screens carry the name Dash Books, and their group is called Ledger and close.
+- The screen addresses (`bkkp…`) and saved records are unchanged, so links and books keep working. Saying or typing Bookkeeping still opens the ledger hub.
+- Bookkeeping stays the name of a service DashRite sells, and of the work itself.
+- sweep/i670.js proves it, and PLANT=1 must be caught.
