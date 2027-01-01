@@ -23,7 +23,7 @@ jobs:
   core:
     name: Control share, planted sweep
     runs-on: ubuntu-latest
-    timeout-minutes: 130   # Item 572: share 2 was cancelled at 90 minutes on run 49045732193 as the screen count grew. Item 540: the phone step made a whole planted sweep run past 60 minutes (run 47247230393)
+    timeout-minutes: 190   # Item 668: stopped at 130 on run 53173244719, with eight apps to walk. Item 572: share 2 was cancelled at 90 minutes on run 49045732193 as the screen count grew. Item 540: the phone step made a whole planted sweep run past 60 minutes (run 47247230393)
     strategy:
       fail-fast: false
       matrix: { half: [1, 2] }   # Item 533 Pass 2: each planted sweep on its own machine; the Verdict names a half that left no reading
@@ -81,7 +81,7 @@ jobs:
   full:
     name: Full sweep
     runs-on: ubuntu-latest
-    timeout-minutes: 120   # Item 553 adds the every-screen Bella, round-trip and view-mode steps, about 25 minutes more
+    timeout-minutes: 180   # Item 668: eight apps to walk. Item 553 adds the every-screen Bella, round-trip and view-mode steps, about 25 minutes more
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
