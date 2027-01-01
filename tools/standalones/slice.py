@@ -5,12 +5,13 @@ eng=[]
 eng.append(L(93,139))
 eng.append("""  var S = { kinds: {}, rules: {}, members: [], view: 'today', arg: null, demo: false, dirty: false, last: null, filters: {}, steps: {} };
   function settings() { var r = (S.kinds.setting || []).filter(function (x) { return x.key === SKEY; })[0]; return Object.assign({}, DEFAULT_SETTINGS, r || {}); }
-  function rows(k) { var l = S.kinds[k] || []; return S.demo && l.length ? l.filter(function (r) { return can(k, 'read') && SEE(k, r); }) : l; }""")
+  function rows(k) { var l = S.kinds[k] || []; return S.demo && l.length ? l.filter(function (r) { return can(k, 'read') && (k === 'lnote' ? noteSees(r) : SEE(k, r)); }) : l; }""")
 eng.append(L(169,174))
 eng.append("""  function can(kind, what) { var r = (S.demo ? RULES : S.rules)[kind]; if (!r) return false; return (r[what + '_roles'] || []).indexOf(role()) !== -1; }
   function isAdmin() { return role() === 'owner' || role() === 'admin'; }
   function isMgr() { return isAdmin() || role() === 'manager'; }""")
 eng.append(L(178,217))
+eng[-1]=eng[-1].replace("__by: by || 'sample',","__by: by || 'sample', __cby: by || 'sample',"); assert "__cby: by" in eng[-1]
 eng.append("  function F(k, l, t, o, x) { return Object.assign({ k: k, l: l, t: t || 'text', o: o }, x || {}); }")
 # controls
 c=L(250,275)
@@ -19,7 +20,14 @@ c=c.replace("""    else if (t.indexOf('ref:') === 0)""","""    else if (t.indexO
     else if (t.indexOf('multi:') === 0) { var mk0 = t.slice(6), have = (Array.isArray(val) ? val : []).slice(); el = h('div', { 'class': 'multi', role: 'group' }); el.__v = have; var mdraw = function () { clear(el); el.__v.forEach(function (id, i) { el.appendChild(h('div', { 'class': 'mrow' }, h('span', { style: 'flex:1' }, (i + 1) + '. ' + (nm(mk0, id) || '(removed)')), i ? btn('↑', function () { el.__v.splice(i - 1, 0, el.__v.splice(i, 1)[0]); mdraw(); S.dirty = true; }, 'ghost small') : null, btn('Take off', function () { el.__v.splice(i, 1); mdraw(); S.dirty = true; }, 'ghost small'))); }); var add1 = sel([['', 'Add…']].concat(rows(mk0).filter(function (r) { return el.__v.indexOf(r.id) === -1; }).sort(byName).map(function (r) { return [r.id, r.name]; })), '', { 'aria-label': 'Add to ' + f.l }); add1.addEventListener('change', function (e) { e.stopPropagation(); if (add1.value) { el.__v.push(add1.value); S.dirty = true; mdraw(); } }); el.appendChild(add1); }; mdraw(); el.dataset.k = f.k; el.dataset.multi = '1'; return el; }
     else if (t.indexOf('ref:') === 0)""")
 c=c.replace("S.members.filter(function (m) { return m.active !== false; })","activeMembers()")
+c=c.replace("    else if (t.indexOf('who:') === 0) {","    else if (t === 'share') { el = inp(); el.value = Array.isArray(val) ? val.join(', ') : val || ''; el.dataset.list = '1'; }\n    else if (t.indexOf('who:') === 0) { var ppl = f.people ? f.people() : activeMembers();",1)
+k0=c.index("else if (t.indexOf('who:')"); k1=c.index("else if (t.indexOf('multi:')"); seg=c[k0:k1]; z=seg.index("var ppl"); z2=seg.index(";",z); c=c[:k0]+seg[:z2]+seg[z2:].replace("activeMembers()","ppl")+c[k1:]
+c=c.replace("      if (el.type === 'checkbox') v = el.checked;","      if (el.dataset.list) { o[k] = el.value.split(/[\\s,;]+/).map(function (x) { return low(x); }).filter(function (x) { return x.indexOf('@') > 0; }); return; }\n      if (el.type === 'checkbox') v = el.checked;",1)
+c=c.replace("el.dataset.keep = nm0 || ''; return el;","el.dataset.keep = nm0 || ''; if (f.people) el.dataset.ppl = '1'; return el;",1)
+c=c.replace("return [r.id, r.name || r.title || '(no name)'];","return [r.id, r.name || r.title || (TITLE[k] ? TITLE[k](r) : '(no name)')];",1)
 c=c.replace("      if (el.type === 'checkbox') v = el.checked;","      if (el.dataset.multi) { o[k] = el.__v.slice(); return; }\n      if (el.dataset.nk) { o.email = low(el.value); o[el.dataset.nk] = el.value ? memberName(el.value) === el.value && el.dataset.keep ? el.dataset.keep : memberName(el.value) : el.dataset.keep; return; }\n      if (el.type === 'checkbox') v = el.checked;")
+c=c.replace("o.email = low(el.value); o[el.dataset.nk] = el.value ? memberName(el.value)","o.email = low(el.value); if (el.dataset.ppl) { o[el.dataset.nk] = el.value ? el.options[el.selectedIndex].textContent : el.dataset.keep; return; } o[el.dataset.nk] = el.value ? memberName(el.value)",1)
+assert 'ppl.some' in c and "dataset.list) {" in c and "ppl.map" in c and "dataset.ppl) {" in c and "TITLE[k](r)" in c
 eng.append("""  function byName(a, b) { return low(a.name).localeCompare(low(b.name)); }
   function activeMembers() { return S.members.filter(function (m) { return m.active !== false && m.role !== 'guest'; }).sort(byName); }
 """+c)

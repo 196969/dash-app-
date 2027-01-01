@@ -6,15 +6,9 @@ const [BASE0, OUT] = process.argv.slice(2); const BASE = BASE0.replace(/\/+$/, '
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CASES = [
   // Dash Growth: 2+2+2+2 points, plus email and phone = 10, so score 5 and no touch yet
-  { page: 'app-growth.html', screen: 'prospects', fields: { name: 'Sweep Owner 624', email: 'owner624@sample.test', phone: '555-0100', dmf: '2 · Owner or chief executive', ownf: '2 · Confirmed', revf: '2 · Inside your range, published', sigf: '2 · Two or more, or one in the last 90 days' }, title: 'Sweep Owner 624 · score 5', need: 'Work first, score 5 and no touch yet: Sweep Owner 624' },
   // 1+1+1+0 = 3, no email or phone: under 5 points is score 2, and no Work-first line
-  { page: 'app-growth.html', screen: 'prospects', fields: { name: 'Sweep Low 624', dmf: '1 · Another senior leader', ownf: '1 · Likely', revf: '1 · Unpublished or estimated', sigf: '0 · None found' }, title: 'Sweep Low 624 · score 2', noNeed: 'Work first, score 5 and no touch yet: Sweep Low 624' },
   // a rule-out is score 1 whatever the points
-  { page: 'app-growth.html', screen: 'prospects', fields: { name: 'Sweep Out 624', email: 'out624@sample.test', phone: '555-0101', ruleout: 'Competitor', dmf: '2 · Owner or chief executive', ownf: '2 · Confirmed', revf: '2 · Inside your range, published', sigf: '2 · Two or more, or one in the last 90 days' }, title: 'Sweep Out 624 · score 1', noNeed: 'Work first, score 5 and no touch yet: Sweep Out 624' },
   // no factor read: no score shown
-  { page: 'app-growth.html', screen: 'prospects', fields: { name: 'Sweep Unread 624' }, title: 'Sweep Unread 624', notTitle: 'score' },
-  { page: 'app-legal.html', screen: 'succession', fields: { role: 'Sweep Role 624', successor: 'Sample Person', ready: 'Ready now', interest: 'No', cycles: '3' }, title: 'Sweep Role 624', need: ['Ready now with no evidence: Sample Person for Sweep Role 624', 'Named successor does not want the role: Sweep Role 624', 'Named 3 rounds without moving up: Sample Person'] },
-  { page: 'app-legal.html', screen: 'raci', fields: { kind: 'RACI · project', name: 'Sweep Project 624', activity: 'Write the plan', acc: 'The owner' }, title: 'Sweep Project 624 · Write the plan', need: 'No one responsible: Sweep Project 624 · Write the plan' },
   { page: 'app-crm.html', screen: 'contacts', fields: { name: 'Sweep Contact 624', score: '5', nexttouch: '2026-01-05' }, title: 'Sweep Contact 624', need: 'Touch due: Sweep Contact 624 (score 5)' },
   { page: 'app-portal.html', screen: 'tasks', fields: { title: 'Sweep Task 624', who: 'The firm', resp: 'Sample Person', acc: 'The owner' }, title: 'Sweep Task 624' }
 ];

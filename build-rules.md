@@ -958,3 +958,13 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - There are six live standalones. Every list of them reads from three places: APPS in dash-shell.js (version 664), _dashFamily() in the in-house Dash Raptor, and apps.html with links.html. Change all three together.
 - The two playbooks are 1 Jan 2027 editions, built from the live apps. Help offers the playbook whenever its file is in playbooks/.
 - The Worker can only be changed from its live code: read it, change it, compare it with workers/dash-products-worker.js, then put it back.
+
+## Item 665 (1 Jan 2027): Dash Growth and Dash Legal stand alone; a leader's private notes
+- The Chair's ruling, 1 Jan 2027, 9:49 AM ET: both in the image of Item 664. They open as DashRite Advisory LLC with the Chair as Owner. Eight standalones are live.
+- app-growth.html (33 screens for the owner) and app-legal.html (40) are BUILT by tools/standalones from growth.js and legal.js. Every kind and field of the earlier editions is kept.
+- Database step 041, run by the Chair, holds the rules: a note's readers, a stop that is for good, a signature only its signer gives, a decision nobody edits, and Met only with an official source.
+- A leader's note (kind lnote) is read by its author and the company's owner. The person reads it once it is shared. Its words stand after the first day. It is in Ascend, Growth, Legal, Learning and Development and Mentorship.
+- The Chair's rulings of the same message: a member reads the notes of their own sessions; a concern about the Chair goes to the Chair, who owns the company. The Concerns screen says so.
+- Dash Legal never reads as legal advice and never certifies compliance. Dash Growth never values a business.
+- Each app has its own master build brief. Never fold two into one.
+- sweep/i665.js proves it by known answer, and PLANT=1 must be caught. The eight live standalones are listed in dash-shell.js (665), _dashFamily() in index.html, and apps.html with links.html.

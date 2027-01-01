@@ -1,13 +1,13 @@
 {
  "id": "app-growth.html",
- "name": "Dash Growth",
+ "name": "Dash Growth — DashRite Advisory",
  "short_name": "Dash Growth",
- "description": "Dash Growth: target accounts, verified prospects, outreach cadences and touches, markets, networking, referrals, campaigns and content, and Acquisitions and exits.",
+ "description": "Dash Growth by DashRite Advisory: target accounts, verified prospects, cadences that say who to reach today, a do-not-contact list, markets, campaigns, referrals and a data room.",
  "start_url": "app-growth.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0f1424",
- "theme_color": "#0f1424",
+ "background_color": "#0D1625",
+ "theme_color": "#0D1625",
  "icons": [
   {
    "src": "icons/dash-mono-192.png",

@@ -149,3 +149,42 @@
     S.store.load().then(function () { $railCo.textContent = 'Sample company'; go(hashView() || 'today'); });
   }
   function rpc(name, args) { if (S.demo) return Promise.reject(new Error('The sample has no server')); return S.client.rpc(name, Object.assign({ c: S.company.id }, args || {})).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+
+  // ---------------------------------------------------------------- a leader's notes (Item 665): the author and the owner read them; the person reads one once it is shared. The database enforces it (041).
+  var NOTE_TYPES = ['One-on-one', 'Going well', 'Coaching', 'Agreed to do', 'Concern', 'Follow-up', 'Other'];
+  function notePeople() { return activeMembers().filter(function (m) { return low(m.email) !== me(); }); }
+  function noteSees(r) { return role() === 'owner' || (isMgr() && low(r.__cby) === me()) || (low(r.email) === me() && r.shared === true); }
+  function noteMine(r) { return low(r.__cby) === me(); }
+  function noteFresh(r) { return Date.now() - Date.parse(r.__c) < 86400000; }
+  function leaderNotes() {
+    KIND.lnote = { one: 'note', many: 'Leader notes', say: 'Only you and ' + (APP === 'mentor' ? 'the Chair' : 'the company’s owner') + ' read it, unless you share it with the person.' };
+    FORMS.lnote = [F('person', 'About', 'who:person', null, { req: true, people: notePeople }), F('date', 'Date', 'date', null, { req: true, def: today }), F('type', 'Kind', 'select', NOTE_TYPES), F('follow', 'Follow up on', 'date'), F('text', 'What you saw, and what was said', 'textarea', null, { req: true }), F('next', 'What happens next', 'textarea'), F('shared', 'Let them read this note', 'check')];
+    TITLE.lnote = function (r) { return (r.person || r.email) + ' · ' + (r.type || 'Note') + ' · ' + fmtDate(r.date); };
+    PANEL.lnote = function (r) {
+      var own = noteMine(r), all = rows('lnote').filter(function (x) { return low(x.email) === low(r.email); }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+      function put(d, say) { return function () { saveRec(r, d).then(function () { SH.toast(say); refreshDrawer(); }); }; }
+      return { sub: h('span', null, pill(r.shared ? 'Shared with them' : 'Private', r.shared ? 'good' : ''), ' by ' + memberName(r.__cby)), noedit: !own || !noteFresh(r),
+        top: h('div', null, h('div', { 'class': 'c' }, h('div', { 'class': 'reading' }, r.text), r.next ? h('p', null, h('b', null, 'Next: '), r.next) : null, r.follow ? h('p', { 'class': 'small' }, 'Follow up on ' + fmtDate(r.follow), r.followed ? [' ', st('Done')] : null) : null),
+          own ? h('div', { 'class': 'wrapb', style: 'margin-bottom:12px' }, r.shared ? btn('Take it back', put({ shared: false }, 'Private again.'), 'ghost small') : btn('Share it with them', put({ shared: true }, 'They can read it now.'), 'small'), r.follow && !r.followed ? btn('Followed up', put({ followed: true }, 'Done.'), 'ghost small') : null, btn('Add another note', function () { newRecord('lnote', { email: r.email, person: r.person }); }, 'ghost small')) : null,
+          own && !noteFresh(r) ? muted('Its words stand after the first day. Add another note to say more.') : null),
+        parts: isMgr() && all.length > 1 ? [card('The record so far (' + all.length + ')', all.map(function (x) { return h('p', { 'class': 'small' }, h('b', null, fmtDate(x.date) + ', ' + (x.type || 'Note') + '. '), lnk(String(x.text || '').slice(0, 110), function () { openRecord('lnote', x.id); })); }))] : [] };
+    };
+    makeList('notes', 'lnote', { t: 'Leader notes', s: 'A running record of each person you lead', keys: ['person', 'text', 'next', 'type'],
+      cols: [['About', function (r) { return r.person || r.email; }], ['Date', function (r) { return fmtDate(r.date); }, function (r) { return r.date || ''; }], ['Kind', function (r) { return r.type || ''; }], ['Note', function (r) { return String(r.text || '').slice(0, 90); }], ['Who reads it', function (r) { return pill(r.shared ? 'Shared with them' : 'Private', r.shared ? 'good' : ''); }, function (r) { return r.shared ? 'Shared with them' : 'Private'; }], ['By', function (r) { return memberName(r.__cby); }]],
+      filters: [['email', 'Everyone', function () { var s = {}; rows('lnote').forEach(function (r) { s[low(r.email)] = r.person || r.email; }); return Object.keys(s).map(function (k) { return [k, s[k]]; }); }, function (r, v) { return low(r.email) === v; }], ['type', 'Every kind', function () { return NOTE_TYPES; }]],
+      only: function (r) { return role() === 'owner' || noteMine(r); }, sort: function (a, b) { return String(b.date).localeCompare(String(a.date)); },
+      top: function () { return note('Write what you saw and what was said. Leave out health, family, religion and anything else the law protects. A private note can still be asked for in a legal dispute.'); },
+      empty: 'Add the first note after your next one-on-one.' });
+    makeList('fromlead', 'lnote', { t: 'Notes from your leader', s: 'What your leader has shared with you', noadd: true, keys: ['text', 'next', 'type'],
+      cols: [['Date', function (r) { return fmtDate(r.date); }, function (r) { return r.date || ''; }], ['Kind', function (r) { return r.type || ''; }], ['Note', function (r) { return String(r.text || '').slice(0, 120); }], ['Next', function (r) { return String(r.next || '').slice(0, 80); }], ['By', function (r) { return memberName(r.__cby); }]],
+      only: function (r) { return low(r.email) === me() && r.shared; }, sort: function (a, b) { return String(b.date).localeCompare(String(a.date)); }, empty: 'Notes appear here when your leader shares them with you.' });
+    var at = NAV.map(function (g) { return g[0]; }).indexOf('Know'); NAV.splice(at === -1 ? NAV.length - 1 : at, 0, ['Lead', [['notes', 'Leader notes'], ['fromlead', 'Notes from your leader']]]);
+    ACCESS.notes = ['owner', 'admin', 'manager']; ACCESS.fromlead = ['admin', 'manager', 'member'];
+    BADGE.notes = function () { return noteDue().length; };
+    HOWTO.push(['Keep a running record of someone you lead', ['Leader notes, Add note. Pick the person and write what you saw.', 'Put a date in Follow up on if you said you would come back to it. It shows on Today.', 'Share it when they should read it. Take it back at any time.', 'Filter the list by person to see the whole record.']]);
+    GLOSSARY.push(['Leader note', 'A dated note a leader keeps about one person. Private unless it is shared with them.']);
+    PRIVACY.splice(1, 0, 'A leader’s note is read by the leader who wrote it and by ' + (APP === 'mentor' ? 'the Chair' : 'the company’s owner') + '. The person reads it once it is shared. Other admins and DashRite support never do.');
+    var n0 = needs; needs = function () { var o = n0(); noteDue().forEach(function (r) { o.push({ t: 'Follow up with ' + (r.person || r.email) + ': ' + String(r.next || r.type || 'your note').slice(0, 70), go: function () { openRecord('lnote', r.id); }, s: fmtDate(r.follow), w: r.follow < today() ? 1 : 2 }); }); rows('lnote').forEach(function (r) { if (low(r.email) === me() && r.shared && daysBetween(String(r.__u || '').slice(0, 10) || today(), today()) <= 7) o.push({ t: 'Your leader shared a note with you', go: function () { openRecord('lnote', r.id); }, s: 'Read it', w: 3 }); }); return o.sort(function (a, b) { return a.w - b.w; }); };
+    var d0 = DATES; DATES = function () { return d0().concat(rows('lnote').filter(function (r) { return noteMine(r) && r.follow && !r.followed; }).map(function (r) { return { date: r.follow, t: 'Follow up with ' + (r.person || r.email), k: 'Leader note', due: 1, go: function () { openRecord('lnote', r.id); } }; })); };
+  }
+  function noteDue() { return rows('lnote').filter(function (r) { return noteMine(r) && r.follow && !r.followed && r.follow <= today(); }); }

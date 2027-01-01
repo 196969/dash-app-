@@ -13,6 +13,7 @@ def starters(name):
     d=open(A+'app-learn.html').read() if name=='STARTERS' else None
 old_learn=subprocess.run(['git','-C',A,'show','a3edffb:app-learn.html'],capture_output=True,text=True,check=True).stdout
 old_mentor=subprocess.run(['git','-C',A,'show','a3edffb:app-mentorship.html'],capture_output=True,text=True,check=True).stdout
+old_legal=subprocess.run(['git','-C',A,'show','9ea953f:app-legal.html'],capture_output=True,text=True,check=True).stdout
 def grab(src,var):
     i=src.index('var '+var+' = '); d=0; j=src.index('[',i); k=j; q=None
     while True:
@@ -35,7 +36,7 @@ CSS='''.c+.cat,.c+.g,.c+.c{margin-top:14px}#main .kpis>.c+.c,.drawer .kpis>.c+.c
 .wrapb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.wrapb select{width:auto}.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;max-height:300px;overflow:auto;border:1px solid var(--dk-line);border-radius:8px;padding:10px}.picks label{display:flex;gap:8px;align-items:center;margin:0}
 .cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}.cat .c{display:flex;flex-direction:column}.cat h2{font-size:17px;margin:0 0 6px}.cat .wrapb{margin-top:auto;padding-top:8px}.prog{height:8px;border-radius:999px;background:var(--dk-surface-2);border:1px solid var(--dk-line);overflow:hidden}.prog i{display:block;height:100%;background:var(--dk-primary)}
 .crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--dk-line)}.crow:last-child{border-bottom:0}.reading{white-space:pre-wrap;font-size:16px;line-height:1.65;max-width:68ch}
-.q{border:0;border-top:1px solid var(--dk-line);margin:0;padding:12px 0}.q legend{font-weight:600;padding:0}.q label{display:flex;gap:10px;align-items:center;padding:6px 0;margin:0}.q input{width:auto;min-height:0}
+.q{border:0;border-top:1px solid var(--dk-line);margin:0;padding:12px 0}.q legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:4px}.q legend+*{clear:both}.q label{display:flex;gap:10px;align-items:center;padding:6px 0;margin:0}.q input{width:auto;min-height:0}
 .trend{display:flex;gap:6px;align-items:flex-end;overflow-x:auto}.trend>div{flex:1 1 0;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;color:var(--dk-soft)}.trend i{display:block;width:70%;min-height:2px;background:var(--dk-primary);border-radius:4px 4px 0 0;margin:4px 0}.trend .n{color:var(--dk-ink);font-weight:600;min-height:16px}
 .cert{text-align:center;border:3px double #0D1F3C}.cert .co{letter-spacing:.08em;text-transform:uppercase;font-size:13px}.cert .big{font-family:Poppins,sans-serif;font-size:28px;font-weight:600}.cert .mid{font-size:20px;font-weight:600}.cert .sig{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;border-top:1px solid #9AA7B8;padding-top:10px;font-size:13px}
 .demobar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.demobar select{width:auto;max-width:100%}.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--dk-line)}.step:last-child{border-bottom:0}.step .m{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--dk-line);font-size:13px;font-weight:700}.step.ok .m{background:#1E8E5A;border-color:#1E8E5A;color:#fff}.mx td{text-align:center}
@@ -47,6 +48,12 @@ APPS={
  'mentor':dict(file='app-mentorship.html',js='mentor.js',key='mentor',name='Dash Mentorship',host='mentorship',tag='Mentors Who Build Together',pb='Dash-Mentorship-Playbook.docx',
    desc='Dash Mentorship by DashRite Advisory: ten seats, matches, sessions, measured goals, office hours, circles, gatherings and certificates. By invitation.',
    foot='Mentors and members do the work; Dash keeps the record, counts and flags. Dash never sends an email for you.',vars=[(old_mentor,'READING'),(old_mentor,'TOPICS'),(old_mentor,'SEATS')]),
+ 'growth':dict(file='app-growth.html',js='growth.js',key='growth',name='Dash Growth',host='growth',tag='Find them. Reach them. Grow.',pb='Dash-Growth-Playbook.docx',
+   desc='Dash Growth by DashRite Advisory: target accounts, verified prospects, cadences that say who to reach today, a do-not-contact list, markets, campaigns, referrals and a data room.',
+   foot='You send from your own mail; Dash keeps the record, counts and flags. Dash never sends an email for you and never values a business.',vars=[]),
+ 'legal':dict(file='app-legal.html',js='legal.js',key='legal',name='Dash Legal',host='legal',tag='Protect the business.',pb='Dash-Legal-Playbook.docx',
+   desc='Dash Legal by DashRite Advisory: contracts and renewals, approvals and signatures, obligations and compliance dates, entities, state requirements, questions for counsel and the people register. Not legal advice.',
+   foot='Not legal advice. Dash keeps the record and the dates; your licensed attorney advises and you decide. Dash never sends an email for you.',vars=[(old_legal,'PEOPLE_DATES')]),
 }
 import os
 for k in (sys.argv[1:] or list(APPS)):
@@ -78,6 +85,7 @@ for k in (sys.argv[1:] or list(APPS)):
     if k=='mentor':
         ev=json.loads(re.search(r'event: (\[\{.*?\}\])',old_mentor)[1]); vs+='\n  var EVENTS = '+json.dumps(ev,ensure_ascii=False)+';'
     tail=f"""
+  leaderNotes();
   Object.keys(FORMS).forEach(function (k) {{ BASE_FORMS[k] = FORMS[k].slice(); }});
   if (SH.palette) S.jump = SH.palette(function () {{
     var items = []; if (!S.store) return items;
@@ -89,15 +97,15 @@ for k in (sys.argv[1:] or list(APPS)):
   boot();
 }})();
 """
-    js=f"""/* {N} · Item 664 (1 Jan 2027) · the standalone, built on the Dash Raptor pattern by the Chair's order of 1 Jan 2027. Its own sign-in on Dash
-   Core; its records are Dash Core items of product "{k}". Row-level security in the database (dash-api 040) decides who reads, writes and
+    js=f"""/* {N} · Item {'665' if k in ('growth','legal') else '664'} (1 Jan 2027) · the standalone, built on the Dash Raptor pattern by the Chair's order of 1 Jan 2027. Its own sign-in on Dash
+   Core; its records are Dash Core items of product "{k}". Row-level security in the database (dash-api 040 and 041) decides who reads, writes and
    removes each record; this page never decides access on its own. The sample runs in this browser only. Dash never sends email. Made by
    tools/standalones/build.py: change the parts there, not this file. */
 (function () {{
   'use strict';
   var API = (window.DASH_API || 'https://dash-api-steel.vercel.app').replace(/\\/$/, '');
   var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js';
-  var APP = '{k}', NAME = '{N}', VERSION = '664', PLAYBOOK = 'playbooks/{a['pb']}', HASBOOK = {'true' if book else 'false'};
+  var APP = '{k}', NAME = '{N}', VERSION = '665', PLAYBOOK = 'playbooks/{a['pb']}', HASBOOK = {'true' if book else 'false'};
   var $main = document.getElementById('main'), $nav = document.getElementById('nav'), $who = document.getElementById('who'), $demo = document.getElementById('demoNote'), $tools = document.getElementById('tools'), $title = document.getElementById('pageTitle'), $sub = document.getElementById('pageSub'), $railCo = document.getElementById('railCo');
   var SH = window.DashShell || {{ csv: function () {{}}, toast: function () {{}}, updates: function () {{}}, palette: function () {{}}, themeButton: function () {{ return null; }} }};
   // Who may read, write and remove each kind: the same lines the database holds, used by the sample only.

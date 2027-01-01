@@ -36,9 +36,7 @@ const PLANT=process.env.PLANT==='1';
  await p.setViewportSize({width:390,height:800});for(const k of Object.keys(T)){await go(k);const w=await p.evaluate(()=>document.documentElement.scrollWidth);if(w>392)bad.push('i649: '+k+' runs off the edge at 390px ('+w+')');}
  if(errs.length)bad.push('i649: Dash Raptor page errors: '+errs.slice(0,3).join(' | '));await ctx.close();}
  // 2 · the family apps (sample, nothing saved): add through each app's own form; Today names what is missing
- for(const c of [
-  {app:'app-growth.html',scr:'offers',f:{name:'Couch Kit',layer:'Low price ($10 to $100)',price:'37'},need:['Offer with no next step: Couch Kit','No live offer on the free step of the ladder']},
-  {app:'app-growth.html',scr:'followups',f:{who:'Rae Fox',cad:'Referral ask',drafted:'2026-01-05'},need:['Follow-up drafted, not yet sent: Rae Fox \u00b7 Referral ask']}]){
+ for(const c of []){   // Item 665: Dash Growth is its own standalone now; sweep/i665.js proves its offers and follow-ups
  const ctx=await b.newContext({viewport:{width:1400,height:900}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
  await p.goto(BASE+'/'+c.app+'?sample=1#today',{waitUntil:'load'});await p.waitForSelector('#nav button',{timeout:20000});
  const navt=await p.$$eval('#nav button',e=>e.map(x=>x.textContent.trim()));const T={offers:'Offer ladder',followups:'Revenue follow-ups',runbooks:'Repeat-job runbooks',pbpaths:'Playbook paths'};

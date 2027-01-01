@@ -1,13 +1,13 @@
 {
  "id": "app-legal.html",
- "name": "Dash Legal",
+ "name": "Dash Legal — DashRite Advisory",
  "short_name": "Dash Legal",
- "description": "Dash Legal: contracts, approvals, e-signature, renewals, obligations, compliance and Transactions. Not legal advice.",
+ "description": "Dash Legal by DashRite Advisory: contracts and renewals, approvals and signatures, obligations and compliance dates, entities, state requirements, questions for counsel and the people register. Not legal advice.",
  "start_url": "app-legal.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0f1424",
- "theme_color": "#0f1424",
+ "background_color": "#0D1625",
+ "theme_color": "#0D1625",
  "icons": [
   {
    "src": "icons/dash-mono-192.png",

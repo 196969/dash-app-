@@ -468,36 +468,44 @@
    "s": "legal",
    "cap": "Interactive dashboard and charts",
    "core": false,
-   "status": "partial",
-   "how": "Home shows what needs you and the figures that matter; no charts yet",
+   "status": "built",
+   "how": "Figures and bars on Today and Reports, and a state-by-state board",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "What needs you, and the figures that matter."
+    "file": "app-legal.html",
+    "needle": "function hbars("
    }
   },
   {
    "s": "legal",
    "cap": "Targets with on-track and behind status",
    "core": false,
-   "status": "none",
-   "how": "Not built: the shared app engine has no targets yet"
+   "status": "built",
+   "how": "Targets set by the owner; Today and Reports read on track or behind",
+   "probe": {
+    "file": "app-legal.html",
+    "needle": "function target("
+   }
   },
   {
    "s": "legal",
    "cap": "Excel workbook export",
    "core": false,
-   "status": "none",
-   "how": "Not built: exports are CSV, not an .xlsx workbook"
+   "status": "built",
+   "how": "Every list and report exports a real .xlsx workbook",
+   "probe": {
+    "file": "app-legal.html",
+    "needle": "function xlsx("
+   }
   },
   {
    "s": "legal",
    "cap": "CSV import and export",
    "core": false,
    "status": "built",
-   "how": "Import CSV and Export CSV on every list",
+   "how": "Import and export screen; CSV in, CSV and Excel out",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Export CSV"
+    "file": "app-legal.html",
+    "needle": "'Import and export'"
    }
   },
   {
@@ -505,10 +513,10 @@
    "cap": "Print report",
    "core": false,
    "status": "built",
-   "how": "Print button with a print layout",
+   "how": "Print or save as PDF",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "'Print'"
+    "file": "app-legal.html",
+    "needle": "SH.print("
    }
   },
   {
@@ -516,9 +524,9 @@
    "cap": "Alerts: what needs you",
    "core": false,
    "status": "built",
-   "how": "Needs you list on the home",
+   "how": "Needs you list on Today; text alerts carry counts only and wait for the Chair",
    "probe": {
-    "file": "dash-product.js",
+    "file": "app-legal.html",
     "needle": "Needs you"
    }
   },
@@ -526,11 +534,11 @@
    "s": "legal",
    "cap": "Sample data and setup wizard",
    "core": false,
-   "status": "partial",
-   "how": "Sample company to look around first; a trial starts from the company name, with no step-by-step wizard",
+   "status": "built",
+   "how": "Sample company in every role, and Set up, step by step",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Sample company"
+    "file": "app-legal.html",
+    "needle": "'Set up, step by step ("
    }
   },
   {
@@ -538,32 +546,28 @@
    "cap": "Contracts, approvals, obligations, state requirements, the legal gate and CEPO decisions",
    "core": true,
    "status": "built",
-   "how": "Built on the shared app engine (Item 586 onward)",
+   "how": "Rebuilt as a standalone in Item 665",
    "probe": {
     "file": "app-legal.html",
-    "needle": "K('Legal gate check'"
+    "needle": "['readthrough', 'Before you sign']"
    }
   },
   {
    "s": "legal",
    "cap": "Price and a way to buy",
    "core": false,
-   "status": "partial",
-   "how": "Free trial and checkout are coded; Stripe prices are still to be set by the Chair",
-   "probe": {
-    "file": "dash-product.js",
-    "needle": "/api/billing/checkout"
-   }
+   "status": "none",
+   "how": "No price and no buy step on the page; prices and invoices stay in the Dash Raptor"
   },
   {
    "s": "legal",
    "cap": "Works on a phone",
    "core": false,
-   "status": "partial",
-   "how": "Phone layout rules down to 420 px; no installable app",
+   "status": "built",
+   "how": "Checked at 390 px on every screen, with an install manifest",
    "probe": {
-    "file": "dash-product.css",
-    "needle": "@media (max-width:420px)"
+    "file": "app-legal.html",
+    "needle": "rel=\"manifest\""
    }
   },
   {
@@ -577,22 +581,22 @@
    "s": "legal",
    "cap": "Accounts and cloud sync",
    "core": false,
-   "status": "partial",
-   "how": "Email sign-in and records on Dash Core are coded; reads the sample until sign-in is switched on",
+   "status": "built",
+   "how": "Password sign-in and records on Dash Core, at its own address since 1 January 2027",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Email me a sign-in link"
+    "file": "app-legal.html",
+    "needle": "signInWithPassword"
    }
   },
   {
    "s": "legal",
    "cap": "Multi-user and permissions",
    "core": false,
-   "status": "partial",
-   "how": "Invites and per-role read, write and remove rules are coded; live once sign-in is switched on",
+   "status": "built",
+   "how": "Team, roles and per-record rules, enforced by the database since step 041 ran on 1 January 2027",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Your role cannot add "
+    "file": "app-legal.html",
+    "needle": "['team', 'Team']"
    }
   },
   {
@@ -606,36 +610,44 @@
    "s": "growth",
    "cap": "Interactive dashboard and charts",
    "core": false,
-   "status": "partial",
-   "how": "Home shows what needs you and the figures that matter; no charts yet",
+   "status": "built",
+   "how": "Figures, bars and a twelve-month trend on Today and Reports",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "What needs you, and the figures that matter."
+    "file": "app-growth.html",
+    "needle": "function hbars("
    }
   },
   {
    "s": "growth",
    "cap": "Targets with on-track and behind status",
    "core": false,
-   "status": "none",
-   "how": "Not built: the shared app engine has no targets yet"
+   "status": "built",
+   "how": "Targets set by the owner; Today and Reports read on track or behind",
+   "probe": {
+    "file": "app-growth.html",
+    "needle": "function target("
+   }
   },
   {
    "s": "growth",
    "cap": "Excel workbook export",
    "core": false,
-   "status": "none",
-   "how": "Not built: exports are CSV, not an .xlsx workbook"
+   "status": "built",
+   "how": "Every list and report exports a real .xlsx workbook",
+   "probe": {
+    "file": "app-growth.html",
+    "needle": "function xlsx("
+   }
   },
   {
    "s": "growth",
    "cap": "CSV import and export",
    "core": false,
    "status": "built",
-   "how": "Import CSV and Export CSV on every list",
+   "how": "Import and export screen; CSV in, CSV and Excel out",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Export CSV"
+    "file": "app-growth.html",
+    "needle": "'Import and export'"
    }
   },
   {
@@ -643,10 +655,10 @@
    "cap": "Print report",
    "core": false,
    "status": "built",
-   "how": "Print button with a print layout",
+   "how": "Print or save as PDF",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "'Print'"
+    "file": "app-growth.html",
+    "needle": "SH.print("
    }
   },
   {
@@ -654,9 +666,9 @@
    "cap": "Alerts: what needs you",
    "core": false,
    "status": "built",
-   "how": "Needs you list on the home",
+   "how": "Needs you list on Today; text alerts carry counts only and wait for the Chair",
    "probe": {
-    "file": "dash-product.js",
+    "file": "app-growth.html",
     "needle": "Needs you"
    }
   },
@@ -664,11 +676,11 @@
    "s": "growth",
    "cap": "Sample data and setup wizard",
    "core": false,
-   "status": "partial",
-   "how": "Sample company to look around first; a trial starts from the company name, with no step-by-step wizard",
+   "status": "built",
+   "how": "Sample company in every role, and Set up, step by step",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Sample company"
+    "file": "app-growth.html",
+    "needle": "'Set up, step by step ("
    }
   },
   {
@@ -676,32 +688,28 @@
    "cap": "Prospects, cadences, campaigns, transactions and data rooms",
    "core": true,
    "status": "built",
-   "how": "Built on the shared app engine (Item 586 onward)",
+   "how": "Rebuilt as a standalone in Item 665",
    "probe": {
     "file": "app-growth.html",
-    "needle": "K('Transaction'"
+    "needle": "['worklist', 'Who to reach today']"
    }
   },
   {
    "s": "growth",
    "cap": "Price and a way to buy",
    "core": false,
-   "status": "partial",
-   "how": "Free trial and checkout are coded; Stripe prices are still to be set by the Chair",
-   "probe": {
-    "file": "dash-product.js",
-    "needle": "/api/billing/checkout"
-   }
+   "status": "none",
+   "how": "No price and no buy step on the page; prices and invoices stay in the Dash Raptor"
   },
   {
    "s": "growth",
    "cap": "Works on a phone",
    "core": false,
-   "status": "partial",
-   "how": "Phone layout rules down to 420 px; no installable app",
+   "status": "built",
+   "how": "Checked at 390 px on every screen, with an install manifest",
    "probe": {
-    "file": "dash-product.css",
-    "needle": "@media (max-width:420px)"
+    "file": "app-growth.html",
+    "needle": "rel=\"manifest\""
    }
   },
   {
@@ -715,22 +723,22 @@
    "s": "growth",
    "cap": "Accounts and cloud sync",
    "core": false,
-   "status": "partial",
-   "how": "Email sign-in and records on Dash Core are coded; reads the sample until sign-in is switched on",
+   "status": "built",
+   "how": "Password sign-in and records on Dash Core, at its own address since 1 January 2027",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Email me a sign-in link"
+    "file": "app-growth.html",
+    "needle": "signInWithPassword"
    }
   },
   {
    "s": "growth",
    "cap": "Multi-user and permissions",
    "core": false,
-   "status": "partial",
-   "how": "Invites and per-role read, write and remove rules are coded; live once sign-in is switched on",
+   "status": "built",
+   "how": "Team, roles and per-record rules, enforced by the database since step 041 ran on 1 January 2027",
    "probe": {
-    "file": "dash-product.js",
-    "needle": "Your role cannot add "
+    "file": "app-growth.html",
+    "needle": "['team', 'Team']"
    }
   },
   {
@@ -893,8 +901,12 @@
    "s": "learn",
    "cap": "Targets with on-track and behind status",
    "core": false,
-   "status": "none",
-   "how": "Not built"
+   "status": "built",
+   "how": "Targets set by the owner; Today and Reports read on track or behind",
+   "probe": {
+    "file": "app-learn.html",
+    "needle": "function target("
+   }
   },
   {
    "s": "learn",
