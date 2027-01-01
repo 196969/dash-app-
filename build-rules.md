@@ -968,3 +968,9 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Dash Legal never reads as legal advice and never certifies compliance. Dash Growth never values a business.
 - Each app has its own master build brief. Never fold two into one.
 - sweep/i665.js proves it by known answer, and PLANT=1 must be caught. The eight live standalones are listed in dash-shell.js (665), _dashFamily() in index.html, and apps.html with links.html.
+
+## Item 666 · One title, one level of right, in every Dash app (the Chair's order, 1 Jan 2027)
+- Timothy A. Edick is the Chair, the Owner and the CEO, and the only person who changes any DashRite software. His seat reads **Owner** in every app, standalone or in-house, with every executive and administrative right, now and in every later build. No app may name or limit that seat in another way.
+- Dash Ascend stopped at Admin. Script 042 gave it Owner, above Admin. Only an owner makes, changes or removes an owner. In DashRite's own companies the Chair's seat cannot be lowered, switched off or removed by anyone.
+- Every new app's database script ends with `select * from public.dash_chair_seats();` and every line must read Owner.
+- sweep/i666.js proves it by known answer, and PLANT=1 must be caught.
