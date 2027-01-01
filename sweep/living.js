@@ -1,5 +1,5 @@
 // Item 522 · The Living Brain known answers: node living.js <index-url> <out.json>
-// 1 the Founders 72 ring holds 72 seats, the Chair first, the four governing seats next, then the Chief Advisor to the Chair and the “Plan, then verify the work” seat (Item 530), on the home screen and the Brain screen ·
+// 1 the council ring holds 72 seats, the Chair first, the four governing seats next, then the Chief Advisor to the Chair and the “Plan, then verify the work” seat (Item 530), on the home screen and the Brain screen ·
 // 2 every seat's colour is the stance the app's own ballot gives it (agree, neutral, dissent, or grey for no reading) · 3 ambient motion is never a data pulse ·
 // 4 the home card draws the same 20 nodes with the same colours as the Brain map, and its button opens the map · 5 reduce-motion leaves nothing running ·
 // 6 no sideways scroll at 390 px on the home screen.

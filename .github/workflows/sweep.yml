@@ -1,8 +1,8 @@
 # The standing sweep (Item 485): on every push to the Dash branch, the CEO area and the standalones are swept.
 # The control must catch its planted faults, and the full sweep must pass. A red Verdict means do not ship.
 # Item 499: it also runs every Monday on its own.
-# Item 498: each push also gets a Founders 72 ballot on its commit subject, kept as a run artifact.
-# Chair ruling 8 Dec 2026: the Founders 72 lenses run on every push. The ballot first proves itself on its known-answer plants;
+# Item 498: each push also gets a council ballot on its commit subject, kept as a run artifact.
+# Chair ruling 8 Dec 2026: the council lenses run on every push. The ballot first proves itself on its known-answer plants;
 # a miss, or a ballot that does not run, fails the Full sweep job and so the Verdict.
 # Item 533: the control runs in shares, side by side on separate machines, beside the full sweep. One Verdict job reads
 # every share and prints the one CONTROL line. A share that left no reading, or a plant no share ran, fails the Verdict by name.
@@ -97,11 +97,11 @@ jobs:
           pip install openpyxl==3.1.5
       - name: Full sweep — CEO area, the standalones and every sidebar dropdown
         run: python3 sweep/sweep.py
-      - name: Founders 72 ballot proves itself first (known-answer plants; a miss fails the sweep)
+      - name: Council ballot proves itself first (known-answer plants; a miss fails the sweep)
         run: |
           (python3 -m http.server 8099 >/dev/null 2>&1 &) ; sleep 2
           node sweep/ballot.js http://localhost:8099/index.html --probe --out probe.json
-      - name: Founders 72 ballot on this push (kept as a run artifact, never in the repository)
+      - name: Council ballot on this push (kept as a run artifact, never in the repository)
         if: always()
         run: |
           (python3 -m http.server 8099 >/dev/null 2>&1 &) ; sleep 2

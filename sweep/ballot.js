@@ -1,4 +1,4 @@
-// Item 497 · the Founders 72 ballot, run outside the app by the app's own rule (window.DashBallot). Read-only.
+// Item 497 · the council ballot, run outside the app by the app's own rule (window.DashBallot). Read-only.
 //   node sweep/ballot.js <index-url> --action "text" [--book backup.json] --out ballot.json    run one ballot
 //   node sweep/ballot.js <index-url> --probe --out probe.json                                  known answers; exit 1 on any miss
 // A book is restored only through Dash's own restore control. Ballot records file in the governing set, never in this repository.

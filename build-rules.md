@@ -1,6 +1,6 @@
 # Build rules carried as files (Build Stack v4 ch.41 item 1) — each a Chair ruling, dated
 - Item 381 (9 Nov 2026): a public repository holds no governance records. State files, ballots and briefs go to the Complete Package; build-config.json points the state file outside the repository tree.
-- Item 368 (2 Nov 2026): the app roster (`_councilRoster()` in Dash) is the Founders 72 ballot: 72 seats, 725.0. Superseded 11 Dec 2026 by Item 559: 72 seats, 737.0, with the Board of Advisors.
+- Item 368 (2 Nov 2026): the app roster (`_councilRoster()` in Dash) is the council ballot: 72 seats, 725.0. Superseded 11 Dec 2026 by Item 559: 72 seats, 737.0, with the Board of Advisors.
 - Google/Gmail (Chair ruling, 10 Nov 2026): the Chair does not use Google. Dash names no Google or Gmail product as a firm channel, tool or connector; everything Google and Gmail is struck. Kept and named: the voice-guard names, the icon-font definitions, the data matchers on other parties' data, and the one roster career fact.
 - Gate (5 Nov 2026): raw plus a fresh clone agreeing; the API tree is third when it answers, its refusal recorded with status and time; exit codes are read from the program.
 - A Chair's figure is a claim, and so is the build session's: measure it before acting on it.
@@ -67,7 +67,7 @@
 - The in-app Dash Mentorship overview reads Mentors Who Build Together and the eleven seats, two or three mentors in each set; the launcher and the offering card say eleven seats.
 - The price catalog carries the three member tiers and the mentor rates ($49, $79, $149 a month, or $490, $790, $1,490 a year), with the Founding Six and founding-member rules. Prices stay in Dash only, never on the website.
 - Dash Books: `_ruling1212m` adds 4040 Dash Mentorship memberships after 4030 on the firm book (never in a customer book). `fracAcct` posts Dash Mentorship invoices to 4040, which counts as recurring revenue in every revenue and recurring read.
-- The Rulebook takes the Dash Mentorship addendum seed (DM1 to DM40), so Ask the Brain and the Second Seat answer from the Chair's rulings and the ratified Founders 72 decisions. The seed lives in the Complete Package, never in this repo.
+- The Rulebook takes the Dash Mentorship addendum seed (DM1 to DM40), so Ask the Brain and the Second Seat answer from the Chair's rulings and the ratified Council decisions. The seed lives in the Complete Package, never in this repo.
 - The chart kit (ck560.js) leaves keyboard focus to Dash's own Item 553 chart kit inside Dash, so the control plant kittab is caught again.
 - Sweep: i560.js checks the eleven-seat card and 4040 on the chart of accounts.
 
@@ -78,7 +78,7 @@
 - Sweep: i560.js reads the ten-seat card.
 - The website and the Complete Package carry the same ten seats; the website shows no prices.
 - Chair confirmed (12 Dec 2026): Human Resources and People Operations sits beneath the Chair in an advisory form, held by the Executive HR Board Advisor, with no further candidates. The Seats tab reads so. Featured seats for the 2027 gatherings and the tagline are confirmed; event venues sit in the Complete Package.
-- Founders 72 (12 Dec 2026): Moe Falah leads Growth, Robert Griffith second, David Meltzer invited through the Chair's LinkedIn. Gathering target dates (Thursday and Friday) and the sales-tax recommendation sit in the Complete Package; the CPA confirms sales tax, Texas first.
+- Council (12 Dec 2026): Moe Falah leads Growth, Robert Griffith second, David Meltzer invited through the Chair's LinkedIn. Gathering target dates (Thursday and Friday) and the sales-tax recommendation sit in the Complete Package; the CPA confirms sales tax, Texas first.
 
 ## Item 566 · Dash People Performance (12 Dec 2026)
 
@@ -100,7 +100,7 @@
 
 - Item 567 follow-up: the 4040 and 4050 rulings re-add their account when a restored book lost it, even if the ruling already ran.
 
-- Item 568: Dash Ascend prices set by the Founders 72 (Pulse $1,500/$2,500/$3,500; Momentum $1,750/$2,950/$3,950; Full $4,950/$8,950/$13,950; Subscription $395/$695/$1,095 a month; Coaching Track $495/$895 a month); DashRite's text check-in number (786) 972-1252 on the Weekly updates screen.
+- Item 568: Dash Ascend prices set by the council (Pulse $1,500/$2,500/$3,500; Momentum $1,750/$2,950/$3,950; Full $4,950/$8,950/$13,950; Subscription $395/$695/$1,095 a month; Coaching Track $495/$895 a month); DashRite's text check-in number (786) 972-1252 on the Weekly updates screen.
 
 ## Item 571 · Dash Mentorship gatherings and sales tax in Dash Books and Dash Tax (12 Dec 2026)
 Closes section 12 of the Dash Mentorship build-out brief (12 Dec 2026).
@@ -171,7 +171,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 
 ## Item 576 · Dash Publishing, the standalone with its own sign-in (13 Dec 2026)
 - Chair ruling (13 Dec 2026, Rulebook MB19): Dash Publishing LLC stays outside the Dash CRM and gets its own standalone in the Dash family, built the way Dash Ascend was: app-publishing.html, its own sign-in by emailed link (Supabase Auth, read from dash-api /api/public-config), its own records in dash-api supabase/006_publishing.sql. Nothing reads or writes DashRite's firm book. The only link is its card on apps.html under "With its own sign-in".
-- Founders 72 principles (ballot not run): containment (the publisher's money never shares a book with DashRite's; each role reads only what it needs), simplicity (a few screens that each answer one question), cash as the scoreboard (royalties, costs and profit by title from the statements), people, process, product (the Ascend process, set to a publisher's work).
+- Council principles (ballot not run): containment (the publisher's money never shares a book with DashRite's; each role reads only what it needs), simplicity (a few screens that each answer one question), cash as the scoreboard (royalties, costs and profit by title from the statements), people, process, product (the Ascend process, set to a publisher's work).
 - Roles, decided by row-level security: owner (everything), staff (titles, launch tasks, readers, rights; never a royalty or a cost), author (their own titles, those titles' tasks and rights, the royalty lines of their titles; adds launch tasks on them; never a cost or the reader list). The operator list is seeded with the Chair's own address, timothyedick@outlook.com, kept apart from DashRite's; the operator who sets up a house with their own email is its owner at once.
 - Every record is one row in pub_items (title, sale, cost, task, reader, right). A royalty line needs its month (YYYY-MM), units and amount as numbers; an author's share is a percent 0 to 100; only the owner moves a title to another author; a stale write is refused; the trail cannot be edited. Only whether the EIN is on file is kept, never the number.
 - Figures are worked, never typed: royalties and units added from the lines; an author's share = royalty × the title's percent (Blind when the percent is missing, never $0.00); profit by title = its royalties less its own costs; house costs count against the house. Empty when nothing is on file.
@@ -179,7 +179,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Known answers: dash-api supabase/test_006.sh (40 checks on Postgres 16); sweep/publishing.js, step `publishing` in the full and navonly sweeps: profit to date −$447.70 on the sample, Book One $212.70 to earn out, author A's share $418.65, author B Blind, staff read no money, the reading rules, an author's launch task, a royalty line refused with a word for its amount, the last owner, the six-file export, 390 px, labels, and the signed-in writes. Plant 169 `pubstaffmoney`: staff read the royalty lines.
 - With the Chair: run 006_publishing.sql in the Supabase SQL editor (as 004 and 005 were), allow https://196969.github.io/dash-app-/app-publishing.html as a redirect URL (Authentication → URL Configuration), then sign in at app-publishing.html with timothyedick@outlook.com and set up the house.
 
-## Item 578 · Dash Ascend, the Founders 72 review (13 Dec 2026)
+## Item 578 · Dash Ascend, the council review (13 Dec 2026)
 - Chair rulings: DashRite dark is the default; email runs through Resend from mail.dashriteadvisory.com (Supabase's own sender sends two an hour and only to the project team; the Microsoft 365 mailbox is refused for automated sending, 550 5.7.708); Supabase Pro waits; the repositories stay public.
 - Feedback: private, colleague to colleague, given or asked for; read by the person it is about, their managers, the admin and its writer. A request shows on the asked person's Needs you until answered.
 - The admin opens the review cycle (name and due date); Needs you, the review form and the reminders follow it.
@@ -188,7 +188,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Accessibility: axe-core finds no serious or critical issue on any Ascend screen in either theme (the readiness grid is a labelled group; light green #15693F and amber #8A5A00 meet AA).
 - Known answers: dash-api test_004.sh 106 checks (008_ascend_v4.sql) and test_578.mjs (the reminder plan, once a person a period, admin-only invites); sweep/ascend.js adds dark by default, feedback privacy, requests, the cycle, the agenda, goal notes, reminders off and the signed-in invite.
 ## Item 576b · Dash Publishing on the Standalone Standard (Item 577), 13 Dec 2026
-- Chair direction (13 Dec 2026, 07:01 MT): Dash Publishing is built in the same format as Dash Ascend, with the Founders 72 principles. It now follows every part of the Item 577 Standalone Standard: dash-theme.css?v=577 and dash-shell.js?v=577, body.dk, the rail with grouped sections (Money, Books, The house, Help), the top bar with Jump to (Ctrl+K: screens, titles, and people for the owner), Print, Launch calendar and the theme button.
+- Chair direction (13 Dec 2026, 07:01 MT): Dash Publishing is built in the same format as Dash Ascend, with the council principles. It now follows every part of the Item 577 Standalone Standard: dash-theme.css?v=577 and dash-shell.js?v=577, body.dk, the rail with grouped sections (Money, Books, The house, Help), the top bar with Jump to (Ctrl+K: screens, titles, and people for the owner), Print, Launch calendar and the theme button.
 - Home opens on Needs you, each line opening the screen that clears it: overdue launch tasks, tasks due within 7 days, a title with no author share (owner), a live title with no royalty line in two months (owner), a licence ending within 90 days.
 - A page per title: about, the author and share (owner edits), six months of royalties, by channel, profit and earn-out, its launch tasks, rights and readers — each read under the same reading rules.
 - Data & privacy: what is kept (the EIN is kept as on file or not, never the number), who reads what, what leaves the browser, and Download my records. The launch calendar downloads as an .ics file. Updates arrive through the kit's update bar.
@@ -196,7 +196,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Palette (Chair ruling, 13 Dec 2026, 08:46 MT): Dash Publishing uses the Dash family palette, the same as Dash CRM and Dash Ascend (kit v=578, Poppins, DashRite dark by default); the Dash Publishing logo and icons stay. The earlier Dash Publishing brand-colour override is removed. Operator (Chair ruling, 08:43 MT): the work address tedick@dashriteadvisory.com only; the house Dash Publishing LLC is live with the Chair as owner. Item 576d (13 Dec 2026): with one house, the page opens it at once, operator or not; an operator who already has a house sees "Set up another publishing house" instead of the open form. Short link: dashriteadvisory.com/publishing (the website repo's publishing/index.html) forwards to this page.
 
 ## Item 576e · Dash Publishing, the full upgrade (13 Dec 2026)
-- Chair direction (13 Dec 2026, 10:24 MT): check everything live and upgrade Dash Publishing to a world-class publishing system with the Founders 72 lenses (applied as principles; ballot not run): every button a publisher needs, a Refresh, no broken links, cosmetics, how it all works together.
+- Chair direction (13 Dec 2026, 10:24 MT): check everything live and upgrade Dash Publishing to a world-class publishing system with the council lenses (applied as principles; ballot not run): every button a publisher needs, a Refresh, no broken links, cosmetics, how it all works together.
 - Where you are is kept: the address holds the screen (#launches, #title/<id>), so Back, Forward, a reload and a shared link return to the same place; this browser also keeps the last place in each house (localStorage key dash-publishing-place, wrapped in try/catch), so opening Dash Publishing again resumes where you left off. The address wins over the stored place; any stored value that is not a known screen, or a title that is gone, falls back to Today or Titles. Proved clean and with seven worst stored values (Core Build Standard, stored state is a hidden input).
 - Refresh (top bar): reads the latest records again and stays on the same screen, with a toast of the time.
 - Title page: a way back to all titles; status, publication date and countdown at the top; pen name in the byline; notes; store-page and free-sample links (https only, opened in a new tab with noopener); Edit the details (title, series, number, date, pen name, pages, prices, ISBNs, links, notes) folded behind a toggle; launch tasks ticked done and added right on the page; Remove this title for the owner.
@@ -225,7 +225,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Opening screen (13 Dec 2026): everyone, DashRite included, opens straight into their company: the one they last used on that device, or their only one. The company list and DashRite's "Set up a client company" form sit under Switch company, the form behind its own button. Known answer: cloud.py checks the operator lands in the company, a reload reopens it, and the form appears only when asked.
 - One way home (13 Dec 2026): the Dash Ascend brand at the top left of the rail goes to My week from any screen (keyboard too), and the company list carries "Back to <company>". Known answer: cloud.py clicks the brand from Goals and from the company list, and the Back button.
 
-## Item 580 · Dash Ascend, the pre-launch audit and second Founders 72 review (13 Dec 2026)
+## Item 580 · Dash Ascend, the pre-launch audit and second Council review (13 Dec 2026)
 - Audit: a click crawl of every screen as the admin, a manager and three employees (190 buttons, 67 screens), a second pass over Needs you, Jump to, the theme, every select, keyboard focus and person pages, and a read-only pass over the live site signed in as the Chair (16 screens) and signed out (desktop and 390 px). No script error, no dead button, no sideways scroll; security headers on the address.
 - Settling in: someone who joined under 60 days before the review cycle closes is not asked for a self, manager or upward review that cycle (they may still write one). Needs you, the manager's review count ("1 settling in") and the review picker all follow it; the reviews screen tells the person.
 - Honest anonymity: a company under five people is not asked for the monthly survey, and the survey screen says results stay held until five answer; an upward review is not asked for, and is explained, while the manager has under three reports.
@@ -247,7 +247,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Checks: sweep/ascend.js (code path present) and sweep/ascend_code.py (signed-out fake: email check, format check, wrong code, good code signs in). The good-code check fails if the type is changed.
 
 ## Item 583 · Dash Software pricing, the first build under Revision 2 (13 Dec 2026)
-- Chair direction (13 Dec 2026, 15:36 MT): the Master Standalone Build Brief, Revision 2 (the Dash family of nine) is approved in its entirety and built start to end with no stops. Founders 72: applied as principles and balloted (Chair ruling, 13 Dec 2026). The ballot on the brief was run by the app's own rule (sweep/ballot.js, probe 0 misses); its record files with the governing set, never in this repository (Item 381).
+- Chair direction (13 Dec 2026, 15:36 MT): the Master Standalone Build Brief, Revision 2 (the Dash family of nine) is approved in its entirety and built start to end with no stops. Council: applied as principles and balloted (Chair ruling, 13 Dec 2026). The ballot on the brief was run by the app's own rule (sweep/ballot.js, probe 0 misses); its record files with the governing set, never in this repository (Item 381).
 - Catalog: the Dash Retail Services and Dash Self-Serve Software families are retired and replaced by one family, Dash Software: Dash CRM $15 / $35 / $65 per user; Dash Ascend software $4 / $7 / $10 per person ($75 minimum); Dash Books $29 / $69 / $129; Books Payroll preparation $19 add-on on Starter, included on Growth and Pro; Dash Legal $99 / $199 / $349 with Transactions; Dash Client Portal $29 / $79 / $149; Dash Learning and Development $69 / $159 / $299; Dash Suite 15% off three and 25% off all six; annual billing two months free; Founding 25 held 24 months; 14-day trial, no card. Dash Mentorship and the Ascend installs are unchanged.
 - Prices live in Dash House only (Chair ruling 3). The standalones show none: the kit's buy card now offers the 14-day trial on the product's own address, or, for a retired standalone, says where it went. The Command rollup no longer quotes a retail price.
 - Revenue accounts on the firm book (never a customer book): 4055 Dash CRM, 4060 Dash Books, 4065 Dash Legal, 4070 Dash Client Portal, 4075 Dash Learning and Development subscriptions, beside 4040 and 4050; invoice codes DCRM-, DBK-, DLG-, DCP-, DLD- post to them; all five count as recurring revenue in every revenue and recurring read. A restored book that lost any of them gets them back (connectors.r1213s).
@@ -255,7 +255,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 
 ## Item 584 · Dash House: the private system's name (13 Dec 2026)
 - Chair ruling (13 Dec 2026): the GitHub Dash CRM is the Chair's private house, Dash House, for the CEO and the Founders only; "Dash CRM" now names only the new customer product at crm.dashriteadvisory.com.
-- Renamed everywhere the private system is meant: the product name on every tab (Dash House · A World-Class ERP Software Program), the sidebar mark, Dash Brain and the Second Seat, the Founders 72 council and lens screens, every standalone and dashboard footer, the apps page, the links page, the manifests and the sweeps (181 places in 83 files); dash-api comments and the model layer; the HOT Leads briefing and links pages.
+- Renamed everywhere the private system is meant: the product name on every tab (Dash House · A World-Class ERP Software Program), the sidebar mark, Dash Brain and the Second Seat, the council and lens screens, every standalone and dashboard footer, the apps page, the links page, the manifests and the sweeps (181 places in 83 files); dash-api comments and the model layer; the HOT Leads briefing and links pages.
 - Kept as Dash CRM, because they name the customer product: the Dash Software catalog rows, account 4055 Dash CRM subscriptions, its invoice codes and the kit's new-home links.
 - Build records above this item keep the name used on their day; they are history.
 - The website still describes the old Dash CRM page; it becomes the Dash family page in Item 594.
@@ -331,7 +331,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
   - the funnel
   - Acquisitions and exits (moved from Dash Legal's Transactions): a sale, a purchase or a raise; the data room; buyer questions; confidentiality; the 100-day integration. Never a valuation opinion.
 - Nothing is sent from Dash Growth. Prospects hand to Dash CRM by CSV in version 1. Database: dash-api 021_growth_and_gaps.sql.
-- Price (Founders 72 and competitive analysis): $19 / $39 / $69 per user per month. Benchmarks: Apollo, lemlist and HubSpot. Revenue posts to 4080 Dash Growth subscriptions; posting code DGR-.
+- Price (council and competitive analysis): $19 / $39 / $69 per user per month. Benchmarks: Apollo, lemlist and HubSpot. Revenue posts to 4080 Dash Growth subscriptions; posting code DGR-.
 - Dash House mirrors the product:
   - the Business Development header reads Growth, and holds Acquisitions and exits (acqhub)
   - the Dash family lists Dash Growth after Dash CRM
@@ -362,7 +362,7 @@ The Chair's requirement after the live loss of 12 Dec 2026: the 17 Master Build 
 - Sweeps: nav-screens.json moves the dropdown to Books; nav 311 screens, navmap, philosophy and i560 clean.
 
 ## Item 598 · Legal in Dash House, the gaps, and the Dash family joined up (13 Dec 2026, the Chair's ruling of 8:49 PM)
-Founders 72 balloted first: the brief read 18 agree, 36 neutral and 18 dissent (188, 363 and 186 of 737). It is applied as principles:
+Council balloted first: the brief read 18 agree, 36 neutral and 18 dissent (188, 363 and 186 of 737). It is applied as principles:
 - containment: links write drafts only, log each one, and can be switched off
 - privacy: mail bodies are never read; no identity numbers or résumés are kept
 - finish before starting: Ascend joins Core before anything new
@@ -441,7 +441,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Measured outside the app:** 35 built, 45 partial, 32 not built or needing a server, 0 claimed without code; coverage 51.3%.
 
-**Founders 72:** agree 18 (188), neutral 36 (363), dissent 18 (186) of 737.
+**Council:** agree 18 (188), neutral 36 (363), dissent 18 (186) of 737.
 
 **Proved:** the perf sweep shows 112 cells at 51.3% coverage, matching the figure worked out outside the app. It also passes its GitHub fixtures, the Excel download, the 390 px layout and the service-worker read. checks.py passes.
 
@@ -459,7 +459,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Asked by the Chair:** 14 Dec 2026, 2:53 PM MT: bring the Dash apps and the hard-copy standalones (Complete Package › Dash Packages › Dash Standalones) level in both directions.
 
-**Founders 72:** 13 agree, 37 neutral, 22 dissent (138, 373 and 226 of 737), on the final sweep ballot; applied as principles.
+**Council:** 13 agree, 37 neutral, 22 dissent (138, 373 and 226 of 737), on the final sweep ballot; applied as principles.
 
 **What changed:** How it works in every Dash Core product (dash-product.js, v=610) and Data & privacy in Dash Ascend gain Getting help: write to TEdick@dashriteadvisory.com; Urgent the same business day, High the next business day, Normal within 3 business days; support reads records only when the owner switches it on. The words match each product's Support and Escalation Runbook.
 
@@ -477,7 +477,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Proved:** the template round-trips byte for byte; the logic script parses; sc-if and sc-for balance; sweep/i560.js on a local copy reads the name on the tab and the sidebar with 0 faults. The full sweep runs on the push.
 
-**Founders 72:** applied as principles; the ballot runs on the push.
+**Council:** applied as principles; the ballot runs on the push.
 
 ## Item 622 · The outbound sequence in Dash CRM: scores, router, touches and six views (18 Dec 2026)
 
@@ -496,7 +496,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Proved:** sweep/i622.js, 0 faults on a local copy: six screens open with no page error and hold at 390 px; 10 points is score 5 on S5; a rule-out forces score 1; five unread factors score 5 points; a touch moves the step; Thursday 17 Dec plus three days rolls to Monday 21 Dec; seven touches park S4 with a revive date of 15 Nov 2026; STOP, bounce and reply each read as ruled; the audit trail carries each event. The sidebar map, the naming sweep and the home-address sweep read 0 faults. The full sweep runs on the push.
 
-**Founders 72:** applied as principles; the ballot runs on the push.
+**Council:** applied as principles; the ballot runs on the push.
 
 ## Item 623 · One-to-ones, the RACI matrix, succession depth and the STOP link in Dash CRM (18 Dec 2026)
 
@@ -513,7 +513,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Proved:** sweep/i623.js, 0 faults on a local copy: a full one-to-one scores 10 and an empty one 0; the overdue, no-next-date, talking-share and not-sent lines each name the right person; two Accountable names and a missing Responsible are named and the load reads Bo 2; three named successors read as two people for three slots, one stalled, one on two plans, one on one opinion with interest unconfirmed, and depth reads 2 named with 1 holding up and 1 named with 0; a STOP off the do-not-contact list is named; 390 px holds. i622 still reads 0 faults. Sidebar map, naming sweep and home-address sweep (733 screens) read 0 faults. The full sweep runs on the push.
 
-**Founders 72:** applied as principles; the ballot runs on the push.
+**Council:** applied as principles; the ballot runs on the push.
 
 ## Item 624 · The handoff brief and the people practices in the Dash family (18 Dec 2026)
 
@@ -535,7 +535,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Proved:** sweep/i624.js, 0 faults on a local copy, 10 cases: Dash Growth reads score 5 at 10 points, 2 at 3 points, 1 on a rule-out and none unread, and names only the score-5 prospect; Dash Mentorship, Dash Legal (four lines), the customer Dash CRM and the Portal task each read their known answer. Dash Ascend's one-on-one saved with the loop, and "Ready now" with no evidence was refused, then saved with evidence, in the sample. The seven product sweeps and the Dash Ascend sweeps read 0 faults. The full sweep runs on the push.
 
-**Founders 72:** applied as principles; the ballot runs on the push.
+**Council:** applied as principles; the ballot runs on the push.
 
 ## Item 625 · Four rulings applied: the Dash area names, one touch a week, the $100 million ceiling, who sends (18 Dec 2026)
 
@@ -555,7 +555,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Proved:** round trip true; acorn parse and sc-if/sc-for balance pass. sweep/i622.js, 0 faults on a local copy: a touch today puts the next touch seven days on in S4 and in S5, a Saturday touch in S3 puts the next touch on the Monday nine days on, and the Router states the rule. i623, i598 and the ledger sweep read 0 faults. Sidebar map 0, naming sweep 0 shared titles, home-address sweep 733 screens, 0 faults. The full sweep runs on the push.
 
-**Founders 72:** applied as principles; the ballot runs on the push.
+**Council:** applied as principles; the ballot runs on the push.
 
 ## Item 626 · The revenue ceiling is $150 million (18 Dec 2026)
 
@@ -569,11 +569,11 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Proved:** round trip true; acorn parse and sc-if/sc-for balance pass; sweep/i622.js, 0 faults on a local copy with the $150M option. The full sweep runs on the push.
 
-**Founders 72:** applied as principles; the ballot runs on the push.
+**Council:** applied as principles; the ballot runs on the push.
 
 ## Item 627 · The year plan in Dash Ascend, Dash CRM, Dash Mentorship and Learning and Development (18 Dec 2026)
 
-**Ruling:** the Chair, 18 Dec 2026, 8:53 PM ET: build the yearly reset (look back, goals against vision, fresh alignment, meaningful goals, staying on track, staying the course) into Dash Ascend, the standalone first and the copy inside Dash CRM, and into anything else people-related in the standalones, with the Founders 72 applied. The outline is another person's published work: the method is used, in DashRite's own words and layout; nothing is copied and no author is named in the product.
+**Ruling:** the Chair, 18 Dec 2026, 8:53 PM ET: build the yearly reset (look back, goals against vision, fresh alignment, meaningful goals, staying on track, staying the course) into Dash Ascend, the standalone first and the copy inside Dash CRM, and into anything else people-related in the standalones, with the council applied. The outline is another person's published work: the method is used, in DashRite's own words and layout; nothing is copied and no author is named in the product.
 
 **The method, as built.** One plan for each person each year, in six steps: (1) look back: what is working, what is missing, what is holding you back; (2) the vision: where the year is heading and why, no number; (3) up to three priorities, each with its reason; (4) goals with a measure and a date; (5) the rhythm: how often, with whom, and the next date; (6) obstacles, each with the response decided now. Dash counts the steps on file out of six and names the ones missing. The count is of what was written down; it is not a rating of the person.
 
@@ -590,7 +590,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Answer file changed:** sweep/learn591.json reads 3 courses, not 2: the sample gained the course.
 
-**Founders 72:** applied as principles; the ballot runs on the push.
+**Council:** applied as principles; the ballot runs on the push.
 
 ## Item 628 · Edward removed from Dash Ascend's code (19 Dec 2026)
 
@@ -602,7 +602,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Live data:** Edward's own record in the live Dash Ascend database is not in the code. Removing it is a permanent deletion and is staged for the Chair, not run.
 
-**Proved:** sweep/ascend.js 0 faults with the renamed test person; no "Edward" left in any Dash Ascend file. Founders 72: applied as principles; the ballot runs on the push.
+**Proved:** sweep/ascend.js 0 faults with the renamed test person; no "Edward" left in any Dash Ascend file. Council: applied as principles; the ballot runs on the push.
 
 ## Item 629 · Dash Publishing and Dash Ascend: Help, a glossary with links, a refresh that runs by itself, no screen that can trap you, and more to pick from (19 Dec 2026)
 
@@ -627,7 +627,7 @@ Approved by the Chair on 13 Dec 2026 at 10:02 pm MT ("approved and begin… use 
 
 **Not touched:** the database (no new record type and no script).
 
-**Proved:** sweep/i629.js (both apps, desktop and phone, no page errors); sweep/i629auto.js (the refresh fires after a minute, not at 30 seconds, and holds off while typing, in both apps); ascend, ascend598, ascend599, publishing, i624, i627 and products: 0 faults. Founders 72: applied as principles; the ballot runs on the push.
+**Proved:** sweep/i629.js (both apps, desktop and phone, no page errors); sweep/i629auto.js (the refresh fires after a minute, not at 30 seconds, and holds off while typing, in both apps); ascend, ascend598, ascend599, publishing, i624, i627 and products: 0 faults. Council: applied as principles; the ballot runs on the push.
 
 ## Item 630 · Password sign-in for Dash Ascend and Dash Publishing (19 Dec 2026)
 
@@ -806,7 +806,7 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - Raptor and Books: My account gains Your name (dash-api 034 dash_set_my_name: own name only, every company, audited), Your companies with Open, Sign out on every device, last sign-in. Settings gains DashRite support access (owner, 1 to 14 days) and the audit trail (latest 200, CSV). Ascend settings and Publishing's Data & privacy gain Your Dash apps; Publishing gains Sign out on every device.
 - Stale links fixed: Ascend's help linked Publishing's GitHub page; Publishing's Open Dash Books went to app-books.html. The GitHub addresses of Raptor and Books now forward to their own addresses, as Ascend and Publishing do.
 - In-house Dash Raptor (index.html): the Dash family app links open Raptor, Ascend, Books and the new Publishing entry at their own addresses; Quick links at the bottom left start with "Dash apps · one sign-in". checks.py all pass; battery render: 0 page errors at 1440 and 480.
-- The review pass (Founders 72, world-class comparison): Dash Raptor gains a monthly won target (Settings; Forecast shows Target and To target per month) and email templates (Settings; on a contact, Email with a template opens the person's own mail program filled in and offers to log the touch; never offered to a contact who asked to stop or gave consent No, and the plain email button is withheld from a contact who asked to stop). Dash Books gains Customers (36 screens): one line per customer from the sent invoices, credit notes and payments, owed and late, CSV, and a printable statement with a running balance. Nothing new is stored for Customers.
+- The review pass (Council, world-class comparison): Dash Raptor gains a monthly won target (Settings; Forecast shows Target and To target per month) and email templates (Settings; on a contact, Email with a template opens the person's own mail program filled in and offers to log the touch; never offered to a contact who asked to stop or gave consent No, and the plain email button is withheld from a contact who asked to stop). Dash Books gains Customers (36 screens): one line per customer from the sent invoices, credit notes and payments, owed and late, CSV, and a printable statement with a running balance. Nothing new is stored for Customers.
 - Proof: sweep/i645.js 0 faults (a planted fault in Customers' owed figure is caught); i642 and i643 0 faults (i643 now expects 36 screens); ascend.js and publishing.js 0 faults (the kit version is 645); sweep/ax645.js: axe 0 violations on Raptor's account, settings, forecast, help and contacts and Books' customers, account, settings and help, dark and light, with the Dash apps menu open.
 - The Chair, 11:41 ET: "I just don't have to keep entering my email address ... if I log out, I want the email address to show"; and Dash Publishing asked for a sign-in again when he moved to it. The sign-in form in all four apps now shows the last email (dash-shell.js keeps it in a dashriteadvisory.com cookie whenever a sign-in is kept, and on GitHub in this browser; never the password) and puts the cursor in the password. Dash Publishing asked again because the service worker served its saved copy of the page first, the one from before the shared sign-in: sw.js (cache v231) now loads the page fresh from the network on the dashriteadvisory.com addresses and keeps the saved copy for offline only. The kit address is dash-shell.js?v=645b so every browser takes the new kit. Proof: sweep/i645form.js (all four forms), i645email.js, i645sw.js, 0 faults; i642, i643, i645, ascend, publishing 0 faults.
 - The Chair, 11:42 ET: he is the super admin, with all rights and nobody else. Checked read-only in production: the only operator in Dash Core, Dash Ascend and Dash Publishing is tedick@dashriteadvisory.com; he is owner of DashRite Advisory LLC and Dash Publishing LLC in Dash Core, admin of DashRite in Dash Ascend and owner of the Dash Publishing house. No other owner, admin or operator exists anywhere.
@@ -984,3 +984,8 @@ The Chair, 10:54 AM ET: no QuickBooks for the publishing company; QuickBooks mir
 - When `dash-shell.js` changes, its `?v=` on every `app-*.html` page and the cache name in `sw.js` change in the same commit.
 - `node_modules/` is installed by the sweep and is not kept in the repository.
 - sweep/i667.js proves it by known answer, and PLANT=1 must be caught.
+
+## Item 668 · The council is a working tool and is never named in a product (the Chair's ruling, 1 Jan 2027, 11:59 AM ET)
+- The council guides the work: finding gaps, recommendations and enhancements. Its name appears in no standalone, no software screen, no playbook and no other content. It lives only in its own folder.
+- A finding goes into the product as the improvement itself, never as a credit, a sign-off line, a footer or a "reviewed by" heading.
+- Every new screen, page, document and release note is searched for the name before it ships.

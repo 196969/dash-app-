@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook (Build Stack v4 ch.41 item 3), flat at the repository root. Configuration is read from the item's state file, whose path
 is the BUILD_STATE environment variable (set in claude-settings.json); the state file lives outside the repository (Item 381).
-Refuses (exit 2) any Edit, Write or MultiEdit: before the Founders 72 verdict on the brief is in the state file; or on a path outside the
+Refuses (exit 2) any Edit, Write or MultiEdit: before the council verdict on the brief is in the state file; or on a path outside the
 state file's config.allowed_paths (the locked paths). Exempt patterns, if any, are permitted without a verdict. Exit 0 permits.
 Falls back to build-config.json beside this file when BUILD_STATE is unset (the hotleads-repo layout of Item 422)."""
 import fnmatch, json, os, sys
@@ -21,6 +21,6 @@ cfg = st.get('config') or {}
 if any(fnmatch.fnmatch(path, p) for p in cfg.get('exempt_patterns', [])): sys.exit(0)
 b = (st.get('ballots') or {}).get('brief') or {}
 if not (b.get('revision') and b.get('clock') and isinstance(b.get('seats'), list) and b.get('seat_count') == 72 and b['seats']):
-    refuse(f'the Founders 72 verdict on the brief of Item {st.get("item")} is not in the state file', path)
+    refuse(f'the council verdict on the brief of Item {st.get("item")} is not in the state file', path)
 if cfg.get('allowed_paths') is not None and path not in cfg['allowed_paths']: refuse(f'{path} is a locked path for Item {st.get("item")}', path)
 sys.exit(0)

@@ -11,7 +11,7 @@ errors and its Excel export downloads and opens; the CEO pack opens; (4, Item 48
 every screen in sweep/nav-screens.json opens from its dropdown without page errors, open state survives a reload, the palette
 finds a screen, the Brain and Second Seat buttons go, and 400px does not scroll sideways; (5, Item 489) every new Brain signal reads clear on one planted book and tripped on another. (6, Item 496) every screen has a home: a sidebar place, a twin, or a parent whose path ends in the sidebar, and every screen opened by its
 address shows its path, and every parent lists the screens inside it. Outside web addresses are listed, not fetched,
-(7, Item 497) the Founders 72 ballot runs by the app's own rule and meets its known answers. (10, Item 500) Bella finds screens and answers money questions by known answer; (11, Items 501 and 508) the ground view reads a fixture of market pages to its known answer, and Bella's picks and held drafts meet theirs;
+(7, Item 497) the council ballot runs by the app's own rule and meets its known answers. (10, Item 500) Bella finds screens and answers money questions by known answer; (11, Items 501 and 508) the ground view reads a fixture of market pages to its known answer, and Bella's picks and held drafts meet theirs;
 (9, Item 499) the Q1 tile, Follow-ups, the book bridge and the client reply meet
 known answers; (12, Item 523) Dash Performance meets its known answers: coverage worked out outside the app, GitHub fixtures, speed, use never sent, outcome, home card; (8, Item 498) the palette opens
 quickly and keeps typed text; accessibility adds a daily seventh of all screens. Outside addresses are listed, not fetched, so the sweep is the same on any network; the live-site read-back after a push covers them.
@@ -181,7 +181,7 @@ def homes(root, base=None, out=None):
     return faults
 
 def ballot(root, base, out):
-    """Item 497: the Founders 72 ballot runs outside the app by the app's own rule. Known answers: the ballot on the council's own action
+    """Item 497: the council ballot runs outside the app by the app's own rule. Known answers: the ballot on the council's own action
     matches the council screen to the seat, the roster is 72 seats at 737.0, a book with every date owned and a reconciliation on file turns
     all four governing seats to agree, and a book with an unowned compliance date and no reconciliation turns all four to dissent."""
     r = subprocess.run(['node', os.path.join(HERE, 'ballot.js'), base + 'index.html', '--probe', '--out', out + '/ballot-probe.json'], capture_output=True, text=True)
@@ -203,7 +203,7 @@ def nerve(root, base, out):
     return [(r.stdout.strip().splitlines() or ['nerve: no output'])[-1][:600]] if r.returncode else []
 
 def roster(root):
-    """Item 521: the Founders 72 roster as ruled 29 Nov 2026. Known answers (Chair ruling 8 Dec 2026): 67 advisory seats at weight 678 (with the Chair at 15 and four governing
+    """Item 521: the council roster as ruled 29 Nov 2026. Known answers (Chair ruling 8 Dec 2026): 67 advisory seats at weight 678 (with the Chair at 15 and four governing
     seats at 11, 72 seats at 737); the Chief Advisor (13) opens the advisory list, then the platform and velocity seats (12) and business development (11); no trace of the retired Edick seat in the
     shipped files; the public council page carries the same seat and the same order."""
     sys.path.insert(0, root); from codec import decode
@@ -576,7 +576,7 @@ def perf(root, base, out):
     return faults
 
 def living(root, base, out):
-    """Item 522: the Living Brain reads its known answers: the Founders 72 ring from the app ballot on both screens, ambient motion apart from data, the home card matching the map."""
+    """Item 522: the Living Brain reads its known answers: the council ring from the app ballot on both screens, ambient motion apart from data, the home card matching the map."""
     r = subprocess.run(['node', os.path.join(HERE, 'living.js'), base + 'index.html', out + '/living.json'], capture_output=True, text=True)
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-200:] or 'living: no output'])[-1][:600])
     return [(r.stdout.strip().splitlines() or ['living: no output'])[-1][:900]] if r.returncode else []
@@ -1127,7 +1127,7 @@ def books_plants(shard=None, names=False, only=None):
          ('todayfollow', '<div class="card elev-sm dash-followups" role="region" aria-label="Follow-ups" style="', '<div class="card elev-sm dash-followups" role="region" aria-label="Follow-ups" style="display: none; ', 'decide: the Follow-ups box is not the box right before Back up the book on Today'),   # Item 535 Pass 4: the Follow-ups box is taken off the screen
          ('brainsmall', '<sc-for list="{{ homeMapVM.nodes }}" as="n" hint-placeholder-count="20"><g class="bmap-node" data-id="{{ n.id }}" sc-camel-on-click="{{ n.go }}" style="cursor: pointer;"><rect x="{{ n.rx }}" y="{{ n.ry }}" width="{{ n.w }}" height="{{ n.h }}" rx="22" fill="#121a30" stroke="{{ n.stroke }}" stroke-width="2"></rect><text class="bmap-label" x="{{ n.tx }}" y="{{ n.ty }}" font-size="15.8"', '<sc-for list="{{ homeMapVM.nodes }}" as="n" hint-placeholder-count="20"><g class="bmap-node" data-id="{{ n.id }}" sc-camel-on-click="{{ n.go }}" style="cursor: pointer;"><rect x="{{ n.rx }}" y="{{ n.ry }}" width="{{ n.w }}" height="{{ n.h }}" rx="19" fill="#121a30" stroke="{{ n.stroke }}" stroke-width="1.8"></rect><text class="bmap-label" x="{{ n.tx }}" y="{{ n.ty }}" font-size="11"', 'decide: the Brain card words on Today read'),   # Item 539: the words go back to small
          ('braintips', '<sc-for list="{{ homeMapVM.nodes }}" as="n" hint-placeholder-count="20"><g class="bmap-tip"', '<sc-for list="{{ homeMapVM.nodes }}" as="n" hint-placeholder-count="20"><g class="bmap-tipx"', 'decide: the Brain card on Today carries 0 hover cards'),   # Item 539: the hover cards are lost
-         ('todaylines', 'Founders 72 ring · {{ homeMapVM.council.note }}</div></sc-if></div></sc-if>', 'Founders 72 ring · {{ homeMapVM.council.note }}</div></sc-if><div style="font-size: 12px;">{{ homeMapVM.q3 }}</div></div></sc-if>', 'decide: the Brain card on Today carries text under the picture'),   # Item 536: the list of unread areas is put back under the picture
+         ('todaylines', 'Council ring · {{ homeMapVM.council.note }}</div></sc-if></div></sc-if>', 'Council ring · {{ homeMapVM.council.note }}</div></sc-if><div style="font-size: 12px;">{{ homeMapVM.q3 }}</div></div></sc-if>', 'decide: the Brain card on Today carries text under the picture'),   # Item 536: the list of unread areas is put back under the picture
          ('vaguelabel', 'sc-camel-on-click="{{ r.jump }}" class="btn btn-ghost" style="font-size: 12px;">Go to <span class="drn-to" style="display: inline-block; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom;">{{ r.jumpTo }}</span></button>', 'sc-camel-on-click="{{ r.jump }}" class="btn btn-ghost" style="font-size: 12px;">Go</button>', 'crm: a control reads only'),   # Item 539 Pass 3: a named control goes back to a bare word
          ('emptylabel', ", jumpTo: r.go ? self._drTitle(r.go) : ''", '', 'crm: a control on onething names no target'),   # Item 539 Pass 3: a named control loses its target
          ('leadtyped', '...(ls => ({ score: String(ls.score), band: ls.band, scoreWhy: ls.why, scoreCls:', "...(ls => ({ score: '82', band: ls.band, scoreWhy: ls.why, scoreCls:", 'crm: a lead score does not agree with its parts'),   # Item 539 Pass 4: a lead score is typed, not worked out
