@@ -26,8 +26,12 @@ const {chromium}=require('playwright');const fs=require('fs');const URL_=process
  await go('dash');const d=await main();R.dash=d.slice(0,200);
  const money=n=>'$'+Math.round(n).toLocaleString('en-US');
  if(/68,250/.test(d))bad.push('i553: the dashboard year plan still reads the retired $68,250');
- if(new Date().getFullYear()===2026&&d.indexOf(money(plan26)+' full plan')<0)bad.push('i553: the dashboard year plan does not read '+money(plan26)+' full plan');
- if(new Date().getFullYear()===2026&&new Date().getMonth()===11&&d.indexOf('plan '+money(f.dec26hi))<0)bad.push('i553: the dashboard month plan does not read plan '+money(f.dec26hi)+' (December from Finance settings)');
+ // the 2026 plan reads on a book dated 15 Dec 2026, so the check still bites after the year turns (Item 668)
+ {const c26=await b.newContext({viewport:{width:1300,height:900}});await c26.addInitScript("try{localStorage.setItem('dash.tourDone','1')}catch(e){}");const q=await c26.newPage();await q.clock.setFixedTime(new Date('2026-12-15T15:00:00'));
+  await q.goto(URL_,{timeout:120000});await q.waitForSelector('aside button.m-nav',{state:'attached',timeout:120000});await sleep(2500);const at=async h=>{await q.evaluate(h=>{location.hash=h},h);await sleep(1400);return q.evaluate(()=>document.querySelector('main').innerText);};
+  const d6=await at('dash');if(d6.indexOf(money(plan26)+' full plan')<0)bad.push('i553: the dashboard year plan does not read '+money(plan26)+' full plan in December 2026');
+  if(d6.indexOf('plan '+money(f.dec26hi))<0)bad.push('i553: the dashboard month plan does not read plan '+money(f.dec26hi)+' (December from Finance settings)');
+  await at('projector');await sleep(2500);const g6=after(await q.evaluate(()=>document.querySelector('main').innerText),'Gap to goal');R.gap26=g6;if(g6!==money(plan26))bad.push('i553: projector gap to goal reads "'+g6+'" in December 2026, wanted '+money(plan26)+' from the plan of record with nothing paid');await c26.close();}
  // ---- an invoice sent and unpaid: DSO is Blind
  await go('salechain');for(let k=0;k<4;k++){const c=p.locator('main .chain-go');if(!await c.count())break;await c.first().click();await sleep(800);}
  await go('invoices');const iv=await main();R.dsoInv=after(iv,'Blended DSO');
@@ -42,7 +46,6 @@ const {chromium}=require('playwright');const fs=require('fs');const URL_=process
  // ---- Job projector
  await go('projector');const pj=await main();R.gap=after(pj,'Gap to goal');
  if(/19,750/.test(pj))bad.push('i553: the job projector December row still carries the seeded $19,750');
- if(new Date().getFullYear()===2026&&R.gap!==money(plan26))bad.push('i553: projector gap to goal reads "'+R.gap+'", wanted '+money(plan26)+' from the plan of record with nothing paid');
  // ---- a stage outside the board, in a book saved by an older build
  await go('engtemplates');const u=p.locator('main button',{hasText:'Use this template'});if(await u.count())await u.first().click();await sleep(900);
  await go('dash');await sleep(3000);await p.close();   // the old page's last save lands before the plant
