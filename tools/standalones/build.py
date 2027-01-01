@@ -74,7 +74,7 @@ for k in (sys.argv[1:] or list(APPS)):
     eng=eng.replace("SH.appsCard('raptor')","SH.appsCard(MENU)").replace("'raptor.","'"+k+".").replace("=== 'pipeline'","=== SKEY").replace("[0], 'pipeline')","[0], SKEY)")
     eng=eng.replace("return h('div', null, h('div', { 'class': 'grow' }, h('b', null, c.name)","return h('div', null, h('div', { 'class': 'grow' }, h('b', null, c.name)")
     eng=eng.replace("the Dash Raptor database step (032)","the database step (040)").replace('Dash Raptor',N)
-    eng=eng.replace("(S.company ? S.company.name : '') + ' · ' + role())","(S.company ? S.company.name : '') + ' · ' + roleName(role()))").replace("your role: ' + role()","your role: ' + roleName(role())")
+    eng=eng.replace("(S.company ? S.company.name : '') + ' · ' + role().charAt(0).toUpperCase() + role().slice(1))","(S.company ? S.company.name : '') + ' · ' + roleName(role()))").replace("your role: ' + role().charAt(0).toUpperCase() + role().slice(1)","your role: ' + roleName(role())")
     eng=eng.replace("/*SIGNIN*/",common)
     eng=eng.replace("S.store.load(), loadMembers()","S.store.load(), loadMembers(), loadExtra()")
     eng=eng.replace("    else if (t === 'check') { el = h('input'","    else if (t === 'cat') el = sel([''].concat(settings().cats || []), val);\n    else if (t === 'check') { el = h('input'",1)

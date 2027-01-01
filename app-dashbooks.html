@@ -496,7 +496,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
     clear($who); clear($tools);
     var r = btn('Refresh', function () { reload(); }, 'ghost small'); r.title = 'Read the latest from everyone';
     add($tools, [S.jump || null, h('span', { 'class': 'upd', id: 'upd' }, S.last ? 'Updated ' + S.last.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''), r, SH.appsMenu ? SH.appsMenu('books') : null, SH.themeButton ? SH.themeButton() : null]);
-    if (S.me) add($who, [h('div', { 'class': 'me' }, h('div', null, h('b', null, memberName(me())), h('span', null, (S.company ? S.company.name : '') + ' · ' + role())), avatar(memberName(me()), false)),
+    if (S.me) add($who, [h('div', { 'class': 'me' }, h('div', null, h('b', null, memberName(me())), h('span', null, (S.company ? S.company.name : '') + ' · ' + role().charAt(0).toUpperCase() + role().slice(1))), avatar(memberName(me()), false)),
       S.companies && S.companies.length > 1 ? btn('Switch company', function () { S.store = null; pickCompany(); }, 'ghost small') : null,
       btn(S.demo ? 'Leave the sample' : 'Sign out', signOut, 'ghost small')]);
   }
@@ -869,7 +869,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
   VIEWS.team = function () {
     title('Team', 'Who can sign in, and what each role can do');
     var list = h('div', { 'class': 'list' }, S.members.slice().sort(function (a, b) { return low(a.name || a.email).localeCompare(low(b.name || b.email)); }).map(function (m) {
-      var rs = sel(['owner', 'admin', 'manager', 'member', 'guest'], m.role), self = low(m.email) === me();
+      var rs = sel([['owner', 'Owner'], ['admin', 'Admin'], ['manager', 'Manager'], ['member', 'Member'], ['guest', 'Guest']], m.role), self = low(m.email) === me();
       return h('div', null, avatar(m.name || m.email, true), h('div', { 'class': 'grow' }, h('b', null, m.name || m.email), h('div', { 'class': 'small muted' }, m.email + (m.active === false ? ' · removed' : ''))),
         isAdmin() && !self && !S.demo ? h('div', { 'class': 'row', style: 'flex:0 0 auto;gap:6px;flex-wrap:nowrap' }, rs, btn('Save role', function () { setMember(m.email, rs.value, m.active !== false, m.name); }, 'ghost small'), btn(m.active === false ? 'Restore' : 'Remove', function () { setMember(m.email, m.role, m.active === false, m.name); }, 'ghost small')) : h('span', { 'class': 'pill' }, m.role));
     }));
@@ -942,7 +942,7 @@ th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--dk-ink)}
       S.client.auth.signOut({ scope: 'global' }).catch(function () {}).then(function () { signOut(); });
     }, 'ghost small');
     add($main, [
-      card('Signed in as', h('p', null, h('b', null, memberName(me())), ' \u00b7 ', me()), h('p', { 'class': 'small muted' }, (S.company ? S.company.name : '') + ' \u00b7 your role: ' + role() + ' ', last)),
+      card('Signed in as', h('p', null, h('b', null, memberName(me())), ' \u00b7 ', me()), h('p', { 'class': 'small muted' }, (S.company ? S.company.name : '') + ' \u00b7 your role: ' + role().charAt(0).toUpperCase() + role().slice(1) + ' ', last)),
       card('Your name', h('p', { 'class': 'small muted' }, 'The name your team sees on records, tasks and the audit trail. Your role and access are set by an owner or admin on Team.'), field('Name', nmI), h('div', { style: 'margin-top:10px' }, saveName), nmMsg),
       pwCard(),
       card('Your Dash apps', h('p', { 'class': 'small muted' }, 'One sign-in opens every Dash app at its dashriteadvisory.com address: move between them from Dash apps at the top, with no new sign-in. Signing out of one signs you out of all of them in this browser.'), SH.appsCard ? SH.appsCard('books') : null),
