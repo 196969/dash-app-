@@ -15,7 +15,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const needs = await p.$$eval('.needs button .t', x => x.map(e => e.textContent));
   for (const n of A.needs || []) if (!needs.some(t => t.includes(n))) miss.push('Needs you lacks "' + n + '" (has: ' + needs.join(' | ') + ')');
   const tiles = await p.$$eval('.g4 .tile', x => x.map(e => e.innerText));
-  for (const [k, v] of Object.entries(A.figures || {})) if (!tiles.some(t => t.includes(k) && t.includes(v))) miss.push('figure ' + k + ' is not ' + v + ' (tiles: ' + tiles.join(' | ').slice(0, 300) + ')');
+  for (const [k, v] of Object.entries(A.figures || {})) if (!tiles.some(t => t.includes(k) && String(v).split('|').some(x => t.includes(x)))) miss.push('figure ' + k + ' is not ' + v + ' (tiles: ' + tiles.join(' | ').slice(0, 300) + ')');
   // every screen opens, holds its address, and nothing throws
   for (let i = 0; i < nav.length; i++) { const bs = await p.$$('#nav button'); await bs[i].click(); await sleep(120);
     const h = await p.evaluate(() => location.hash); if (!h || h === '#') miss.push('screen ' + nav[i] + ' does not hold the address');
