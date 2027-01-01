@@ -1,13 +1,13 @@
 {
  "id": "app-learn.html",
- "name": "Dash Learning and Development",
- "short_name": "Dash Learning and Development",
- "description": "Dash Learning and Development: courses, quizzes, learning paths, procedures with read-and-sign, and certificates.",
+ "name": "Dash Learning and Development — DashRite Advisory",
+ "short_name": "Dash Learning",
+ "description": "Dash Learning and Development by DashRite Advisory: courses and quizzes, learning paths, required training, procedures people sign, skills, certificates and a check that people use what they learned.",
  "start_url": "app-learn.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0f1424",
- "theme_color": "#0f1424",
+ "background_color": "#0D1625",
+ "theme_color": "#0D1625",
  "icons": [
   {
    "src": "icons/dash-mono-192.png",

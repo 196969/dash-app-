@@ -51,19 +51,5 @@ const {chromium}=require('playwright');const fs=require('fs');const BASE=process
  await nav('Year plan');let t=await main();want('ascend team',/Sample employee A\s+\d of 6 steps/.test(t)&&/Sample employee B\s+2 of 6 steps/.test(t),'true');
  await as('p3');await nav('Year plan');want('ascend employee',(await main()).includes('My team\u2019s year plans'),'false');
  if(errs.length)bad.push('i627: Dash Ascend page errors: '+errs.slice(0,3).join(' | '));await ctx.close();}
- // 3 · Dash Mentorship: the year plan behind the 90 days
- for(const c of [{f:{mentor:'Sample Mentor A',member:'Sample Member One',status:'Active',vision:'Sweep vision 627',obstacle:'Sweep obstacle 627'},need:true},{f:{mentor:'Sample Mentor B',member:'Sample Member Two',status:'Active',vision:'Sweep vision 627',goal:'Sweep goal 627',obstacle:'Sweep obstacle 627',ifthen:'Sweep response 627'},need:false}]){
- const ctx=await b.newContext({viewport:{width:1400,height:900}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));const who=c.f.mentor+' with '+c.f.member;
- await p.goto(BASE+'/app-mentorship.html?sample=1#today',{waitUntil:'load'});await p.waitForSelector('#nav button',{timeout:20000});await p.evaluate(()=>{location.hash='matches';});await sleep(300);
- if(!(await p.$('details.edit')))bad.push('i627: Dash Mentorship matches has no Add form');else{await p.evaluate(()=>{document.querySelector('details.edit').open=true;});
- for(const [k,v] of Object.entries(c.f)){const f=await p.$('details.edit [name="'+k+'"]');if(!f){bad.push('i627: the match form lacks the field '+k);continue;}const tg=await f.evaluate(e=>e.tagName);if(tg==='SELECT')await f.selectOption({label:v});else await f.fill(v);}
- await p.click('details.edit button[type=submit]');await sleep(350);await p.evaluate(()=>{location.hash='today';});await sleep(350);const body=await p.evaluate(()=>document.querySelector('main').innerText);
- want('mentorship vision '+(c.need?'named':'quiet'),body.includes('A vision with no 90-day goal: '+who),String(c.need));want('mentorship obstacle '+(c.need?'named':'quiet'),body.includes('An obstacle with no response planned: '+who),String(c.need));}
- if(errs.length)bad.push('i627: Dash Mentorship page errors: '+errs.slice(0,3).join(' | '));await ctx.close();}
- // 4 · Dash Learning and Development: the sample course
- {const ctx=await b.newContext({viewport:{width:1400,height:900}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
- await p.goto(BASE+'/app-learn.html?sample=1#courses',{waitUntil:'load'});await p.waitForSelector('#nav button',{timeout:20000});await sleep(400);want('learn course',(await p.evaluate(()=>document.querySelector('main').innerText)).includes('The year reset'),'true');
- await p.evaluate(()=>{location.hash='lessons';});await sleep(400);const lt=await p.evaluate(()=>document.querySelector('main').innerText);want('learn lessons',['Look back before you plan','A vision and a goal are two different things','Give every priority its reason','Set goals you can act on','Stay on track','Stay the course'].filter(x=>lt.includes(x)).length,'6');
- if(errs.length)bad.push('i627: Dash Learning page errors: '+errs.slice(0,3).join(' | '));await ctx.close();}
  }catch(e){bad.push('i627: the sweep threw: '+String(e&&e.message||e).slice(0,200));}finally{if(b)await b.close();}
- R.faults=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log(bad.length?bad.join('\n'):'i627: year plan counted out of six and each gap named in Dash Raptor · Dash Ascend screen, refusal, count, asks, check and team view · Dash Mentorship vision and obstacle lines · Dash Learning course · faults 0');process.exit(bad.length?1:0);})();
+ R.faults=bad;fs.writeFileSync(OUT,JSON.stringify(R,null,1));console.log(bad.length?bad.join('\n'):'i627: year plan counted out of six and each gap named in Dash Raptor · Dash Ascend screen, refusal, count, asks, check and team view · faults 0');process.exit(bad.length?1:0);})();

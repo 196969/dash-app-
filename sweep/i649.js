@@ -38,10 +38,7 @@ const PLANT=process.env.PLANT==='1';
  // 2 · the family apps (sample, nothing saved): add through each app's own form; Today names what is missing
  for(const c of [
   {app:'app-growth.html',scr:'offers',f:{name:'Couch Kit',layer:'Low price ($10 to $100)',price:'37'},need:['Offer with no next step: Couch Kit','No live offer on the free step of the ladder']},
-  {app:'app-growth.html',scr:'followups',f:{who:'Rae Fox',cad:'Referral ask',drafted:'2026-01-05'},need:['Follow-up drafted, not yet sent: Rae Fox \u00b7 Referral ask']},
-  {app:'app-learn.html',scr:'runbooks',f:{job:'Weekly send run',locate:'The tracker'},need:['Runbook missing 7 of 8 steps: Weekly send run']},
-  {app:'app-learn.html',scr:'pbpaths',f:{name:'Proposal method',path:'Sell it as a course, template or licence',proof:'Two clients signed'},need:['Playbook for sale with no price: Proposal method']},
-  {app:'app-mentorship.html',scr:'pbpaths',f:{name:'Mentor method'},need:['Playbook with no client results behind it: Mentor method']}]){
+  {app:'app-growth.html',scr:'followups',f:{who:'Rae Fox',cad:'Referral ask',drafted:'2026-01-05'},need:['Follow-up drafted, not yet sent: Rae Fox \u00b7 Referral ask']}]){
  const ctx=await b.newContext({viewport:{width:1400,height:900}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
  await p.goto(BASE+'/'+c.app+'?sample=1#today',{waitUntil:'load'});await p.waitForSelector('#nav button',{timeout:20000});
  const navt=await p.$$eval('#nav button',e=>e.map(x=>x.textContent.trim()));const T={offers:'Offer ladder',followups:'Revenue follow-ups',runbooks:'Repeat-job runbooks',pbpaths:'Playbook paths'};

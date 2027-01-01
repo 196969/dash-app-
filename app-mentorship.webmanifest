@@ -1,13 +1,13 @@
 {
  "id": "app-mentorship.html",
- "name": "Dash Mentorship",
+ "name": "Dash Mentorship — DashRite Advisory",
  "short_name": "Dash Mentorship",
- "description": "Dash Mentorship: Mentors Who Build Together. Seats, mentors, members, matches, sessions, gatherings and certificates. By invitation.",
+ "description": "Dash Mentorship by DashRite Advisory: ten seats, matches, sessions, measured goals, office hours, circles, gatherings and certificates. By invitation.",
  "start_url": "app-mentorship.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0f1424",
- "theme_color": "#0f1424",
+ "background_color": "#0D1625",
+ "theme_color": "#0D1625",
  "icons": [
   {
    "src": "icons/dash-mono-192.png",
